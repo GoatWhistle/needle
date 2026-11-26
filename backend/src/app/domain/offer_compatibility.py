@@ -43,19 +43,19 @@ _OS_NAME = re.compile(
     rf"РЕД ОС|DOS)(?: {_VERSION})?(?: R2| SP\d)?"
     rf"(?: Home(?: Basic)?| Pro(?:fessional)?| Enterprise| Ultimate| Business)?"
     rf"(?: (?:32|64)-bit)?",
-    re.I,
+    re.IGNORECASE,
 )
 _PLATFORM_NAME = re.compile(
-    r"x86-64|x86|x64|AMD64|ARM64|AArch64|ARMv[78]|Эльбрус \(VLIW\)|PC|Mac|RISC", re.I
+    r"x86-64|x86|x64|AMD64|ARM64|AArch64|ARMv[78]|Эльбрус \(VLIW\)|PC|Mac|RISC", re.IGNORECASE
 )
 _NEUTRAL = {"all platforms", "multiple platform", "другое или отсутствует", "не указано"}
 _UNCERTAIN = re.compile(
     r"\b(?:не\s+(?!указан[оаы]?\b)|кроме\b|исключ\w*|только\s+для|"
     r"за\s+исключением|ожидается|планируется|если|except\w*|unsupported|not\b|only if)",
-    re.I,
+    re.IGNORECASE,
 )
-_FIELD_BREAK = re.compile(r"[•;\r\n]|<br\s*/?>", re.I)
-_LIST_BREAK = re.compile(r"\s*(?:/|,|\s+и\s+|\s+или\s+|\s+or\s+)\s*", re.I)
+_FIELD_BREAK = re.compile(r"[•;\r\n]|<br\s*/?>", re.IGNORECASE)
+_LIST_BREAK = re.compile(r"\s*(?:/|,|\s+и\s+|\s+или\s+|\s+or\s+)\s*", re.IGNORECASE)
 
 
 def explicit_compatibility(description: str) -> dict[str, list[str]]:
