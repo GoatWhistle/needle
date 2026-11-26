@@ -1,97 +1,119 @@
 .row.row {
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "product product" "variant offer" "variants variants";
-  align-content: start;
-  gap: var(--space-16);
+  --product-inline-layout: "cover content" auto "variants variants" auto / auto minmax(0, 1fr);
+  grid-template: "cover" auto "content" 1fr "variants" auto / minmax(0, 1fr);
+  padding: var(--space-16);
+  gap: var(--space-12);
   overflow-wrap: anywhere;
 }
-.identity,
-.variant,
-.offer {
+.thumb {
+  grid-area: cover;
+  justify-self: center;
+  inline-size: calc(var(--space-80) + var(--space-40));
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: clip;
+}
+.row .thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+}
+.content {
+  grid-area: content;
   display: flex;
   flex-direction: column;
+  min-inline-size: 0;
   align-items: flex-start;
   gap: var(--space-8);
+}
+.identity {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
 }
 .identity h3 {
   font-size: var(--font-size-subheading);
   line-height: var(--line-height-subheading);
 }
-.category,
-.caption,
 .vendor {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--weight-semibold);
+}
+.identity .unavailable {
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.fact {
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  background: var(--surface-sunken);
+  font-size: var(--font-size-caption);
+}
+.fact[data-matched="true"] {
+  background: var(--surface-selected-soft);
+  color: var(--text-accent);
+}
+.price {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+  font-variant-numeric: var(--font-numeric);
+}
+.price strong {
+  font-size: var(--font-size-subheading);
+  color: var(--text-primary);
+}
+.purchase {
+  composes: button compact from "../../shared/ui/primitives/button/button.module.css";
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-8);
+  min-block-size: var(--target-min);
+  white-space: normal;
+  padding-inline: var(--space-12);
+}
+.purchase svg {
+  flex: none;
+}
+.noPurchase {
   color: var(--text-secondary);
   font-size: var(--font-size-label);
 }
-.vendor {
-  font-weight: var(--weight-semibold);
-}
-.verdict {
-  color: var(--text-accent);
-  font-weight: var(--weight-medium);
-}
-.offer {
-  grid-area: offer;
-  align-items: flex-end;
-  text-align: right;
-}
-.offer strong {
-  font-size: var(--font-size-subheading);
-  font-variant-numeric: var(--font-numeric);
-}
-.offer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target-min);
-  gap: var(--space-8);
-  color: var(--text-accent);
-}
 .attributes {
+  font-size: var(--font-size-label);
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-4);
 }
 .attributes dt {
   color: var(--text-secondary);
 }
-@media (max-width: 48rem) {
-  .row.row {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "product" "offer" "variant" "variants";
-    gap: var(--space-16);
-  }
-  .offer {
-    align-items: flex-start;
-    text-align: start;
-  }
-}
-
 .variants {
   grid-area: variants;
-  padding-block-start: var(--space-12);
-  border-block-start: var(--hairline) solid var(--border-subtle);
   min-inline-size: 0;
 }
-
-.product {
-  grid-area: product;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-12);
+.row.row[data-requested="true"] {
+  grid-template: var(--product-inline-layout);
 }
-.thumb {
-  flex: 0 0 var(--space-80);
-  block-size: var(--space-80);
-  overflow: clip;
-  border-radius: var(--radius-sm);
-}
-.identity {
-  min-inline-size: 0;
-}
-
-.variant {
-  grid-area: variant;
-  font-size: var(--font-size-label);
-}
-.offer a {
-  font-weight: var(--weight-semibold);
+@media (max-width: 48rem) {
+  .row.row {
+    grid-template: var(--product-inline-layout);
+    padding: var(--space-12);
+  }
+  .identity h3,
+  .price strong {
+    font-size: var(--font-size-body);
+  }
+  .thumb {
+    justify-self: start;
+    inline-size: min(calc(var(--space-80) + var(--space-40)), 32vw);
+  }
 }

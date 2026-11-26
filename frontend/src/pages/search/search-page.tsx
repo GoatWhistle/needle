@@ -53,46 +53,48 @@ export function SearchPage() {
     else next.set("profile", String(id))
     setParams(next)
   }
-  const panel = (
-    <div className={styles.panel} data-landing={!term}>
-      <div className={styles.titleRow}>
-        <h1 className={styles.title} tabIndex={-1}>
-          {t(term ? "search:title" : "search:landingTitle")}
-        </h1>
-        {term && (
-          <ButtonLink
-            to={customerId === null ? "/search" : `/search?profile=${customerId}`}
-            variant="secondary"
-            size="compact"
-            icon="home"
-          >
-            {t("search:backToCatalog")}
-          </ButtonLink>
-        )}
-      </div>
-      {!term && <p className={styles.scope}>{t("search:catalogScope")}</p>}
-      <SearchForm value={value} onChange={setValue} onSearch={submit} pending={result.isFetching} />
+  const form = (
+    <SearchForm value={value} onChange={setValue} onSearch={submit} pending={result.isFetching} />
+  )
+  const profile = <BuyerProfile value={customerId} onChange={changeProfile} />
+  const landing = (
+    <div className={styles.panel} data-landing>
+      <h1 className={styles.title} tabIndex={-1}>
+        {t("search:landingTitle")}
+      </h1>
+      <p className={styles.scope}>{t("search:catalogScope")}</p>
+      {form}
       <div className={styles.tools}>
-        <div className={styles.profile}>
-          <BuyerProfile value={customerId} onChange={changeProfile} />
+        <div className={styles.profile}>{profile}</div>
+        <div className={styles.examples}>
+          <span>{t("search:try")}</span>
+          <Button variant="ghost" size="compact" onClick={() => submit(t("search:exampleQuery"))}>
+            {t("search:exampleLabel")}
+          </Button>
         </div>
-        {!term && (
-          <div className={styles.examples}>
-            <span>{t("search:try")}</span>
-            <Button variant="ghost" size="compact" onClick={() => submit(t("search:exampleQuery"))}>
-              {t("search:exampleLabel")}
-            </Button>
-          </div>
-        )}
       </div>
     </div>
   )
   return (
     <div className={styles.page}>
       {!term ? (
-        <CatalogLanding searchPanel={panel} customerId={customerId} />
+        <CatalogLanding searchPanel={landing} customerId={customerId} />
       ) : (
-        <section className={styles.intro}>{panel}</section>
+        <section className={styles.searchBar}>
+          <h1 className="visually-hidden" tabIndex={-1}>
+            {t("search:title")}
+          </h1>
+          {form}
+          <div className={styles.resultProfile}>{profile}</div>
+          <ButtonLink
+            to={customerId === null ? "/search" : `/search?profile=${customerId}`}
+            variant="secondary"
+            icon="home"
+            className={styles.back}
+          >
+            {t("search:backToCatalog")}
+          </ButtonLink>
+        </section>
       )}
       {loading === "skeleton" && !result.data && !result.isError && <Skeleton lines={4} />}
       {result.isError && (

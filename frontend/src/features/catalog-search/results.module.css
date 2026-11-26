@@ -1,10 +1,10 @@
 .results {
   display: grid;
-  gap: var(--space-section);
+  gap: var(--space-20);
 }
 .heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-16);
   align-items: start;
   overflow-wrap: anywhere;
@@ -29,7 +29,7 @@
 }
 .section h2,
 .clarify h3 {
-  font-size: var(--font-size-heading-lg);
+  font-size: var(--font-size-subheading);
 }
 .choices {
   display: flex;
@@ -51,24 +51,25 @@
   }
 }
 
+.sought {
+  inline-size: min(100%, var(--field-max-width));
+}
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-16);
-  align-items: start;
-}
-.heading:has([aria-expanded="true"]) {
-  grid-template-columns: minmax(0, 1fr);
-}
-.heading:has([aria-expanded="true"]) > :last-child {
-  justify-self: stretch;
 }
 @media (max-width: 64rem) {
   .grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
+@media (max-width: 48rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+}
 .correction {
   display: flex;
   flex-wrap: wrap;

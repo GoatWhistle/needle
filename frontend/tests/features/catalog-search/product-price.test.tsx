@@ -34,3 +34,28 @@ it("shows the family starting price alongside the selected offer price", () => {
   expect(screen.getByText(/from .*20,000/i)).toBeTruthy()
   expect(screen.getByText(/35,000/)).toBeTruthy()
 })
+
+it("shows only the relevant offer facts and keeps the full offer name available", () => {
+  const featured = {
+    ...offer,
+    position_name: "Editor Pro with a perpetual licence and digital delivery",
+    attributes: {
+      Edition: ["Pro"],
+      Term: ["Perpetual"],
+      "Licence type": ["Full"],
+      "Delivery method": ["Digital"],
+    },
+    variant_count: 1,
+  }
+  render(
+    <LocaleProvider instance={createI18n("en")}>
+      <ProductRow product={featured} showVerdict onClick={() => {}} matched={["Pro"]} />
+    </LocaleProvider>,
+  )
+  expect(screen.getByTitle(featured.position_name)).toBeTruthy()
+  expect(screen.getByText(/matched.*pro/i)).toBeTruthy()
+  expect(screen.getByText("Perpetual")).toBeTruthy()
+  expect(screen.getByText("Full")).toBeTruthy()
+  expect(screen.queryByText("Digital")).toBeNull()
+  expect(screen.queryByRole("button")).toBeNull()
+})

@@ -25,7 +25,10 @@ test("Astra variants load on expansion, paginate and filter by a real attribute 
   page.on("request", (request) => {
     if (new URL(request.url()).pathname.endsWith("/positions")) variantRequests.push(request.url())
   })
-  await page.addInitScript(() => localStorage.setItem("app-locale", "ru"))
+  await page.addInitScript(() => {
+    localStorage.setItem("app-locale", "ru")
+    localStorage.setItem("needle.use-model", "false")
+  })
   const searched = page.waitForResponse(
     (response) =>
       new URL(response.url()).pathname === "/api/v1/search" &&
@@ -36,10 +39,14 @@ test("Astra variants load on expansion, paginate and filter by a real attribute 
   const family = search.groups[0]?.products[0]
   if (!family) throw new Error("Missing Astra family")
   const article = page.getByRole("main").getByRole("article").first()
-  const trigger = article.getByRole("button", {
-    name: new RegExp(ru.variants.split(" (")[0] ?? ru.variants),
-  })
+  const label = [ru.variants_one, ru.variants_few, ru.variants_many, ru.variants_other]
+    .map((message) => message.replace("{{count, number}}", "[\\d\\s]+"))
+    .join("|")
+  const trigger = article.getByRole("button", { name: new RegExp(`^(?:${label})$`) })
   await expect(trigger).toBeVisible()
+  const panelId = await trigger.getAttribute("aria-controls")
+  if (!panelId) throw Error("The variants trigger must identify its panel")
+  const variants = article.locator(`[id="${panelId}"]`)
   expect(variantRequests).toHaveLength(0)
   const first = nextPage(page, family.family_id, 0)
   await trigger.click()
@@ -47,7 +54,7 @@ test("Astra variants load on expansion, paginate and filter by a real attribute 
   expect(response.ok()).toBeTruthy()
   const initial: Positions = await response.json()
   expect(initial.total).toBeGreaterThan(20)
-  await expect(article.getByRole("listitem")).toHaveCount(20)
+  await expect(variants.getByRole("listitem")).toHaveCount(20)
   const second = nextPage(page, family.family_id, 20)
   await article.getByRole("button", { name: ru.nextVariants }).click()
   const next: Positions = await (await second).json()
@@ -73,8 +80,8 @@ test("Astra variants load on expansion, paginate and filter by a real attribute 
   expect(narrowed.total).toBeGreaterThan(0)
   expect(narrowed.total).toBeLessThan(initial.total)
   expect(narrowed.positions.every((p) => p.attributes[facet.name]?.includes(value))).toBeTruthy()
-  await expect(article.getByRole("listitem")).toHaveCount(narrowed.positions.length)
-  await expect(article.getByRole("listitem").first()).toContainText(
+  await expect(variants.getByRole("listitem")).toHaveCount(narrowed.positions.length)
+  await expect(variants.getByRole("listitem").first()).toContainText(
     narrowed.positions[0]?.name ?? "",
   )
   await article.getByRole("combobox", { name: ru.variantAttribute }).scrollIntoViewIfNeeded()
