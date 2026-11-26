@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+import json
+from argparse import ArgumentParser
+from datetime import datetime
+from pathlib import Path
+
+import httpx
+from metrics import Evaluation, Score, score
+from observations import Engine, Group, Observation, fetch, read_inputs, store_observation
+from report import publish
+
+from app.domain.evaluation import Card
+from app.domain.inference import JsonSchema
+
+
+def measured(row: JsonSchema) -> Observation:
+    if row["status"] != "ok":
+        return Observation(row["status"], error=row.get("error"))
+    groups = tuple(
+        Group(
+            g["category_id"],
+            g["label"],
+            tuple(
+                Card(p["family_id"], p["available"], p["category_id"], p["vendor_slug"])
+                for p in g["products"]
+            ),
+            g["shortfall"],
+        )
+        for g in row["groups"]
+    )
+    trace = row["trace"]
+    return Observation(
+        "ok",
+        groups,
+        row["ambiguous"],
+        row["first_category"],
+        row["category_vendor"],
+        row["latency_ms"],
+        trace["duration_ms"],
+        trace["model_calls"],
+        row["available_count"],
+        model_steps=tuple(s for s in trace["steps"] if "model_calls" in s),
+        model_mode=trace["model_mode"],
+    )
+
+
+def main() -> None:
+    parser = ArgumentParser(
+        description="Publish the measured live sample with fresh BM25 and frozen store observations."
+    )
+    parser.add_argument("sample", type=Path)
+    parser.add_argument("--api", default="http://localhost:8000/api/v1")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(args.sample.read_text())
+    inputs = read_inputs(
+        root / "benchmarks/eval-set-v1.json", root / "benchmarks/store-baseline-2026-11-26.json"
+    )
+    output = root / "data/evaluation" / f"run-{report['run']}.json"
+    if output.exists() or report["mode"] != "live" or report["eval_set_sha256"] != inputs.eval_hash:
+        parser.error("Expected an unpublished live run of the frozen original sample")
+    rows = []
+    with httpx.Client(timeout=90) as client:
+        for case, raw in zip(inputs.cases, report["cases"], strict=True):
+            if (case.id, case.query) != (raw["id"], raw["query"]):
+                parser.error("Case identity differs from frozen set")
+            observations: dict[Engine, Observation] = {
+                "smart": measured(raw),
+                "baseline": fetch(client, args.api, case, "baseline", report["run"]),
+                "store": store_observation(inputs.store[case.id]),
+            }
+            scores = {engine: score(case, obs) for engine, obs in observations.items()}
+            scores["smart"] = Score(**{key: raw.get(key) for key in Score.__dataclass_fields__})
+            rows.append(Evaluation(case, observations, scores))
+    publish(
+        rows,
+        inputs,
+        datetime.fromisoformat(report["started_at"]),
+        report["run"],
+        "Правила, BGE-M3 и gpt-6.1-terra",
+        output,
+        root.parent / "docs/evidence.md",
+    )
+
+
+if __name__ == "__main__":
+    main()
