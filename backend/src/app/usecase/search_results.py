@@ -17,6 +17,7 @@ class Product:
     product_type: str
     position_id: int
     position_name: str
+    attributes: dict[str, list[str]]
     price_kopecks: int
     old_price_kopecks: int
     available: bool

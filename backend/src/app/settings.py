@@ -22,6 +22,7 @@ class ConfigError(Exception):
 
 @dataclass(frozen=True, slots=True)
 class Settings:
+    database_url: str | None = None
     decision_provider: DecisionProvider = DecisionProvider.LEXICAL
     decision_url: str = TYPESAFE_URL
     decision_api_key: str | None = None
@@ -31,6 +32,7 @@ class Settings:
 
 def load_settings(env: Mapping[str, str]) -> Settings:
     return Settings(
+        database_url=env.get("DATABASE_URL") or None,
         decision_provider=_choice(
             env, "DECISION_MODEL", DecisionProvider, DecisionProvider.LEXICAL
         ),

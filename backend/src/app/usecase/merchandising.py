@@ -41,6 +41,7 @@ class Merchandising:
                 product_type=f.product_type,
                 position_id=p.id,
                 position_name=p.name,
+                attributes=p.attributes,
                 price_kopecks=p.price,
                 old_price_kopecks=p.old_price,
                 available=available(p),

@@ -1,0 +1,84 @@
+from datetime import UTC, datetime, timedelta
+from typing import Annotated, Literal, cast
+from uuid import UUID, uuid4
+
+from fastapi import APIRouter, HTTPException, Query, Request, Response
+
+from app.controller.errors import ErrorResponse
+from app.controller.search.schema import (
+    InteractionInput,
+    MetricsResponse,
+    ProductSchema,
+    SearchInput,
+    SearchResponse,
+)
+from app.domain.inference import JsonSchema
+from app.usecase.activity import SearchActivity
+from app.usecase.search import Search
+
+router = APIRouter(tags=["catalog"], responses={503: {"model": ErrorResponse}})
+
+
+def search_service(request: Request) -> Search:
+    if (engine := request.app.state.search) is None:
+        raise HTTPException(503)
+    return cast(Search, engine)
+
+
+def activity_service(request: Request) -> SearchActivity:
+    if (activity := request.app.state.activity) is None:
+        raise HTTPException(503)
+    return cast(SearchActivity, activity)
+
+
+@router.post("/search")
+async def search(body: SearchInput, request: Request) -> SearchResponse:
+    result = await search_service(request).execute(
+        body.query, body.session_id or uuid4(), engine=body.engine
+    )
+    return SearchResponse.model_validate(result)
+
+
+@router.post("/evaluation/search")
+async def evaluate(body: SearchInput, request: Request) -> SearchResponse:
+    result = await search_service(request).execute(
+        body.query, body.session_id or uuid4(), engine=body.engine, log=False
+    )
+    return SearchResponse.model_validate(result)
+
+
+@router.get("/suggest")
+async def suggest(
+    request: Request,
+    q: Annotated[str, Query(min_length=1, max_length=256)],
+    limit: Annotated[int, Query(ge=1, le=12)] = 6,
+) -> list[ProductSchema]:
+    return [
+        ProductSchema.model_validate(p) for p in await search_service(request).suggest(q, limit)
+    ]
+
+
+@router.get("/search/{search_id}/trace", responses={404: {"model": ErrorResponse}})
+async def trace(request: Request, search_id: UUID) -> JsonSchema:
+    return (await activity_service(request).get(search_id)).trace
+
+
+@router.post(
+    "/search/{search_id}/interaction", status_code=204, responses={404: {"model": ErrorResponse}}
+)
+async def interact(request: Request, search_id: UUID, body: InteractionInput) -> Response:
+    await activity_service(request).record(search_id, body.family_id, body.action == "order")
+    return Response(status_code=204)
+
+
+@router.get("/metrics")
+async def metrics(
+    request: Request,
+    days: Annotated[int, Query(ge=1, le=365)] = 7,
+    synthetic: bool = False,
+    engine: Literal["smart", "baseline"] = "smart",
+) -> MetricsResponse:
+    result = await activity_service(request).metrics(
+        datetime.now(UTC) - timedelta(days=days), synthetic, engine
+    )
+    return MetricsResponse.model_validate(result)

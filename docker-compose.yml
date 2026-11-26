@@ -67,6 +67,8 @@ services:
       DATABASE_URL: *database-url
       HF_HUB_CACHE: /var/cache/needle/models
       HF_HUB_OFFLINE: "1"
+      OMP_NUM_THREADS: ${SEARCH_THREADS:-2}
+      OPENBLAS_NUM_THREADS: ${SEARCH_THREADS:-2}
     volumes:
       - "${BGE_CACHE:-model-cache}:/var/cache/needle/models:ro"
     env_file:
@@ -80,6 +82,7 @@ services:
         - python
         - -c
         - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=2)"
+      start_period: 90s
       interval: 10s
       timeout: 3s
       retries: 5

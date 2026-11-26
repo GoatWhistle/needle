@@ -129,6 +129,21 @@ class Search:
         )
 
     async def suggest(self, prefix: str, limit: int) -> list[Product]:
-        ids = await asyncio.to_thread(self.suggestions.families, prefix, limit)
+        ids = await asyncio.to_thread(self.suggestions.families, prefix, limit * 3)
+        if len(prefix.strip()) >= 3:
+            intent = await asyncio.to_thread(self.infer, prefix, self.catalog)
+            corrected = await asyncio.to_thread(
+                self.suggestions.families, intent.normalized, limit * 3
+            )
+            ids = list(dict.fromkeys([*ids, *corrected]))
+            ids.sort(
+                key=lambda i: (
+                    i != intent.family_id,
+                    bool(intent.vendor and self.catalog.families[i].vendor != intent.vendor),
+                    not self.catalog.families[i]
+                    .name.casefold()
+                    .startswith(intent.normalized.casefold()),
+                )
+            )
         async with self.uow() as tx:
-            return list((await self.display.products(tx.view, ids, ())).values())
+            return list((await self.display.products(tx.view, ids[:limit], ())).values())

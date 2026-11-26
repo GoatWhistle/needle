@@ -10,6 +10,7 @@ from app.adapter.decision.system_one import SystemOneModel
 from app.adapter.log.stdlib import StdlibLogger
 from app.controller.errors import ErrorHandlers
 from app.controller.router import api_router_v1
+from app.search_runtime import open_search
 from app.settings import ConfigError, DecisionProvider, LanguageProvider, Settings, load_settings
 from app.usecase.interface import DecisionModel, LanguageModel, Logger
 
@@ -73,7 +74,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
         app.state.providers = providers
         try:
-            yield
+            async with open_search(config.database_url) as runtime:
+                app.state.search = runtime.engine if runtime else None
+                app.state.activity = runtime.activity if runtime else None
+                yield
         finally:
             await providers.aclose()
 

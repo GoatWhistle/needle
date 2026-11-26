@@ -1,0 +1,111 @@
+from datetime import datetime
+from typing import Literal
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from app.domain.inference import JsonSchema
+
+
+class SearchInput(BaseModel):
+    query: str = Field(min_length=1, max_length=256)
+    session_id: UUID | None = None
+    engine: Literal["smart", "baseline"] = "smart"
+
+    @field_validator("query")
+    @classmethod
+    def require_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Enter search terms")
+        return value
+
+
+class ResultSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ProductSchema(ResultSchema):
+    family_id: int
+    name: str
+    vendor: str
+    vendor_slug: str
+    category_id: int
+    category: str
+    product_type: str
+    position_id: int
+    position_name: str
+    attributes: dict[str, list[str]]
+    price_kopecks: int
+    old_price_kopecks: int
+    available: bool
+    url: str
+    picture_url: str | None
+    variant_count: int
+    verdict: str
+
+
+class GroupSchema(ResultSchema):
+    label: str
+    category_id: int | None
+    products: list[ProductSchema]
+    shortfall: int
+
+
+class BlockSchema(ResultSchema):
+    kind: str
+    reason: str
+    products: list[ProductSchema]
+
+
+class IntentSchema(ResultSchema):
+    normalized: str
+    vendor: str | None
+    family_id: int | None
+    category_id: int | None
+    attributes: tuple[str, ...]
+    confidence: float
+
+
+class SearchResponse(ResultSchema):
+    search_id: UUID
+    session_id: UUID
+    query: str
+    engine: str
+    intent: IntentSchema
+    ambiguous: bool
+    first_category: int | None
+    category_vendor: str | None
+    groups: list[GroupSchema]
+    blocks: list[BlockSchema]
+    available_count: int
+    trace: JsonSchema
+
+
+class InteractionInput(BaseModel):
+    family_id: int
+    action: Literal["click", "order"]
+
+
+class FailureSchema(ResultSchema):
+    search_id: UUID
+    query: str
+    available_count: int
+    clicked: bool
+    created_at: datetime
+
+
+class QueryCountSchema(ResultSchema):
+    query: str
+    count: int
+
+
+class MetricsResponse(ResultSchema):
+    searches: int
+    empty: int
+    shortfalls: int
+    failed: int
+    reformulations: int
+    abandoned_failures: int
+    orders: int
+    top_queries: list[QueryCountSchema]
+    failures: list[FailureSchema]
