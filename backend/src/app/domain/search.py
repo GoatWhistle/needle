@@ -2,6 +2,18 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Literal
 
+type ProductTask = Literal[
+    "cad",
+    "office",
+    "remote",
+    "meetings",
+    "photos",
+    "network_scan",
+    "backup",
+    "signature",
+    "endpoint",
+]
+
 type TargetKind = Literal["family", "category", "vendor"]
 
 
@@ -55,6 +67,8 @@ class CorrectedQuery:
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Intent:
     normalized: str
+    task: ProductTask | None = None
+    explicit_replacement: bool = False
     vendor: str | None = None
     family_id: int | None = None
     category_id: int | None = None
@@ -81,6 +95,8 @@ class ResultGroup:
 @dataclass(frozen=True, slots=True, kw_only=True)
 class PlannedResults:
     groups: tuple[ResultGroup, ...]
+    requested_family_id: int | None = None
+    explicit_replacement: bool = False
     ambiguous: bool = False
     first_category: int | None = None
     category_vendor: str | None = None

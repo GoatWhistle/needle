@@ -1,10 +1,12 @@
 from collections import Counter
+from dataclasses import replace
 from math import log
 
 from app.domain.catalog_identity import catalog_key
 from app.domain.keyboard import interpret_words
 from app.domain.lexicon import lookup
 from app.domain.normalization import normalize
+from app.domain.product_tasks import named_task_source, query_task, replacement_subject
 from app.domain.search import Intent, SearchCatalog, Term
 
 _CATEGORY_NAMES = {
@@ -55,6 +57,40 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
     tokens, correction = interpret_words(query, lex)
     text = " ".join(tokens)
     attrs = tuple(dict.fromkeys((*catalog_key(query).split(), *normalize(query).split(), *tokens)))
+    subject = replacement_subject(normalize(query))
+    if subject:
+        source = infer(subject, catalog)
+        if source.family_id is not None or source.vendor or source.task:
+            return replace(
+                source,
+                normalized=text,
+                attributes=attrs,
+                explicit_replacement=True,
+                confidence=0.98,
+                corrected_query=correction,
+            )
+    task = query_task(normalize(query))
+    if task:
+        return Intent(
+            normalized=text,
+            attributes=attrs,
+            task=task,
+            confidence=0.85,
+            corrected_query=correction,
+        )
+    if tokens and len(tokens) <= 4:
+        name_matches = set().union(*(lex.words.get(word, set()) for word in tokens))
+        source_family = named_task_source(text, [catalog.families[fid] for fid in name_matches])
+        if source_family:
+            return Intent(
+                normalized=text,
+                vendor=source_family.vendor,
+                family_id=source_family.id,
+                category_id=source_family.category_id,
+                attributes=attrs,
+                confidence=0.98,
+                corrected_query=correction,
+            )
     vendor = family_id = category_id = None
     term = lex.terms.get(text)
     if term:

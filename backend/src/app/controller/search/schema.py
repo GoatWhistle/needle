@@ -63,7 +63,7 @@ class ProductSchema(ResultSchema):
     verdict: str
     min_price_kopecks: int | None = None
     in_stock: bool | None = None
-    role: Literal["exact", "replacement", "complement", "unpriced"] | None = None
+    role: Literal["exact", "replacement", "complement", "unpriced", "requested"] | None = None
     compatibility: CompatibilitySchema | None = None
 
 

@@ -10,7 +10,8 @@ def fill_trace(groups: list[Group], *, baseline: bool) -> JsonSchema:
     first_four: dict[int, bool] = {}
     for group in groups:
         cards = []
-        for product in group.products[:4]:
+        slots = [product for product in group.products if product.role != "requested"]
+        for product in slots[:4]:
             role = product.role
             if baseline:
                 role = "exact" if product.available else "unpriced"

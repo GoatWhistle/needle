@@ -85,3 +85,10 @@ def test_correction_reports_the_applied_change(
     data = catalog(family(1, "Kaspersky"), family(2, "Astra Linux"), family(3, "Сервер"))
     value = infer(typed, data).corrected_query
     assert ((value.text, value.kind) if value else None) == expected
+
+
+def test_unknown_cyrillic_term_transliterates_then_corrects_in_latin_catalogue() -> None:
+    parsed = infer("брикскад", catalog(family(10, "BricsCAD")))
+    assert parsed.normalized == "bricscad"
+    assert parsed.family_id == 10
+    assert parsed.corrected_query and parsed.corrected_query.kind == "transliteration"

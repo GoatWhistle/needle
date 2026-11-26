@@ -2,6 +2,7 @@ import re
 
 from app.domain.catalog_identity import catalog_key
 from app.domain.normalization import normalize
+from app.domain.product_tasks import product_task
 from app.domain.search import SearchFamily
 
 _ADDON = re.compile(r"\b(?:plug ?ins?|plugins?|add ons?|плагин\w*|дополнени\w*|модул\w*)\b")
@@ -44,6 +45,9 @@ def network_scanner(name: str) -> bool:
 
 
 def same_task(source: SearchFamily, target: SearchFamily) -> bool:
+    task = product_task(source)
+    if task and task == product_task(target):
+        return True
     if network_scanner(source.name) and network_scanner(target.name):
         return True
     if same_photo_editing_task(source, target):

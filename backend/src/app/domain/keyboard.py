@@ -1,9 +1,13 @@
 import re
 from collections import Counter
+from string import ascii_lowercase
+
+from rapidfuzz import process
+from rapidfuzz.distance import DamerauLevenshtein
 
 from app.domain.catalog_identity import catalog_key
 from app.domain.lexicon import Lexicon, correct
-from app.domain.normalization import layout, normalize
+from app.domain.normalization import layout, normalize, transliterate
 from app.domain.search import CorrectedQuery
 
 
@@ -31,6 +35,30 @@ def _cross_script(source: str, target: str) -> bool:
     )
 
 
+def _correct_word(word: str, lexicon: Lexicon) -> str:
+    fixed = correct(word, lexicon)
+    if fixed != word or _known(word, lexicon) or not re.fullmatch("[а-яё]{4,}", word):
+        return fixed
+    latin = transliterate(word)
+    candidate = correct(latin, lexicon)
+    if candidate.strip(ascii_lowercase) == "" and _known(candidate, lexicon):
+        return candidate
+    if len(latin) >= 8:
+        nearby = process.extractOne(
+            latin,
+            (
+                term
+                for term in lexicon.words
+                if term.startswith(latin[:2]) and term.strip(ascii_lowercase) == ""
+            ),
+            scorer=DamerauLevenshtein.distance,
+            score_cutoff=2,
+        )
+        if nearby:
+            return nearby[0]
+    return word
+
+
 def interpret_words(text: str, lexicon: Lexicon) -> tuple[tuple[str, ...], CorrectedQuery | None]:
     words = re.split(r"[\s-]+", text.strip().casefold())
     literal_first = []
@@ -46,7 +74,7 @@ def interpret_words(text: str, lexicon: Lexicon) -> tuple[tuple[str, ...], Corre
         candidates.setdefault(normalize(" ".join(sequence)), sequence)
     chosen = max(candidates, key=lambda phrase: _support(phrase, lexicon))
     source = candidates[chosen]
-    result = tuple(correct(word, lexicon) for word in chosen.split())
+    result = tuple(_correct_word(word, lexicon) for word in chosen.split())
     if source != words:
         return result, CorrectedQuery(text=" ".join(source), kind="layout")
     surface = catalog_key(text).split()

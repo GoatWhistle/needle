@@ -7,7 +7,7 @@ from app.domain.inference import JsonSchema
 from app.domain.search import CorrectedQuery, Intent
 from app.usecase.dto import SearchRecord
 
-type FillRole = Literal["exact", "replacement", "complement", "unpriced"]
+type FillRole = Literal["exact", "replacement", "complement", "unpriced", "requested"]
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
