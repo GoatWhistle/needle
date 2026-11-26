@@ -24,10 +24,14 @@ from app.domain.inference import JsonSchema
 def measure(case: JsonSchema, result: JsonSchema) -> JsonSchema:
     reference = case["reference"]
     groups = result["groups"]
+    products = [p for group in groups for p in group["products"]]
     cards = tuple(
-        Card(p["family_id"], p["available"], p["category_id"], p["vendor_slug"])
-        for group in groups
-        for p in group["products"]
+        Card(p["family_id"], p["available"], p["category_id"], p["vendor_slug"]) for p in products
+    )
+    slots = tuple(
+        card
+        for card, product in zip(cards, products, strict=True)
+        if product.get("role") != "requested"
     )
     expected_groups = case.get("clarification_groups", [])
     return {
@@ -42,7 +46,7 @@ def measure(case: JsonSchema, result: JsonSchema) -> JsonSchema:
             first_category=result["first_category"],
             category_vendor=result["category_vendor"],
         ),
-        "precision_at_4": precision_at_4(cards, frozenset(case["acceptable_family_ids"])),
+        "precision_at_4": precision_at_4(slots, frozenset(case["acceptable_family_ids"])),
         "four_available": four_available(cards),
         "empty": not cards,
         "clarification": result["ambiguous"]
