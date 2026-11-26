@@ -62,6 +62,8 @@ Do E5 in work/plan-v1.md (commit 29bc0ee) in order: cleanup, search quality with
 
 ## Current state
 
+- Follow-up on trackpad scrolling, `feat/smart-search` / `0390b50`. Analytics tables consumed vertical wheel gestures at their boundaries. Rebuilt the primary frontend, verified two new browser regressions, horizontal table movement, vertical list movement, and the frontend verification suite. The initial search screen fits entirely in a 1440 × 800 viewport.
+
 - E5 complete locally on `feat/smart-search`. Product code `f971c45`, [stand and UI evidence](../work/audits/2026-11-26-e5-frontend.md) at `efc6a4d116ca0e6fda957bfe4712a04ff81fda2d`. The primary Compose project is `needle`. Start from the repository root with `docker compose up -d --build --wait`; open http://localhost:8080/ or http://localhost:8080/staff#staff-analyst. The encoder cache is populated. The server reported live with the local login. [Modes and startup](../docs/running.md).
 - Run 3 on rules and run 4 with live language tasks used the same image and all 64 frozen queries. First family 51/58 vs 53/58, four available 55/64 vs 59/64, empty 2/64 vs 0/64. Of 25 live calls, 6 fell back, 0 timed out. Strict clarification match remains 1/2; the catalog category for server software differs from the frozen expectation. [Per-query comparison](../docs/search-run-4-comparison.md).
 - The live analyst made four calls on the synthetic cohort. Three proposals passed the frozen regression and are awaiting user review in the primary database. Use the header model switch for both search and analyst; the trace and proposal record show live, cache or rules. Accepting a proposal changes the shared dictionary. Browser acceptance in both modes used a disposable clean clone and database.
