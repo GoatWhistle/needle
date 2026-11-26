@@ -1,37 +1,36 @@
 # Запуск и проверки
 
-Сейчас Compose запускает фронтенд и бэкенд. У бэкенда один метод — `GET /api/v1/health`; сценарии,
-база данных и миграции будут добавлены при реализации проекта.
-
-**Читайте, если** вы запускаете шаблон · **Связано:** [архитектура](architecture.md) · [зависимости](dependencies.md)
-
-## Как запустить через Docker?
-
-Нужны Docker и Compose v2. Из корня репозитория:
+Для локального стенда нужны Docker и Compose v2. Из корня репозитория выполните
 
 ```bash
-cp .env.example .env
-docker buildx bake
-docker compose up
+docker compose up --build -d
+docker compose ps -a
+docker compose logs migrate seed
 ```
 
-Интерфейс: http://localhost:8080, API: http://localhost:8000, Swagger: http://localhost:8000/docs.
-Образы собирает только `docker-bake.hcl`; Compose берёт готовые образы
-`<COMPOSE_PROJECT_NAME>-backend:<TAG>` и `<COMPOSE_PROJECT_NAME>-frontend:<TAG>` и не скачивает их
-из реестра. Без сборки `docker compose up` остановится с ошибкой об отсутствующем образе.
-Переменные контейнеров приходят из `.env` через `env_file`; без `.env` действуют значения по
-умолчанию. Первичная сборка требует сети для загрузки зависимостей и образов.
+PostgreSQL хранит каталог в именованном томе `catalog`. После проверки
+готовности базы dbmate применяет миграции, затем сервис `seed` проверяет
+контрольную сумму фида и загружает каталог, справочник, правила допродажи и
+синтетические профили покупателей. Повторный запуск с тем же снимком сохраняет
+данные. Успешные одноразовые сервисы завершаются с кодом выхода 0.
 
-Образ бэкенда по умолчанию собирается без SDK Claude и Codex. Чтобы включить `LANGUAGE_MODEL`,
-соберите образ с флагом `LLM`:
+Интерфейс открывается по адресу `http://localhost:8080`, документация API
+доступна на `http://localhost:8000/docs`. Команда ниже проверяет процесс API.
 
 ```bash
-LLM=true docker buildx bake
-docker compose up
+curl -fsS http://localhost:8000/api/v1/health
 ```
 
-Переменные сборки (`LLM`, `TAG`, `SITE_URL`, `COMPOSE_PROJECT_NAME`) bake берёт из окружения, а не
-из `.env`.
+Для локального импорта в уже мигрированную базу используйте тот же сценарий.
+
+```bash
+DATABASE_URL=postgresql://needle:needle_local@localhost:55432/needle backend/scripts/import_feed
+```
+
+Пароль и локальный порт PostgreSQL можно задать в `.env` через
+`POSTGRES_PASSWORD` и `POSTGRES_PORT`. Стандартная поставка запускается без
+платных ключей. Для сборки с необязательными SDK используется
+`LLM=true docker compose build backend seed`.
 
 ## Как разрабатывать без Docker?
 
