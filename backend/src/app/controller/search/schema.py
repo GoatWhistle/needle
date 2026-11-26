@@ -114,6 +114,8 @@ class MetricsResponse(ResultSchema):
     searches: int
     empty: int
     shortfalls: int
+    shortfalls_measured: int
+    failures_measured: int
     failed: int
     reformulations: int
     abandoned_failures: int

@@ -6,7 +6,6 @@ from uuid import UUID
 from app.domain.inference import JsonSchema
 from app.domain.search import Intent
 
-
 type FillRole = Literal["exact", "replacement", "complement", "unpriced"]
 
 
@@ -94,6 +93,8 @@ class SearchMetrics:
     searches: int
     empty: int
     shortfalls: int
+    shortfalls_measured: int
+    failures_measured: int
     failed: int
     reformulations: int
     abandoned_failures: int

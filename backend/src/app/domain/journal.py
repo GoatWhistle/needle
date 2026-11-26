@@ -14,10 +14,23 @@ class Outcome:
     ordered: bool
     created_at: datetime
     shown: bool
+    priced_matches: int | None
 
 
-def failure(outcome: Outcome) -> bool:
-    return not outcome.shown or outcome.available_count < 4 or not outcome.clicked
+def failure(outcome: Outcome) -> bool | None:
+    if not outcome.clicked or not outcome.shown or outcome.available_count == 0:
+        return True
+    if outcome.priced_matches is None:
+        return None
+    return outcome.priced_matches == 0
+
+
+def shortfall(outcome: Outcome) -> bool | None:
+    if outcome.available_count < 4:
+        return True
+    if outcome.priced_matches is None:
+        return None
+    return outcome.priced_matches < 4
 
 
 def reformulations(outcomes: Sequence[Outcome]) -> int:

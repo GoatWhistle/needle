@@ -3,7 +3,7 @@ from datetime import datetime
 from uuid import UUID
 
 from app.domain.errors import DomainError
-from app.domain.journal import Outcome, failure, reformulations
+from app.domain.journal import Outcome, failure, reformulations, shortfall
 from app.usecase.dto import SearchRecord
 from app.usecase.interface.storage import UnitOfWorkFactory
 from app.usecase.search_results import FailedSearch, QueryCount, SearchMetrics
@@ -48,15 +48,19 @@ class SearchActivity:
                 r.ordered,
                 r.created_at,
                 bool(r.shown_family_ids),
+                r.trace.get("priced_matches"),
             )
             for r in records
         ]
         failed = [(r, o) for r, o in zip(records, outcomes, strict=True) if failure(o)]
+        shortages = [shortfall(outcome) for outcome in outcomes]
         top = Counter(o.query for o in outcomes)
         return SearchMetrics(
             searches=len(records),
             empty=sum(not o.shown for o in outcomes),
-            shortfalls=sum(o.available_count < 4 for o in outcomes),
+            shortfalls=shortages.count(True),
+            shortfalls_measured=len(shortages) - shortages.count(None),
+            failures_measured=sum(failure(o) is not None for o in outcomes),
             failed=len(failed),
             reformulations=reformulations(outcomes),
             orders=sum(o.ordered for o in outcomes),
