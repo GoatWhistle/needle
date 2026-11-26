@@ -1,0 +1,110 @@
+import { readFileSync } from "node:fs"
+import { expect, type Page, test } from "@playwright/test"
+import type { components } from "../src/shared/api/schema.gen"
+
+import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
+
+function frozenQuery(id: string): string {
+  const file = new URL("../../backend/benchmarks/eval-set-v1.json", import.meta.url)
+  const { cases }: { cases: { id: string; query: string }[] } = JSON.parse(
+    readFileSync(file, "utf8"),
+  )
+  const entry = cases.find((current) => current.id === id)
+  if (!entry) throw new Error(`Evaluation case missing: ${id}`)
+  return entry.query
+}
+
+type Search = components["schemas"]["SearchResponse"]
+
+function nextSearch(page: Page, query: string) {
+  return page.waitForResponse((response) => {
+    const request = response.request()
+    return (
+      new URL(response.url()).pathname === "/api/v1/search" &&
+      request.method() === "POST" &&
+      request.postDataJSON()?.query === query
+    )
+  })
+}
+
+async function openSearch(page: Page, query: string): Promise<Search> {
+  const completed = nextSearch(page, query)
+  await page.goto(`/search?${new URLSearchParams({ q: query })}`)
+  const response = await completed
+  expect(response.ok()).toBeTruthy()
+  return response.json()
+}
+
+test.describe("live catalog", () => {
+  test.skip(!process.env.E2E_BASE_URL, "Requires the seeded Compose catalog")
+
+  test("the buyer can inspect Astra, server families and a substitute recorded by staff", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => localStorage.setItem("app-locale", "ru"))
+    const main = page.getByRole("main")
+    const astra = await openSearch(page, ru.exampleQuery)
+    const top = astra.groups[0]?.products[0]
+    expect(top?.name).toMatch(/Astra Linux Special Edition/i)
+    await expect(main.getByText(top?.name ?? "", { exact: true }).first()).toBeVisible()
+    const primary = main.getByRole("article").first()
+    await expect(primary).toContainText(/Astra Linux Special Edition/i)
+    const variant = ru.exampleQuery.split(" ").at(-1)
+    expect(variant).toBeTruthy()
+    await expect(primary.getByText(new RegExp(variant ?? "", "i")).first()).toBeVisible()
+    await expect(main.getByRole("heading", { name: ru.complements }).first()).toBeVisible()
+    const trace = main.getByRole("button", { name: ru.trace })
+    await trace.click()
+    await expect(trace).toHaveAttribute("aria-expanded", "true")
+    expect(astra.available_count).toBeGreaterThanOrEqual(4)
+    const server = await openSearch(page, frozenQuery("edge-05"))
+    expect(server.groups.map((group) => group.label).sort()).toEqual(["hardware", "software"])
+    for (const group of server.groups) {
+      const available = group.products.filter((product) => product.available)
+      expect(new Set(available.map((product) => product.family_id)).size).toBeGreaterThanOrEqual(4)
+      await expect(main.getByText(available[0]?.name ?? "", { exact: true }).first()).toBeVisible()
+    }
+    const query = frozenQuery("edge-02")
+    const absent = await openSearch(page, query)
+    const substitute = absent.groups
+      .flatMap((group) => group.products)
+      .find((p) => p.verdict === "substitute")
+    expect(substitute).toBeDefined()
+    await expect(main.getByText(substitute?.name ?? "", { exact: true }).first()).toBeVisible()
+    await page.locator('header nav a[href="/staff"]').click()
+    await expect(
+      main.locator('a[href*="/search?"]').filter({ hasText: query }).first(),
+    ).toBeVisible()
+    await expect(main.getByRole("columnheader", { name: /BM25/ })).toBeVisible()
+  })
+
+  test("a long unbroken query fits the phone and shows the empty result", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.addInitScript(() => localStorage.setItem("app-locale", "ru"))
+    const result = await openSearch(page, "zzqxyz".repeat(36))
+    expect(result.available_count).toBe(0)
+    await expect(page.getByText(ru.empty, { exact: true })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+  })
+
+  test("wrong keyboard layout offers a real product and returns Kaspersky", async ({ page }) => {
+    await page.goto("/search")
+    const input = page.locator('main input[role="combobox"], main input[type="search"]')
+    const query = "rfcgthcrbq"
+    await input.fill(query)
+    await expect(
+      page
+        .getByRole("option")
+        .filter({ hasText: /Kaspersky/i })
+        .first(),
+    ).toBeVisible()
+    await input.press("Escape")
+    const completed = nextSearch(page, query)
+    await input.press("Enter")
+    const result: Search = await (await completed).json()
+    expect(result.intent.vendor).toBe("kaspersky")
+    await expect(
+      page.getByRole("main").getByText("Kaspersky Standard", { exact: true }).first(),
+    ).toBeVisible()
+  })
+})
