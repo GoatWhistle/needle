@@ -51,7 +51,7 @@ class LlmFamilyEnricher:
             return tuple(result)
 
         return await self.executor.execute(
-            "enrichment.v1",
+            "enrichment",
             *request(
                 "Extract one entry per family. Copy a purpose phrase and attributes verbatim. "
                 "Use synonyms only for product aliases actually named in the name or description. "

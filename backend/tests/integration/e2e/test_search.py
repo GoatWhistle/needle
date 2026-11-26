@@ -1,5 +1,10 @@
+import json
+from typing import ClassVar
+
+import pytest
 from fastapi.testclient import TestClient
 
+from app.domain.inference import Completion, StructuredRequest, Tier, Usage
 from app.main import create_app
 from app.settings import Settings
 
@@ -66,3 +71,46 @@ def test_catalog_search_click_and_metrics(search_database_url: str) -> None:
         suggested = client.get("/api/v1/suggest", params={"q": "кас"})
         assert suggested.status_code == 200
         assert any(p["available"] and p["price_kopecks"] > 0 for p in suggested.json())
+
+
+class CatalogOnlyModel:
+    models: ClassVar[dict[Tier, str]] = {tier: "fixture" for tier in Tier}
+
+    async def complete(self, request: StructuredRequest) -> Completion:
+        if "verdicts" in request.schema["properties"]:
+            candidates = json.loads(request.prompt)["candidates"]
+            return Completion(
+                {"verdicts": [{"family_id": f["id"], "verdict": "irrelevant"} for f in candidates]},
+                Usage("fixture", input_tokens=10, output_tokens=8),
+            )
+        return Completion(
+            {
+                "family_id": None,
+                "vendor": None,
+                "category_id": None,
+                "attributes": [],
+                "confidence": 0,
+            },
+            Usage("fixture", input_tokens=7, output_tokens=5),
+        )
+
+
+def test_configured_search_reuses_postgres_task_cache(
+    search_database_url: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("app.main.build_language_model", lambda _: CatalogOnlyModel())
+    settings = Settings(database_url=search_database_url)
+    with TestClient(create_app(settings)) as client:
+        query = {"query": "незнакомый прибор для кабинета"}
+        first = client.post("/api/v1/evaluation/search", json=query)
+        assert first.status_code == 200
+        first_trace = first.json()["trace"]
+        assert first_trace["model_calls"] > 0
+        repeated = client.post("/api/v1/evaluation/search", json=query)
+        assert repeated.status_code == 200
+        trace = repeated.json()["trace"]
+        assert trace["model_calls"] == 0
+        cached = [step for step in trace["steps"] if step.get("cached")]
+        assert len(cached) == first_trace["model_calls"]
+        assert all(step["input_tokens"] == step["output_tokens"] == 0 for step in cached)
+        assert repeated.json()["groups"] == first.json()["groups"]

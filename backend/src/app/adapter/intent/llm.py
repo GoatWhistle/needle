@@ -61,7 +61,7 @@ class LlmIntentParser:
             )
 
         return await self.executor.execute(
-            "intent.v1",
+            "intent",
             *request(
                 "Infer the buyer's intent. Use matching candidate IDs and vendor key, null when "
                 "uncertain. Copy requested attributes verbatim from one matching candidate. "

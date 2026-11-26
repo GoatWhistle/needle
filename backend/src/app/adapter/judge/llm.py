@@ -29,7 +29,7 @@ class LlmCandidateJudge:
             return tuple(Verdict(r["family_id"], r["verdict"]) for r in rows)
 
         return await self.executor.execute(
-            "judge.v1",
+            "judge",
             *request(
                 "Classify every candidate once: exact matches the requested product, substitute "
                 "serves the same need, irrelevant otherwise.",

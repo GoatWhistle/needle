@@ -39,7 +39,7 @@ class LlmFailureAnalyst:
             return Diagnosis(cause, synonym, target)
 
         return await self.executor.execute(
-            "analyst.v1",
+            "analyst",
             *request(
                 "Diagnose the failed queries. For a missed existing family (not_found) propose "
                 "a verbatim query phrase as synonym only when its meaning matches that family. "
