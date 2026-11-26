@@ -67,6 +67,8 @@ services:
       DATABASE_URL: *database-url
       HF_HUB_CACHE: /var/cache/needle/models
       HF_HUB_OFFLINE: "1"
+      LANGUAGE_MODEL: ${LANGUAGE_MODEL:-none}
+      LANGUAGE_MODEL_TIMEOUT_S: ${LANGUAGE_MODEL_TIMEOUT_S:-8}
       OMP_NUM_THREADS: ${SEARCH_THREADS:-2}
       OPENBLAS_NUM_THREADS: ${SEARCH_THREADS:-2}
     volumes:
