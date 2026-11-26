@@ -46,7 +46,7 @@ export function ActivityReport({ metrics }: ActivityReportProps) {
             <dt>{t("staff:activity.shortfalls")}</dt>
             <dd>
               <MeasuredRatio
-                share={{ numerator: metrics.shortfalls, denominator: metrics.searches }}
+                share={{ numerator: metrics.shortfalls, denominator: metrics.shortfalls_measured }}
               />
             </dd>
           </div>
@@ -60,6 +60,9 @@ export function ActivityReport({ metrics }: ActivityReportProps) {
             title={t("staff:activity.failed", { count: metrics.failed })}
             description={t("staff:activity.failedDefinition")}
           />
+          {metrics.failures_measured < metrics.searches && (
+            <p>{t("staff:activity.historicUnknown", { count: metrics.failures_measured })}</p>
+          )}
           {failures.length > 0 ? (
             <QueryList
               label={t("staff:activity.failedList")}

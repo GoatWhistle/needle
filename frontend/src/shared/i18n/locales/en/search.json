@@ -30,7 +30,7 @@
   "synthetic": "Popularity and margin are synthetic ranking inputs. Prices and availability come from the catalogue.",
   "clarify": "Narrow your results",
   "all": "All groups",
-  "shortfall": "Families missing from the target of four available: {{count, number}}.",
+  "shortfall": "Missing priced matches or substitutes to reach four: {{count, number}}.",
   "empty": "No products found",
   "emptyHint": "Try a vendor name or remove one of your requirements.",
   "promotion": "Special offers",
@@ -51,5 +51,10 @@
   "groups": "Groups: {{count, number}}",
   "available": "Available: {{count, number}}",
   "blocks": "Recommendation blocks: {{count, number}}",
-  "candidates": "Candidates: {{count, number}}"
+  "candidates": "Candidates: {{count, number}}",
+  "complementRole": "Compatible addition",
+  "unpricedRole": "Price or stock unavailable",
+  "compatOs": "Operating system",
+  "compatPlatform": "Platform",
+  "compatVersion": "Version"
 }

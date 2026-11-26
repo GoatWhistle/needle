@@ -153,6 +153,23 @@ export interface components {
             /** Products */
             products: components["schemas"]["ProductSchema"][];
         };
+        /** CompatibilitySchema */
+        CompatibilitySchema: {
+            /** Source Family Id */
+            source_family_id: number;
+            /** Source Position Id */
+            source_position_id: number;
+            /** Target Family Id */
+            target_family_id: number;
+            /** Target Position Id */
+            target_position_id: number;
+            /** Rule Reason */
+            rule_reason: string;
+            /** Matched */
+            matched: {
+                [key: string]: string[];
+            };
+        };
         /** EngineMeasurement */
         EngineMeasurement: {
             /** Engine */
@@ -271,6 +288,10 @@ export interface components {
             empty: number;
             /** Shortfalls */
             shortfalls: number;
+            /** Shortfalls Measured */
+            shortfalls_measured: number;
+            /** Failures Measured */
+            failures_measured: number;
             /** Failed */
             failed: number;
             /** Reformulations */
@@ -322,6 +343,9 @@ export interface components {
             variant_count: number;
             /** Verdict */
             verdict: string;
+            /** Role */
+            role?: ("exact" | "replacement" | "complement" | "unpriced") | null;
+            compatibility?: components["schemas"]["CompatibilitySchema"] | null;
         };
         /** QueryCountSchema */
         QueryCountSchema: {

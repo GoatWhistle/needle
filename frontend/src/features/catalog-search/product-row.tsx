@@ -4,6 +4,19 @@ import { useFormatters, useTranslation } from "@/shared/i18n"
 import { Disclosure, Icon, SectionHeader, StatusBadge } from "@/shared/ui"
 import styles from "./product-row.module.css"
 
+const roles = {
+  exact: "search:exact",
+  replacement: "search:substitute",
+  complement: "search:complementRole",
+  unpriced: "search:unpricedRole",
+} as const
+
+const dimensions = {
+  os: "search:compatOs",
+  platform: "search:compatPlatform",
+  version: "search:compatVersion",
+} as const
+
 const verdicts = {
   exact: "search:exact",
   substitute: "search:substitute",
@@ -21,7 +34,7 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
   const { t } = useTranslation()
   const id = useId()
   const format = useFormatters()
-  const verdict = verdicts[p.verdict as keyof typeof verdicts]
+  const verdict = p.role ? roles[p.role] : verdicts[p.verdict as keyof typeof verdicts]
   const attributes = Object.entries(p.attributes)
   const matches = [
     ...new Set(
@@ -46,6 +59,20 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
         {showVerdict && verdict && <span className={styles.verdict}>{t(verdict)}</span>}
       </div>
       <div className={styles.variant}>
+        {showVerdict && p.compatibility && (
+          <dl className={styles.attributes}>
+            {Object.entries(p.compatibility.matched).map(([key, values]) => (
+              <div key={key}>
+                <dt>
+                  {dimensions[key as keyof typeof dimensions]
+                    ? t(dimensions[key as keyof typeof dimensions])
+                    : key}
+                </dt>
+                <dd>{format.list(values)}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <p className={styles.caption}>{t("search:representative")}</p>
         <p lang="ru">{p.position_name}</p>
         {matches.length > 0 && (
