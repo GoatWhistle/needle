@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+from argparse import ArgumentParser
+from datetime import UTC, datetime
+from os.path import relpath
+from pathlib import Path
+from urllib.parse import quote
+
+import httpx
+from fill_http import fetch
+from fill_markdown import render_report
+from fill_report import build_summary, insert_evidence, publish, read_previous, summarize
+from observations import read_inputs
+
+BENCHMARKS = Path(__file__).resolve().parent
+BACKEND = BENCHMARKS.parent
+
+
+def main() -> int:
+    parser = ArgumentParser(description="Audit the E1b top-four fill rule on the seeded stand.")
+    parser.add_argument("--api", default="http://localhost:8000/api/v1")
+    parser.add_argument("--output", type=Path, default=BACKEND / "data/evaluation/fill-e1b.json")
+    parser.add_argument("--evidence", type=Path, default=BACKEND.parent / "docs/evidence.md")
+    parser.add_argument("--timeout", type=float, default=60, help="HTTP timeout in seconds.")
+    args = parser.parse_args()
+    if args.timeout <= 0:
+        parser.error("--timeout must be positive")
+
+    sources = (
+        BENCHMARKS / "eval-set-v1.json",
+        BENCHMARKS / "store-baseline-2026-11-26.json",
+        BACKEND / "data/evaluation/run-1.json",
+    )
+    if args.evidence.resolve() in {path.resolve() for path in sources}:
+        parser.error("--evidence must differ from frozen inputs and run 1")
+    if args.output.name.startswith("run-"):
+        parser.error("--output must use an E1b filename")
+    if args.output.exists():
+        parser.error(f"output already exists: {args.output}")
+
+    try:
+        inputs = read_inputs(sources[0], sources[1])
+        previous = read_previous(sources[2], inputs)
+        insert_evidence(args.evidence.read_bytes(), "")
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        parser.error(str(exc))
+
+    started = datetime.now(UTC)
+    with httpx.Client(timeout=args.timeout) as client:
+        cases = [fetch(client, args.api, case) for case in inputs.cases]
+    metrics = summarize(cases)
+    completed = datetime.now(UTC)
+    summary = build_summary(
+        cases, metrics, previous, inputs, started.isoformat(), completed.isoformat()
+    )
+    artifact = quote(relpath(args.output, start=args.evidence.parent))
+    markdown = render_report(cases, metrics, previous, started.date().isoformat(), artifact)
+    try:
+        publish(args.output, summary, args.evidence, markdown)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+
+    print(f"E1b written to {args.output} and {args.evidence}")
+    print(f"Errors: {metrics.errors.numerator}, violations: {metrics.violations.numerator}")
+    return int(bool(metrics.errors.numerator or metrics.violations.numerator))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
