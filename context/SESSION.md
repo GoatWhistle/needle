@@ -66,8 +66,15 @@ Do E5 in work/plan-v1.md (commit 29bc0ee) in order: cleanup, search quality with
 
 почему я выбираю а товары статичные
 
+посмотри на решение визуально , технически и оцени его так, как просили эксперты. доебись до ui/ux , дай мне предлдожения по улучшению
+
+сделай промт для ии агента, который может решить все эти проблемы. запиши его в md доку как план и давай его реализуем
+
+ты план всего лишь должен написать брат
+
 ## Current state
 
+- Jury-style review of the stand on 26.11: about 9–10/18. Findings and fixes are in [plan v3](../work/plan-v3.md) (`eb4af72`), with the goal prompt for the implementing agent at its end. Nothing implemented from it; the user runs the agent. Main findings: noisy prefix suggestions («касп»), support certificate shown instead of the Voronezh licence, no visible layout correction, no CAD/office replacements, oversized result cards, inline variants, the analytics overview contradicting the runs tab.
 - Site-wide refresh and buyer profile fix on `feat/smart-search` / `9aa261d`. Buyer choice updates the shelf and background using purchase categories and vendors, including when opening a profile link. The full catalogue remains browsable. Checked all 16 profiles in Chromium on the primary stand: 16 distinct first pages and 16 distinct galleries. Staff now has Overview, Analyst at `/staff#staff-analyst`, and Runs at `/staff#staff-benchmarks`. Search results, trace, variants, shared shell, system guide and 404 were restyled. 17 browser scenarios, 332 frontend tests, 229 backend unit and 6 integration tests passed. The seven routes passed desktop/phone checks across RU/EN and both themes. The Compose site remains at http://localhost:8080/.
 
 - Storefront redesign on `feat/smart-search` / `b44447d` (catalog API `466fcd3`). The landing page at http://localhost:8080/search?profile=2 shows catalog covers behind search and browsable offers below. Verified every family and offer against PostgreSQL across all three sort orders, including ascending and descending price. RU/EN and both themes at 375/1440 px have no detected horizontal overflow or axe violations. When a remote image cannot load, the card shows vendor initials. The previous observation about the search landing fitting in one viewport described the old design.
