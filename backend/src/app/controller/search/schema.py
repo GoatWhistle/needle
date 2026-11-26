@@ -24,6 +24,15 @@ class ResultSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class CompatibilitySchema(ResultSchema):
+    source_family_id: int
+    source_position_id: int
+    target_family_id: int
+    target_position_id: int
+    rule_reason: str
+    matched: dict[str, list[str]]
+
+
 class ProductSchema(ResultSchema):
     family_id: int
     name: str
@@ -42,6 +51,8 @@ class ProductSchema(ResultSchema):
     picture_url: str | None
     variant_count: int
     verdict: str
+    role: Literal["exact", "replacement", "complement", "unpriced"] | None = None
+    compatibility: CompatibilitySchema | None = None
 
 
 class GroupSchema(ResultSchema):

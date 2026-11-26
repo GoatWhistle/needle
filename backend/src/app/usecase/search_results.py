@@ -1,9 +1,23 @@
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
 from app.domain.inference import JsonSchema
 from app.domain.search import Intent
+
+
+type FillRole = Literal["exact", "replacement", "complement", "unpriced"]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class CompatibilityProof:
+    source_family_id: int
+    source_position_id: int
+    target_family_id: int
+    target_position_id: int
+    rule_reason: str
+    matched: dict[str, list[str]]
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -25,6 +39,8 @@ class Product:
     picture_url: str | None
     variant_count: int
     verdict: str
+    role: FillRole | None = None
+    compatibility: CompatibilityProof | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
