@@ -1,5 +1,6 @@
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
+from os.path import commonprefix
 
 from app.usecase.interface.storage import UnitOfWorkFactory
 
@@ -8,6 +9,7 @@ from app.usecase.interface.storage import UnitOfWorkFactory
 class Facet:
     name: str
     values: list[str]
+    counts: dict[str, int]
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,6 +26,7 @@ class VariantPage:
     total: int
     facets: list[Facet]
     positions: list[Variant]
+    common_prefix: str
 
 
 class FamilyVariants:
@@ -46,12 +49,12 @@ class FamilyVariants:
             rows = await tx.view.variant_inventory(family_id)
         if rows is None:
             return None
-        facets: dict[str, set[str]] = defaultdict(set)
+        facets: dict[str, Counter[str]] = defaultdict(Counter)
         positions = []
         total = 0
-        for row in sorted(rows, key=lambda r: r.id):
+        for row in sorted(rows, key=lambda r: (r.price <= 0, r.price, r.id)):
             for name, values in row.attributes.items():
-                facets[name].update(values)
+                facets[name].update(set(values))
             if attribute is not None and value not in row.attributes.get(attribute, []):
                 continue
             if offset <= total < offset + limit:
@@ -65,4 +68,10 @@ class FamilyVariants:
                     )
                 )
             total += 1
-        return VariantPage(total, [Facet(k, sorted(facets[k])) for k in sorted(facets)], positions)
+        prefix = commonprefix([r.name.split() for r in rows]) if rows else []
+        return VariantPage(
+            total,
+            [Facet(k, sorted(facets[k]), dict(facets[k])) for k in sorted(facets)],
+            positions,
+            " ".join(prefix),
+        )

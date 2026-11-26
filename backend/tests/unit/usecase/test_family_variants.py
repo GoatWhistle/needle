@@ -23,7 +23,7 @@ def service() -> FamilyVariants:
             id=i,
             family_id=1,
             name=f"Offer {i}",
-            price=12345 if i == 10 else 0,
+            price={10: 12345, 20: 0, 30: 500}[i],
             old_price=0,
             available=True,
             url=f"/{i}" if i == 10 else "",
@@ -38,7 +38,13 @@ def test_exact_pair_full_facets_sorted_page_and_actual_prices() -> None:
     variants = service()
     page = asyncio.run(variants.execute(1, "version", "two", limit=1))
     assert page is not None and page.total == 2
-    assert page.facets == [Facet("unrelated", ["one"]), Facet("version", ["one", "other", "two"])]
+    assert page.facets == [
+        Facet("unrelated", ["one"], {"one": 3}),
+        Facet("version", ["one", "other", "two"], {"one": 1, "other": 1, "two": 2}),
+    ]
+    full = asyncio.run(variants.execute(1))
+    assert full and [r.id for r in full.positions] == [30, 10, 20]
+    assert page.common_prefix == "Offer"
     row = page.positions[0]
     assert (row.id, row.price, row.url, row.attributes["version"]) == (
         10,

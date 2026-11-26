@@ -12,6 +12,7 @@ class FacetSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     name: str
     values: list[str]
+    counts: dict[str, int]
 
 
 class VariantSchema(BaseModel):
@@ -28,6 +29,7 @@ class VariantPageSchema(BaseModel):
     total: int
     facets: list[FacetSchema]
     positions: list[VariantSchema]
+    common_prefix: str
 
 
 router = APIRouter(

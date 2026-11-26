@@ -40,7 +40,7 @@ def test_astra_http_pages_match_the_source_positions(database_url: str) -> None:
         expected = conn.execute(
             """
           SELECT id,name,price,url FROM position WHERE family_id=121231
-          AND (attributes->%s) ? %s ORDER BY id""",
+          AND (attributes->%s) ? %s ORDER BY (price <= 0), price, id""",
             (key, value),
         ).fetchall()
         assert len(expected) > 21

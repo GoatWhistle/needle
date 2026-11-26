@@ -396,6 +396,10 @@ export interface components {
             name: string;
             /** Values */
             values: string[];
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
         };
         /** FailureSchema */
         FailureSchema: {
@@ -709,6 +713,8 @@ export interface components {
             facets: components["schemas"]["FacetSchema"][];
             /** Positions */
             positions: components["schemas"]["VariantSchema"][];
+            /** Common Prefix */
+            common_prefix: string;
         };
         /** VariantSchema */
         VariantSchema: {
