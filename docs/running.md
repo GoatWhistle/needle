@@ -21,10 +21,17 @@ PostgreSQL хранит каталог в именованном томе `catal
 curl -fsS http://localhost:8000/api/v1/health
 ```
 
-Для локального импорта в уже мигрированную базу используйте тот же сценарий.
+Одноразовый сервис `encoder` при первом запуске загружает закреплённую
+открытую модель в том `model-cache`. Последующие запуски используют локальные
+веса и сверяют их SHA-256. Для уже заполненного кэша Hugging Face задайте
+`BGE_CACHE` равным абсолютному пути к каталогу `hub`. Сервис `seed` загружает
+готовые векторы из репозитория в PostgreSQL и сверяет покрытие каталога.
+
+Для локального импорта в уже мигрированную базу используйте те же сценарии.
 
 ```bash
 DATABASE_URL=postgresql://needle:needle_local@localhost:55432/needle backend/scripts/import_feed
+DATABASE_URL=postgresql://needle:needle_local@localhost:55432/needle backend/scripts/embed
 ```
 
 Пароль и локальный порт PostgreSQL можно задать в `.env` через
