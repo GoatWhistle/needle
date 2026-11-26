@@ -98,7 +98,7 @@ export function SearchCombobox({
             setActive(-1)
           }}
         />
-        <Button type="submit" icon="search" pending={pending} disabled={!term}>
+        <Button type="submit" pending={pending} disabled={!term}>
           {submitLabel}
         </Button>
       </div>

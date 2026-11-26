@@ -1,10 +1,9 @@
 {
   "title": "Catalogue search",
   "label": "What are you looking for?",
-  "placeholder": "Product, vendor or task",
+  "placeholder": "Product or task",
   "submit": "Search",
   "suggestions": "Suggested products",
-  "intro": "Enter a product and its licence requirements to compare offers from the Softline catalogue.",
   "try": "Try a search",
   "exampleQuery": "Astra Linux Voronezh",
   "exampleLabel": "Astra Linux Voronezh",
@@ -93,5 +92,16 @@
   "modeCache": "Cached model responses available",
   "modeRules": "This search used rules",
   "tasksSkipped": "No language tasks were started.",
-  "modelAttempt": "Live model attempted"
+  "modelAttempt": "Live model attempted",
+  "landingTitle": "Softline catalogue",
+  "catalogHeading": "All products",
+  "catalogOrder": "Sort by",
+  "sortCatalog": "Catalogue order",
+  "sortLow": "Price: low to high",
+  "sortHigh": "Price: high to low",
+  "fromPrice": "from {{price}}",
+  "loadMore": "Show more",
+  "catalogError": "Could not load the catalogue",
+  "catalogEmpty": "The catalogue is empty",
+  "catalogScope": "Software, licences and hardware"
 }

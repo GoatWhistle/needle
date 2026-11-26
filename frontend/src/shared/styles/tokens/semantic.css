@@ -1,5 +1,12 @@
 :root,
 :root[data-theme="light"] {
+  --catalog-mint: color-mix(in srgb, var(--sage) 28%, var(--paper));
+  --catalog-sand: color-mix(in srgb, var(--wheat) 32%, var(--paper));
+  --catalog-ice: color-mix(in srgb, var(--fog) 48%, var(--paper));
+  --catalog-blush: color-mix(in srgb, var(--rose) 27%, var(--paper));
+  --catalog-hero: color-mix(in srgb, var(--wine) 66%, var(--carbon));
+  --photo-muted: var(--pencil);
+  --cover-surface: var(--surface-material);
   color-scheme: light;
   --brand-accent: var(--burgundy);
   --brand-silver: var(--silver);
@@ -53,6 +60,13 @@
 }
 
 :root[data-theme="dark"] {
+  --catalog-mint: color-mix(in srgb, var(--sage) 42%, var(--paper));
+  --catalog-sand: color-mix(in srgb, var(--wheat) 44%, var(--paper));
+  --catalog-ice: color-mix(in srgb, var(--fog) 64%, var(--paper));
+  --catalog-blush: color-mix(in srgb, var(--rose) 43%, var(--paper));
+  --catalog-hero: color-mix(in srgb, var(--wine) 58%, var(--carbon));
+  --photo-muted: var(--pencil);
+  --cover-surface: var(--surface-material);
   color-scheme: dark;
   --brand-accent: var(--burgundy);
   --brand-silver: var(--silver);

@@ -1,4 +1,4 @@
-import { api, type components, unwrap } from "@/shared/api"
+import { api, type components, type paths, unwrap } from "@/shared/api"
 
 export type Product = components["schemas"]["ProductSchema"]
 export type SearchResult = components["schemas"]["SearchResponse"]
@@ -70,5 +70,15 @@ export function familyPositions(
       },
       signal,
     }),
+  )
+}
+
+export type CatalogCard = components["schemas"]["CatalogCardSchema"]
+type BrowseParams = NonNullable<paths["/api/v1/catalog"]["get"]["parameters"]["query"]>
+export type CatalogOrder = NonNullable<BrowseParams["order"]>
+
+export function browseCatalog(offset: number, order: CatalogOrder, signal: AbortSignal) {
+  return unwrap(
+    api.GET("/api/v1/catalog", { params: { query: { offset, order, limit: 16 } }, signal }),
   )
 }

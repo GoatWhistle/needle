@@ -1,5 +1,6 @@
 import { useId } from "react"
 import type { Product } from "@/entities/catalog"
+import { CatalogCover } from "@/entities/catalog/catalog-cover"
 import { useFormatters, useTranslation } from "@/shared/i18n"
 import { Disclosure, Icon, SectionHeader, StatusBadge } from "@/shared/ui"
 import { FamilyVariants } from "./family-variants/family-variants"
@@ -50,15 +51,22 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
   const href = /^https?:\/\//i.test(p.url) ? p.url : undefined
   return (
     <article className={styles.row}>
-      <div className={styles.identity}>
-        <p className={styles.vendor} lang="ru">
-          {p.vendor}
-        </p>
-        <SectionHeader id={id} as="h3" title={<span lang="ru">{p.name}</span>} />
-        <p className={styles.category} lang="ru">
-          {p.category}
-        </p>
-        {showVerdict && verdict && <span className={styles.verdict}>{t(verdict)}</span>}
+      <div className={styles.product}>
+        {p.picture_url && (
+          <div className={styles.thumb}>
+            <CatalogCover url={p.picture_url} vendor={p.vendor} />
+          </div>
+        )}
+        <div className={styles.identity}>
+          <p className={styles.vendor} lang="ru">
+            {p.vendor}
+          </p>
+          <SectionHeader id={id} as="h3" title={<span lang="ru">{p.name}</span>} />
+          <p className={styles.category} lang="ru">
+            {p.category}
+          </p>
+          {showVerdict && verdict && <span className={styles.verdict}>{t(verdict)}</span>}
+        </div>
       </div>
       <div className={styles.variant}>
         {showVerdict && p.compatibility && (

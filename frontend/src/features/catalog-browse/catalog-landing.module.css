@@ -1,0 +1,208 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  min-block-size: 22rem;
+  border-radius: var(--radius-xl);
+  background: var(--catalog-hero);
+  color: var(--action-primary-text);
+}
+.scenery {
+  position: absolute;
+
+  inset: 0;
+  overflow: clip;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.jacket {
+  position: absolute;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  inline-size: min(12.5%, 12rem);
+  aspect-ratio: 0.98;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--cover-surface);
+}
+.caption {
+  color: var(--text-on-photo);
+  overflow: clip;
+  padding: var(--space-4) var(--space-8) var(--space-8);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--font-size-caption);
+  font-weight: var(--weight-semibold);
+}
+.jacket:nth-child(1) {
+  inset-inline-start: 6%;
+  inset-block-start: -5%;
+  --cover-surface: var(--catalog-mint);
+}
+.jacket:nth-child(2) {
+  inset-inline-end: 5%;
+  inset-block-start: -17%;
+  --cover-surface: var(--catalog-sand);
+}
+.jacket:nth-child(3) {
+  inset-inline-start: 6%;
+  inset-block-end: -4%;
+  --cover-surface: var(--catalog-ice);
+}
+.jacket:nth-child(4) {
+  inset-inline-end: 5%;
+  inset-block-end: -3%;
+  --cover-surface: var(--catalog-blush);
+}
+
+.jacket:nth-child(n + 5) {
+  opacity: 0.72;
+}
+.jacket:nth-child(5) {
+  inset-inline-start: -7.5%;
+  inset-block-start: 12%;
+  --cover-surface: var(--catalog-ice);
+}
+.jacket:nth-child(6) {
+  inset-inline-end: -8.5%;
+  inset-block-start: 4%;
+  --cover-surface: var(--catalog-mint);
+}
+.jacket:nth-child(7) {
+  inset-inline-start: -7.5%;
+  inset-block-end: -20%;
+  --cover-surface: var(--catalog-blush);
+}
+.jacket:nth-child(8) {
+  inset-inline-end: -8.5%;
+  inset-block-end: -15%;
+  --cover-surface: var(--catalog-sand);
+}
+.search {
+  position: relative;
+  inline-size: min(58%, 46rem);
+  padding-block: var(--space-40);
+}
+.shelf {
+  display: grid;
+  gap: var(--space-20);
+}
+.toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+.heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+.heading h2 {
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-heading-lg);
+  letter-spacing: var(--tracking-heading);
+}
+.heading > span {
+  color: var(--text-secondary);
+  font-variant-numeric: var(--font-numeric);
+}
+.toolbar > :last-child {
+  min-inline-size: 12rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+.more {
+  justify-self: center;
+}
+@media (max-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .search {
+    inline-size: 66%;
+  }
+  .jacket:nth-child(odd) {
+    inset-inline-start: 0;
+  }
+  .jacket:nth-child(even) {
+    inset-inline-end: 0;
+  }
+  .jacket:nth-child(n + 5) {
+    display: none;
+  }
+}
+@media (max-width: 48rem) {
+  .hero {
+    min-block-size: 0;
+  }
+  .search {
+    inline-size: 100%;
+    padding: var(--space-24);
+    padding-block-start: calc(var(--space-80) + var(--space-8));
+  }
+  .jacket {
+    inline-size: 23%;
+    block-size: 5rem;
+    padding: var(--space-4);
+  }
+  .jacket:nth-child(n) {
+    inset-block-start: calc(-1 * var(--space-12));
+    inset-block-end: auto;
+  }
+  .jacket:nth-child(1) {
+    inset-inline-start: -2%;
+  }
+  .jacket:nth-child(2) {
+    inset-inline: 25% auto;
+    inset-block-start: calc(-1 * var(--space-32));
+  }
+  .jacket:nth-child(3) {
+    inset-inline-start: 52%;
+  }
+  .jacket:nth-child(4) {
+    inset-inline-end: -2%;
+    inset-block-start: calc(-1 * var(--space-32));
+  }
+  .caption {
+    display: none;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 30rem) {
+  .search {
+    padding-inline: var(--space-16);
+  }
+  .toolbar {
+    align-items: center;
+    gap: var(--space-8);
+  }
+  .toolbar > :last-child {
+    min-inline-size: 0;
+    flex: 0 1 46%;
+  }
+  .heading {
+    gap: var(--space-4);
+  }
+  .heading h2 {
+    font-size: var(--font-size-subheading);
+  }
+  .heading > span {
+    font-size: var(--font-size-caption);
+  }
+  .grid {
+    gap: var(--space-8);
+  }
+}

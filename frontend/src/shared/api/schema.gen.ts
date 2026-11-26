@@ -55,6 +55,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Browse Catalog */
+        get: operations["browse_catalog_api_v1_catalog_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/profiles": {
         parameters: {
             query?: never;
@@ -283,6 +300,32 @@ export interface components {
             reason: string;
             /** Products */
             products: components["schemas"]["ProductSchema"][];
+        };
+        /** BrowsePageSchema */
+        BrowsePageSchema: {
+            /** Total */
+            total: number;
+            /** Items */
+            items: components["schemas"]["CatalogCardSchema"][];
+        };
+        /** CatalogCardSchema */
+        CatalogCardSchema: {
+            /** Family Id */
+            family_id: number;
+            /** Name */
+            name: string;
+            /** Vendor */
+            vendor: string;
+            /** Category */
+            category: string;
+            /** Price Kopecks */
+            price_kopecks: number;
+            /** Available */
+            available: boolean;
+            /** Picture Url */
+            picture_url: string | null;
+            /** Url */
+            url: string;
         };
         /** CompatibilitySchema */
         CompatibilitySchema: {
@@ -740,6 +783,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    browse_catalog_api_v1_catalog_get: {
+        parameters: {
+            query?: {
+                order?: "catalog" | "price_asc" | "price_desc";
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrowsePageSchema"];
                 };
             };
             /** @description Validation Error */

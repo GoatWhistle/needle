@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
 import { useLocation, useSearchParams } from "react-router"
 import { search } from "@/entities/catalog"
+import { CatalogLanding } from "@/features/catalog-browse/catalog-landing"
 import { BuyerProfile } from "@/features/catalog-search/buyer-profile"
 import { Results } from "@/features/catalog-search/results"
 import { SearchForm } from "@/features/catalog-search/search-form"
@@ -50,46 +51,35 @@ export function SearchPage() {
     else next.set("profile", String(id))
     setParams(next)
   }
-  return (
-    <div className={styles.page}>
-      <section className={styles.intro} data-start={!term}>
-        <div className={styles.panel}>
-          <h1 className={styles.title} tabIndex={-1}>
-            {t("search:title")}
-          </h1>
-          {!term && <p>{t("search:intro")}</p>}
-          <SearchForm
-            value={value}
-            onChange={setValue}
-            onSearch={submit}
-            pending={result.isFetching}
-          />
-          <div className={styles.profile}>
-            <BuyerProfile value={customerId} onChange={changeProfile} />
-          </div>
-          {!term && (
-            <div className={styles.examples}>
-              <span>{t("search:try")}</span>
-              <Button
-                variant="ghost"
-                icon="arrow-down-right"
-                onClick={() => submit(t("search:exampleQuery"))}
-              >
-                {t("search:exampleLabel")}
-              </Button>
-            </div>
-          )}
+  const panel = (
+    <div className={styles.panel} data-landing={!term}>
+      <h1 className={styles.title} tabIndex={-1}>
+        {t(term ? "search:title" : "search:landingTitle")}
+      </h1>
+      {!term && <p className={styles.scope}>{t("search:catalogScope")}</p>}
+      <SearchForm value={value} onChange={setValue} onSearch={submit} pending={result.isFetching} />
+      <div className={styles.tools}>
+        <div className={styles.profile}>
+          <BuyerProfile value={customerId} onChange={changeProfile} />
         </div>
         {!term && (
-          <img
-            className={styles.material}
-            alt=""
-            src="/design/optical-disc.webp"
-            width={1440}
-            height={960}
-          />
+          <div className={styles.examples}>
+            <span>{t("search:try")}</span>
+            <Button variant="ghost" size="compact" onClick={() => submit(t("search:exampleQuery"))}>
+              {t("search:exampleLabel")}
+            </Button>
+          </div>
         )}
-      </section>
+      </div>
+    </div>
+  )
+  return (
+    <div className={styles.page}>
+      {!term ? (
+        <CatalogLanding searchPanel={panel} />
+      ) : (
+        <section className={styles.intro}>{panel}</section>
+      )}
       {loading === "skeleton" && !result.data && !result.isError && <Skeleton lines={4} />}
       {result.isError && (
         <ErrorState
