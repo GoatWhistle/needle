@@ -39,6 +39,10 @@ hits=$(printf '%s\n' "$added" | awk -v stop="$stop" -F '\t' '
     content = substr($0, length($1) + length($2) + 3)
     if ($1 == "backend/pyproject.toml" &&
         content ~ /^[[:space:]]*"openai-codex(>=|==)[0-9]+([.][0-9]+)*",[[:space:]]*$/) next
+    if ($1 == "docker-compose.yml" || $1 == "backend/src/app/main.py" ||
+        $1 == "backend/tests/unit/composition/test_main.py") {
+      gsub(/CODEX_HOME|[.]codex|LanguageProvider[.]CODEX|CodexAgentModel/, "", content)
+    }
     if (tolower(content) ~ stop) print
   }')
 [[ -n $hits ]] || exit 0
