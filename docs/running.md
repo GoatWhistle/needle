@@ -46,9 +46,10 @@ DATABASE_URL=postgresql://needle:needle_local@localhost:55432/needle backend/scr
 
 ```bash
 mkdir -p .local/tls
+(umask 077
 openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 30 \
   -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' \
-  -keyout .local/tls/localhost.key -out .local/tls/localhost.crt
+  -keyout .local/tls/localhost.key -out .local/tls/localhost.crt)
 docker compose -f docker-compose.yml -f compose.https.yml up --build -d
 curl --cacert .local/tls/localhost.crt https://localhost:18443/api/v1/health
 ```
