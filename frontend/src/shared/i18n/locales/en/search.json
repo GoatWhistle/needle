@@ -69,7 +69,6 @@
   "segmentIndividual": "Individual",
   "profilesError": "Buyer profiles could not load",
   "traceBuyer": "Buyer offer selection",
-  "offerSpecs": "Offer specifications",
   "variantAttribute": "Attribute",
   "variantValue": "Value",
   "anyAttribute": "All attributes",
@@ -77,10 +76,7 @@
   "variantError": "Variants could not load",
   "variantRange": "Showing {{first, number}}–{{last, number}} of {{total, number}}",
   "variantEmpty": "No variants match this value.",
-  "previousVariants": "Previous",
-  "nextVariants": "Next",
   "variantsLoading": "Loading variants",
-  "representativeSpecs": "Featured offer specifications",
   "modelCalls": "External calls: {{count, number}}",
   "modelLive": "Live model response",
   "modelTimeout": "The model timed out",
@@ -130,5 +126,10 @@
     "term": "Term,Duration,Validity period",
     "licence": "Licence type,License type",
     "unknown": "other or absent,not specified,not applicable"
-  }
+  },
+  "closeVariants": "Close variants",
+  "facetCount": "{{value}} ({{count, number}})",
+  "lowestPriceFirst": "Lowest price first",
+  "moreVariants": "Show more",
+  "variantNumber": "Offer {{id, number}}"
 }

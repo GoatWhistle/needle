@@ -35,3 +35,20 @@
 .panel[data-instant="true"] {
   transition: none;
 }
+
+.disclosure[data-appearance="row"] {
+  gap: 0;
+  justify-items: stretch;
+}
+
+.disclosure[data-appearance="row"] > button {
+  justify-content: stretch;
+  text-align: start;
+  padding: var(--space-12) 0;
+}
+
+.disclosure[data-appearance="row"] > button > span:first-child {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  inline-size: 100%;
+}
