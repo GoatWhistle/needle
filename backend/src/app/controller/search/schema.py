@@ -67,7 +67,13 @@ class ProductSchema(ResultSchema):
     compatibility: CompatibilitySchema | None = None
 
 
+class VendorFallbackSchema(ResultSchema):
+    name: str
+    scope: Literal["vendor", "ecosystem"]
+
+
 class GroupSchema(ResultSchema):
+    vendor_fallback: VendorFallbackSchema | None = None
     label: str
     category_id: int | None
     products: list[ProductSchema]

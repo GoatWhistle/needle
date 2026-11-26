@@ -16,6 +16,7 @@ class Lexicon:
     names: dict[int, tuple[str, ...]]
     transcribed: dict[str, str]
     categories: dict[int, set[int]]
+    suppliers: dict[str, str]
 
 
 def build(catalog: SearchCatalog) -> Lexicon:
@@ -47,7 +48,23 @@ def build(catalog: SearchCatalog) -> Lexicon:
         del terms[ambiguous]
     for word in sorted(words, key=lambda w: (len(words[w]), w)):
         transcribed[transliterate(word)] = word
-    return Lexicon(terms, dict(words), names, transcribed, dict(categories))
+    suppliers = {term.normalized: term.target for term in terms.values() if term.kind == "vendor"}
+    vendors = {(family.vendor, family.vendor_name) for family in catalog.families.values()}
+    acronyms: dict[str, set[str]] = defaultdict(set)
+    for slug, label in sorted(vendors):
+        suppliers.setdefault(normalize(slug), slug)
+        display = normalize(label)
+        suppliers.setdefault(display, slug)
+        title = label.split()
+        if title and title[0].isupper() and len(title[0]) >= 3:
+            acronyms[normalize(title[0])].add(slug)
+        label_words = display.split()
+        if len(label_words) == 2 and label_words[0] in {"группа", "лаборатория"}:
+            suppliers.setdefault(label_words[1], slug)
+    for acronym, owners in acronyms.items():
+        if len(owners) == 1:
+            suppliers.setdefault(acronym, next(iter(owners)))
+    return Lexicon(terms, dict(words), names, transcribed, dict(categories), suppliers)
 
 
 _latest: tuple[SearchCatalog, Lexicon] | None = None

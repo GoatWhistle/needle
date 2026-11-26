@@ -7,6 +7,7 @@ from app.domain.keyboard import interpret_words
 from app.domain.lexicon import lookup
 from app.domain.normalization import normalize
 from app.domain.product_tasks import named_task_source, query_task, replacement_subject
+from app.domain.purchase_purpose import identify_purpose
 from app.domain.search import Intent, SearchCatalog, Term
 
 _CATEGORY_NAMES = {
@@ -69,6 +70,11 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
                 confidence=0.98,
                 corrected_query=correction,
             )
+    purpose = identify_purpose(normalize(query), lex)
+    if purpose:
+        return Intent(
+            normalized=normalize(query), attributes=attrs, vendor=purpose.vendor, confidence=0.95
+        )
     task = query_task(normalize(query))
     if task:
         return Intent(
@@ -78,7 +84,7 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
             confidence=0.85,
             corrected_query=correction,
         )
-    if tokens and len(tokens) <= 4:
+    if tokens and len(tokens) <= 4 and text not in {"сервер", "облако"}:
         name_matches = set().union(*(lex.words.get(word, set()) for word in tokens))
         source_family = named_task_source(text, [catalog.families[fid] for fid in name_matches])
         if source_family:

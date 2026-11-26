@@ -65,6 +65,9 @@ class MemoryView:
                 description=first.description,
                 attributes=sorted(attributes),
                 variant_count=len(positions),
+                server_edition=any(
+                    available(p) and "сервер" in p.name.casefold() for p in positions
+                ),
                 available_count=sum(available(p) for p in positions),
                 popularity=popularity,
                 margin=margin,

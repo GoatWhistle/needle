@@ -81,6 +81,13 @@ class BuyerContext:
 
             result[index:end] = sorted(products[index:end], key=priority, reverse=True)
             index = end
+        if (
+            self.buyer.segment == "smb"
+            and ("сервер" in attrs or "ноутбук" in attrs)
+            and all(p.product_type == "hardware" for p in result)
+            and primary_id is None
+        ):
+            result.sort(key=lambda p: p.price_kopecks)
         if products != result:
             self.order.append(
                 {

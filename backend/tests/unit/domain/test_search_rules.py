@@ -90,8 +90,11 @@ def test_priced_functional_replacement_precedes_unavailable_exact() -> None:
 
 def test_entropy_separates_server_types_with_disjoint_available_groups() -> None:
     data = catalog(
-        *(family(i, f"Сервер Acme {i}") for i in range(1, 5)),
-        *(family(i, f"Сервер Tower {i}", category=20, kind="hardware") for i in range(5, 9)),
+        *(family(i, f"Сервер Acme {i}", vendor=f"vendor-{i % 3}") for i in range(1, 5)),
+        *(
+            family(i, f"Сервер Tower {i}", vendor=f"vendor-{i % 3}", category=20, kind="hardware")
+            for i in range(5, 9)
+        ),
     )
     result = assemble(infer("серверы", data), [], data)
     assert entropy([1, 1]) == pytest.approx(1.0)
