@@ -15,6 +15,7 @@ router = APIRouter(tags=["analysis"], responses={503: {"model": ErrorResponse}})
 
 
 class AnalysisInput(BaseModel):
+    cluster_key: str | None = Field(default=None, min_length=1, max_length=256)
     use_model: bool = True
     synthetic: bool = False
     days: int = Field(default=7, ge=1, le=365)
@@ -69,7 +70,11 @@ async def analyze(body: AnalysisInput, request: Request) -> AnalysisResponse:
     if service is None:
         raise HTTPException(503)
     summary = await service.execute(
-        synthetic=body.synthetic, days=body.days, use_model=body.use_model, recheck_pending=True
+        synthetic=body.synthetic,
+        days=body.days,
+        use_model=body.use_model,
+        recheck_pending=True,
+        cluster_key=body.cluster_key,
     )
     return AnalysisResponse.model_validate(summary)
 

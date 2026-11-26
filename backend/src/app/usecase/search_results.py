@@ -5,6 +5,7 @@ from uuid import UUID
 
 from app.domain.inference import JsonSchema
 from app.domain.search import CorrectedQuery, Intent, VendorFallback
+from app.usecase.activity_measurements import ActivityMeasurements
 from app.usecase.dto import SearchRecord
 
 type FillRole = Literal["exact", "replacement", "complement", "unpriced", "requested"]
@@ -113,6 +114,7 @@ class QueryCount:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class SearchMetrics:
+    measurements: ActivityMeasurements
     searches: int
     empty: int
     shortfalls: int

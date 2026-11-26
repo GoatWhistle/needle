@@ -4,6 +4,7 @@ from uuid import UUID
 
 from app.domain.errors import DomainError
 from app.domain.journal import Outcome, failure, reformulations, shortfall
+from app.usecase.activity_measurements import measurements
 from app.usecase.dto import SearchRecord
 from app.usecase.interface.storage import UnitOfWorkFactory
 from app.usecase.search_results import FailedSearch, QueryCount, SearchMetrics
@@ -36,8 +37,9 @@ def search_outcome(record: SearchRecord) -> Outcome:
 
 
 class SearchActivity:
-    def __init__(self, uow: UnitOfWorkFactory) -> None:
+    def __init__(self, uow: UnitOfWorkFactory, absent_cases: dict[str, str] | None = None) -> None:
         self.uow = uow
+        self.absent_cases = absent_cases or {}
 
     async def record(self, id_: UUID, family_id: int, ordered: bool) -> None:
         async with self.uow() as tx:
@@ -64,6 +66,7 @@ class SearchActivity:
         shortages = [shortfall(outcome) for outcome in outcomes]
         top = Counter(o.query for o in outcomes)
         return SearchMetrics(
+            measurements=measurements(records, [row for row, _ in failed], self.absent_cases),
             searches=len(records),
             empty=sum(not o.shown for o in outcomes),
             shortfalls=shortages.count(True),

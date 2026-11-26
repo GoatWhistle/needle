@@ -91,7 +91,10 @@ async def open_search(
             gate = CheckProposal(engine, cases)
             yield SearchRuntime(
                 engine,
-                SearchActivity(transaction),
+                SearchActivity(
+                    transaction,
+                    {c.id: c.query for c in cases.cases if c.reference.kind == "missing"},
+                ),
                 tasks,
                 RunAnalysis(transaction, engine, gate, tasks.analyst if tasks else None),
                 ReviewProposal(transaction, gate),

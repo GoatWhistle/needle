@@ -134,7 +134,27 @@ class QueryCountSchema(ResultSchema):
     count: int
 
 
+class FailureClusterSchema(ResultSchema):
+    key: str
+    query: str
+    count: int
+    absent: bool
+
+
+class ActivityMeasurementsSchema(ResultSchema):
+    p50_ms: float | None
+    p95_ms: float | None
+    latency_measured: int
+    model_searches: int
+    model_measured: int
+    cost_per_thousand_rub: float | None
+    cost_measured: int
+    absent_searches: int
+    clusters: list[FailureClusterSchema]
+
+
 class MetricsResponse(ResultSchema):
+    measurements: ActivityMeasurementsSchema
     searches: int
     empty: int
     shortfalls: int

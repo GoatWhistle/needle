@@ -263,8 +263,31 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ActivityMeasurementsSchema */
+        ActivityMeasurementsSchema: {
+            /** P50 Ms */
+            p50_ms: number | null;
+            /** P95 Ms */
+            p95_ms: number | null;
+            /** Latency Measured */
+            latency_measured: number;
+            /** Model Searches */
+            model_searches: number;
+            /** Model Measured */
+            model_measured: number;
+            /** Cost Per Thousand Rub */
+            cost_per_thousand_rub: number | null;
+            /** Cost Measured */
+            cost_measured: number;
+            /** Absent Searches */
+            absent_searches: number;
+            /** Clusters */
+            clusters: components["schemas"]["FailureClusterSchema"][];
+        };
         /** AnalysisInput */
         AnalysisInput: {
+            /** Cluster Key */
+            cluster_key?: string | null;
             /**
              * Use Model
              * @default true
@@ -401,6 +424,17 @@ export interface components {
                 [key: string]: number;
             };
         };
+        /** FailureClusterSchema */
+        FailureClusterSchema: {
+            /** Key */
+            key: string;
+            /** Query */
+            query: string;
+            /** Count */
+            count: number;
+            /** Absent */
+            absent: boolean;
+        };
         /** FailureSchema */
         FailureSchema: {
             /**
@@ -482,6 +516,7 @@ export interface components {
         };
         /** MetricsResponse */
         MetricsResponse: {
+            measurements: components["schemas"]["ActivityMeasurementsSchema"];
             /** Searches */
             searches: number;
             /** Empty */

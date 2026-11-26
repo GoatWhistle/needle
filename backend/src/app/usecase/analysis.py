@@ -62,7 +62,13 @@ class RunAnalysis:
         self.analyst = analyst
 
     async def execute(
-        self, synthetic: bool, days: int, use_model: bool = True, *, recheck_pending: bool = False
+        self,
+        synthetic: bool,
+        days: int,
+        use_model: bool = True,
+        *,
+        recheck_pending: bool = False,
+        cluster_key: str | None = None,
     ) -> AnalysisSummary:
         if not 1 <= days <= 365:
             raise ValueError("Expected a lookback of 1 to 365 days")
@@ -72,6 +78,8 @@ class RunAnalysis:
         clusters = cluster_queries(
             [observation(r) for r in rows if r.engine == "smart" and r.synthetic == synthetic]
         )
+        if cluster_key is not None:
+            clusters = {k: v for k, v in clusters.items() if k == catalog_key(cluster_key)}
         existing = {catalog_key(p.synonym_text): p.family_id for p in pending if p.synonym_text}
         checked = created = 0
         steps: list[JsonSchema] = []
