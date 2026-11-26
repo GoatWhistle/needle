@@ -1,0 +1,77 @@
+import asyncio
+import hashlib
+import json
+from collections.abc import Callable, Mapping
+from dataclasses import asdict
+
+from app.domain.errors import ModelFailure
+from app.domain.inference import JsonSchema, StructuredRequest, Tier, Usage
+from app.usecase.dto import ModelAnswer
+from app.usecase.interface.model import LanguageModel
+from app.usecase.interface.storage import UnitOfWorkFactory
+from app.usecase.interface.tasks import TaskAnswer
+
+
+class TaskFailure(ModelFailure):
+    def __init__(self, message: str, model_calls: int, usage: Usage | None = None) -> None:
+        super().__init__(message)
+        self.model_calls = model_calls
+        self.usage = usage
+
+
+class TaskExecutor:
+    def __init__(
+        self,
+        language: LanguageModel,
+        uow: UnitOfWorkFactory,
+        models: Mapping[Tier, str],
+        timeout_s: float,
+    ) -> None:
+        self.language = language
+        self.uow = uow
+        self.models = dict(models)
+        self.timeout_s = timeout_s
+
+    async def execute[T](
+        self,
+        task: str,
+        request: StructuredRequest,
+        decode: Callable[[JsonSchema], T],
+    ) -> TaskAnswer[T]:
+        model = self.models[request.tier]
+        payload = json.dumps(asdict(request), sort_keys=True, separators=(",", ":"))
+        key = hashlib.sha256(payload.encode()).hexdigest()
+        async with self.uow() as tx:
+            cached = await tx.cache.get(task, key, model)
+        if cached is not None:
+            try:
+                value = decode(cached.output)
+            except (KeyError, TypeError, ValueError) as exc:
+                raise TaskFailure("Cached task output failed validation", 0) from exc
+            else:
+                return TaskAnswer(value, Usage(model, input_tokens=0, output_tokens=0), True)
+        try:
+            async with asyncio.timeout(self.timeout_s):
+                answer = await self.language.complete(request)
+        except TimeoutError as exc:
+            raise TaskFailure("Language model timed out", 1) from exc
+        except ModelFailure as exc:
+            raise TaskFailure(str(exc), 1) from exc
+        try:
+            value = decode(answer.output)
+        except (KeyError, TypeError, ValueError) as exc:
+            raise TaskFailure("Invalid language model task output", 1, answer.usage) from exc
+        usage = answer.usage
+        async with self.uow() as tx:
+            await tx.cache.save(
+                ModelAnswer(
+                    task=task,
+                    input_key=key,
+                    model=usage.model,
+                    output=answer.output,
+                    input_tokens=usage.input_tokens,
+                    output_tokens=usage.output_tokens,
+                )
+            )
+            await tx.commit()
+        return TaskAnswer(value, usage, False)
