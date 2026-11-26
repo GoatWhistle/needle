@@ -146,3 +146,65 @@ def test_unavailable_editor_finds_cross_brand_photo_editors_in_same_leaf() -> No
     assert {r.id for r in group.families} == {2, 3, 6}
     assert {r.verdict for r in group.families} == {"substitute"}
     assert group.shortfall == 1
+
+
+def test_short_product_query_uses_function_of_resolved_catalog_family() -> None:
+    data = catalog(
+        family(1, "Acme Shield Endpoint Protection"),
+        family(2, "Vendor Endpoint Security", vendor="vendor"),
+        family(3, "Vendor Mail Security", vendor="vendor"),
+        family(4, "Endpoint Security Plug-in"),
+    )
+    intent = Intent(normalized="shield", family_id=1, category_id=10, vendor="acme")
+    assert [(r.id, r.verdict) for r in assemble(intent, [], data).groups[0].families] == [
+        (1, "exact"),
+        (2, "substitute"),
+    ]
+
+
+def test_invented_edition_uses_confirmed_line_only_as_replacements() -> None:
+    data = catalog(
+        family(1, "Vault Archive"),
+        family(2, "Vault Archive Plus"),
+        family(3, "Standalone Editor"),
+        terms=(Term(normalized="vault archive", kind="family", target="1"),),
+    )
+    query = "Vault Archive Lunar 2099"
+    results = assemble(infer(query, data), [], data).groups[0]
+    assert {r.id for r in results.families} == {1, 2}
+    assert all(r.verdict == "substitute" for r in results.families)
+
+
+def test_unrecognized_product_at_known_vendor_offers_its_catalog_as_replacements() -> None:
+    data = catalog(
+        family(1, "Vault Archive"),
+        family(2, "Data Restore"),
+        family(3, "Unrelated", vendor="another"),
+        terms=(Term(normalized="acme", kind="vendor", target="acme"),),
+    )
+    query = "Acme HyperPower 701X"
+    results = assemble(infer(query, data), [], data).groups[0]
+    assert {r.id for r in results.families} == {1, 2}
+    assert all(r.verdict == "substitute" for r in results.families)
+
+
+def test_matching_vendor_words_do_not_turn_distinct_lines_into_replacements() -> None:
+    data = catalog(
+        *(
+            replace(family(i, name, vendor="acme-systems"), vendor_name="Acme Systems")
+            for i, name in enumerate(["Acme Systems Vault", "Acme Systems Mail Gateway"], 1)
+        )
+    )
+    intent = Intent(normalized="vault", family_id=1, category_id=10, vendor="acme-systems")
+    assert [r.id for r in assemble(intent, [], data).groups[0].families] == [1]
+
+
+def test_cross_category_scanners_do_not_admit_hardware_or_an_unrelated_scanner() -> None:
+    data = catalog(
+        family(1, "Network Vulnerability Scanner"),
+        family(2, "Acme Vulnerability Scanner", category=20),
+        family(3, "Scanner Calibration Tool", category=20),
+        family(4, "Network Vulnerability Scanner", category=20, kind="hardware"),
+    )
+    intent = Intent(normalized="scanner", family_id=1, category_id=10)
+    assert [r.id for r in assemble(intent, [], data).groups[0].families] == [1, 2]
