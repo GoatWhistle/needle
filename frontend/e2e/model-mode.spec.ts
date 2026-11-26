@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 
+import { frozenQuery } from "./frozen-query"
+
 type SearchResult = components["schemas"]["SearchResponse"]
 
 test("a buyer compares the same search on rules, with the provider and from cache", async ({
@@ -23,7 +25,7 @@ test("a buyer compares the same search on rules, with the provider and from cach
       (r) => r.url().endsWith("/api/v1/search") && r.request().method() === "POST",
     )
   const rules = search()
-  await page.goto("/search?q=альд+про")
+  await page.goto(`/search?${new URLSearchParams({ q: frozenQuery("variant-06") })}`)
   const initial: SearchResult = await (await rules).json()
   expect(initial.trace.model_mode).toBe("rules")
   expect(initial.trace.model_calls).toBe(0)

@@ -1,19 +1,10 @@
-import { readFileSync } from "node:fs"
 import { expect, type Page, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
 
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 import staff from "../src/shared/i18n/locales/ru/staff.json" with { type: "json" }
 
-function frozenQuery(id: string): string {
-  const file = new URL("../../backend/benchmarks/eval-set-v1.json", import.meta.url)
-  const { cases }: { cases: { id: string; query: string }[] } = JSON.parse(
-    readFileSync(file, "utf8"),
-  )
-  const entry = cases.find((current) => current.id === id)
-  if (!entry) throw new Error(`Evaluation case missing: ${id}`)
-  return entry.query
-}
+import { frozenQuery } from "./frozen-query"
 
 type Search = components["schemas"]["SearchResponse"]
 
@@ -107,6 +98,18 @@ test.describe("live catalog", () => {
       main.locator('a[href*="/search?"]').filter({ hasText: query }).first(),
     ).toBeVisible()
     await expect(main.getByRole("columnheader", { name: /BM25/ })).toBeVisible()
+  })
+
+  test("long clarification choices wrap and filter on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 })
+    const result = await openSearch(page, frozenQuery("edge-06"))
+    const group = result.groups.find((g) => g.products.length > 0)
+    const category = group?.products[0]?.category
+    if (!category) throw new Error("Expected a catalog category for clarification")
+    const choice = page.getByRole("button", { name: category, exact: true })
+    await choice.click()
+    await expect(choice).toHaveAttribute("aria-pressed", "true")
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
   })
 
   test("a long unbroken query fits the phone and shows the empty result", async ({ page }) => {

@@ -87,6 +87,11 @@
   transition: var(--transition-fade);
 }
 
+.content > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .content[data-pending="true"] {
   opacity: 0;
 }
