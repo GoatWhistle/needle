@@ -203,6 +203,48 @@ Items in order; each can be cut without breaking the previous ones.
 - Texts for the six form sections (`submission-texts`), `bash .claude/scripts/strip-ai.sh` in
   preview mode.
 
+## E5. Cleanup, quality fixes and a live model run
+
+Added after the local E0–E4 review on 26.11. Submission work (public stand, push, video link) is
+out of scope. Items in order.
+
+1. **Cleanup.**
+   - Remove every worktree whose branch is merged into `feat/smart-search`, then delete those local
+     branches. List unmerged worktrees and branches with what they contain and ask the user before
+     touching them.
+   - Inspect each stash. Drop it if its changes are already in `feat/smart-search`; otherwise show
+     the user what it holds.
+   - Stop and remove leftover test containers and volumes. Keep the main Compose stand.
+   - From now on: at most two subagents at a time, and each worktree is removed right after its
+     branch is merged.
+2. **Quality fixes, without the model.**
+   - Empty results: 11 of 64 in runs 1 and 2. A missing product gets replacements from its category
+     or vendor line. A multi-word query in the wrong keyboard layout is converted word by word.
+   - "4 available families": it fell from 68.8% in run 1 to 59.4% in run 2, and from 9 to 6 of 10 on
+     customer queries. Find which rule causes it and fix it within R1–R4.
+   - Clarification groups for «сервер» and «облако» carry their category ids so they match the
+     labels (currently 0/2).
+   - **Run 3** on the unchanged `eval-set-v1`, without the model, published next to runs 1 and 2.
+3. **Live model run.** The user authorised live calls through the local Codex login for this item.
+   - Pre-register in `docs/validation-plan.md`: which tasks call the model, the model names, the
+     timeout, and the metrics. Metrics are the same as run 3, plus calls per query, live vs cached
+     calls, timeouts, fallback rate, tokens and latency per task.
+   - Use an empty or separate cache namespace so that every answer is live. Mark cached answers if
+     any appear.
+   - **Run 4** on `eval-set-v1` on the same build as run 3, with `LANGUAGE_MODEL=codex`. Compare
+     with run 3 query by query: where the model helped, where it hurt, where it fell back.
+   - Run the analyst on the synthetic cohort with the live model. Record its proposals and whether
+     they passed verification.
+   - Publish the results as they come out, including a loss or a failure to run. Tokens become a
+     cost estimate at the API price list with its date; the subscription itself is noted separately.
+4. **Honesty audit.** Every statement about the model in `README.md`, `docs/` and
+   `work/submission/` must say how the model ran: live, cache only or fake model. Earlier demos and
+   checks ran on cache only; say so wherever they are cited. Remove any claim that runs 3 and 4 do
+   not support.
+
+**Done:** no stale worktrees, stashes or test containers; runs 3 and 4 are published with
+per-query comparisons; every model claim in the docs names its mode.
+
 ## P2 — after P0 and P1 are done
 
 Vendor relations with sources ("compatible" block), comparison of 3–4 families for a general
