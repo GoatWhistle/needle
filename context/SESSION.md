@@ -44,6 +44,8 @@ https://my.mts-link.ru/j/softline/28838807109/record-new/28474015886
 - The cabinet shows 28 November at 12:00 MSK, the regulations 10:00. The plan uses the earlier time.
 - Previous SDK smoke test with the local login verified the defaults on SDK 0.172.0. Any new live run requires a manual request.
 
-## E0 checkpoint
+## E1 in progress
 
-- User approved the pre-commit fix and the evaluation scopes for MTS and Cyberprotect. The SDK is the first feature-branch commit, followed by the hook repair. Full feed copied into backend/data/feed with verified checksum. Next: repositories, import, seed, embeddings and frozen evaluation set with store capture. No live model calls or pushes.
+- E0 verified on fresh Compose project `needle-e0-verify` (HTTP 18081, API 18001, PostgreSQL 55433, BGE_CACHE is the local Hugging Face hub). Migration, encoder preparation and seed all exited 0. CPU query encoder tested inside API with library offline. All required E0 checks passed, including full concurrent import integration. [Evidence](../docs/evidence.md) and [validation plan](../docs/validation-plan.md).
+- User approved the hook fix and source-scoped reference rules. Evaluation v1 frozen at `3e32280`; store capture at `b634326`. Both merged. The SDK is the first feature-branch commit. No live SDK calls or pushes.
+- Branch `feat/smart-search`, E0 verification revision `6f68dcc73a0e3002dc20a8740306c459b954c3d8`. Next: keyless E1 retrieval, API, journal metrics and run 1. E2 requires user style selection. No unresolved failed E0 checks.
