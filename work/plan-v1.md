@@ -267,10 +267,9 @@ category query, hardware clustering through the model.
 
 ## Demo scenario
 
-1. «астра линукс воронеж» → Astra Linux SE first, representative "Voronezh", 4+ families,
-   "completes the solution" block, trace.
-2. «сервер» → clarifications "Servers" and "Server software", 4+ in each group.
-3. «rfcgthcrbq» (wrong keyboard layout) → Kaspersky; a suggestion with a product while typing.
-4. A missing product → replacements; the search lands in failed searches.
-5. Staff screen → agent proposal with evidence → accept → the same query finds the product.
-6. Run numbers: our search, the store and plain BM25 on the same set.
+1. Type «касп», check the first suggestion, then submit «rfcgthcrbq» and retry its literal spelling.
+2. Search «астра линукс воронеж». Inspect the first licence and the responsive variants sheet. Filter by edition, append twenty offers, expand one offer's characteristics.
+3. Search «автокад», then «замена microsoft office». Check the unavailable source, available CAD replacements and exclusion of the named office suite.
+4. Select an SMB profile and search «сервер». Compare the hardware suppliers and prices. Open the trace, read total duration, then use Demo to change model mode.
+5. Staff overview: compare the frozen benchmark with the synthetic cohort. Select one failure cluster for analysis. Inspect observed queries, candidate checks and recorded rejected attempts. Accept a verified synonym only on a demonstration database.
+6. Open Runs and compare the current frozen sample with the store snapshot and BM25. Use the published paired reports for individual task queries.
