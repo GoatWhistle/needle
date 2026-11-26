@@ -1,3 +1,4 @@
+import asyncio
 from copy import copy
 from uuid import uuid4
 
@@ -5,6 +6,7 @@ from app.domain.catalog import available
 from app.domain.catalog_identity import catalog_key
 from app.domain.errors import DomainError
 from app.domain.inference import JsonSchema
+from app.domain.normalization import normalize
 from app.domain.search_alias import SearchAlias
 from app.domain.upsell import compatibility_attributes, coverage
 from app.usecase.proposal_observation import (
@@ -35,6 +37,22 @@ class CheckProposal:
         self.search = copy(search)
         self.search.tasks = None
         self.cases = cases
+        self.baseline: dict[tuple[int, str], Observation] | None = None
+
+    def batch(self) -> "CheckProposal":
+        batch = copy(self)
+        batch.baseline = {}
+        return batch
+
+    async def candidates(self, query: str) -> tuple[int, ...]:
+        hits = await asyncio.to_thread(self.search.lexical.search, normalize(query), 24)
+        families = self.search.catalog.families
+        unique = dict.fromkeys(
+            h.id
+            for h in hits
+            if h.kind == "family" and h.id in families and families[h.id].available_count
+        )
+        return tuple(unique)[:3]
 
     async def _revision(self) -> int:
         async with self.search.uow() as tx:
@@ -89,6 +107,12 @@ class CheckProposal:
         return observation
 
     async def evaluate(self, alias: SearchAlias, queries: tuple[str, ...]) -> JsonSchema | None:
+        evidence = await self.inspect_candidate(alias, queries)
+        return evidence if evidence and evidence["verified"] else None
+
+    async def inspect_candidate(
+        self, alias: SearchAlias, queries: tuple[str, ...]
+    ) -> JsonSchema | None:
         try:
             return await self._evaluate(alias, queries)
         except (InvalidObservation, DomainError, OSError):
@@ -107,7 +131,12 @@ class CheckProposal:
 
         async def pair(query: str) -> tuple[Observation, Observation]:
             if query not in pairs:
-                before = await self._observe(query, None)
+                key = (revision, query)
+                before = self.baseline.get(key) if self.baseline is not None else None
+                if before is None:
+                    before = await self._observe(query, None)
+                    if self.baseline is not None:
+                        self.baseline[key] = before
                 after = (
                     await self._observe(query, alias) if catalog_key(query) == alias.key else before
                 )
@@ -127,8 +156,7 @@ class CheckProposal:
                     "after": list(after.priced_matches),
                 }
             )
-        if new_hits <= old_hits:
-            return None
+        regressions: list[str] = []
         first: dict[str, int] = {"before": 0, "after": 0, "total": 0}
         slots: dict[str, int] = {"before": 0, "after": 0, "total": 0}
         frozen = []
@@ -143,7 +171,7 @@ class CheckProposal:
                 or s0 is not None
                 and (s1 is None or s1 < s0)
             ):
-                return None
+                regressions.append(case.id)
             if f0 is not None:
                 first["before"] += int(f0)
                 first["after"] += int(bool(f1))
@@ -174,6 +202,7 @@ class CheckProposal:
             },
             "reference_first": first,
             "acceptable_slots": slots,
-            "regressions": [],
+            "regressions": regressions,
+            "verified": new_hits > old_hits and not regressions,
             "frozen_cases": frozen,
         }

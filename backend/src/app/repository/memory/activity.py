@@ -43,6 +43,14 @@ class MemoryProposals:
     async def get(self, id_: int) -> StoredProposal | None:
         return self.proposals.get(id_)
 
+    history: list[tuple[bool, str, JsonSchema]] = field(default_factory=list)
+
+    async def record_attempt(self, synthetic: bool, key: str, evidence: JsonSchema) -> None:
+        self.history.append((synthetic, key, evidence))
+
+    async def attempts(self, synthetic: bool) -> list[JsonSchema]:
+        return [v for cohort, _, v in reversed(self.history) if cohort == synthetic]
+
     async def analyzed(self, synthetic: bool, key: str) -> bool:
         return (synthetic, key) in self.analyzed_keys
 

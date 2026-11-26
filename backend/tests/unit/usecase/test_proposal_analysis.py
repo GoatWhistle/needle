@@ -193,3 +193,27 @@ def test_reject_and_existing_dictionary_entry_remain_intact() -> None:
             await review.execute(1, True)
 
     asyncio.run(scenario())
+
+
+def test_no_click_checks_search_candidates_and_persists_each_verdict() -> None:
+    store = MemoryStore()
+    failed = record("skaner-vs", uuid4(), 0)
+    store.state.journal.records[failed.id] = failed
+    probe = AsyncMock()
+    probe.candidates.return_value = (3, 4)
+    probe.inspect_candidate.side_effect = [
+        {"verified": False, "regressions": ["edge"], "sample_size": 64},
+        {
+            "verified": True,
+            "cluster": {"before": 0, "after": 1},
+            "regressions": [],
+            "sample_size": 64,
+        },
+    ]
+    run = RunAnalysis(store.transaction, CARDS, Gate(), probe=lambda: probe)
+    result = asyncio.run(run.execute(True, 7, use_model=False))
+    assert result.checked == 2 and result.created == 1
+    assert store.state.proposals.proposals[1].family_id == 4
+    attempts = asyncio.run(store.state.proposals.attempts(True))
+    assert {a["family_id"] for a in attempts} == {3, 4}
+    assert {a["verdict"] for a in attempts} == {"selected", "rejected"}

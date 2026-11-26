@@ -89,15 +89,23 @@ async def open_search(
                 Path(__file__).resolve().parents[2] / "benchmarks" / "eval-set-v1.json"
             )
             gate = CheckProposal(engine, cases)
+            absent = {c.id: c.query for c in cases.cases if c.reference.kind == "missing"}
             yield SearchRuntime(
                 engine,
                 SearchActivity(
                     transaction,
-                    {c.id: c.query for c in cases.cases if c.reference.kind == "missing"},
+                    absent,
                 ),
                 tasks,
-                RunAnalysis(transaction, engine, gate, tasks.analyst if tasks else None),
-                ReviewProposal(transaction, gate),
+                RunAnalysis(
+                    transaction,
+                    engine,
+                    gate,
+                    tasks.analyst if tasks else None,
+                    probe=gate.batch,
+                    absent_cases=absent,
+                ),
+                ReviewProposal(transaction, gate, catalog),
             )
         finally:
             await encoder.aclose()

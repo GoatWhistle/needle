@@ -93,6 +93,19 @@ class PostgresProposals:
     async def add_analysis(self, proposal: Recommendation, key: str) -> bool:
         return await self._insert(proposal, key) is not None
 
+    async def record_attempt(self, synthetic: bool, key: str, evidence: JsonSchema) -> None:
+        await self.conn.execute(
+            "INSERT INTO analysis_attempt(synthetic,cluster_key,evidence) VALUES(%s,%s,%s)",
+            (synthetic, key, Jsonb(evidence)),
+        )
+
+    async def attempts(self, synthetic: bool) -> list[JsonSchema]:
+        cur = await self.conn.execute(
+            "SELECT evidence FROM analysis_attempt WHERE synthetic=%s ORDER BY id DESC",
+            (synthetic,),
+        )
+        return [row[0] for row in await cur.fetchall() if isinstance(row[0], dict)]
+
     async def analyzed(self, synthetic: bool, key: str) -> bool:
         cur = await self.conn.execute(
             "SELECT 1 FROM proposal WHERE synthetic=%s AND analysis_key=%s", (synthetic, key)

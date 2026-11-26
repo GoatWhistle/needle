@@ -51,6 +51,11 @@ def test_concurrent_proposal_queue_and_dictionary_install(database_url: str) -> 
 
             assert sum(await asyncio.gather(queue(), queue())) == 1
             review = ReviewProposal(transaction, Gate())
+            async with transaction() as tx:
+                await tx.proposals.record_attempt(True, "alias", {"verdict": "rejected"})
+                await tx.commit()
+            assert await review.attempts(True) == [{"verdict": "rejected"}]
+            assert not await review.attempts(False)
             assert not await review.pending(False)
             pending = await review.pending(True)
             assert len(pending) == 1

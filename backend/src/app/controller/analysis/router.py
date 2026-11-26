@@ -79,6 +79,14 @@ async def analyze(body: AnalysisInput, request: Request) -> AnalysisResponse:
     return AnalysisResponse.model_validate(summary)
 
 
+@router.get("/analysis/attempts")
+async def attempts(request: Request, synthetic: bool = False) -> list[JsonSchema]:
+    service: ReviewProposal | None = request.app.state.review
+    if service is None:
+        raise HTTPException(503)
+    return await service.attempts(synthetic)
+
+
 @router.get("/proposals")
 async def proposals(request: Request, synthetic: bool = False) -> list[ProposalResponse]:
     service: ReviewProposal | None = request.app.state.review
