@@ -14,6 +14,27 @@ class SearchNotFound(DomainError):
     message = "Search or shown result not found"
 
 
+def search_outcome(record: SearchRecord) -> Outcome:
+    groups = record.trace.get("top_four")
+    shown = (
+        any(group["products"] for group in groups)
+        if groups is not None
+        else bool(record.shown_family_ids)
+    )
+    return Outcome(
+        record.session_id,
+        record.query,
+        record.normalized,
+        record.available_count,
+        record.clicked_family_id is not None,
+        record.ordered,
+        record.created_at,
+        shown,
+        record.trace.get("priced_matches"),
+        record.trace.get("has_priced_match"),
+    )
+
+
 class SearchActivity:
     def __init__(self, uow: UnitOfWorkFactory) -> None:
         self.uow = uow
@@ -38,21 +59,7 @@ class SearchActivity:
                 for r in await tx.journal.since(start)
                 if r.synthetic == synthetic and r.engine == engine
             ]
-        outcomes = [
-            Outcome(
-                r.session_id,
-                r.query,
-                r.normalized,
-                r.available_count,
-                r.clicked_family_id is not None,
-                r.ordered,
-                r.created_at,
-                bool(r.shown_family_ids),
-                r.trace.get("priced_matches"),
-                r.trace.get("has_priced_match"),
-            )
-            for r in records
-        ]
+        outcomes = [search_outcome(record) for record in records]
         failed = [(r, o) for r, o in zip(records, outcomes, strict=True) if failure(o)]
         shortages = [shortfall(outcome) for outcome in outcomes]
         top = Counter(o.query for o in outcomes)
