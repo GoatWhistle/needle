@@ -1,0 +1,128 @@
+from dataclasses import dataclass
+
+import pytest
+
+from app.domain.ambiguity import entropy
+from app.domain.assembly import assemble
+from app.domain.intent import infer
+from app.domain.lexicon import lookup
+from app.domain.normalization import normalize
+from app.domain.search import Hit, Intent, SearchCatalog, SearchCategory, SearchFamily, Term
+
+
+def family(
+    fid: int,
+    name: str,
+    vendor: str = "acme",
+    category: int = 10,
+    kind: str = "software",
+    available: int = 1,
+    description: str = "",
+) -> SearchFamily:
+    return SearchFamily(
+        id=fid,
+        name=name,
+        vendor=vendor,
+        vendor_name=vendor,
+        category_id=category,
+        category="Лицензии" if category == 10 else "Оборудование",
+        product_type=kind,
+        description=description,
+        variant_count=1,
+        available_count=available,
+        popularity=float(fid % 2),
+        margin=float(fid % 2),
+    )
+
+
+def catalog(*items: SearchFamily, terms: tuple[Term, ...] = ()) -> SearchCatalog:
+    categories = {
+        f.category_id: SearchCategory(id=f.category_id, name=f.category, parent_id=None)
+        for f in items
+    }
+    return SearchCatalog({f.id: f for f in items}, categories, {t.normalized: t for t in terms})
+
+
+@pytest.mark.parametrize("query", ["астры линукс", "fcnhf kbyerc", "astra linuks", "astra linxu"])
+def test_brand_variants_find_the_family(query: str) -> None:
+    data = catalog(family(20, "Astra Linux Special Edition"))
+    assert infer(query, data).family_id == 20
+
+
+def test_edition_tokens_and_license_duration_survive_normalization() -> None:
+    data = catalog(family(20, "Astra Linux Special Edition"))
+    intent = infer("Астра Линукс Воронеж на 12 месяцев", data)
+    assert intent.family_id == 20
+    assert {"воронеж", "12", "мес"}.issubset(intent.attributes)
+    assert normalize("Принтеры 5.1") != normalize("Принтер 51")
+
+
+def test_version_is_required_when_explicit() -> None:
+    data = catalog(family(31, "Runner 12.5"), family(32, "Runner 11.5"))
+    assert infer("Runner 11.5", data).family_id == 32
+    assert infer("Runner 99.5", data).family_id is None
+
+
+def test_lexicon_does_not_merge_conflicting_lemmatized_aliases() -> None:
+    data = catalog(
+        terms=(
+            Term(normalized="принтеры", kind="category", target="10"),
+            Term(normalized="принтер", kind="family", target="2"),
+        )
+    )
+    assert "принтер" not in lookup(data).terms
+
+
+def test_unavailable_exact_precedes_four_distinct_available_families() -> None:
+    data = catalog(
+        family(1, "Acme Suite", available=0),
+        family(2, "Acme SMB"),
+        family(3, "Other Pro", vendor="other"),
+        family(4, "Other Lite", vendor="other"),
+        family(5, "Other Free", vendor="other"),
+        family(6, "Unrelated", category=20),
+    )
+    group = assemble(infer("Acme Suite", data), [], data).groups[0]
+    assert [(r.id, r.verdict) for r in group.families[:2]] == [(1, "exact"), (2, "substitute")]
+    assert {r.id for r in group.families} == {1, 2, 3, 4, 5}
+    assert group.shortfall == 0
+
+
+def test_entropy_separates_server_types_with_disjoint_available_groups() -> None:
+    data = catalog(
+        *(family(i, f"Сервер Acme {i}") for i in range(1, 5)),
+        *(family(i, f"Сервер Tower {i}", category=20, kind="hardware") for i in range(5, 9)),
+    )
+    result = assemble(infer("серверы", data), [], data)
+    assert entropy([1, 1]) == pytest.approx(1.0)
+    assert result.ambiguous
+    assert [(g.label, g.shortfall) for g in result.groups] == [("hardware", 0), ("software", 0)]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ScoredHit(Hit):
+    semantic: float
+    lexical: float
+
+
+def test_descriptive_paraphrase_can_retrieve_without_shared_title_tokens() -> None:
+    data = catalog(
+        family(1, "Chronicle Vault", description="Архивирование и восстановление данных"),
+        family(2, "PaperDesk", description="Графический редактор"),
+    )
+    intent = Intent(normalized="вернуть утраченный файл")
+    hits: list[Hit] = [
+        ScoredHit(kind="family", id=1, score=0.032, semantic=0.71, lexical=0),
+        ScoredHit(kind="family", id=2, score=0.016, semantic=0.36, lexical=0),
+    ]
+    group = assemble(intent, hits, data).groups[0]
+    assert [(r.id, r.verdict) for r in group.families] == [(1, "substitute")]
+    assert group.shortfall == 3
+
+
+def test_absent_query_stays_empty_despite_weak_retrieval() -> None:
+    data = catalog(family(1, "Chronicle Vault"))
+    hits: list[Hit] = [ScoredHit(kind="family", id=1, score=0.016, semantic=0.27, lexical=0)]
+    group = assemble(infer("Chromatography Spectrometer", data), hits, data).groups[0]
+    assert not group.families
+    assert group.shortfall == 4

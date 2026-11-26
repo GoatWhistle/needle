@@ -93,6 +93,9 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
                 )
                 break
     query_words = set(tokens) - _EDITION_WORDS
+    for index, token in enumerate(tokens[:-1]):
+        if token.isdigit() and tokens[index + 1] in _EDITION_WORDS:
+            query_words.discard(token)
     matched = set().union(*(lex.words.get(w, set()) for w in query_words))
     numeric_query = len(query_words) == 1 and text.isdigit() and len(text) >= 3
     matches: list[tuple[float, int]] = []
@@ -103,7 +106,7 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
         name = lex.names[fid]
         overlap = set(name) & query_words
         uncovered = query_words - overlap
-        if any(w for w in uncovered if not w.isdigit() and w != normalize(f.vendor)):
+        if uncovered - {normalize(f.vendor)}:
             continue
         if not overlap or (not numeric_query and all(w.isdigit() for w in overlap)):
             continue
@@ -134,6 +137,8 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
             and (exact or len(matches) == 1 or len(query_words) > 1 or numeric_query)
         ):
             family_id, vendor, category_id = best.id, best.vendor, best.category_id
+    if vendor and not (matches or term or category_id):
+        vendor = None
     confidence = 0.98 if family_id or term else 0.85 if category_id or vendor else 0.35
     return Intent(
         normalized=text,

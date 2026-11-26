@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from threading import Lock
 
 from rapidfuzz import fuzz, process
+from rapidfuzz.distance import DamerauLevenshtein
 
 from app.domain.normalization import normalize, transliterate
 from app.domain.search import SearchCatalog, Term
@@ -70,4 +71,9 @@ def correct(word: str, lexicon: Lexicon) -> str:
     match = process.extractOne(
         word, lexicon.words.keys(), scorer=fuzz.ratio, score_cutoff=88 if len(word) >= 7 else 83
     )
-    return match[0] if match else word
+    if match:
+        return match[0]
+    nearest = process.extractOne(
+        word, lexicon.words.keys(), scorer=DamerauLevenshtein.distance, score_cutoff=1
+    )
+    return nearest[0] if nearest else word
