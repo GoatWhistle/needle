@@ -5,6 +5,7 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from hashlib import sha256
 from pathlib import Path
+from time import perf_counter
 from uuid import NAMESPACE_URL, uuid5
 
 import httpx
@@ -55,6 +56,10 @@ def measure(case: JsonSchema, result: JsonSchema) -> JsonSchema:
         )
         if expected_groups
         else None,
+        **{
+            k: result[k]
+            for k in ("first_category", "category_vendor", "ambiguous", "available_count")
+        },
         "groups": [
             {
                 **{k: group[k] for k in ("label", "category_id", "shortfall")},
@@ -64,6 +69,8 @@ def measure(case: JsonSchema, result: JsonSchema) -> JsonSchema:
                         for k in (
                             "family_id",
                             "position_id",
+                            "vendor_slug",
+                            "category_id",
                             "name",
                             "available",
                             "role",
@@ -105,6 +112,7 @@ def main() -> int:
                 uuid5(NAMESPACE_URL, f"needle/v3/{args.run}/{dataset}/{args.mode}/{case['id']}")
             )
             try:
+                started_request = perf_counter()
                 result = (
                     client.post(
                         "evaluation/search",
@@ -124,7 +132,11 @@ def main() -> int:
                     result["trace"]["model_mode"],
                 ) != (case["query"], session, "smart", args.mode):
                     raise ValueError("Evaluation response identity or model mode mismatch")
-                row.update(status="ok", **measure(case, result))
+                row.update(
+                    status="ok",
+                    latency_ms=(perf_counter() - started_request) * 1000,
+                    **measure(case, result),
+                )
             except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
                 row.update(status="error", error=str(exc))
             rows.append(row)
