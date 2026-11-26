@@ -13,8 +13,11 @@ from app.usecase.interface.tasks import TaskAnswer
 
 
 class TaskFailure(ModelFailure):
-    def __init__(self, message: str, model_calls: int, usage: Usage | None = None) -> None:
+    def __init__(
+        self, message: str, model_calls: int, model: str, usage: Usage | None = None
+    ) -> None:
         super().__init__(message)
+        self.model = model
         self.model_calls = model_calls
         self.usage = usage
 
@@ -47,20 +50,20 @@ class TaskExecutor:
             try:
                 value = decode(cached.output)
             except (KeyError, TypeError, ValueError) as exc:
-                raise TaskFailure("Cached task output failed validation", 0) from exc
+                raise TaskFailure("Cached task output failed validation", 0, model) from exc
             else:
                 return TaskAnswer(value, Usage(model, input_tokens=0, output_tokens=0), True)
         try:
             async with asyncio.timeout(self.timeout_s):
                 answer = await self.language.complete(request)
         except TimeoutError as exc:
-            raise TaskFailure("Language model timed out", 1) from exc
+            raise TaskFailure("Language model timed out", 1, model) from exc
         except ModelFailure as exc:
-            raise TaskFailure(str(exc), 1) from exc
+            raise TaskFailure(str(exc), 1, model) from exc
         try:
             value = decode(answer.output)
         except (KeyError, TypeError, ValueError) as exc:
-            raise TaskFailure("Invalid language model task output", 1, answer.usage) from exc
+            raise TaskFailure("Invalid language model task output", 1, model, answer.usage) from exc
         usage = answer.usage
         async with self.uow() as tx:
             await tx.cache.save(

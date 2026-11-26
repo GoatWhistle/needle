@@ -129,6 +129,7 @@ def test_timeout_reports_attempt_without_token_estimate() -> None:
     fixture = Fixture({}, delay=True)
     with pytest.raises(TaskFailure) as failure:
         asyncio.run(LlmCandidateJudge(fixture.executor).judge("Alpha", FAMILIES))
+    assert failure.value.model == USAGE.model
     assert failure.value.model_calls == 1 and failure.value.usage is None
     assert not fixture.store.state.cache.answers
 
