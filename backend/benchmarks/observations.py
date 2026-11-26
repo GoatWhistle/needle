@@ -137,6 +137,8 @@ class Observation:
     reported_available: int | None = None
     unmapped_cards: int = 0
     error: str | None = None
+    model_steps: tuple[dict[str, object], ...] = ()
+    model_mode: str | None = None
 
     @property
     def cards(self) -> tuple[Card, ...]:
@@ -170,6 +172,8 @@ class ApiGroup(TypedDict):
 
 
 class Trace(TypedDict, total=False):
+    steps: list[dict[str, object]]
+    model_mode: str
     duration_ms: float
     model_calls: int
 
@@ -230,6 +234,8 @@ def fetch(client: httpx.Client, api: str, case: Case, engine: ApiEngine, run: in
             result["trace"].get("duration_ms"),
             result["trace"].get("model_calls"),
             result["available_count"],
+            model_steps=tuple(s for s in result["trace"].get("steps", []) if "model_calls" in s),
+            model_mode=result["trace"].get("model_mode"),
         )
     except httpx.HTTPStatusError as exc:
         return Observation("http_error", error=f"HTTP {exc.response.status_code}")
