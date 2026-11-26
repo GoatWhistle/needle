@@ -62,7 +62,13 @@ Do E5 in work/plan-v1.md (commit 29bc0ee) in order: cleanup, search quality with
 
 это пиздец image file: /Users/kaifarikman/.codex/attachments/48386c7d-5100-44bc-b5d0-c745358a837a/image-1.png нужно сделать так чтобы на вот этой главной странице на котором у нас доступен поиск на заднем фоне были все карточки в котором мы смотрим для этого получается ну эти карточку отрисовывать их по прису блин посмотри нужно сделать как-то вот так это красиво очень сырой фронт очень плохой UI отвратительнейший UX ничего не понятно ну хотя нет типа UX как бы интуитивно понятный потому что фронтенд UI дерьма именно и из-за этого это все очень плохо выглядит и ну я Хз как это решать брат давай пожалуйста подумай хорошо и придумай что делать
 
+ну мне же весь сайт нужен обновленный
+
+почему я выбираю а товары статичные
+
 ## Current state
+
+- Site-wide refresh and buyer profile fix on `feat/smart-search` / `9aa261d`. Buyer choice updates the shelf and background using purchase categories and vendors, including when opening a profile link. The full catalogue remains browsable. Checked all 16 profiles in Chromium on the primary stand: 16 distinct first pages and 16 distinct galleries. Staff now has Overview, Analyst at `/staff#staff-analyst`, and Runs at `/staff#staff-benchmarks`. Search results, trace, variants, shared shell, system guide and 404 were restyled. 17 browser scenarios, 332 frontend tests, 229 backend unit and 6 integration tests passed. The seven routes passed desktop/phone checks across RU/EN and both themes. The Compose site remains at http://localhost:8080/.
 
 - Storefront redesign on `feat/smart-search` / `b44447d` (catalog API `466fcd3`). The landing page at http://localhost:8080/search?profile=2 shows catalog covers behind search and browsable offers below. Verified every family and offer against PostgreSQL across all three sort orders, including ascending and descending price. RU/EN and both themes at 375/1440 px have no detected horizontal overflow or axe violations. When a remote image cannot load, the card shows vendor initials. The previous observation about the search landing fitting in one viewport described the old design.
 
