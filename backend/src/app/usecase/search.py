@@ -6,6 +6,7 @@ from time import perf_counter
 from typing import Literal
 from uuid import UUID, uuid4
 
+from app.domain.assembly import assemble as assemble_judged
 from app.domain.inference import JsonSchema
 from app.domain.retrieval import baseline_results, reciprocal_rank
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
@@ -14,7 +15,9 @@ from app.usecase.fill_trace import fill_trace
 from app.usecase.interface import Embeddings
 from app.usecase.interface.index import SuggestionIndex, TextIndex, VectorIndex
 from app.usecase.interface.storage import UnitOfWorkFactory
+from app.usecase.interface.tasks import TaskProviders
 from app.usecase.merchandising import Merchandising
+from app.usecase.online_search import Trace, judge, refine, shortlist
 from app.usecase.search_results import Product, SearchResult
 
 
@@ -30,7 +33,10 @@ class Search:
         uow: UnitOfWorkFactory,
         infer: Callable[[str, SearchCatalog], Intent],
         assemble: Callable[[Intent, list[Hit], SearchCatalog], PlannedResults],
+        *,
+        tasks: TaskProviders | None = None,
     ) -> None:
+        self.tasks = tasks
         self.catalog = catalog
         self.lexical = lexical
         self.baseline = baseline
@@ -75,14 +81,8 @@ class Search:
         else:
             intent = await asyncio.to_thread(self.infer, query, self.catalog)
             trace("intent", normalized=intent.normalized, confidence=intent.confidence)
-            lexical, encoded = await asyncio.gather(
-                asyncio.to_thread(self.lexical.search, intent.normalized, 60),
-                self.encoder.embed_queries([intent.normalized or query]),
-            )
-            semantic = self.vectors.search(encoded[0], 60)
-            hits = reciprocal_rank(lexical, semantic)
-            trace("hybrid_retrieval", lexical=len(lexical), semantic=len(semantic), fused=len(hits))
-            planned = await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
+            hits = await self._retrieve(intent, query, trace)
+            intent, planned = await self._rank(query, intent, hits, trace)
             trace("ranking", ambiguous=planned.ambiguous, groups=len(planned.groups))
         search_id = uuid4()
         async with self.uow() as tx:
@@ -99,7 +99,7 @@ class Search:
             history = {
                 "steps": steps,
                 "duration_ms": round((perf_counter() - started) * 1000, 2),
-                "model_calls": 0,
+                "model_calls": sum(step.get("model_calls", 0) for step in steps),
                 **fill_trace(groups, baseline=engine == "baseline"),
             }
             if log:
@@ -136,6 +136,40 @@ class Search:
             available_count=count,
             trace=history,
         )
+
+    async def _rank(
+        self, query: str, intent: Intent, hits: list[Hit], trace: Trace
+    ) -> tuple[Intent, PlannedResults]:
+        if self.tasks is None or intent.confidence >= 0.85 or not 0 < len(query) <= 256:
+            return intent, await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
+        cards = shortlist(hits, self.catalog)
+        if not cards:
+            return intent, await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
+        if len(intent.normalized.split()) == 1:
+            plan = await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
+            if plan.ambiguous:
+                return intent, plan
+        refined = await refine(self.tasks, query, intent, cards, trace)
+        if refined.normalized != intent.normalized:
+            hits = await self._retrieve(refined, query, trace)
+            cards = shortlist(hits, self.catalog)
+        if refined.family_id is None:
+            verdicts = await judge(self.tasks, query, refined, cards, trace)
+            if verdicts:
+                return refined, await asyncio.to_thread(
+                    assemble_judged, refined, hits, self.catalog, verdicts
+                )
+        return refined, await asyncio.to_thread(self.assemble, refined, hits, self.catalog)
+
+    async def _retrieve(self, intent: Intent, query: str, trace: Trace) -> list[Hit]:
+        lexical, encoded = await asyncio.gather(
+            asyncio.to_thread(self.lexical.search, intent.normalized, 60),
+            self.encoder.embed_queries([intent.normalized or query]),
+        )
+        semantic = self.vectors.search(encoded[0], 60)
+        hits = reciprocal_rank(lexical, semantic)
+        trace("hybrid_retrieval", lexical=len(lexical), semantic=len(semantic), fused=len(hits))
+        return hits
 
     async def suggest(self, prefix: str, limit: int) -> list[Product]:
         ids = await asyncio.to_thread(self.suggestions.families, prefix, limit * 3)

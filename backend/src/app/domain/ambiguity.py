@@ -19,6 +19,7 @@ def clarify(
     ranked: list[RankedFamily],
     catalog: SearchCatalog,
     lex: Lexicon,
+    excluded: frozenset[int] = frozenset(),
 ) -> dict[tuple[str, int | None], list[RankedFamily]]:
     words = intent.normalized.split()
     if len(words) != 1 or intent.family_id or intent.vendor or intent.category_id:
@@ -42,7 +43,7 @@ def clarify(
     for cid in category_votes:
         for fid in lex.categories[cid]:
             f = catalog.families[fid]
-            if fid not in groups[f.product_type]:
+            if fid not in excluded and fid not in groups[f.product_type]:
                 score = ordered_hits.get(fid, 0) + 0.01 * f.popularity
                 groups[f.product_type][fid] = RankedFamily(
                     id=fid, verdict="substitute", score=score

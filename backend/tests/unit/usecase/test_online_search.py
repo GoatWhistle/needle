@@ -1,0 +1,178 @@
+import asyncio
+from dataclasses import replace
+from unittest.mock import AsyncMock, Mock
+from uuid import uuid4
+
+import pytest
+
+from app.domain.assembly import assemble
+from app.domain.errors import ModelFailure
+from app.domain.grounding import grounded_intent, grounded_verdicts
+from app.domain.inference import Usage
+from app.domain.search import Hit, Intent, SearchCatalog, SearchFamily
+from app.repository.memory.uow import MemoryStore
+from app.usecase.dto import Position
+from app.usecase.interface.tasks import TaskAnswer, TaskProviders, Verdict
+from app.usecase.search import Search
+
+USAGE = Usage("test-model", 5, 11, 7)
+QUERY = "protect files"
+
+
+def card(fid: int) -> SearchFamily:
+    return SearchFamily(
+        id=fid,
+        name=f"Disk backup {fid}.1",
+        description="store file copies",
+        vendor="acme",
+        vendor_name="Acme",
+        category_id=20,
+        category="Software",
+        product_type="software",
+        variant_count=1,
+        available_count=1,
+        popularity=0,
+        margin=0,
+    )
+
+
+def search(parser: AsyncMock, judge: AsyncMock, confidence: float = 0.35) -> tuple[Search, Mock]:
+    cards = {i: card(i) for i in range(1, 7)}
+    lexical = Mock()
+    lexical.search.return_value = [Hit(id=i, kind="family", score=1.0) for i in cards]
+    vectors = Mock()
+    vectors.search.return_value = []
+    encoder = AsyncMock()
+    encoder.embed_queries.return_value = [[1.0]]
+    store = MemoryStore()
+    for c in cards.values():
+        store.state.catalog.positions[c.id] = Position(
+            id=c.id,
+            family_id=c.id,
+            name=c.name,
+            description="",
+            url="",
+            price=100,
+            old_price=0,
+            available=True,
+            picture_url=None,
+            attributes={},
+        )
+    engine = Search(
+        SearchCatalog(cards, {}),
+        lexical,
+        lexical,
+        vectors,
+        Mock(),
+        encoder,
+        store.transaction,
+        lambda query, _: Intent(normalized=query, confidence=confidence),
+        assemble,
+        tasks=TaskProviders(parser, judge, Mock(), Mock()),
+    )
+    return engine, lexical
+
+
+def test_rewrite_retrieves_again_and_judge_controls_primary_before_fill() -> None:
+    parser, judge = AsyncMock(), AsyncMock()
+    parser.parse.return_value = TaskAnswer(Intent(normalized="disk backup"), USAGE, True)
+    judge.judge.return_value = TaskAnswer(
+        (Verdict(1, "irrelevant"), Verdict(2, "substitute"), Verdict(3, "irrelevant")), USAGE, False
+    )
+    engine, lexical = search(parser, judge)
+    result = asyncio.run(engine.execute(QUERY, uuid4()))
+    assert [call.args[0] for call in lexical.search.call_args_list] == [QUERY, "disk бэкап"]
+    assert [(p.family_id, p.role) for p in result.groups[0].products] == [
+        (4, "exact"),
+        (5, "exact"),
+        (6, "exact"),
+        (2, "replacement"),
+    ]
+    assert result.groups[0].shortfall == 0
+    assert result.trace["priced_matches"] == 4
+    assert result.trace["model_calls"] == 1
+    steps = {s["name"]: s for s in result.trace["steps"]}
+    assert steps["intent_refinement"]["cached"] and steps["intent_refinement"]["input_tokens"] == 0
+    assert steps["candidate_judge"]["input_tokens"] == 11
+    assert steps["candidate_judge"]["model_duration_ms"] == 5
+
+
+def test_failures_and_unknown_candidates_preserve_keyless_results() -> None:
+    parser, judge = AsyncMock(), AsyncMock()
+    parser.parse.side_effect = ModelFailure()
+    judge.judge.return_value = TaskAnswer(
+        (Verdict(1, "exact"), Verdict(999, "exact")), USAGE, False
+    )
+    engine, _ = search(parser, judge)
+    online = asyncio.run(engine.execute(QUERY, uuid4()))
+    engine.tasks = None
+    offline = asyncio.run(engine.execute(QUERY, uuid4()))
+    assert online.groups == offline.groups and online.intent == offline.intent
+    assert online.groups[0].shortfall == 4
+    assert online.trace["model_calls"] == 2 and offline.trace["model_calls"] == 0
+    reasons = [s.get("reason") for s in online.trace["steps"]]
+    assert "provider_failure" in reasons and "ungrounded" in reasons
+
+
+def test_baseline_and_confident_rules_do_not_call_tasks() -> None:
+    parser, judge = AsyncMock(), AsyncMock()
+    engine, _ = search(parser, judge, confidence=0.98)
+    smart = asyncio.run(engine.execute(QUERY, uuid4()))
+    baseline = asyncio.run(engine.execute(QUERY, uuid4(), engine="baseline"))
+    assert smart.trace["model_calls"] == baseline.trace["model_calls"] == 0
+    parser.parse.assert_not_called()
+    judge.judge.assert_not_called()
+
+
+def test_programming_errors_surface() -> None:
+    parser, judge = AsyncMock(), AsyncMock()
+    parser.parse.side_effect = RuntimeError("broken parser")
+    engine, _ = search(parser, judge)
+    with pytest.raises(RuntimeError, match="broken parser"):
+        asyncio.run(engine.execute(QUERY, uuid4()))
+
+
+def test_intents_and_verdicts_use_matching_card_evidence() -> None:
+    cards = (card(1), card(2))
+    prior = Intent(normalized=QUERY)
+    chosen = Intent(normalized="disk", family_id=1, confidence=0.8)
+    accepted = grounded_intent(QUERY, prior, chosen, cards)
+    assert accepted and accepted.vendor == "acme" and accepted.category_id == 20
+    for invalid in (
+        replace(chosen, vendor="elsewhere"),
+        replace(chosen, category_id=555),
+        replace(chosen, family_id=555),
+        replace(chosen, normalized="disk 1.9"),
+        replace(chosen, attributes=("2.1",)),
+        replace(chosen, normalized="missing purpose"),
+    ):
+        assert grounded_intent(QUERY, prior, invalid, cards) is None
+    assert grounded_intent("disk 2.1", prior, chosen, cards) is None
+    assert grounded_verdicts("disk 2.1", cards, [(1, "exact")]) is None
+    assert grounded_verdicts(QUERY, cards, [(1, "exact"), (1, "irrelevant")]) is None
+
+
+def test_family_selection_protects_primary_and_replacement_rules() -> None:
+    parser, judge = AsyncMock(), AsyncMock()
+    parser.parse.return_value = TaskAnswer(
+        Intent(normalized="disk backup", family_id=1), USAGE, True
+    )
+    engine, _ = search(parser, judge)
+    result = asyncio.run(engine.execute(QUERY, uuid4()))
+    assert result.intent.family_id == 1 and result.groups[0].products[0].family_id == 1
+    assert result.groups[0].products[0].role == "exact"
+    assert result.trace["model_calls"] == 0
+    judge.judge.assert_not_called()
+
+
+def test_rule_based_clarification_is_preserved() -> None:
+    parser, judge = AsyncMock(), AsyncMock()
+    engine, _ = search(parser, judge)
+    for fid in (1, 2, 3):
+        engine.catalog.families[fid] = replace(card(fid), product_type="hardware")
+    result = asyncio.run(engine.execute("disk", uuid4()))
+    assert result.ambiguous
+    assert {g.label for g in result.groups} == {"hardware", "software"}
+    assert result.trace["model_calls"] == 0
+    parser.parse.assert_not_called()
+    judge.judge.assert_not_called()
