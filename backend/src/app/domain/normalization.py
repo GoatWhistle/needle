@@ -5,7 +5,9 @@ from pymorphy3 import MorphAnalyzer  # type: ignore[import-untyped]  # no librar
 
 from app.domain.catalog_identity import catalog_key
 
-_LAYOUT = str.maketrans("qwertyuiop[]asdfghjkl;'zxcvbnm,.", "йцукенгшщзхъфывапролджэячсмитьбю")
+_EN_KEYS = "qwertyuiop[]asdfghjkl;'zxcvbnm,."
+_RU_KEYS = "йцукенгшщзхъфывапролджэячсмитьбю"
+_LAYOUT = str.maketrans(_EN_KEYS + _RU_KEYS, _RU_KEYS + _EN_KEYS)
 _TRANSLIT = dict(
     zip(
         "абвгде жзийклмнопрстуфхцчшщъыьэюя".replace(" ", ""),
@@ -78,7 +80,8 @@ _ALIASES = {
     "анидеск": "anydesk",
     "макспатрол": "maxpatrol",
     "макспатрул": "maxpatrol",
-    "еpp": "epp",
+    "еpp": "endpoint protection platform",
+    "epp": "endpoint protection platform",
     "офис": "office",
     "оффис": "office",
     "бекап": "бэкап",
@@ -93,6 +96,7 @@ _ALIASES = {
     "энтипоинт": "endpoint",
     "секьюрити": "security",
     "смол": "small",
+    "смолл": "small",
     "ксос": "small office security",
     "ksos": "small office security",
     "server": "сервер",

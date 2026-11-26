@@ -2,8 +2,9 @@ from collections import Counter
 from math import log
 
 from app.domain.catalog_identity import catalog_key
-from app.domain.lexicon import Lexicon, correct, lookup
-from app.domain.normalization import layout, normalize
+from app.domain.keyboard import interpret_words
+from app.domain.lexicon import lookup
+from app.domain.normalization import normalize
 from app.domain.search import Intent, SearchCatalog, Term
 
 _CATEGORY_NAMES = {
@@ -49,32 +50,16 @@ def _resolved(term: Term, catalog: SearchCatalog) -> tuple[str | None, int | Non
     return None, None, None
 
 
-def _words(text: str, lexicon: Lexicon) -> tuple[str, ...]:
-    words = normalize(text).split()
-    corrected = []
-    for word in words:
-        decoded = normalize(layout(word))
-        if (
-            decoded != word
-            and (decoded in lexicon.words or decoded in lexicon.terms)
-            and word not in lexicon.words
-            and word not in lexicon.terms
-        ):
-            word = decoded
-        corrected.append(correct(word, lexicon))
-    return tuple(corrected)
-
-
 def infer(query: str, catalog: SearchCatalog) -> Intent:
     lex = lookup(catalog)
-    tokens = _words(query, lex)
+    tokens = interpret_words(query, lex)
     text = " ".join(tokens)
-    attrs = tuple(dict.fromkeys((*catalog_key(query).split(), *normalize(query).split())))
+    attrs = tuple(dict.fromkeys((*catalog_key(query).split(), *normalize(query).split(), *tokens)))
     vendor = family_id = category_id = None
     term = lex.terms.get(text)
     if term:
         vendor, family_id, category_id = _resolved(term, catalog)
-    if text == "сервер":
+    if text in {"сервер", "облако"}:
         return Intent(normalized=text, attributes=attrs, confidence=0.65)
     if family_id is None:
         for size in range(min(4, len(tokens)), 0, -1):
