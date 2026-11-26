@@ -65,5 +65,6 @@ it("identifies the unavailable product and lists its available replacements", ()
       </LocaleProvider>
     </QueryClientProvider>,
   )
+  expect(screen.getByText("Found 1 product, including 1 alternative")).toBeTruthy()
   expect(screen.getByText(/AutoCAD is currently unavailable.*nanoCAD/)).toBeTruthy()
 })

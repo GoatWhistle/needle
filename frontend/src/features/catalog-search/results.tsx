@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { type ResultGroup, recordClick, type SearchResult } from "@/entities/catalog"
-import { useErrorText, useTranslation } from "@/shared/i18n"
+import { useErrorText, useFormatters, useTranslation } from "@/shared/i18n"
 import { Button, EmptyState, ErrorState, SectionHeader } from "@/shared/ui"
 import { GroupAvailability } from "./group-availability"
 import { ProductRow } from "./product-row"
@@ -24,6 +24,21 @@ const groupKeys = {
 export function Results({ result }: { result: SearchResult }) {
   const { t } = useTranslation()
   const errors = useErrorText()
+  const format = useFormatters()
+  const products = new Map(
+    result.groups.flatMap((group) =>
+      group.products.filter((p) => p.available).map((p) => [p.family_id, p] as const),
+    ),
+  )
+  const exact = [...products.values()].filter((p) => (p.role ?? p.verdict) === "exact").length
+  const alternatives = [...products.values()].filter((p) =>
+    ["replacement", "substitute"].includes(p.role ?? p.verdict),
+  ).length
+  const matches = [
+    exact ? t("search:exactMatches", { count: exact }) : "",
+    alternatives ? t("search:alternateMatches", { count: alternatives }) : "",
+  ].filter(Boolean)
+  const found = t("search:foundProducts", { count: result.available_count })
   const client = useQueryClient()
   const empty = result.groups.every((group) => group.products.length === 0)
   const [selected, setSelected] = useState<number | null>(null)
@@ -48,7 +63,6 @@ export function Results({ result }: { result: SearchResult }) {
     <div className={styles.results}>
       <header className={styles.heading}>
         <div>
-          <p>{t("search:returned", { count: result.available_count })}</p>
           <SectionHeader
             id="search-query"
             title={
@@ -58,6 +72,13 @@ export function Results({ result }: { result: SearchResult }) {
             }
           />
           {result.corrected_query && <QueryCorrection result={result} />}
+          {result.available_count > 0 && (
+            <p>
+              {matches.length
+                ? t("search:resultsSummary", { total: found, matches: format.list(matches) })
+                : found}
+            </p>
+          )}
         </div>
         <SearchTrace trace={result.trace} />
       </header>
@@ -94,23 +115,29 @@ export function Results({ result }: { result: SearchResult }) {
           onRetry={() => click.mutate(click.variables)}
         />
       )}
-      {result.groups.map(
-        (g, i) =>
-          !empty &&
-          (selected === null || selected === i) && (
-            <section className={styles.section} key={g.label + g.category_id}>
-              <SectionHeader
-                id={`group-${i}`}
-                title={
-                  g.label === "results" && result.first_category !== null
-                    ? (g.products.find((p) => p.category_id === result.first_category)?.category ??
-                      groupName(g))
-                    : groupName(g)
-                }
-              />
-              <GroupAvailability group={g} />
-              <div className={styles.grid}>
-                {g.products.map((p) => (
+      {result.groups.map((g, i) => {
+        if (empty || (selected !== null && selected !== i)) return null
+        const sought = g.products.find((p) => p.role === "requested")
+        const groupHeading =
+          result.ambiguous || result.first_category !== null || g.label !== "results"
+        const title =
+          g.label === "results" && result.first_category !== null
+            ? (g.products.find((p) => p.category_id === result.first_category)?.category ??
+              groupName(g))
+            : groupName(g)
+        return (
+          <section className={styles.section} key={g.label + g.category_id}>
+            {groupHeading && <SectionHeader id={`group-${i}`} title={title} />}
+            <GroupAvailability group={g} />
+            {sought && (
+              <div className={styles.sought}>
+                <ProductRow product={sought} onClick={click.mutate} showVerdict />
+              </div>
+            )}
+            <div className={styles.grid}>
+              {g.products
+                .filter((p) => p !== sought)
+                .map((p) => (
                   <ProductRow
                     key={p.family_id}
                     product={p}
@@ -119,10 +146,10 @@ export function Results({ result }: { result: SearchResult }) {
                     showVerdict
                   />
                 ))}
-              </div>
-            </section>
-          ),
-      )}
+            </div>
+          </section>
+        )
+      })}
       {empty && (
         <EmptyState icon="empty" title={t("search:empty")} description={t("search:emptyHint")} />
       )}
