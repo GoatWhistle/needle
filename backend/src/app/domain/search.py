@@ -1,0 +1,81 @@
+from dataclasses import dataclass, field
+from typing import Literal
+
+type TargetKind = Literal["family", "category", "vendor"]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class SearchFamily:
+    id: int
+    name: str
+    vendor: str
+    vendor_name: str
+    category_id: int
+    category: str
+    product_type: str
+    description: str
+    variant_count: int
+    available_count: int
+    popularity: float
+    margin: float
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class SearchCategory:
+    id: int
+    name: str
+    parent_id: int | None
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Term:
+    normalized: str
+    kind: TargetKind
+    target: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Hit:
+    kind: Literal["family", "category"]
+    id: int
+    score: float
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Intent:
+    normalized: str
+    vendor: str | None = None
+    family_id: int | None = None
+    category_id: int | None = None
+    attributes: tuple[str, ...] = ()
+    confidence: float = 0.0
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class RankedFamily:
+    id: int
+    verdict: Literal["exact", "substitute", "alternative"]
+    score: float
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ResultGroup:
+    label: str
+    families: tuple[RankedFamily, ...]
+    category_id: int | None = None
+    shortfall: int = 0
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PlannedResults:
+    groups: tuple[ResultGroup, ...]
+    ambiguous: bool = False
+    first_category: int | None = None
+    category_vendor: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class SearchCatalog:
+    families: dict[int, SearchFamily]
+    categories: dict[int, SearchCategory]
+    terms: dict[str, Term] = field(default_factory=dict)
