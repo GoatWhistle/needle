@@ -10,9 +10,11 @@ from fastapi import FastAPI
 
 from app.adapter.decision.lexical import LexicalDecisionModel
 from app.adapter.decision.system_one import SystemOneModel
+from app.adapter.llm.openai_compatible import OpenAICompatibleModel
 from app.adapter.log.stdlib import StdlibLogger
 from app.controller.errors import ErrorHandlers
 from app.controller.router import api_router_v1
+from app.domain.inference import Tier
 from app.repository.evaluation_reports import PublishedReports
 from app.search_runtime import open_search
 from app.settings import ConfigError, DecisionProvider, LanguageProvider, Settings, load_settings
@@ -60,10 +62,31 @@ def has_login(path: Path) -> bool:
     )
 
 
+def build_openai_compatible(settings: Settings) -> OpenAICompatibleModel:
+    if not settings.llm_base_url or not settings.llm_model:
+        raise ConfigError("LANGUAGE_MODEL=openai_compatible needs LLM_BASE_URL and LLM_MODEL")
+    return OpenAICompatibleModel(
+        base_url=settings.llm_base_url,
+        models={
+            Tier.FAST: settings.llm_model,
+            Tier.SMART: settings.llm_model_smart or settings.llm_model,
+        },
+        api_key=settings.llm_api_key,
+        timeout_s=settings.language_timeout_s,
+        json_mode=settings.llm_json_mode,
+        price_usd_per_mtok=settings.llm_price_usd_per_mtok,
+        extra_body=settings.llm_extra_body,
+    )
+
+
 def build_language_model(settings: Settings) -> ConfiguredLanguageModel | None:
     match settings.language_provider:
         case LanguageProvider.NONE:
             return None
+        case LanguageProvider.OPENAI_COMPATIBLE:
+            return build_openai_compatible(settings)
+        case LanguageProvider.AUTO if settings.llm_configured:
+            return build_openai_compatible(settings)
         case LanguageProvider.CLAUDE:
             try:
                 from app.adapter.llm.claude_agent import ClaudeAgentModel
@@ -106,7 +129,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "rules" if language is None else "cache_only" if config.language_cache_only else "live"
         )
         app.state.model_mode = mode
-        logger.info("language_tasks", mode=mode, provider=config.language_provider.value)
+        logger.info(
+            "language_tasks",
+            mode=mode,
+            provider=config.language_provider.value,
+            models=",".join(dict.fromkeys(language.models.values())) if language else None,
+        )
         app.state.evaluation_runs = ListEvaluationRuns(
             PublishedReports(Path(__file__).resolve().parents[2] / "data" / "evaluation")
         )
@@ -138,6 +166,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 yield
         finally:
             await providers.aclose()
+            if isinstance(language, OpenAICompatibleModel):
+                await language.aclose()
 
     app = FastAPI(title="app", lifespan=lifespan)
     ErrorHandlers(logger).register(app)
