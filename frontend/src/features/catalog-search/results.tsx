@@ -4,6 +4,7 @@ import { type ResultGroup, recordClick, type SearchResult } from "@/entities/cat
 import { useErrorText, useTranslation } from "@/shared/i18n"
 import { Button, EmptyState, ErrorState, SectionHeader } from "@/shared/ui"
 import { ProductRow } from "./product-row"
+import { QueryCorrection } from "./query-correction"
 import styles from "./results.module.css"
 import { SearchTrace } from "./search-trace"
 
@@ -41,7 +42,15 @@ export function Results({ result }: { result: SearchResult }) {
       <header className={styles.heading}>
         <div>
           <p>{t("search:returned", { count: result.available_count })}</p>
-          <SectionHeader id="search-query" title={result.query} />
+          <SectionHeader
+            id="search-query"
+            title={
+              result.corrected_query
+                ? t("search:correctedHeading", { query: result.corrected_query.text })
+                : result.query
+            }
+          />
+          {result.corrected_query && <QueryCorrection result={result} />}
         </div>
         <SearchTrace trace={result.trace} />
       </header>

@@ -18,6 +18,7 @@ export function SearchPage() {
   const [params, setParams] = useSearchParams()
   const location = useLocation()
   const term = (params.get("q") ?? "").trim()
+  const literal = params.get("literal") === "1"
   const profileId = Number(params.get("profile"))
   const customerId = Number.isSafeInteger(profileId) && profileId > 0 ? profileId : null
   const [value, setValue] = useState(term)
@@ -26,9 +27,9 @@ export function SearchPage() {
   const errors = useErrorText()
   const useModel = useModelPreference()
   const result = useQuery({
-    queryKey: ["buyer-search", location.key, term, customerId, useModel],
+    queryKey: ["buyer-search", location.key, term, customerId, useModel, literal],
     queryFn: async () => {
-      const response = await search(term, customerId, useModel)
+      const response = await search(term, customerId, useModel, literal)
       void client.invalidateQueries({ queryKey: ["search-metrics"] })
       return response
     },
@@ -42,6 +43,7 @@ export function SearchPage() {
   function submit(query: string) {
     setValue(query)
     const next = new URLSearchParams(params)
+    next.delete("literal")
     next.set("q", query)
     setParams(next)
   }

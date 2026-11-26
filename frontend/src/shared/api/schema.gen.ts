@@ -348,6 +348,16 @@ export interface components {
                 [key: string]: string[];
             };
         };
+        /** CorrectedQuerySchema */
+        CorrectedQuerySchema: {
+            /** Text */
+            text: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "layout" | "transliteration" | "spelling";
+        };
         /** EngineMeasurement */
         EngineMeasurement: {
             /** Engine */
@@ -629,6 +639,11 @@ export interface components {
              * @default true
              */
             use_model: boolean;
+            /**
+             * Literal
+             * @default false
+             */
+            literal: boolean;
             /** Session Id */
             session_id?: string | null;
             /** Customer Id */
@@ -642,6 +657,7 @@ export interface components {
         };
         /** SearchResponse */
         SearchResponse: {
+            corrected_query: components["schemas"]["CorrectedQuerySchema"] | null;
             /**
              * Search Id
              * Format: uuid

@@ -106,5 +106,10 @@
   "catalogScope": "Software, licences and hardware",
   "personalOrder": "Categories and vendors from this profile’s purchases are shown first.",
   "personalPrice": "Prices are sorted across the catalogue. Ties favour categories and vendors from this profile’s purchases.",
-  "backToCatalog": "Back to catalogue"
+  "backToCatalog": "Back to catalogue",
+  "correctedHeading": "Showing results for “{{query}}”",
+  "correctLayout": "Keyboard layout corrected",
+  "correctTransliteration": "Transliteration recognised",
+  "correctSpelling": "Spelling corrected",
+  "searchLiteral": "Search for “{{query}}”"
 }
