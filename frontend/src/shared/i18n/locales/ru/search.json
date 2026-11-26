@@ -65,5 +65,13 @@
   "cacheHit": "Ответ из кэша",
   "modelUnavailable": "Модель недоступна",
   "modelUngrounded": "Каталог не подтвердил ответ модели",
-  "cacheMiss": "Сохранённого ответа модели нет"
+  "cacheMiss": "Сохранённого ответа модели нет",
+  "profileLabel": "Демопрофиль покупателя",
+  "profileAnonymous": "Без профиля (малый и средний бизнес)",
+  "profileOption": "{{name}} ({{segment}})",
+  "segmentSmb": "Малый и средний бизнес",
+  "segmentCorporate": "Крупная компания",
+  "segmentGovernment": "Государственная организация",
+  "segmentIndividual": "Частное лицо",
+  "profilesError": "Не удалось загрузить профили покупателей"
 }

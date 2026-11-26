@@ -65,5 +65,13 @@
   "cacheHit": "Cached response",
   "modelUnavailable": "Model unavailable",
   "modelUngrounded": "The catalog could not confirm the model response",
-  "cacheMiss": "No cached model response"
+  "cacheMiss": "No cached model response",
+  "profileLabel": "Demo buyer profile",
+  "profileAnonymous": "Anonymous (small and medium business)",
+  "profileOption": "{{name}} ({{segment}})",
+  "segmentSmb": "Small and medium business",
+  "segmentCorporate": "Enterprise",
+  "segmentGovernment": "Government",
+  "segmentIndividual": "Individual",
+  "profilesError": "Buyer profiles could not load"
 }

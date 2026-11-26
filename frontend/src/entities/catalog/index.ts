@@ -8,24 +8,39 @@ export function suggest(q: string, signal: AbortSignal) {
   return unwrap(api.GET("/api/v1/suggest", { params: { query: { q, limit: 5 } }, signal }))
 }
 
-let session: string | undefined
-const storageKey = "needle.buyer.session"
-function buyerSession() {
-  if (session) return session
-  session = crypto.randomUUID()
+const sessions = new Map<number | null, string>()
+
+function buyerSession(customerId: number | null) {
+  const known = sessions.get(customerId)
+  if (known) return known
+  const key = customerId === null ? "needle.buyer.session" : `needle.buyer.session.${customerId}`
+  let session: string = crypto.randomUUID()
   try {
-    const stored = sessionStorage.getItem(storageKey)
+    const stored = sessionStorage.getItem(key)
     if (stored && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(stored)) session = stored
-    else sessionStorage.setItem(storageKey, session)
+    else sessionStorage.setItem(key, session)
   } catch {
+    sessions.set(customerId, session)
     return session
   }
+  sessions.set(customerId, session)
   return session
 }
 
-export function search(query: string) {
+export function profiles(signal: AbortSignal) {
+  return unwrap(api.GET("/api/v1/profiles", { signal }))
+}
+
+export function search(query: string, customerId: number | null = null) {
   return unwrap(
-    api.POST("/api/v1/search", { body: { query, session_id: buyerSession(), engine: "smart" } }),
+    api.POST("/api/v1/search", {
+      body: {
+        query,
+        session_id: buyerSession(customerId),
+        engine: "smart",
+        customer_id: customerId,
+      },
+    }),
   )
 }
 

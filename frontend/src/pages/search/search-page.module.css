@@ -29,6 +29,9 @@
   block-size: 100%;
   object-fit: cover;
 }
+.profile {
+  inline-size: min(100%, var(--field-max-width));
+}
 .examples {
   display: flex;
   align-items: center;

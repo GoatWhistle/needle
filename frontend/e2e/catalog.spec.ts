@@ -38,6 +38,28 @@ async function openSearch(page: Page, query: string): Promise<Search> {
 test.describe("live catalog", () => {
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded Compose catalog")
 
+  test("switching a demo profile resubmits the query in a separate buyer session", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => localStorage.setItem("app-locale", "ru"))
+    const query = frozenQuery("organizer-01")
+    const anonymous = await openSearch(page, query)
+    expect(anonymous.trace.segment).toBe("smb")
+    const buyer = page.getByRole("combobox", { name: ru.profileLabel })
+    await buyer.click()
+    const selected = nextSearch(page, query)
+    await page.getByRole("option", { name: /Демо 03/ }).click()
+    const response = await selected
+    expect(response.ok()).toBeTruthy()
+    const personalized: Search = await response.json()
+    expect(personalized.trace.customer_id).toBe(3)
+    expect(personalized.trace.segment).toBe("government")
+    expect(personalized.session_id).not.toBe(anonymous.session_id)
+    await expect(page).toHaveURL(/profile=3/)
+    await page.goBack()
+    await expect(buyer).toContainText(ru.profileAnonymous)
+  })
+
   test("the buyer can inspect Astra, server families and a substitute recorded by staff", async ({
     page,
   }) => {

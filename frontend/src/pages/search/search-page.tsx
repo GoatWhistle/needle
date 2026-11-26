@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
 import { useLocation, useSearchParams } from "react-router"
 import { search } from "@/entities/catalog"
+import { BuyerProfile } from "@/features/catalog-search/buyer-profile"
 import { Results } from "@/features/catalog-search/results"
 import { SearchForm } from "@/features/catalog-search/search-form"
 import { useDocumentTitle, useErrorText, useTranslation } from "@/shared/i18n"
@@ -15,14 +16,16 @@ export function SearchPage() {
   const [params, setParams] = useSearchParams()
   const location = useLocation()
   const term = (params.get("q") ?? "").trim()
+  const profileId = Number(params.get("profile"))
+  const customerId = Number.isSafeInteger(profileId) && profileId > 0 ? profileId : null
   const [value, setValue] = useState(term)
   useEffect(() => setValue(term), [term])
   const client = useQueryClient()
   const errors = useErrorText()
   const result = useQuery({
-    queryKey: ["buyer-search", location.key, term],
+    queryKey: ["buyer-search", location.key, term, customerId],
     queryFn: async () => {
-      const response = await search(term)
+      const response = await search(term, customerId)
       void client.invalidateQueries({ queryKey: ["search-metrics"] })
       return response
     },
@@ -34,7 +37,15 @@ export function SearchPage() {
   const loading = useLoadingIndicator({ pending: result.isFetching, hasData: !!result.data })
   function submit(query: string) {
     setValue(query)
-    setParams({ q: query })
+    const next = new URLSearchParams(params)
+    next.set("q", query)
+    setParams(next)
+  }
+  function changeProfile(id: number | null) {
+    const next = new URLSearchParams(params)
+    if (id === null) next.delete("profile")
+    else next.set("profile", String(id))
+    setParams(next)
   }
   return (
     <div className={styles.page}>
@@ -50,6 +61,9 @@ export function SearchPage() {
             onSearch={submit}
             pending={result.isFetching}
           />
+          <div className={styles.profile}>
+            <BuyerProfile value={customerId} onChange={changeProfile} />
+          </div>
           {!term && (
             <div className={styles.examples}>
               <span>{t("search:try")}</span>
