@@ -14,7 +14,7 @@ something important. Search must remain comfortable on a phone and with a keyboa
 
 Turn a product query into editable conditions, keep exact matches separate from alternatives,
 and explain each difference before the person chooses. The buyer decides which tradeoffs are acceptable.
-This is the target scenario; the current backend exposes health only, not product search.
+Product search, suggestions, traces and staff metrics are available from the catalogue API.
 
 ## Brand Personality
 

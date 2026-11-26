@@ -52,9 +52,9 @@ adding an unnecessary card. Card remains the raised content container.
 
 The catalogue at `/design-system` renders the production components, computed token values, live
 scroll regions, motion, and downloadable media. In Vite dev, the search chapter embeds the specimen
-from `work/design/` and inherits the catalogue language and theme. The specimen reads seven sourced software products. It parses the query locally, checks category, audience, platform and starting price, and explains unconfirmed requirements. Details and purchase actions point to the supplier’s product pages. The live search API and checkout are outside the current integration.
+from `work/design/` and inherits the catalogue language and theme. The specimen reads seven sourced software products. It parses the query locally, checks category, audience, platform and starting price, and explains unconfirmed requirements. Details and purchase actions point to the supplier’s product pages. The specimen has its own local interactions. The buyer search and staff workspace use the live catalogue API.
 
-In development and the explicit demo build, `/` opens `/demo`. For the default office software query for businesses using Linux, R7 and AlterOffice match, while MyOffice Standard requires a platform check. Removing the platform criterion recomputes the groups. Favourites, filters, sorting and product details work in both languages and themes.
+The application opens the buyer search at `/search`. The independent specimen is available at `/demo` in development and the explicit demo build. For the default office software query for businesses using Linux, R7 and AlterOffice match, while MyOffice Standard requires a platform check. Removing the platform criterion recomputes the groups. Favourites, filters, sorting and product details work in both languages and themes.
 
 The header uses two quiet 44 px targets for the alternate language and theme. Display type reaches 42 px at most. The chapter index begins beside the material study on desktop. Starting at 75 rem, the gallery groups exact matches and substitutes on the same row.
 
