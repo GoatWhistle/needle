@@ -3,6 +3,7 @@ import { type MetricsFilters, useSearchMetrics } from "@/entities/search-analyti
 import { useTranslation } from "@/shared/i18n"
 import { SectionHeader, Select } from "@/shared/ui"
 import { ReportContent } from "../report-content/report-content"
+import { SyntheticComparison } from "../synthetic-comparison/synthetic-comparison"
 import { ActivityReport } from "./activity-report"
 import styles from "./search-activity.module.css"
 
@@ -49,6 +50,7 @@ export function SearchActivity() {
           />
         </div>
       </div>
+      {synthetic && <SyntheticComparison days={days} />}
       <ReportContent result={metrics}>{(data) => <ActivityReport metrics={data} />}</ReportContent>
     </section>
   )

@@ -47,5 +47,11 @@
     "fourAvailable": "At least four available",
     "precision": "Relevant results in the first four slots",
     "noRuns": "No evaluation runs have been published"
+  },
+  "traffic": {
+    "title": "Comparison on synthetic sessions",
+    "before": "Before: BM25",
+    "after": "After: smart search",
+    "failed": "Failed searches"
   }
 }

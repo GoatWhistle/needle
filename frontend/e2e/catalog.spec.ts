@@ -48,7 +48,10 @@ test.describe("live catalog", () => {
     const buyer = page.getByRole("combobox", { name: ru.profileLabel })
     await buyer.click()
     const selected = nextSearch(page, query)
-    await page.getByRole("option", { name: /Демо 03/ }).click()
+    await page
+      .getByRole("option", { name: new RegExp(ru.segmentGovernment) })
+      .first()
+      .click()
     const response = await selected
     expect(response.ok()).toBeTruthy()
     const personalized: Search = await response.json()
