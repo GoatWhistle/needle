@@ -1,10 +1,11 @@
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
 from app.domain.inference import JsonSchema
 from app.domain.search import Intent
+from app.usecase.dto import SearchRecord
 
 type FillRole = Literal["exact", "replacement", "complement", "unpriced"]
 
@@ -72,6 +73,24 @@ class SearchResult:
     blocks: list[Block]
     available_count: int
     trace: JsonSchema
+
+    def record(self, created_at: datetime, *, synthetic: bool) -> SearchRecord:
+        shown = dict.fromkeys(p.family_id for g in self.groups for p in g.products)
+        shown.update((p.family_id, None) for block in self.blocks for p in block.products)
+        return SearchRecord(
+            id=self.search_id,
+            session_id=self.session_id,
+            customer_id=self.trace.get("customer_id"),
+            engine=self.engine,
+            query=self.query,
+            normalized=self.intent.normalized,
+            intent=asdict(self.intent),
+            shown_family_ids=list(shown),
+            available_count=self.available_count,
+            trace=self.trace,
+            synthetic=synthetic,
+            created_at=created_at,
+        )
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

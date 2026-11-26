@@ -34,6 +34,7 @@ FROM deps-${LLM}
 ENV PYTHONPATH=/srv/src
 COPY src ./src
 COPY data ./data
+COPY benchmarks/eval-set-v1.json ./benchmarks/eval-set-v1.json
 RUN install -d -o app -g app /var/cache/needle/models
 USER app
 EXPOSE 8000

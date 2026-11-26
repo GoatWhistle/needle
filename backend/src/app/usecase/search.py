@@ -1,6 +1,5 @@
 import asyncio
 from collections.abc import Callable
-from dataclasses import asdict
 from datetime import UTC, datetime
 from time import perf_counter
 from typing import Literal
@@ -12,7 +11,7 @@ from app.domain.inference import JsonSchema
 from app.domain.retrieval import baseline_results, reciprocal_rank
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
 from app.usecase.buyer_context import BuyerContext
-from app.usecase.dto import Customer, SearchRecord
+from app.usecase.dto import Customer
 from app.usecase.fill_trace import fill_trace
 from app.usecase.interface import Embeddings
 from app.usecase.interface.index import SuggestionIndex, TextIndex, VectorIndex
@@ -126,40 +125,24 @@ class Search:
                 "model_calls": sum(step.get("model_calls", 0) for step in steps),
                 **fill_trace(groups, baseline=engine == "baseline"),
             }
+            result = SearchResult(
+                search_id=search_id,
+                session_id=session_id,
+                query=query,
+                engine=engine,
+                intent=intent,
+                ambiguous=planned.ambiguous,
+                first_category=planned.first_category,
+                category_vendor=planned.category_vendor,
+                groups=groups,
+                blocks=blocks,
+                available_count=count,
+                trace=history,
+            )
             if log:
-                shown = dict.fromkeys(products)
-                shown.update((p.family_id, None) for block in blocks for p in block.products)
-                await tx.journal.append(
-                    SearchRecord(
-                        id=search_id,
-                        session_id=session_id,
-                        customer_id=customer_id,
-                        engine=engine,
-                        query=query,
-                        normalized=intent.normalized,
-                        intent=asdict(intent),
-                        shown_family_ids=list(shown),
-                        available_count=count,
-                        trace=history,
-                        synthetic=synthetic,
-                        created_at=datetime.now(UTC),
-                    )
-                )
+                await tx.journal.append(result.record(datetime.now(UTC), synthetic=synthetic))
                 await tx.commit()
-        return SearchResult(
-            search_id=search_id,
-            session_id=session_id,
-            query=query,
-            engine=engine,
-            intent=intent,
-            ambiguous=planned.ambiguous,
-            first_category=planned.first_category,
-            category_vendor=planned.category_vendor,
-            groups=groups,
-            blocks=blocks,
-            available_count=count,
-            trace=history,
-        )
+        return result
 
     async def _rank(
         self, query: str, intent: Intent, hits: list[Hit], trace: Trace
