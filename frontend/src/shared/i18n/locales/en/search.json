@@ -90,7 +90,7 @@
   "modelTimeout": "The model timed out",
   "modeLive": "Live model available for this search",
   "modeCache": "Cached model responses available",
-  "modeRules": "This search used rules",
+  "modeRules": "This search used rules. Model calls cost ₽0.",
   "tasksSkipped": "The rules resolved the query. Model calls cost ₽0.",
   "modelAttempt": "Live model attempted",
   "landingTitle": "Softline catalogue",
