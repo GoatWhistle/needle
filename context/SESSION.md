@@ -36,16 +36,21 @@ https://my.mts-link.ru/j/softline/28838807109/record-new/28474015886
 
 ну и еще нужно про субагентов ему сказать, чтобы максимум использовал их два(юудет делать кодекс поэтому пусть astra 6.2 использует или sol 6.2) ,  а также укажи буквально мне промт который я отправлю ему в goal
 
+убери фиксацию времени вообще во всех задачах. мы не работаем по времени
+
+так. спуллься. пришла дизайн система для всего проекта , чтобы ты по ней присал фронтенд
+
 ## Current state
 
 - Active task: implement [plan v1](../work/plan-v1.md) in order, beginning with E0. Branch `feat/smart-search` created from `docs/smart-search-design` at `85e0f334fbe99e177dc2fa4a03337c251df4ce35`. SDK defaults and the required package upgrade belong in the first commit.
-- No live model calls or pushes. Freeze evaluation inputs before the first run. Ask before E2 for the Refero style. Stop on a data contradiction and agree the correction.
+- No live model calls or pushes. Freeze evaluation inputs before the first run. The user selected the delivered Needle design system for E2. Stop on a data contradiction and agree the correction.
 - Sources: [brief](../brief/README.md), [catalog analysis](../work/research/catalog-feed.md), [solution](../work/solution.md), [domain](../work/domain-model.md), [schema](../work/schema.md), [ADRs](../docs/adr/).
-- The cabinet shows 28 November at 12:00 MSK, the regulations 10:00. The plan uses the earlier time.
+- The cabinet shows 28 November at 12:00 MSK, the regulations 10:00. The plan has no time boxes: stages go by order and Done criteria.
 - Previous SDK smoke test with the local login verified the defaults on SDK 0.172.0. Any new live run requires a manual request.
 
-## E1 in progress
+## E0 and E1 verified; E2 next
 
-- E0 verified on fresh Compose project `needle-e0-verify` (HTTP 18081, API 18001, PostgreSQL 55433, BGE_CACHE is the local Hugging Face hub). Migration, encoder preparation and seed all exited 0. CPU query encoder tested inside API with library offline. All required E0 checks passed, including full concurrent import integration. [Evidence](../docs/evidence.md) and [validation plan](../docs/validation-plan.md).
-- User approved the hook fix and source-scoped reference rules. Evaluation v1 frozen at `3e32280`; store capture at `b634326`. Both merged. The SDK is the first feature-branch commit. No live SDK calls or pushes.
-- Branch `feat/smart-search`, E0 verification revision `6f68dcc73a0e3002dc20a8740306c459b954c3d8`. Next: keyless E1 retrieval, API, journal metrics and run 1. E2 requires user style selection. No unresolved failed E0 checks.
+- Branch feat/smart-search, E1 report revision 08a11e9. E0 data import, embeddings, frozen labels and store capture are on the branch. [Evaluation and limitations](../docs/evidence.md).
+- E1 verified with Ruff, mypy, backend unit and real Postgres HTTP integration tests. The macOS native normalization crash is resolved. The frozen run covers both engines and the store; each smart result group has four distinct available families or the correct shortfall.
+- Merged origin/main at 5604c17 via 566eca2. The user selected [Needle](../docs/design-system.md) for all frontend work. Frontend verify passed. The local showcase is distinct from the production API search. No outstanding failed stage checks.
+- E2 next: implement the buyer search and staff metrics on the real API with the delivered tokens and components. Verify demo steps 1–4 in both themes and languages. E3 and E4 follow. Keyless Compose project needle-e0-verify uses port 18081; API 18001.

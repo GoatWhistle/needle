@@ -1,14 +1,12 @@
 # Implementation plan v1
 
-Written 2026-11-26 14:00 MSK. What we build: [solution](solution.md). Terms:
+What we build: [solution](solution.md). Terms:
 [glossary](../docs/glossary.md). Entities and rules R1–R8: [domain-model](domain-model.md).
 Tables: [schema](schema.md). Decisions: [ADR 0001](../docs/adr/0001-llm-task-ports.md) and
 [ADR 0002](../docs/adr/0002-postgres-with-in-process-indexes.md).
 
 One agent implements backend and frontend together. It writes the API contract in `docs/api.md`
 as it goes and decides fields and endpoints itself within this plan.
-
-**Deadline:** full submission by 28.11 10:00 MSK. Feature freeze at 28.11 06:00.
 
 ## Execution rules
 
@@ -31,7 +29,7 @@ as it goes and decides fields and endpoints itself within this plan.
   `settings.py`, `usecase/interface/`, migrations, `docs/api.md`), reviews each result, runs the
   checks and merges it.
 
-## E0. Skeleton and data — 26.11 until 20:00
+## E0. Skeleton and data
 
 **Storage**
 
@@ -75,7 +73,7 @@ as it goes and decides fields and endpoints itself within this plan.
 **Done:** `docker compose up` brings up a database with 136,040 positions and 4,413 software
 families; the import integration test is green; the set and the store capture are committed.
 
-## E1. Search without LLM — 26.11 20:00 → 27.11 08:00
+## E1. Search without LLM
 
 **Domain** (`domain/`, each file with its own unit tests)
 
@@ -117,10 +115,10 @@ compares with the store capture and writes a report. **Run 1** → `docs/evidenc
 **Done:** run 1 published as is; every result in the set contains 4+ available families or is
 marked as a shortfall; "сервер" yields two clarifications; an e2e search test over HTTP on Postgres.
 
-## E2. Interface — 27.11 08:00 → 15:00
+## E2. Interface
 
-- Before starting: the user picks a style from styles.refero.design (`frontend/AGENTS.md`); the agent
-  applies it through `refero-style`. Without a choice, the template's neutral tokens stay.
+- Use the user-selected [Needle design system](../docs/design-system.md), the existing frontend
+  tokens and shared components. The catalogue at `/design-system` is the implementation reference.
 - API types via `npm run api:types` from the backend OpenAPI; requests through TanStack Query.
 - `pages/search`: search bar with suggestions and products, results with groups and clarifications,
   results with representative and variant count, blocks, "out of stock" and "synthetic" labels,
@@ -132,7 +130,7 @@ marked as a shortfall; "сервер" yields two clarifications; an e2e search t
 
 **Done:** demo steps 1–4 pass in the browser on the Compose stand without keys.
 
-## E3. Quality and agent — 27.11 15:00 → 28.11 02:00
+## E3. Quality and agent
 
 Items in order; each can be cut without breaking the previous ones.
 
@@ -161,7 +159,7 @@ Items in order; each can be cut without breaking the previous ones.
 
 **Done:** demo steps 1–6 pass with `LANGUAGE_MODEL=codex` and without it.
 
-## E4. Submission — 28.11 02:00 → 10:00
+## E4. Submission
 
 - HTTPS stand from Compose, full scenario check on the stand, status recorded in `docs/evidence.md`.
 - `cost-template.xlsx`: model call rows with tokens from the run 2 log, prices from the API price
@@ -170,18 +168,18 @@ Items in order; each can be cut without breaking the previous ones.
   `docs/dependencies.md` (models and libraries with licenses), `docs/for-jury.md`.
 - Video up to 3 minutes in one take following the demo scenario (`video-script`, `pitch-video`).
 - Texts for the six form sections (`submission-texts`), `bash .claude/scripts/strip-ai.sh` in
-  preview mode, last commit by 09:30.
+  preview mode.
 
-## P2 — only with spare time
+## P2 — after P0 and P1 are done
 
 Vendor relations with sources ("compatible" block), comparison of 3–4 families for a general
 category query, hardware clustering through the model.
 
-## If we fall behind
+## If scope has to shrink
 
-- E1 not done by 27.11 10:00 → E3 items 3, 4 and 7 are dropped.
-- E3 not done by 28.11 02:00 → feature freeze, all time goes to the stand, video and description.
+- Cut E3 items in this order: 7, 4, 3. Then P2 is not started.
 - The analyst agent (E3.6) is cut last: the agency criterion rests on it.
+- E4 is never cut: without the stand, video and description there is no submission.
 
 ## Demo scenario
 
