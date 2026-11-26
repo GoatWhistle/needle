@@ -10,6 +10,7 @@
   --space-40: 40px;
   --space-48: 48px;
   --space-64: 64px;
+  --space-80: 80px;
 
   --space-page: var(--space-24);
   --space-page-wide: var(--space-32);
@@ -28,12 +29,13 @@
   --icon-stroke: 1.75;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
-  --scrollbar-size: 10px;
+  --scrollbar-size: var(--space-12);
   --scrollbar-gutter: 2px;
-  --header-height: 64px;
+  --header-height: 52px;
   --state-min-height: 160px;
   --panel-min: 320px;
   --term-min: 160px;
-  --prose-measure: 70ch;
+  --prose-measure: 66ch;
   --field-max-width: 480px;
+  --sidebar-width: 216px;
 }

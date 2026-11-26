@@ -9,16 +9,12 @@
 
 #cover .cover-lockup {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   top: 250px;
-  --mark-size: 220px;
-  --word-size: 200px;
+  margin: 0 auto;
+  width: 850px;
 }
 
-#cover .cover-lockup .wordmark {
-  translate: 0 -6px;
-}
 
 #cover .cover-promise {
   position: absolute;

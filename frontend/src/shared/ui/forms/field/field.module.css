@@ -1,0 +1,21 @@
+.field {
+  display: grid;
+  gap: var(--space-8);
+  min-inline-size: 0;
+}
+
+.label {
+  composes: labelText from "../../../styles/compose.module.css";
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+
+.hint,
+.error {
+  composes: secondaryText from "../../../styles/compose.module.css";
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: var(--text-danger);
+}

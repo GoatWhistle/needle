@@ -1,7 +1,5 @@
-import { HealthCard } from "@/entities/health"
 import { useDocumentTitle, useTranslation } from "@/shared/i18n"
-import { Card, EmptyState, PageHeader } from "@/shared/ui"
-import { FormatSamples } from "./format-samples/format-samples"
+import { ButtonLink, TextField } from "@/shared/ui"
 import styles from "./home-page.module.css"
 
 export function HomePage() {
@@ -9,18 +7,35 @@ export function HomePage() {
   useDocumentTitle(null)
   return (
     <div className={styles.page}>
-      <PageHeader title={t("home:title")} description={t("home:description")} />
-      <div className={styles.panels}>
-        <FormatSamples motionIndex={0} />
-        <HealthCard motionIndex={1} />
-        <Card as="div" motionIndex={2}>
-          <EmptyState
-            icon="empty"
-            title={t("home:empty.title")}
-            description={t("home:empty.description")}
-          />
-        </Card>
-      </div>
+      <section className={styles.search}>
+        <h1 className={styles.headline} tabIndex={-1}>
+          {t("home:title")}
+        </h1>
+        <p>{t("home:description")}</p>
+        <TextField
+          label={t("home:search.label")}
+          placeholder={t("home:search.placeholder")}
+          hint={t("home:search.hint")}
+          prefix="search"
+          disabled
+        />
+        <ButtonLink to="/design-system" variant="secondary" icon="arrow-down-right">
+          {t("home:system.action")}
+        </ButtonLink>
+      </section>
+      <figure className={styles.material}>
+        <img
+          src="/design/optical-disc.webp"
+          alt={t("home:material.alt")}
+          width={1440}
+          height={960}
+          fetchPriority="high"
+        />
+        <figcaption>
+          <span>{t("home:material.name")}</span>
+          <strong>{t("home:material.size")}</strong>
+        </figcaption>
+      </figure>
     </div>
   )
 }

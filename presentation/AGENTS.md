@@ -134,10 +134,9 @@ The deck is a continuation of the product, not a separate design.
   actually broken or risky.
 - **Data components.** Reproduce the product's own data components (score, badge, status, chart) on
   the same tokens. Use a screenshot only when the real screen is itself the proof.
-- **Logo.** One source: `<template id="brand-mark">` in `src/shell.html`. Replace its paths with
-  the product symbol from `docs/brand/symbol.svg`, split into `mark-base` and `mark-accent` (more
-  parts are fine), never a redraw. Every `[data-mark]` element (cover, final, slide corner, QR
-  center) is filled from it, so the logo changes in one place.
+- **Logo.** The slide chrome, cover and final render the themed lockup from `docs/brand/mascot/`.
+  The deck builder fills `brand-mark` from the mascot in the same directory for QR and symbol slots.
+  Both drawings are embedded in the offline deck.
 
 ## Numbers
 
@@ -217,7 +216,7 @@ Run in `presentation/`:
 | `npm run dev` | Serves `src/` on `http://localhost:4173`, reloads on change, shows build errors |
 | `npm run build` | Checks and writes `dist/deck.html`, prints the speech status |
 | `npm run build:final` | Same plus strict checks and a fully written, synced speech; must pass before the defense |
-| `npm run readme` | Renders the README banner, buttons and badges from `readme/assets.html` and `readme/readme.json` into `docs/readme/` in light and dark, rebuilds the README rows, colors mermaid blocks with product tokens |
+| `npm run readme` | Renders the README banner from the canonical light and dark Needle lockups in `docs/brand/mascot/` into `docs/brand/readme/` |
 | `npm run readme:preview` | The README header as GitHub shows it, light and dark, in `shots/` |
 | `npm run final` | Strict build, strict speech check, then `dist/deck.html`, `dist/deck.pdf`, `dist/speech.md`, `dist/speech.pdf`: the set that goes to the jury and the speakers |
 | `npm run library` | Builds the slide library into `dist/library.html` and contact sheets `shots/library-1.png` to `library-5.png` |

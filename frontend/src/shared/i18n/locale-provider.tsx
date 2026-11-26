@@ -1,5 +1,12 @@
 import type { i18n as I18nInstance } from "i18next"
-import { createContext, type ReactNode, useCallback, useEffect, useMemo, useState } from "react"
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from "react"
 import { I18nextProvider } from "react-i18next"
 import { documentTitle } from "./document-title"
 import { i18n as defaultInstance } from "./instance"
@@ -33,7 +40,7 @@ export function LocaleProvider({ children, instance = defaultInstance }: LocaleP
     storeLocale(next)
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = locale
     if (instance.language !== locale) void instance.changeLanguage(locale)
     const t = instance.getFixedT(locale, NAMESPACES)

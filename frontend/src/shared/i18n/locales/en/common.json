@@ -1,13 +1,15 @@
 {
   "app": {
-    "name": "Product",
-    "tagline": "Product interface skeleton"
+    "name": "Needle",
+    "tagline": "Software search"
   },
   "meta": {
-    "description": "Product interface skeleton: shell, themes, languages and shared states."
+    "imageAlt": "The Needle hedgehog and a search for business office software",
+    "description": "Find business software and licences in the Softline catalogue. Needle shows exact matches and explains the differences."
   },
   "shell": {
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "system": "System"
   },
   "action": {
     "retry": "Try again",
@@ -32,10 +34,15 @@
     "short": {
       "ru": "RU",
       "en": "EN"
+    },
+    "change": {
+      "en": "Switch to English (EN)",
+      "ru": "Switch to Russian (RU)"
     }
   },
   "notFound": {
     "title": "Page not found",
-    "description": "The address may contain a typo, or the page has moved."
+    "description": "The address may contain a typo, or the page has moved.",
+    "back": "Back to interface states"
   }
 }

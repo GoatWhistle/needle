@@ -1,0 +1,22 @@
+.result-motion-ghost {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  margin: 0;
+  user-select: none;
+}
+.result-motion-ghost:is(.condition-chip, .query-notice) {
+  position:absolute;
+  z-index:var(--layer-sticky);
+}
+.product-card [data-match] { position: relative; }
+.product-card .result-match-pulse {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--hairline);
+  background: var(--text-accent);
+  pointer-events: none;
+  transform-origin: left center;
+}

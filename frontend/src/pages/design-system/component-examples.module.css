@@ -1,0 +1,82 @@
+.examples {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-24);
+}
+
+.controls,
+.feedback {
+  display: grid;
+  align-content: start;
+  gap: var(--space-16);
+}
+
+.controls {
+  padding: var(--space-16);
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+}
+
+.feedback {
+  padding-block: var(--space-24);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.actions,
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.overlays {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-24);
+  padding-block: var(--space-24);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.loading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+
+.bars {
+  display: grid;
+  gap: var(--space-16);
+  padding-inline: var(--space-16);
+}
+
+@media (max-width: 47.99rem) {
+  .workspace,
+  .overlays {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspace {
+    gap: var(--space-16);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .controls,
+  .feedback,
+  .overlays {
+    scroll-margin-block-start: var(--space-64);
+  }
+}

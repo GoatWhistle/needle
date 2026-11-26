@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{PRODUCT}}: защита</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E">
+<title>Презентация Needle</title>
+<link rel="icon" type="image/svg+xml" href="{{@favicon}}">
 {{@styles}}
 </head>
 <body>
@@ -18,7 +18,7 @@
 </div>
 <template id="slide-chrome">
 <div class="slide-chrome" aria-hidden="true">
-<span class="chrome-brand"><span class="mark" data-mark></span>{{PRODUCT}}</span>
+<span class="chrome-brand">{{@lockup}}</span>
 <span class="chrome-num" data-counter></span>
 </div>
 </template>
@@ -60,7 +60,7 @@
 <svg data-icon="sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/></svg>
 </template>
 <template id="brand-mark">
-<svg viewBox="0 0 72 72" aria-hidden="true"><path class="mark-base" d="M8 14a6 6 0 0 1 6-6h30v20h20v30a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6Z"/><path class="mark-accent" d="M50 4h18v18H50Z"/></svg>
+{{@mark}}
 </template>
 {{@scripts}}
 </body>

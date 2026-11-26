@@ -1,4 +1,5 @@
-import { createBrowserRouter } from "react-router"
+import { createBrowserRouter, redirect } from "react-router"
+import { hasDemoStorefront } from "@/features/commerce-preview"
 import { lazyPage } from "./lazy-page"
 import { RootError } from "./root-error/root-error"
 import { RootLayout } from "./root-layout/root-layout"
@@ -10,7 +11,24 @@ export const router = createBrowserRouter([
     errorElement: <RootError />,
     hydrateFallbackElement: <RouteFallback />,
     children: [
-      { index: true, lazy: lazyPage(() => import("@/pages/home/home-page"), "HomePage") },
+      hasDemoStorefront
+        ? { index: true, loader: () => redirect("/demo") }
+        : { index: true, lazy: lazyPage(() => import("@/pages/home/home-page"), "HomePage") },
+      ...(hasDemoStorefront
+        ? [
+            {
+              path: "demo",
+              lazy: lazyPage(() => import("@/pages/storefront/storefront-page"), "StorefrontPage"),
+            },
+          ]
+        : []),
+      {
+        path: "design-system",
+        lazy: lazyPage(
+          () => import("@/pages/design-system/design-system-page"),
+          "DesignSystemPage",
+        ),
+      },
       {
         path: "*",
         lazy: lazyPage(() => import("@/pages/not-found/not-found-page"), "NotFoundPage"),

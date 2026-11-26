@@ -1,0 +1,7 @@
+.close {
+  flex-shrink: 0;
+  inline-size: var(--target-min);
+  min-block-size: var(--target-min);
+  padding-inline: 0;
+  border-radius: var(--radius-pill);
+}

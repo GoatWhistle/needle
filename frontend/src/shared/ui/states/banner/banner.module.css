@@ -1,0 +1,51 @@
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border: var(--hairline) solid currentColor;
+  border-radius: var(--radius-md);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-8);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: var(--font-size-label);
+  font-weight: var(--weight-semibold);
+}
+
+.description {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.neutral {
+  color: var(--status-neutral);
+  background: var(--status-neutral-soft);
+}
+
+.success {
+  color: var(--status-success);
+  background: var(--status-success-soft);
+}
+
+.warning {
+  color: var(--status-warning);
+  background: var(--status-warning-soft);
+}
+
+.danger {
+  color: var(--status-danger);
+  background: var(--status-danger-soft);
+}

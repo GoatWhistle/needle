@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru" data-embedded data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Needle</title>
+  <style>STYLES</style>
+</head>
+<body>
+  <main id="catalogue" aria-labelledby="catalogue-title">
+    <div class="discovery-desk">
+      <div class="mast">
+        <div class="catalogue-trail"><a href="https://store.softline.ru/" target="_blank" rel="noopener">Softline Store</a><span aria-hidden="true">/</span><span data-copy="software"></span></div>
+        <h1 data-copy="title" id="catalogue-title"></h1>
+      </div>
+    <div class="query-rail">
+    <div class="search-area">
+      <form id="query-form" role="search">
+        <button type="button" class="tool" id="back-to-results" data-label="backToResults"><i data-icon="back"></i></button>
+        <i data-icon="search"></i>
+        <input id="query-input" type="search" role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" maxlength="400" autocomplete="off" data-label="search" data-placeholder="placeholder">
+        <button type="button" class="reset-query tool" id="clear-query" data-label="clear"><i data-icon="close"></i></button>
+        <button type="submit" class="search-submit"><span data-copy="find"></span><i data-icon="right"></i></button>
+      </form>
+      <needle-option-list id="suggestions" role="listbox" data-label="suggestions" hidden></needle-option-list>
+    </div>
+    <div class="condition-line">
+      <div id="conditions" role="group" data-label="conditions"></div>
+      <button class="tool filters-mobile" id="show-filters" type="button" data-label="filters"><i data-icon="filters"></i><span data-copy="filters"></span></button>
+    </div>
+    <div id="query-notice" class="query-notice" role="status" aria-live="polite"></div>
+    </div>
+      <button type="button" class="tool saved-tool" id="saved" aria-pressed="false"><i data-icon="heart"></i><span data-copy="saved"></span><output id="saved-count"></output></button>
+    </div>
+    <div class="catalogue-body">
+      <aside id="sidebar" data-label="filters"></aside>
+      <div class="listing">
+        <div class="result-head">
+          <h2 id="result-title" tabindex="-1"></h2>
+          <div class="listing-tools">
+            <button id="share-query" class="tool" type="button" data-label="share"><i data-icon="share"></i></button>
+            <div class="sort"><i aria-hidden="true" data-icon="sort"></i><needle-select class="picker" data-align="end"><select data-label="sort" id="sort"></select></needle-select></div>
+          </div>
+          <div id="share-feedback" role="status"></div>
+        </div>
+        <p role="status" id="counts" class="sr"></p>
+        <div id="exact-results" class="cards"></div>
+        <section id="alternatives" hidden>
+          <h2 id="alternative-title"></h2>
+          <div id="alternative-results" class="cards alternatives"></div>
+        </section>
+        <div class="catalogue-notes">
+          <section class="inspection" id="inspection" aria-labelledby="inspection-title">
+            <h2 class="sr" id="inspection-title" data-copy="inspection"></h2>
+            <button type="button" id="inspection-toggle" aria-controls="inspection-body" aria-expanded="false"></button>
+            <div id="inspection-body"></div>
+          </section>
+          <nav id="sample-searches" data-label="sampleSearches"></nav>
+        </div>
+      </div>
+    </div>
+    <footer><a target="_blank" rel="noopener" href="https://store.softline.ru/" data-copy="partner"></a></footer>
+  </main>
+  <dialog id="product-details" aria-labelledby="detail-title"></dialog>
+  <dialog id="proof-dialog" aria-labelledby="proof-title"></dialog>
+  <dialog id="filter-dialog" aria-labelledby="filters-title"></dialog>
+  <script id="data" type="application/json">CATALOGUE_DATA</script>
+  <script>SCRIPTS</script>
+</body>
+</html>

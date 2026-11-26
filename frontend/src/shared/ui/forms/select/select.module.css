@@ -1,0 +1,175 @@
+.picker {
+  color: var(--text-primary);
+  font-size: var(--font-size-label);
+  display: block;
+  min-inline-size: 0;
+}
+
+.picker > select,
+.picker > button,
+.picker [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-block-size: var(--target-min);
+  cursor: pointer;
+}
+
+.picker > select,
+.picker > button {
+  justify-content: space-between;
+  inline-size: 100%;
+  padding: var(--space-4) var(--space-12);
+  background: var(--surface-base);
+  border: var(--hairline) solid var(--border-control);
+  border-radius: var(--radius-md);
+  text-align: start;
+}
+
+.picker > select,
+.picker > button,
+.picker [role="listbox"] {
+  color: inherit;
+  font: inherit;
+}
+
+.picker > button > span {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker > button::after,
+.picker [role="option"][aria-selected="true"]::after {
+  content: "";
+  flex: none;
+  border: solid currentColor;
+  transform: rotate(45deg);
+  block-size: var(--space-8);
+}
+
+.picker > button::after {
+  inline-size: var(--space-8);
+  margin: 0 var(--space-2) var(--space-4);
+  border-width: 0 var(--hairline) var(--hairline) 0;
+}
+
+.picker > button[aria-expanded="true"] {
+  border-color: var(--text-accent);
+}
+
+.picker > button[aria-expanded="true"]::after {
+  transform: translateY(var(--space-4)) rotate(225deg);
+}
+
+.picker > button:focus-visible {
+  outline: var(--focus-ring-width) solid transparent;
+  outline-offset: calc(-1 * var(--focus-ring-width));
+  box-shadow: var(--shadow-focus-inset);
+}
+
+.picker > button:disabled {
+  color: var(--text-disabled);
+  background: var(--surface-sunken);
+  cursor: default;
+}
+
+.picker [role="listbox"] {
+  position: fixed;
+  z-index: var(--layer-popover);
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  border: var(--hairline) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-overlay);
+  box-shadow: var(--shadow-card);
+}
+
+.picker [role="option"] {
+  box-sizing: border-box;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
+}
+
+.picker > select[hidden],
+.picker [role="listbox"][hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .picker > button:not(:focus-visible)::after {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+}
+
+.picker [role="option"] > span {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.picker [role="option"] small {
+  display: block;
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.picker [role="option"] img {
+  flex: none;
+  inline-size: var(--space-32);
+  block-size: var(--space-32);
+  box-sizing: border-box;
+  padding: var(--space-2);
+  object-fit: contain;
+  background: var(--surface-photo);
+  border: var(--hairline) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.picker [role="option"][data-active] {
+  background: var(--surface-sunken);
+}
+
+.picker [role="option"][aria-selected="true"] {
+  color: var(--text-accent);
+  background-color: var(--surface-selected-soft);
+  font-weight: var(--weight-semibold);
+}
+
+.picker [role="option"][aria-selected="true"]::after {
+  inline-size: var(--space-4);
+  margin-inline: var(--space-4);
+  border-width: 0 var(--focus-ring-width) var(--focus-ring-width) 0;
+}
+
+.picker [role="option"][aria-disabled="true"] {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .picker > button:hover:enabled {
+    border-color: var(--text-accent);
+  }
+
+  .picker [role="option"]:hover:not([aria-disabled="true"]) {
+    background: var(--action-ghost-hover);
+  }
+}
+
+@media (forced-colors: active) {
+  .picker > button:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .picker [role="option"][data-active] {
+    outline: var(--hairline) solid Highlight;
+    outline-offset: calc(-1 * var(--hairline));
+  }
+}

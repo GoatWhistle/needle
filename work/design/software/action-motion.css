@@ -1,0 +1,61 @@
+@media (prefers-reduced-motion:no-preference) {
+  html[data-action-input="pointer"] :where(button, .purchase, .proof-source, .filter-row input) {
+    transition:var(--transition-control-press);
+  }
+  html[data-action-input="pointer"] :where(button, .purchase, .proof-source):active:not(:disabled) {
+    scale:var(--press-scale);
+  }
+  html[data-action-input="pointer"] :is(.art-link, .picker > button):active {
+    scale:var(--press-scale-surface);
+  }
+  #query-form { transition:border-color var(--dur-fast) var(--ease-out); }
+  .condition-chip::before, .product-card { transition:border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  #share-feedback[data-arriving] { animation:var(--motion-fade-in); }
+  #share-feedback[data-leaving] { animation:var(--motion-fade-out); }
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .product-card:has(.art-link:hover, h3 button:hover) { border-color:var(--border-control); }
+  .purchase svg, .search-submit svg { transition:transform var(--dur-fast) var(--ease-out); }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .purchase:hover svg { transform:translate(var(--space-2),calc(-1 * var(--space-2))); }
+  .search-submit:hover svg { transform:translateX(var(--space-2)); }
+}
+
+@media (forced-colors:none) {
+  .filter-row input {
+    appearance:none;
+    display:inline-grid;
+    flex:none;
+    place-items:center;
+    padding:0;
+    background:var(--surface-base);
+    border:var(--hairline) solid var(--border-control);
+    cursor:pointer;
+  }
+  .filter-row [type="radio"] { border-radius:var(--radius-pill); }
+  .filter-row [type="checkbox"] { border-radius:var(--space-4); }
+  .filter-row input:checked { border-color:var(--text-accent); }
+  .filter-row input::before { content:""; transform:scale(0); }
+  .filter-row [type="radio"]::before {
+    inline-size:var(--space-8);
+    block-size:var(--space-8);
+    background:var(--text-accent);
+    border-radius:inherit;
+  }
+  .filter-row [type="checkbox"]:checked { background:var(--action-primary); border-color:var(--action-primary); }
+  .filter-row [type="checkbox"]::before {
+    inline-size:var(--space-8);
+    block-size:var(--space-4);
+    margin-block-start:calc(-1 * var(--hairline));
+    border:solid var(--action-primary-text);
+    border-width:0 0 var(--focus-ring-width) var(--focus-ring-width);
+    rotate:-45deg;
+  }
+  .filter-row input:checked::before { transform:scale(1); }
+}
+
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  html[data-action-input="pointer"] .filter-row input::before { transition:transform var(--dur-press) var(--ease-out); }
+}

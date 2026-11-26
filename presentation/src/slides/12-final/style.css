@@ -9,13 +9,10 @@
 
 #final .final-lockup {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   top: 150px;
-  gap: 32px;
-  --mark-size: 128px;
-  --word-size: 132px;
-  --word-d: 0.45s;
+  margin: 0 auto;
+  width: 585px;
 }
 
 #final .final-line {

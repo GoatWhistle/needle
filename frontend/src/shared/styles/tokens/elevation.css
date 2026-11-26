@@ -7,9 +7,12 @@
   --layer-tooltip: 60;
   --layer-skip-link: 70;
 
+  --shadow-focus-inset: inset 0 0 0 var(--focus-ring-width) var(--text-accent);
   --shadow-ring: inset 0 0 0 var(--hairline) var(--border-strong);
   --shadow-raised: 0 1px 2px var(--shadow-color);
-  --shadow-float: 0 1px 2px var(--shadow-color), 0 8px 24px var(--shadow-color);
+  --shadow-float: 0 4px 12px var(--shadow-color), 0 20px 56px var(--shadow-color);
+  --shadow-control: var(--shadow-raised);
+  --shadow-card: 0 4px 16px var(--shadow-color);
 
   --opacity-stale: 0.55;
 }

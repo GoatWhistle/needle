@@ -1,6 +1,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
+import { localFontCss } from "./brand/fonts.ts"
 import { readTokenSources, TOKEN_FILES, type TokenSource } from "./tokenSources.ts"
 
 export const FONT_PACKAGES = [
@@ -99,13 +100,17 @@ export function pickFontFaces(css: string): FontFaces {
 function copyFonts(frontendRoot: string, target: string): string {
   const fontsDir = join(dirname(target), "fonts")
   mkdirSync(fontsDir, { recursive: true })
-  return FONT_PACKAGES.map((name) => {
-    const packageDir = join(frontendRoot, "node_modules", ...name.split("/"))
-    const faces = pickFontFaces(readFileSync(join(packageDir, "index.css"), "utf8"))
-    for (const file of faces.files)
-      copyFileSync(join(packageDir, "files", file), join(fontsDir, file))
-    return faces.css
-  }).join("\n")
+  const packages = FONT_PACKAGES.filter((name) => !name.includes("inter"))
+  return [
+    localFontCss(frontendRoot, target),
+    ...packages.map((name) => {
+      const packageDir = join(frontendRoot, "node_modules", ...name.split("/"))
+      const faces = pickFontFaces(readFileSync(join(packageDir, "index.css"), "utf8"))
+      for (const file of faces.files)
+        copyFileSync(join(packageDir, "files", file), join(fontsDir, file))
+      return faces.css
+    }),
+  ].join("\n")
 }
 
 export function tokenCss(frontendRoot: string): string {

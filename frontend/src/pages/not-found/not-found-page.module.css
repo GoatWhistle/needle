@@ -1,0 +1,62 @@
+.page {
+  display: grid;
+  gap: var(--space-32);
+  align-items: center;
+}
+.plate {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.8;
+  background: var(--surface-material);
+  color: var(--text-on-material);
+  container-type: inline-size;
+  overflow: clip;
+}
+.plate strong {
+  font-size: var(--font-size-poster);
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-bold);
+  line-height: var(--line-height-display);
+}
+.plate img {
+  position: absolute;
+  inset-inline-end: 6%;
+  inset-block-end: 6%;
+  width: 24%;
+  height: auto;
+}
+.message {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: var(--space-16);
+  min-inline-size: 0;
+}
+.headline {
+  composes: displayText from "../../shared/styles/compose.module.css";
+  text-wrap: balance;
+}
+.message p {
+  color: var(--text-secondary);
+  max-inline-size: var(--prose-measure);
+}
+.path {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-body-sm);
+  overflow-wrap: anywhere;
+  max-inline-size: 100%;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+@media (min-width: 64rem) {
+  .page {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    min-block-size: 65svh;
+    gap: var(--space-64);
+  }
+}

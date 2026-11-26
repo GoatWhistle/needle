@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { ROOT } from "./assemble.mjs"
+import { brandArt } from "./brand.mjs"
 import { launch } from "./browser.mjs"
 import { siteSync } from "./site-tokens.mjs"
 
@@ -15,8 +16,7 @@ const GLYPHS = /[\u2014\u00b7\u2190-\u21ff\u2794\u279c\u27a1\u2713-\u2718\u2705\
 const EMOJI = /\p{Extended_Pictographic}/u
 
 const data = JSON.parse(fs.readFileSync(DATA, "utf8"))
-const shell = fs.readFileSync(path.join(ROOT, "src", "shell.html"), "utf8")
-const mark = /<template id="brand-mark">\s*([\s\S]*?)\s*<\/template>/.exec(shell)?.[1] ?? ""
+const marks = { light: brandArt("mascot", "light"), dark: brandArt("mascot", "dark") }
 const shotFile = data.shot ? path.resolve(DIR, data.shot) : null
 const shot = shotFile && fs.existsSync(shotFile) ? pathToFileURL(shotFile).href : null
 const site = siteSync()
@@ -56,7 +56,7 @@ const browser = await launch()
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 })
 await page.goto(pathToFileURL(SOURCE).href)
 await page.evaluate(
-  ({ data, mark, shot }) => {
+  ({ data, marks, shot }) => {
     const out = document.getElementById("out")
     const icon = (name) => document.querySelector(`#icons [data-icon="${name}"]`)?.cloneNode(true)
     const fill = (root, slot, text) => {
@@ -120,9 +120,11 @@ await page.evaluate(
       }
       out.append(node)
     }
-    for (const host of document.querySelectorAll("[data-mark]")) host.innerHTML = mark
+    for (const host of document.querySelectorAll("[data-mark]")) {
+      host.innerHTML = marks[host.closest("[data-theme]").dataset.theme]
+    }
   },
-  { data, mark, shot },
+  { data, marks, shot },
 )
 await page.evaluate(() => document.fonts.ready)
 await page.evaluate(() =>

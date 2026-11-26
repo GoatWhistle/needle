@@ -1,0 +1,37 @@
+:root[data-route-transition="back"] {
+  --route-enter-offset: calc(-1 * var(--space-12));
+  --route-exit-offset: var(--shift-anchor);
+}
+
+:root[data-route-transition] [data-route-header] {
+  view-transition-name: route-header;
+}
+
+:root[data-route-transition]::view-transition-old(root) {
+  animation: var(--motion-route-out);
+}
+
+:root[data-route-transition]::view-transition-new(root) {
+  animation: var(--motion-route-in);
+}
+
+:root[data-route-transition]::view-transition-group(route-header),
+:root[data-route-transition]::view-transition-new(route-header) {
+  animation: none;
+}
+
+:root[data-route-transition]::view-transition-old(route-header) {
+  display: none;
+}
+
+:root[data-route-transition="instant"]::view-transition-old(root),
+:root[data-route-transition="instant"]::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-route-transition]::view-transition-old(root),
+  :root[data-route-transition]::view-transition-new(root) {
+    animation: none;
+  }
+}

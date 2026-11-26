@@ -1,82 +1,106 @@
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-
-  --surface-base: var(--neutral-50);
-  --surface-raised: var(--neutral-0);
-  --surface-raised-hover: color-mix(in oklab, var(--neutral-0), var(--neutral-900) 4%);
-  --surface-sunken: var(--neutral-100);
-  --surface-selected: var(--neutral-0);
-  --surface-skeleton: color-mix(in oklab, var(--neutral-0), var(--neutral-900) 8%);
-
-  --text-primary: var(--neutral-900);
-  --text-secondary: var(--neutral-600);
-  --text-muted: var(--neutral-500);
-  --text-disabled: color-mix(in oklab, var(--neutral-900) 38%, var(--neutral-0));
-  --text-accent: var(--accent-600);
-  --text-danger: var(--red-600);
-  --text-success: var(--green-700);
-  --text-warning: var(--amber-700);
-  --action-primary-text: var(--neutral-0);
-
-  --action-primary: var(--accent-500);
-  --action-primary-hover: var(--accent-600);
-  --action-primary-press: var(--accent-700);
-  --action-ghost-hover: color-mix(in oklab, var(--neutral-900) 6%, transparent);
-  --action-ghost-press: color-mix(in oklab, var(--neutral-900) 11%, transparent);
-  --action-disabled: var(--neutral-100);
-
-  --border-subtle: color-mix(in oklab, var(--neutral-900) 10%, transparent);
-  --border-strong: color-mix(in oklab, var(--neutral-900) 18%, transparent);
-
-  --status-danger: var(--red-600);
-  --status-success: var(--green-700);
-  --status-warning: var(--amber-700);
-  --status-neutral: var(--neutral-500);
-
-  --focus-ring: var(--accent-500);
-  --shadow-color: color-mix(in oklab, var(--neutral-950) 12%, transparent);
-  --scrollbar-thumb: color-mix(in oklab, var(--neutral-900) 24%, transparent);
-  --scrollbar-thumb-hover: color-mix(in oklab, var(--neutral-900) 42%, transparent);
+  --brand-accent: var(--burgundy);
+  --brand-silver: var(--silver);
+  --surface-material: var(--mist);
+  --text-on-material: var(--ink);
+  --surface-base: var(--paper);
+  --surface-raised: var(--paper);
+  --surface-raised-hover: color-mix(in oklab, var(--paper), var(--ink) 4%);
+  --surface-sunken: var(--chalk);
+  --surface-selected-soft: color-mix(in srgb, var(--text-accent) 8%, var(--surface-overlay));
+  --surface-selected: var(--burgundy);
+  --surface-overlay: var(--paper);
+  --surface-inverse: var(--ink);
+  --surface-photo: var(--paper);
+  --surface-skeleton: color-mix(in oklab, var(--paper), var(--ink) 8%);
+  --text-primary: var(--ink);
+  --text-secondary: var(--pencil);
+  --text-muted: var(--pencil);
+  --text-disabled: color-mix(in oklab, var(--ink) 38%, var(--paper));
+  --text-inverse: var(--paper);
+  --text-on-selected: var(--paper);
+  --text-on-photo: var(--ink);
+  --text-accent: var(--wine);
+  --text-danger: var(--brick);
+  --text-success: var(--pine);
+  --text-warning: var(--ochre);
+  --action-primary: var(--burgundy);
+  --action-primary-text: var(--paper);
+  --action-primary-hover: color-mix(in oklab, var(--burgundy), var(--ink) 6%);
+  --action-primary-press: color-mix(in oklab, var(--burgundy), var(--ink) 12%);
+  --action-ghost-hover: color-mix(in oklab, var(--ink) 6%, transparent);
+  --action-ghost-press: color-mix(in oklab, var(--ink) 11%, transparent);
+  --action-disabled: var(--line);
+  --border-subtle: var(--line);
+  --border-strong: var(--steel);
+  --border-control: var(--steel);
+  --status-danger: var(--brick);
+  --status-success: var(--pine);
+  --status-warning: var(--ochre);
+  --status-neutral: var(--pencil);
+  --status-danger-soft: #f9eae9;
+  --status-success-soft: #e7f0e9;
+  --status-warning-soft: #f5efdf;
+  --status-neutral-soft: var(--chalk);
+  --focus-ring: var(--ink);
+  --shadow-color: #15151512;
+  --scrim: #15151566;
+  --scrollbar-track: var(--chalk);
+  --scrollbar-thumb: var(--steel);
+  --scrollbar-thumb-hover: var(--text-accent);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-
-  --surface-base: var(--neutral-950);
-  --surface-raised: var(--neutral-900);
-  --surface-raised-hover: color-mix(in oklab, var(--neutral-900), var(--neutral-0) 5%);
-  --surface-sunken: var(--neutral-850);
-  --surface-selected: var(--neutral-700);
-  --surface-skeleton: color-mix(in oklab, var(--neutral-900), var(--neutral-0) 9%);
-
-  --text-primary: var(--neutral-50);
-  --text-secondary: var(--neutral-300);
-  --text-muted: var(--neutral-400);
-  --text-disabled: color-mix(in oklab, var(--neutral-50) 38%, var(--neutral-900));
-  --text-accent: var(--accent-300);
-  --text-danger: var(--red-300);
-  --text-success: var(--green-300);
-  --text-warning: var(--amber-300);
-  --action-primary-text: var(--neutral-950);
-
-  --action-primary: var(--accent-300);
-  --action-primary-hover: var(--accent-200);
-  --action-primary-press: color-mix(in oklab, var(--accent-300), var(--neutral-950) 12%);
-  --action-ghost-hover: color-mix(in oklab, var(--neutral-0) 8%, transparent);
-  --action-ghost-press: color-mix(in oklab, var(--neutral-0) 14%, transparent);
-  --action-disabled: var(--neutral-850);
-
-  --border-subtle: color-mix(in oklab, var(--neutral-0) 10%, transparent);
-  --border-strong: color-mix(in oklab, var(--neutral-0) 18%, transparent);
-
-  --status-danger: var(--red-300);
-  --status-success: var(--green-300);
-  --status-warning: var(--amber-300);
-  --status-neutral: var(--neutral-400);
-
-  --focus-ring: var(--accent-300);
-  --shadow-color: color-mix(in oklab, var(--neutral-950) 64%, transparent);
-  --scrollbar-thumb: color-mix(in oklab, var(--neutral-0) 24%, transparent);
-  --scrollbar-thumb-hover: color-mix(in oklab, var(--neutral-0) 42%, transparent);
+  --brand-accent: var(--burgundy);
+  --brand-silver: var(--silver);
+  --surface-material: var(--mist);
+  --text-on-material: var(--ink);
+  --surface-base: var(--carbon);
+  --surface-raised: var(--graphite);
+  --surface-raised-hover: color-mix(in oklab, var(--graphite), var(--paper) 5%);
+  --surface-sunken: var(--slate);
+  --surface-selected-soft: color-mix(in srgb, var(--text-accent) 8%, var(--surface-overlay));
+  --surface-selected: var(--burgundy);
+  --surface-overlay: var(--graphite);
+  --surface-inverse: var(--paper);
+  --surface-photo: var(--paper);
+  --surface-skeleton: color-mix(in oklab, var(--graphite), var(--paper) 9%);
+  --text-primary: var(--paper);
+  --text-secondary: var(--fog);
+  --text-muted: var(--fog);
+  --text-disabled: color-mix(in oklab, var(--paper) 38%, var(--graphite));
+  --text-inverse: var(--carbon);
+  --text-on-selected: var(--paper);
+  --text-on-photo: var(--ink);
+  --text-accent: var(--cranberry);
+  --text-danger: var(--rose);
+  --text-success: var(--sage);
+  --text-warning: var(--wheat);
+  --action-primary: var(--burgundy);
+  --action-primary-text: var(--paper);
+  --action-primary-hover: color-mix(in oklab, var(--burgundy), var(--paper) 12%);
+  --action-primary-press: color-mix(in oklab, var(--burgundy), var(--ink) 12%);
+  --action-ghost-hover: color-mix(in oklab, var(--paper) 8%, transparent);
+  --action-ghost-press: color-mix(in oklab, var(--paper) 14%, transparent);
+  --action-disabled: var(--slate);
+  --border-subtle: var(--ash);
+  --border-strong: var(--silver);
+  --border-control: var(--silver);
+  --status-danger: var(--rose);
+  --status-success: var(--sage);
+  --status-warning: var(--wheat);
+  --status-neutral: var(--fog);
+  --status-danger-soft: #472e2d;
+  --status-success-soft: #243e31;
+  --status-warning-soft: #413923;
+  --status-neutral-soft: var(--slate);
+  --focus-ring: var(--paper);
+  --shadow-color: #00000040;
+  --scrim: #111111cc;
+  --scrollbar-track: var(--slate);
+  --scrollbar-thumb: var(--silver);
+  --scrollbar-thumb-hover: var(--text-accent);
 }

@@ -9,8 +9,8 @@
     <meta name="description" content="%meta.description%" />
     <meta name="application-name" content="%app.name%" />
     <meta name="apple-mobile-web-app-title" content="%app.name%" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=%meta.iconVersion%" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg?v=%meta.iconVersion%" sizes="any" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
@@ -21,13 +21,14 @@
     <meta property="og:image" content="%meta.ogImage%" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="%meta.title%" />
+    <meta property="og:image:alt" content="%meta.imageAlt%" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="%meta.title%" />
     <meta name="twitter:description" content="%meta.description%" />
     <meta name="twitter:image" content="%meta.ogImage%" />
+    <meta name="twitter:image:alt" content="%meta.imageAlt%" />
     <title>%meta.title%</title>
     <script>
       try {

@@ -1,4 +1,5 @@
 @import "./reset.css";
+@import "./fonts.css";
 @import "./tokens/palette.css";
 @import "./tokens/semantic.css";
 @import "./tokens/radius.css";
@@ -7,6 +8,10 @@
 @import "./tokens/elevation.css";
 @import "./tokens/motion.css";
 @import "./tokens/keyframes.css";
+@import "./scrollbars.css";
+@import "./saved-motion.css";
+@import "./preference-transitions.css";
+@import "./route-transitions.css";
 
 html {
   background-color: var(--surface-base);
@@ -16,6 +21,9 @@ html {
   line-height: var(--line-height-body);
   letter-spacing: var(--tracking-normal);
   font-feature-settings: var(--font-features);
+  caret-color: var(--text-accent);
+  text-underline-offset: 0.2em;
+  scroll-padding-block-start: var(--header-height);
 }
 
 body {
@@ -38,36 +46,6 @@ code,
 kbd,
 samp {
   font-family: var(--font-mono);
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--scrollbar-thumb) transparent;
-  }
-}
-
-::-webkit-scrollbar {
-  inline-size: var(--scrollbar-size);
-  block-size: var(--scrollbar-size);
-  background-color: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  border: var(--scrollbar-gutter) solid transparent;
-  border-radius: var(--radius-pill);
-  background-color: var(--scrollbar-thumb);
-  background-clip: padding-box;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--scrollbar-thumb-hover);
-  }
-}
-
-::-webkit-scrollbar-corner {
-  background-color: transparent;
 }
 
 :focus-visible {

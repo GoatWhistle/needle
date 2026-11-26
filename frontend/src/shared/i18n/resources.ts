@@ -1,14 +1,18 @@
 import type { Locale } from "./locale"
 import enCommon from "./locales/en/common.json"
+import enDesign from "./locales/en/design.json"
 import enErrors from "./locales/en/errors.json"
 import enHealth from "./locales/en/health.json"
 import enHome from "./locales/en/home.json"
+import enResponsive from "./locales/en/responsive.json"
 import ruCommon from "./locales/ru/common.json"
+import ruDesign from "./locales/ru/design.json"
 import ruErrors from "./locales/ru/errors.json"
 import ruHealth from "./locales/ru/health.json"
 import ruHome from "./locales/ru/home.json"
+import ruResponsive from "./locales/ru/responsive.json"
 
-export const NAMESPACES = ["common", "errors", "health", "home"] as const
+export const NAMESPACES = ["common", "errors", "design", "health", "home", "responsive"] as const
 
 export type Namespace = (typeof NAMESPACES)[number]
 
@@ -17,15 +21,19 @@ export const DEFAULT_NAMESPACE: Namespace = "common"
 const en = {
   common: enCommon,
   errors: enErrors,
+  design: enDesign,
   health: enHealth,
   home: enHome,
+  responsive: enResponsive,
 }
 
 const ru = {
   common: ruCommon,
   errors: ruErrors,
+  design: ruDesign,
   health: ruHealth,
   home: ruHome,
+  responsive: ruResponsive,
 }
 
 export type Dictionary = typeof en

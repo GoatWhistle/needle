@@ -1,0 +1,4 @@
+:root {
+  --dur-loading: var(--dur-spin);
+  --enter-shift: var(--shift-rise);
+}

@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { ROOT, SRC } from "./assemble.mjs"
+import { brandArt } from "./brand.mjs"
 import { launch } from "./browser.mjs"
 import { siteSync } from "./site-tokens.mjs"
 
@@ -154,7 +155,7 @@ const render = async () => {
   }
   const data = JSON.parse(fs.readFileSync(DATA, "utf8"))
   const shell = fs.readFileSync(path.join(SRC, "shell.html"), "utf8")
-  const mark = /<template id="brand-mark">\s*([\s\S]*?)\s*<\/template>/.exec(shell)?.[1] ?? ""
+  const mark = brandArt("mascot", "light")
   const icons = /<template id="deck-icons">([\s\S]*?)<\/template>/.exec(shell)?.[1] ?? ""
   const file = (ref) => (ref && fs.existsSync(path.resolve(DIR, ref)) ? pathToFileURL(path.resolve(DIR, ref)).href : null)
   const site = siteSync()

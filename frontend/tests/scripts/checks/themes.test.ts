@@ -47,6 +47,16 @@ describe("theme-parity", () => {
 })
 
 describe("contrast", () => {
+  it("checks selected text against its own surface", () => {
+    const light = `${LIGHT} --surface-selected: var(--ink); --text-on-selected: var(--white);`
+    const dark = `${DARK} --surface-selected: var(--white); --text-on-selected: var(--ink);`
+    expect(contrast.run([PALETTE, semantic(light, dark)])).toEqual([])
+    const weak = dark.replace("--text-on-selected: var(--ink)", "--text-on-selected: var(--white)")
+    expect(contrast.run([PALETTE, semantic(light, weak)]).map((item) => item.message)).toContain(
+      "dark: --text-on-selected on --surface-selected is 1.00:1, needs 4.5:1",
+    )
+  })
+
   it("passes readable pairs in both themes", () => {
     expect(contrast.run([PALETTE, semantic(LIGHT, DARK)])).toEqual([])
   })

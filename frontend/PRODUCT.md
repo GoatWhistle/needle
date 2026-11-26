@@ -1,4 +1,4 @@
-# Product
+# Needle
 
 ## Register
 
@@ -6,47 +6,41 @@ product
 
 ## Users
 
-{{Who uses {{PRODUCT}}: role, organisation, where they sit and on what device, how often. Name the
-job to be done in their words and the moment they open the product. Two to four concrete
-sentences, no personas with invented names.}}
+People choosing software for a business or a home computer from the Softline Store catalogue.
+They need to inspect which conditions were understood and whether a proposed substitute changes
+something important. Search must remain comfortable on a phone and with a keyboard.
 
 ## Product Purpose
 
-{{What {{PRODUCT}} does in one sentence, why it exists for these users, and what success looks
-like as an observable outcome: "the user does X in under Y minutes and can explain Z". Mention what
-the product deliberately leaves to the human.}}
+Turn a product query into editable conditions, keep exact matches separate from alternatives,
+and explain each difference before the person chooses. The buyer decides which tradeoffs are acceptable.
+This is the target scenario; the current backend exposes health only, not product search.
 
 ## Brand Personality
 
-{{Three words for the character, then one sentence each on voice and tone. Example shape: "Quiet,
-exact, helpful. Copy is plain and short, names things the way users do and never shouts." State
-which colour carries action and which carries attention once the palette is chosen.}}
-
-## Anti-references
-
-- Generic AI SaaS: gradients and glows for decoration, glassmorphism, sparkle icons, purple-blue
-  hero washes, gradient text.
-- Grids of identical cards with an icon, a title and a sentence.
-- KPI tiles for the sake of tiles: a big number, a caption and a gradient with no conclusion.
-- Centred narrow column with empty fields on the sides of a wide screen.
-- Caps-lock eyebrows above every section, fake step numbers 01, 02, 03.
-- Dashes and middle dots as separators, emoji instead of icons.
-- {{Domain-specific anti-reference: the legacy system or competitor screen users already dislike,
-  and what exactly is wrong with it.}}
+Clear, lively, considerate. Plain language and concrete differences carry the interface.
+White and carbon provide the two canvases. Softline burgundy carries actions and selection.
+Cool silver and graphite frame software packs and the Needle mascot. Needle’s hedgehog follows a scent. Its forward lean also shapes the letters in the wordmark.
 
 ## Design Principles
 
-1. **{{Principle name}}.** {{One sentence on what it means for a screen and what it rules out.}}
-2. **{{Principle name}}.** {{Same shape. Strategic, not visual: "show the evidence next to the
-   claim", not "use blue".}}
-3. **No dead ends.** Every empty, error and long-running state explains itself and offers the next
-   step.
-4. **Data is the main visual.** A dedicated data component beats a paragraph of explanation.
+1. Conditions stay visible and editable. Never hide the interpretation behind a chat transcript.
+2. Explain every relaxed condition next to the alternative. Avoid invented match percentages.
+3. Keep products upright and easy to compare. Images, specifications and prices lead.
+4. Every empty or failed state explains the next available action.
+5. Share one token and component system across themes, languages and external materials.
+
+## Anti-references
+
+- Purple marketplace branding and multi-accent product chrome.
+- Decorative gradients, glows, glass, sparkles and fake confidence metrics.
+- Rotated product cards and motion that makes comparison harder.
+- Repeated icon-card grids, numbered marketing blocks and oversized empty heroes.
+- Fake purchase, stock or subscription success in a design specimen.
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA: text contrast at least 4.5:1 and UI parts 3:1 in both themes, full keyboard control,
-always visible focus, touch targets of 44px. State is never conveyed by colour alone: an icon, text
-or shape goes with it. `prefers-reduced-motion` softens motion instead of removing feedback. The
-interface is Russian by default and fully English on switch; numbers, dates and money follow the
-locale. {{Known needs of this audience: field use, low vision, slow networks, shared devices.}}
+Target WCAG AA contrast, visible focus, keyboard operation and comfortable touch targets.
+Status always includes words and an icon. Respect reduced motion and preserve immediate feedback.
+RU is the default content language, EN is complete; amounts and dates follow locale.
+The internal demo uses a dated sample of public Softline product pages under work/design/software/. Production screens consume real API data.

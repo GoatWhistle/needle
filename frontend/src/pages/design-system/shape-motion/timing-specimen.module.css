@@ -1,0 +1,24 @@
+.row {
+  composes: definitionRow from "../../../shared/styles/compose.module.css";
+}
+.spec dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-inline-size: 0;
+  margin: 0;
+}
+.track {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: var(--space-4);
+  background: var(--surface-sunken);
+}
+.track rect {
+  fill: var(--text-accent);
+}
+.spec code {
+  font-variant-numeric: var(--font-numeric);
+  font-size: var(--font-size-body-sm);
+}
