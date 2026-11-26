@@ -33,14 +33,27 @@ services:
       - ./backend/migrations/postgres:/db/migrations:ro
     command: ["up"]
 
-  backend:
+  seed:
+    image: ${COMPOSE_PROJECT_NAME:-app}-backend:${TAG:-latest}
+    build: &backend-build
+      context: backend
+      args:
+        LLM: ${LLM:-false}
     depends_on:
       migrate:
         condition: service_completed_successfully
     environment:
       DATABASE_URL: *database-url
+    command: ["python", "-m", "app.seed"]
+
+  backend:
+    build: *backend-build
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: *database-url
     image: ${COMPOSE_PROJECT_NAME:-app}-backend:${TAG:-latest}
-    pull_policy: never
     env_file:
       - path: .env
         required: false
@@ -58,8 +71,11 @@ services:
     restart: unless-stopped
 
   frontend:
+    build:
+      context: frontend
+      args:
+        SITE_URL: ${SITE_URL:-}
     image: ${COMPOSE_PROJECT_NAME:-app}-frontend:${TAG:-latest}
-    pull_policy: never
     env_file:
       - path: .env
         required: false
