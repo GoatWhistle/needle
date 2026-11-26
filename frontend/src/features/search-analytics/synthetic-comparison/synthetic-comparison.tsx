@@ -39,7 +39,20 @@ function TrafficTable({ before, after }: { before: SearchMetrics; after: SearchM
                 <MeasuredRatio share={{ numerator: before[count], denominator: before[total] }} />
               </td>
               <td data-primary="true">
-                <MeasuredRatio share={{ numerator: after[count], denominator: after[total] }} />
+                <MeasuredRatio
+                  share={{ numerator: after[count], denominator: after[total] }}
+                  tone={
+                    before.searches === after.searches &&
+                    before[total] === after[total] &&
+                    after[total] > 0
+                      ? after[count] < before[count]
+                        ? "better"
+                        : after[count] > before[count]
+                          ? "worse"
+                          : "neutral"
+                      : "neutral"
+                  }
+                />
               </td>
             </tr>
           ))}
@@ -54,7 +67,7 @@ export function SyntheticComparison({ days }: { days: number }) {
   const baseline = useSearchMetrics({ days, engine: "baseline", synthetic: true })
   const smart = useSearchMetrics({ days, engine: "smart", synthetic: true })
   return (
-    <section className={styles.comparison} aria-labelledby="synthetic-comparison">
+    <div className={styles.comparison}>
       <SectionHeader id="synthetic-comparison" as="h3" title={t("staff:traffic.title")} />
       <ReportContent result={baseline}>
         {(before) => (
@@ -63,6 +76,6 @@ export function SyntheticComparison({ days }: { days: number }) {
           </ReportContent>
         )}
       </ReportContent>
-    </section>
+    </div>
   )
 }
