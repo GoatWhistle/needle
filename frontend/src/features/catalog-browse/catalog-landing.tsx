@@ -13,15 +13,21 @@ const orderLabels = {
   price_desc: "search:sortHigh",
 } as const
 
-export function CatalogLanding({ searchPanel }: { readonly searchPanel: ReactNode }) {
+export function CatalogLanding({
+  searchPanel,
+  customerId,
+}: {
+  readonly searchPanel: ReactNode
+  readonly customerId: number | null
+}) {
   const { t } = useTranslation()
   const format = useFormatters()
   const errors = useErrorText()
   const [order, setOrder] = useState<CatalogOrder>("catalog")
   const catalog = useInfiniteQuery({
-    queryKey: ["catalog-browse", order],
+    queryKey: ["catalog-browse", order, customerId],
     initialPageParam: 0,
-    queryFn: ({ pageParam, signal }) => browseCatalog(pageParam, order, signal),
+    queryFn: ({ pageParam, signal }) => browseCatalog(pageParam, order, customerId, signal),
     getNextPageParam: (last, _pages, offset) => {
       const next = offset + last.items.length
       return last.items.length > 0 && next < last.total ? next : undefined
@@ -34,7 +40,7 @@ export function CatalogLanding({ searchPanel }: { readonly searchPanel: ReactNod
     <>
       <section className={styles.hero}>
         <div className={styles.scenery} aria-hidden="true">
-          {items.slice(4, 12).map((item) => (
+          {catalog.data?.pages[0]?.featured.map((item) => (
             <div className={styles.jacket} key={item.family_id}>
               <CatalogCover url={item.picture_url} vendor={item.vendor} eager />
               <span className={styles.caption} lang="ru">
@@ -60,6 +66,11 @@ export function CatalogLanding({ searchPanel }: { readonly searchPanel: ReactNod
             options={Object.entries(orderLabels).map(([value, key]) => ({ value, label: t(key) }))}
           />
         </div>
+        {catalog.data?.pages[0]?.personalized && (
+          <p className={styles.reason}>
+            {t(order === "catalog" ? "search:personalOrder" : "search:personalPrice")}
+          </p>
+        )}
         {catalog.isPending && <Skeleton lines={4} />}
         {items.length > 0 && (
           <div className={styles.grid}>

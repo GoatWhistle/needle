@@ -76,7 +76,7 @@ export function SearchPage() {
   return (
     <div className={styles.page}>
       {!term ? (
-        <CatalogLanding searchPanel={panel} />
+        <CatalogLanding searchPanel={panel} customerId={customerId} />
       ) : (
         <section className={styles.intro}>{panel}</section>
       )}

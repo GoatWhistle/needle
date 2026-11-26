@@ -1,7 +1,7 @@
 import { useState } from "react"
 import styles from "./catalog-cover.module.css"
 
-const covers = import.meta.glob<string>("./covers/*.webp", {
+const covers = import.meta.glob<string>("./covers/**/*.webp", {
   eager: true,
   import: "default",
   query: "?url",
@@ -13,7 +13,7 @@ function imageUrl(url: string | null) {
     URL.canParse(url) &&
     new URL(url).hostname === "img.softline.com" &&
     url.split("/").slice(-3).join("~")
-  return (key && covers[`./covers/${key}.webp`]) || url
+  return (key && covers[`./covers/${key[0]}/${key}.webp`]) || url
 }
 
 export function CatalogCover({

@@ -305,6 +305,10 @@ export interface components {
         BrowsePageSchema: {
             /** Total */
             total: number;
+            /** Featured */
+            featured: components["schemas"]["CatalogCardSchema"][];
+            /** Personalized */
+            personalized: boolean;
             /** Items */
             items: components["schemas"]["CatalogCardSchema"][];
         };
@@ -809,6 +813,7 @@ export interface operations {
         parameters: {
             query?: {
                 order?: "catalog" | "price_asc" | "price_desc";
+                customer_id?: number | null;
                 offset?: number;
                 limit?: number;
             };
@@ -825,6 +830,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BrowsePageSchema"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             /** @description Validation Error */

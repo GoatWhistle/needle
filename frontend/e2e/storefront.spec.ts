@@ -45,3 +45,36 @@ test("the storefront browses catalog prices and preserves the buyer profile for 
   await expect(page).toHaveURL(/profile=2.+q=/)
   await expect(page.locator("#search-query")).toHaveText(sample.name)
 })
+
+test("changing the demo profile replaces the shelf and background on the same page", async ({
+  page,
+}) => {
+  test.skip(!process.env.E2E_BASE_URL, "Requires demo profiles and offers")
+  await page.addInitScript(() => localStorage.setItem("app-locale", "en"))
+  await page.goto("/search")
+  const cards = page.locator("main article h3")
+  await expect(cards).toHaveCount(16)
+  const original = await cards.allTextContents()
+  const profile = page.getByRole("combobox", { name: en.profileLabel })
+  const pick = async (index: number) => {
+    await profile.click()
+    const received = page.waitForResponse(
+      (r) =>
+        new URL(r.url()).pathname === "/api/v1/catalog" &&
+        new URL(r.url()).searchParams.get("customer_id") === String(index),
+    )
+    await page.getByRole("option").nth(index).click()
+    const data: components["schemas"]["BrowsePageSchema"] = await (await received).json()
+    await expect(cards).toHaveText(data.items.map((c) => c.name))
+    await expect(page.locator('main section [aria-hidden="true"]').first()).toContainText(
+      data.featured[0]?.name ?? "",
+    )
+    return data.items.map((c) => c.name)
+  }
+  const first = await pick(1)
+  const second = await pick(2)
+  expect(first).not.toEqual(original)
+  expect(second).not.toEqual(first)
+  await page.goBack()
+  await expect(cards).toHaveText(first)
+})

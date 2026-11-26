@@ -77,8 +77,23 @@ export type CatalogCard = components["schemas"]["CatalogCardSchema"]
 type BrowseParams = NonNullable<paths["/api/v1/catalog"]["get"]["parameters"]["query"]>
 export type CatalogOrder = NonNullable<BrowseParams["order"]>
 
-export function browseCatalog(offset: number, order: CatalogOrder, signal: AbortSignal) {
+export function browseCatalog(
+  offset: number,
+  order: CatalogOrder,
+  customerId: number | null,
+  signal: AbortSignal,
+) {
   return unwrap(
-    api.GET("/api/v1/catalog", { params: { query: { offset, order, limit: 16 } }, signal }),
+    api.GET("/api/v1/catalog", {
+      params: {
+        query: {
+          offset,
+          order,
+          limit: 16,
+          ...(customerId === null ? {} : { customer_id: customerId }),
+        },
+      },
+      signal,
+    }),
   )
 }

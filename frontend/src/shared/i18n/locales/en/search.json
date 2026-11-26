@@ -103,5 +103,7 @@
   "loadMore": "Show more",
   "catalogError": "Could not load the catalogue",
   "catalogEmpty": "The catalogue is empty",
-  "catalogScope": "Software, licences and hardware"
+  "catalogScope": "Software, licences and hardware",
+  "personalOrder": "Categories and vendors from this profile’s purchases are shown first.",
+  "personalPrice": "Prices are sorted across the catalogue. Ties favour categories and vendors from this profile’s purchases."
 }
