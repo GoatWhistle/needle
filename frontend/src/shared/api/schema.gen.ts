@@ -418,6 +418,7 @@ export interface components {
         };
         /** GroupSchema */
         GroupSchema: {
+            vendor_fallback?: components["schemas"]["VendorFallbackSchema"] | null;
             /** Label */
             label: string;
             /** Category Id */
@@ -723,6 +724,16 @@ export interface components {
             attributes: {
                 [key: string]: string;
             };
+        };
+        /** VendorFallbackSchema */
+        VendorFallbackSchema: {
+            /** Name */
+            name: string;
+            /**
+             * Scope
+             * @enum {string}
+             */
+            scope: "vendor" | "ecosystem";
         };
     };
     responses: never;

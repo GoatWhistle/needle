@@ -17,6 +17,14 @@ export function GroupAvailability({ group }: { group: ResultGroup }) {
       </p>
     )
   }
+  if (group.vendor_fallback) {
+    const { scope, name } = group.vendor_fallback
+    return (
+      <p className={styles.shortfall}>
+        {t(scope === "ecosystem" ? "search:ecosystemFallback" : "search:vendorFallback", { name })}
+      </p>
+    )
+  }
   return group.shortfall > 0 ? (
     <p className={styles.shortfall}>{t("search:shortfall", { count: group.shortfall })}</p>
   ) : null

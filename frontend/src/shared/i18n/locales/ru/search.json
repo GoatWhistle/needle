@@ -114,5 +114,7 @@
   "searchLiteral": "Искать «{{query}}»",
   "unavailableReplacements": "{{name}} сейчас нет в наличии. Его могут заменить {{alternatives}}.",
   "unavailableSought": "{{name}} сейчас нет в наличии.",
-  "sought": "Вы искали"
+  "sought": "Вы искали",
+  "vendorFallback": "Точного совпадения нет. Вот что есть у {{name}}.",
+  "ecosystemFallback": "Точного совпадения нет. Доступные продукты экосистемы {{name}}."
 }
