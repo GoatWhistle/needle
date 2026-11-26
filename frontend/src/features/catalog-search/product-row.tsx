@@ -1,0 +1,89 @@
+import { useId } from "react"
+import type { Product } from "@/entities/catalog"
+import { useFormatters, useTranslation } from "@/shared/i18n"
+import { Disclosure, Icon, SectionHeader, StatusBadge } from "@/shared/ui"
+import styles from "./product-row.module.css"
+
+const verdicts = {
+  exact: "search:exact",
+  substitute: "search:substitute",
+  alternative: "search:alternative",
+} as const
+
+interface Props {
+  product: Product
+  onClick: (id: number) => void
+  matched?: readonly string[]
+  showVerdict: boolean
+}
+
+export function ProductRow({ product: p, onClick, matched = [], showVerdict }: Props) {
+  const { t } = useTranslation()
+  const id = useId()
+  const format = useFormatters()
+  const verdict = verdicts[p.verdict as keyof typeof verdicts]
+  const attributes = Object.entries(p.attributes)
+  const matches = [
+    ...new Set(
+      attributes
+        .flatMap(([, values]) => values)
+        .filter((value) =>
+          matched.some((term) => value.toLocaleLowerCase().includes(term.toLocaleLowerCase())),
+        ),
+    ),
+  ]
+  const href = /^https?:\/\//i.test(p.url) ? p.url : undefined
+  return (
+    <article className={styles.row}>
+      <div className={styles.identity}>
+        <p className={styles.vendor} lang="ru">
+          {p.vendor}
+        </p>
+        <SectionHeader id={id} as="h3" title={<span lang="ru">{p.name}</span>} />
+        <p className={styles.category} lang="ru">
+          {p.category}
+        </p>
+        {showVerdict && verdict && <span className={styles.verdict}>{t(verdict)}</span>}
+      </div>
+      <div className={styles.variant}>
+        <p className={styles.caption}>{t("search:representative")}</p>
+        <p lang="ru">{p.position_name}</p>
+        {matches.length > 0 && (
+          <strong className={styles.verdict} lang="ru">
+            {format.list(matches)}
+          </strong>
+        )}
+        <Disclosure label={t("search:variants", { count: p.variant_count })}>
+          <dl className={styles.attributes} lang="ru">
+            {attributes.map(([name, values]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{format.list(values)}</dd>
+              </div>
+            ))}
+          </dl>
+          {attributes.length === 0 && <p>{t("search:noAttributes")}</p>}
+        </Disclosure>
+      </div>
+      <div className={styles.offer}>
+        <strong>
+          {p.price_kopecks > 0 ? format.money(p.price_kopecks / 100, "RUB") : t("search:quote")}
+        </strong>
+        {p.price_kopecks > 0 && p.old_price_kopecks > p.price_kopecks && (
+          <del>{format.money(p.old_price_kopecks / 100, "RUB")}</del>
+        )}
+        <StatusBadge tone={p.available ? "success" : "warning"}>
+          {t(p.available ? "search:inStock" : "search:outStock")}
+        </StatusBadge>
+        {href ? (
+          <a href={href} target="_blank" rel="noreferrer" onClick={() => onClick(p.family_id)}>
+            {t("search:store")}
+            <Icon name="external-link" size="sm" />
+          </a>
+        ) : (
+          <span>{t("search:noLink")}</span>
+        )}
+      </div>
+    </article>
+  )
+}

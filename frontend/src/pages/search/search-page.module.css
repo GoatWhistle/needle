@@ -1,0 +1,60 @@
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-section);
+  padding: var(--space-page);
+  color: var(--text-primary);
+}
+.intro {
+  background: var(--surface-sunken);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.panel {
+  display: grid;
+  align-content: center;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  min-width: 0;
+}
+.title {
+  composes: displayText from "../../shared/styles/compose.module.css";
+}
+.panel > p {
+  color: var(--text-secondary);
+  max-width: var(--prose-measure);
+}
+.material {
+  width: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.examples {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+}
+@media (min-width: 48rem) {
+  .intro[data-start="true"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .panel {
+    padding: var(--space-32);
+  }
+}
+@media (min-width: 75rem) {
+  .page {
+    padding: var(--space-page-wide);
+  }
+}
+@media (max-width: 48rem) {
+  .material {
+    max-height: var(--panel-min);
+  }
+  .panel {
+    padding: var(--space-16);
+  }
+}
