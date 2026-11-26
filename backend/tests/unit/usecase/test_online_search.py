@@ -192,3 +192,13 @@ def test_refinement_preserves_known_catalog_constraints() -> None:
         )
         is None
     )
+
+
+def test_full_family_query_precedes_other_suggestions() -> None:
+    engine, _ = search(AsyncMock(), AsyncMock())
+    suggestions = Mock()
+    suggestions.families.return_value = [2, 3]
+    engine.suggestions = suggestions
+    engine.infer = lambda query, _: Intent(normalized=query, family_id=1)
+    products = asyncio.run(engine.suggest("disk бэкап 1 1", 2))
+    assert [product.family_id for product in products] == [1, 2]

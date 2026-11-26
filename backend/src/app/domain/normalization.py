@@ -49,6 +49,7 @@ _TRANSLIT = dict(
     )
 )
 _ALIASES = {
+    "автокад": "autocad",
     "астра": "astra",
     "линукс": "linux",
     "linuks": "linux",
@@ -176,3 +177,7 @@ def layout(text: str) -> str:
 
 def transliterate(text: str) -> str:
     return "".join(_TRANSLIT.get(ch, ch) for ch in text).replace("_", "")
+
+
+def alias_surfaces() -> tuple[tuple[str, str], ...]:
+    return tuple(_ALIASES.items())

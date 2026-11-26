@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import pytest
 
+from app.domain.normalization import normalize
 from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
 from app.repository.index.bm25 import Bm25Index
 from app.repository.index.suggest import PrefixIndex
@@ -59,7 +60,7 @@ def test_term_reload_changes_both_indexes(catalog: SearchCatalog) -> None:
     baseline = Bm25Index(catalog, _normalize, baseline=True)
     suggest = PrefixIndex(catalog, _normalize)
     terms = [
-        Term(normalized="desk suite", kind="family", target="1"),
+        Term(normalized="desk suite", surface="табличный редактор", kind="family", target="1"),
         Term(normalized="business tools", kind="category", target="2"),
         Term(normalized="publisher", kind="vendor", target="soft"),
     ]
@@ -74,6 +75,7 @@ def test_term_reload_changes_both_indexes(catalog: SearchCatalog) -> None:
     assert baseline.search("desk suite", 10) == []
     assert suggest.families("desk s", 10) == [1]
     assert suggest.families("business to", 10) == [1, 2]
+    assert suggest.families("таблич", 10) == [1]
     assert suggest.families("publi", 10) == [1, 2]
     smart.replace_terms(())
     suggest.replace_terms(())
@@ -84,11 +86,11 @@ def test_term_reload_changes_both_indexes(catalog: SearchCatalog) -> None:
 def test_suggestions_find_partial_terms_and_transpositions(catalog: SearchCatalog) -> None:
     suggest = PrefixIndex(catalog, _normalize)
 
-    assert suggest.families("offi", 3) == [1]
+    assert suggest.families("offi", 3) == [1, 2]
     assert suggest.families("wokr", 3) == [2]
     assert suggest.families("workps", 3) == [2]
     assert suggest.families("produc", 3) == [1, 2]
-    assert suggest.families("Office License Premium", 3) == []
+    assert suggest.families("Office License Premium", 3) == [3]
     assert suggest.families(" ", 3) == []
 
 
@@ -118,3 +120,66 @@ def test_empty_indexes() -> None:
     assert Bm25Index(catalog, _normalize, baseline=True).search("office", 10) == []
     assert FaissIndex([]).search([1.0], 10) == []
     assert PrefixIndex(catalog, _normalize).families("office", 10) == []
+
+
+@pytest.mark.parametrize(
+    ("prefix", "expected"),
+    [
+        ("касп", 1),
+        ("каспер", 1),
+        ("астр", 2),
+        ("крипт", 3),
+        ("автока", 4),
+        ("rfcg", 1),
+        ("энид", 5),
+        ("автокад", 4),
+    ],
+)
+def test_brand_prefix_excludes_unrelated_families(
+    catalog: SearchCatalog, prefix: str, expected: int
+) -> None:
+
+    base = catalog.families[1]
+    families = [
+        ("Endpoint Security", "Kaspersky"),
+        ("Astra Linux", "Astra"),
+        ("КриптоПро CSP", "КриптоПро"),
+        ("Autodesk AutoCAD", "Autodesk"),
+        ("AnyDesk", "AnyDesk"),
+        ("АвтоКаталог", "Other"),
+        ("Касса", "Other"),
+        ("Астрология", "Other"),
+        ("ModPlus AutoCAD", "ModPlus"),
+    ]
+    catalog = replace(
+        catalog,
+        families={
+            i: replace(
+                base,
+                id=i,
+                name=name,
+                vendor=vendor.lower(),
+                vendor_name=vendor,
+                available_count=int(i != 4),
+            )
+            for i, (name, vendor) in enumerate(families, 1)
+        },
+    )
+    assert PrefixIndex(catalog, normalize).families(prefix, 5) == [expected]
+
+
+def test_vendor_prefix_prefers_named_products_before_other_lines(catalog: SearchCatalog) -> None:
+    base = catalog.families[1]
+    families = {
+        i: replace(
+            base,
+            id=i,
+            name=name,
+            vendor="astralinux",
+            vendor_name="Группа Астра",
+            popularity=popularity,
+        )
+        for i, name, popularity in [(1, "GitFlic", 1.0), (2, "Astra Linux", 0.1)]
+    }
+    index = PrefixIndex(replace(catalog, families=families), normalize)
+    assert index.families("астр", 5) == [2, 1]

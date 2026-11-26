@@ -30,7 +30,7 @@ FROM family f JOIN vendor v ON v.id = f.vendor_id JOIN category c ON c.id = f.ca
 JOIN inventory i ON i.family_id = f.id JOIN representative r ON r.family_id = f.id ORDER BY f.id
 """
 TERMS = """
-SELECT s.normalized,
+SELECT s.normalized, s.text AS surface,
        CASE WHEN s.vendor_id IS NOT NULL THEN 'vendor'
             WHEN s.category_id IS NOT NULL THEN 'category' ELSE 'family' END AS kind,
        coalesce(v.slug, s.category_id::text, s.family_id::text) AS target
