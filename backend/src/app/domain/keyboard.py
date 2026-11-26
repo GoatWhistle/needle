@@ -59,6 +59,32 @@ def _correct_word(word: str, lexicon: Lexicon) -> str:
     return word
 
 
+def _phrase_words(phrase: str, surface: list[str], lexicon: Lexicon) -> tuple[str, ...]:
+    words = tuple(phrase.split())
+    fixed = tuple(_correct_word(word, lexicon) for word in words)
+    if len(words) < 2 or phrase in lexicon.terms:
+        return fixed
+    latin = tuple(transliterate(word) for word in surface)
+    if (
+        len(latin) == len(words)
+        and latin != words
+        and not any(lexicon.names[i] == words for i in lexicon.words.get(words[0], ()))
+        and any(lexicon.names[i] == latin for i in lexicon.words.get(latin[0], ()))
+    ):
+        return latin
+    for index, word in enumerate(words):
+        if fixed[index] == word or not word.isalpha() or len(word) < 4:
+            continue
+        for j in range(len(word) - 1):
+            swapped = word[:j] + word[j : j + 2][::-1] + word[j + 2 :]
+            if swapped == fixed[index]:
+                continue
+            trial = (*fixed[:index], swapped, *fixed[index + 1 :])
+            if _support(" ".join(trial), lexicon) > _support(" ".join(fixed), lexicon):
+                fixed = trial
+    return fixed
+
+
 def interpret_words(text: str, lexicon: Lexicon) -> tuple[tuple[str, ...], CorrectedQuery | None]:
     words = re.split(r"[\s-]+", text.strip().casefold())
     literal_first = []
@@ -74,7 +100,7 @@ def interpret_words(text: str, lexicon: Lexicon) -> tuple[tuple[str, ...], Corre
         candidates.setdefault(normalize(" ".join(sequence)), sequence)
     chosen = max(candidates, key=lambda phrase: _support(phrase, lexicon))
     source = candidates[chosen]
-    result = tuple(_correct_word(word, lexicon) for word in chosen.split())
+    result = _phrase_words(chosen, catalog_key(" ".join(source)).split(), lexicon)
     if source != words:
         return result, CorrectedQuery(text=" ".join(source), kind="layout")
     surface = catalog_key(text).split()

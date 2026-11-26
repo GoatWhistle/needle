@@ -4,7 +4,7 @@ from typing import Literal
 from uuid import UUID
 
 from app.domain.inference import JsonSchema
-from app.domain.search import CorrectedQuery, Intent
+from app.domain.search import CorrectedQuery, Intent, VendorFallback
 from app.usecase.dto import SearchRecord
 
 type FillRole = Literal["exact", "replacement", "complement", "unpriced", "requested"]
@@ -51,6 +51,7 @@ class Group:
     category_id: int | None
     products: list[Product]
     shortfall: int
+    vendor_fallback: VendorFallback | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

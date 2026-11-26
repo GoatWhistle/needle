@@ -12,6 +12,7 @@ from app.usecase.interface.variant_inventory import VariantOffer
 FAMILIES = """
 WITH inventory AS (
     SELECT family_id, count(*) AS variant_count,
+           bool_or(available AND price > 0 AND name ILIKE '%сервер%') AS server_edition,
            count(*) FILTER (WHERE available AND price > 0) AS available_count
     FROM position GROUP BY family_id
 ), representative AS (
@@ -25,7 +26,7 @@ SELECT f.id, f.name, v.slug AS vendor, v.name AS vendor_name,
              UNION SELECT jsonb_array_elements_text(f.attributes)
              UNION SELECT f.purpose WHERE f.purpose <> '' AND f.purpose <> c.name
              ORDER BY 1) AS attributes,
-       i.variant_count, i.available_count, f.popularity, f.margin
+       i.variant_count, i.available_count, i.server_edition, f.popularity, f.margin
 FROM family f JOIN vendor v ON v.id = f.vendor_id JOIN category c ON c.id = f.category_id
 JOIN inventory i ON i.family_id = f.id JOIN representative r ON r.family_id = f.id ORDER BY f.id
 """

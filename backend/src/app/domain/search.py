@@ -32,6 +32,7 @@ class SearchFamily:
     popularity: float
     margin: float
     attributes: Sequence[str] = ()
+    server_edition: bool = False
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -85,16 +86,24 @@ class RankedFamily:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class VendorFallback:
+    name: str
+    scope: Literal["vendor", "ecosystem"]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class ResultGroup:
     label: str
     families: tuple[RankedFamily, ...]
     category_id: int | None = None
     shortfall: int = 0
+    vendor_fallback: VendorFallback | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class PlannedResults:
     groups: tuple[ResultGroup, ...]
+    purpose_scoped: bool = False
     requested_family_id: int | None = None
     explicit_replacement: bool = False
     ambiguous: bool = False

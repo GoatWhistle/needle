@@ -142,3 +142,19 @@ def test_smb_red_os_prefers_the_cheapest_licence_with_matching_buyer_evidence() 
     customer = Customer(id=1, name="Buyer", segment="corporate", purchases=(), synthetic=True)
     enterprise = BuyerContext(customer, catalog)
     assert enterprise.choose([support, licence, cheaper], ("ред", "ос")) == licence
+
+
+def test_smb_sorts_the_hardware_group_by_offered_price() -> None:
+    data = SearchCatalog({i: replace(FAMILY, id=i, product_type="hardware") for i in (1, 2, 3)}, {})
+    products = [
+        Merchandising(data).product(replace(OFFER, family_id=i, price=price), "exact")
+        for i, price in ((1, 9000), (2, 1000), (3, 5000))
+    ]
+    group = ResultGroup(
+        label="hardware",
+        families=tuple(RankedFamily(id=i, verdict="exact", score=1.0) for i in data.families),
+    )
+    assert [
+        p.price_kopecks
+        for p in BuyerContext(None, data).order_group(group, products, ("сервер",), None)
+    ] == [1000, 5000, 9000]

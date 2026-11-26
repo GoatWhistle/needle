@@ -80,6 +80,8 @@ def test_rewrite_retrieves_again_and_judge_controls_primary_before_fill() -> Non
         (Verdict(1, "irrelevant"), Verdict(2, "substitute"), Verdict(3, "irrelevant")), USAGE, False
     )
     engine, lexical = search(parser, judge)
+    for i in (5, 6):
+        engine.catalog.families[i] = replace(engine.catalog.families[i], vendor="second")
     result = asyncio.run(engine.execute(QUERY, uuid4()))
     assert [call.args[0] for call in lexical.search.call_args_list] == [QUERY, "disk бэкап"]
     assert [(p.family_id, p.role) for p in result.groups[0].products] == [

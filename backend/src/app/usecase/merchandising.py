@@ -95,6 +95,7 @@ class Merchandising:
             result.append(
                 Group(
                     label=group.label,
+                    vendor_fallback=group.vendor_fallback,
                     category_id=group.category_id,
                     shortfall=group.shortfall,
                     products=cards,
@@ -128,7 +129,8 @@ class Merchandising:
                 if p.available and p.verdict in {"exact", "substitute"}
             ][:4]
             shortfall = 4 - len(priced)
-            if source and shortfall and not planned.explicit_replacement:
+            allow_supplements = not (planned.explicit_replacement or planned.purpose_scoped)
+            if source and shortfall and allow_supplements:
                 priced.extend(await self.supplements(view, source, rules, priced, shortfall, attrs))
             fallback = [
                 replace(p, role="unpriced")
