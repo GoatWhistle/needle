@@ -6,6 +6,7 @@ from psycopg.rows import class_row, scalar_row
 
 from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
 from app.usecase.dto import Position, UpsellRule, VectorRecord
+from app.usecase.interface.variant_inventory import VariantOffer
 
 FAMILIES = """
 WITH inventory AS (
@@ -83,6 +84,22 @@ class PostgresView:
                     )
                 )
         return rows
+
+    async def variant_inventory(self, family_id: int) -> list[VariantOffer] | None:
+        async with self.conn.cursor(row_factory=class_row(VariantOffer)) as cur:
+            await cur.execute(
+                """
+                SELECT p.id, p.name, p.price, p.url,
+                       p.attributes || coalesce(f.offer_compatibility -> p.id::text, '{}'::jsonb) AS attributes
+                FROM position p JOIN family f ON f.id = p.family_id WHERE p.family_id = %s
+            """,
+                (family_id,),
+            )
+            rows = await cur.fetchall()
+        if rows:
+            return rows
+        family = await self.conn.execute("SELECT 1 FROM family WHERE id=%s", (family_id,))
+        return [] if await family.fetchone() else None
 
     async def positions(self, ids: Sequence[int]) -> list[Position]:
         async with self.conn.cursor(row_factory=class_row(Position)) as cur:

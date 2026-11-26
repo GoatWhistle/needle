@@ -6,6 +6,7 @@ from app.domain.catalog import available, representative, synthetic_signals
 from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
 from app.repository.memory.state import MemoryState
 from app.usecase.dto import Position, UpsellRule, VectorRecord
+from app.usecase.interface.variant_inventory import VariantOffer
 
 
 class MemoryView:
@@ -61,6 +62,14 @@ class MemoryView:
             else:
                 terms[key] = Term(normalized=key, kind="category", target=str(t.category))
         return SearchCatalog(families, categories, terms)
+
+    async def variant_inventory(self, family_id: int) -> list[VariantOffer] | None:
+        if family_id not in await self.state.catalog.family_ids():
+            return None
+        return [
+            VariantOffer(p.id, p.name, p.price, p.url, p.attributes)
+            for p in await self.positions([family_id])
+        ]
 
     async def positions(self, ids: Sequence[int]) -> list[Position]:
         wanted = set(ids)
