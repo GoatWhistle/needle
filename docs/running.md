@@ -40,6 +40,21 @@ DATABASE_URL=postgresql://needle:needle_local@localhost:55432/needle backend/scr
 платных ключей. Для сборки с необязательными SDK используется
 `LLM=true docker compose build backend seed`.
 
+## Как открыть стенд по HTTPS на этом компьютере?
+
+Из корня репозитория создайте сертификат для `localhost` и запустите дополнительный сервис. Комплект включает таблицу стоимости и файл демонстрации. Порт привязан к петлевому интерфейсу.
+
+```bash
+mkdir -p .local/tls
+openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 30 \
+  -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' \
+  -keyout .local/tls/localhost.key -out .local/tls/localhost.crt
+docker compose -f docker-compose.yml -f compose.https.yml up --build -d
+curl --cacert .local/tls/localhost.crt https://localhost:18443/api/v1/health
+```
+
+Откройте [поиск](https://localhost:18443/search) или [аналитику](https://localhost:18443/staff). Браузер попросит подтвердить доверие локальному сертификату. На том же адресе доступны [таблица стоимости](https://localhost:18443/materials/cost-template.xlsx) и [демонстрация](https://localhost:18443/materials/demo.mp4). Для другого порта задайте `HTTPS_PORT`.
+
 ## Как воспроизвести обогащение каталога?
 
 Сервис `seed` устанавливает готовый снимок после импорта фида. Он сверяет принадлежность каждой позиции семейству и воспроизводит заявленные характеристики по исходному описанию. Для самостоятельного экспорта укажите `DATABASE_URL` мигрированной базы с загруженным каталогом и выполните команды из `backend/`.

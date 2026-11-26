@@ -1,0 +1,20 @@
+services:
+  https:
+    image: ${COMPOSE_PROJECT_NAME:-app}-frontend:${TAG:-latest}
+    depends_on:
+      frontend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${HTTPS_PORT:-18443}:443"
+    volumes:
+      - ./deploy/local-https.conf:/etc/nginx/templates/default.conf.template:ro
+      - ./.local/tls:/etc/nginx/tls:ro
+      - ./cost-template.xlsx:/srv/cost-template.xlsx:ro
+      - ./docs:/srv/documents:ro
+    environment:
+      FRONTEND_UPSTREAM: ${FRONTEND_UPSTREAM:-http://frontend:80}
+    healthcheck:
+      test: ["CMD", "wget", "--no-check-certificate", "-q", "-O", "/dev/null", "https://127.0.0.1/api/v1/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
