@@ -9,11 +9,14 @@ from starlette.exceptions import HTTPException
 from app.domain.errors import DomainError, InvalidQuestion, ModelFailure, ProfileNotFound
 from app.usecase.activity import SearchNotFound
 from app.usecase.interface import Logger
+from app.usecase.review_proposal import ProposalConflict, ProposalNotFound
 
 STATUS_BY_ERROR: dict[type[DomainError], HTTPStatus] = {
     InvalidQuestion: HTTPStatus.UNPROCESSABLE_ENTITY,
     SearchNotFound: HTTPStatus.NOT_FOUND,
     ProfileNotFound: HTTPStatus.NOT_FOUND,
+    ProposalNotFound: HTTPStatus.NOT_FOUND,
+    ProposalConflict: HTTPStatus.CONFLICT,
     ModelFailure: HTTPStatus.SERVICE_UNAVAILABLE,
 }
 

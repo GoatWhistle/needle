@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 
+from app.controller.analysis.router import router as analysis_router
 from app.controller.health.router import router as health_router
 from app.controller.search.evaluation import router as evaluation_router
 from app.controller.search.router import router as search_router
@@ -9,3 +10,4 @@ api_router_v1.include_router(health_router)
 
 api_router_v1.include_router(search_router)
 api_router_v1.include_router(evaluation_router)
+api_router_v1.include_router(analysis_router)

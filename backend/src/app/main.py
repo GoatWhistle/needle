@@ -86,6 +86,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ) as runtime:
                 app.state.search = runtime.engine if runtime else None
                 app.state.activity = runtime.activity if runtime else None
+                app.state.analysis = runtime.analysis if runtime else None
+                app.state.review = runtime.review if runtime else None
                 yield
         finally:
             await providers.aclose()

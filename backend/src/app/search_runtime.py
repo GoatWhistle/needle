@@ -2,6 +2,7 @@ import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
+from pathlib import Path
 
 from psycopg import AsyncConnection
 from psycopg_pool import AsyncConnectionPool
@@ -11,14 +12,18 @@ from app.adapter.embeddings.snapshot import MODEL, REVISION
 from app.domain.assembly import assemble
 from app.domain.intent import infer
 from app.domain.normalization import normalize
+from app.repository.evaluation_cases import load_evaluation_cases
 from app.repository.index.bm25 import Bm25Index
 from app.repository.index.suggest import PrefixIndex
 from app.repository.index.vector import FaissIndex
 from app.repository.postgres.uow import PostgresUnitOfWork
 from app.task_runtime import build_tasks
 from app.usecase.activity import SearchActivity
+from app.usecase.analysis import RunAnalysis
+from app.usecase.check_proposal import CheckProposal
 from app.usecase.interface.model import ConfiguredLanguageModel
 from app.usecase.interface.tasks import TaskProviders
+from app.usecase.review_proposal import ReviewProposal
 from app.usecase.search import Search
 
 
@@ -27,6 +32,8 @@ class SearchRuntime:
     engine: Search
     activity: SearchActivity
     tasks: TaskProviders | None
+    analysis: RunAnalysis
+    review: ReviewProposal
 
 
 @asynccontextmanager
@@ -76,6 +83,16 @@ async def open_search(
                 assemble,
                 tasks=tasks,
             )
-            yield SearchRuntime(engine, SearchActivity(transaction), tasks)
+            cases = load_evaluation_cases(
+                Path(__file__).resolve().parents[2] / "benchmarks" / "eval-set-v1.json"
+            )
+            gate = CheckProposal(engine, cases)
+            yield SearchRuntime(
+                engine,
+                SearchActivity(transaction),
+                tasks,
+                RunAnalysis(transaction, engine, gate, tasks.analyst if tasks else None),
+                ReviewProposal(transaction, gate),
+            )
         finally:
             await encoder.aclose()
