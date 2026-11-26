@@ -8,6 +8,7 @@ import {
 import { useErrorText, useTranslation } from "@/shared/i18n"
 import { Button, Card, SectionHeader } from "@/shared/ui"
 import { ReportContent } from "../report-content/report-content"
+import { AnalysisSteps, Diagnosis } from "./diagnosis"
 import styles from "./proposal-queue.module.css"
 
 const evidenceRows = {
@@ -31,6 +32,16 @@ function ProposalCard({
     <Card as="article" title={proposal.synonym_text ?? proposal.gap_description}>
       {target && <p>{t("staff:proposals.target", { target })}</p>}
       <p>{t("staff:proposals.observations", { count: proposal.search_count })}</p>
+      {Array.isArray(proposal.evidence.observations) && (
+        <p>{t("staff:proposals.followups", { count: proposal.evidence.observations.length })}</p>
+      )}
+      <div className={styles.original}>
+        <strong>{t("staff:diagnosis.original")}</strong>
+        <Diagnosis value={proposal.evidence.diagnosis} />
+      </div>
+      {typeof proposal.evidence.sample_size === "number" && (
+        <p>{t("staff:proposals.sample", { count: proposal.evidence.sample_size })}</p>
+      )}
       <dl className={styles.evidence}>
         {Object.entries(evidenceRows).map(([field, label]) => {
           const score = proposal.evidence[field as keyof typeof evidenceRows]
@@ -49,7 +60,7 @@ function ProposalCard({
         })}
       </dl>
       <div className={styles.actions}>
-        <Button onClick={() => review("accept")} disabled={pending}>
+        <Button icon="check" onClick={() => review("accept")} disabled={pending}>
           {t("staff:proposals.accept")}
         </Button>
         <Button variant="secondary" onClick={() => review("reject")} disabled={pending}>
@@ -68,11 +79,23 @@ export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: n
   const review = useReviewProposal()
   const reviewed = review.data
   return (
-    <section className={styles.queue} aria-labelledby="proposal-heading">
+    <section
+      id="staff-analyst"
+      tabIndex={-1}
+      className={styles.queue}
+      aria-labelledby="proposal-heading"
+    >
       <div className={styles.heading}>
-        <SectionHeader id="proposal-heading" as="h3" title={t("staff:proposals.title")} />
+        <SectionHeader
+          id="proposal-heading"
+          as="h3"
+          title={t("staff:proposals.title")}
+          description={t(
+            synthetic ? "staff:proposals.syntheticSource" : "staff:proposals.liveSource",
+          )}
+        />
         <Button
-          variant="secondary"
+          icon="frame"
           onClick={() => {
             review.reset()
             analysis.mutate()
@@ -97,6 +120,7 @@ export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: n
               : "staff:proposals.rejected",
           )}
       </p>
+      {analysis.isSuccess && <AnalysisSteps steps={analysis.data.steps ?? []} />}
       {reviewed?.status === "accepted" && reviewed.synonym_text && (
         <Link to={`/search?${new URLSearchParams({ q: reviewed.synonym_text })}`}>
           {t("staff:proposals.checkQuery", { query: reviewed.synonym_text })}

@@ -57,7 +57,12 @@ export function EvaluationComparison() {
   const reports = useEvaluationRuns()
 
   return (
-    <section className={styles.comparison} aria-labelledby="evaluation-heading">
+    <section
+      id="staff-benchmarks"
+      tabIndex={-1}
+      className={styles.comparison}
+      aria-labelledby="evaluation-heading"
+    >
       <SectionHeader
         id="evaluation-heading"
         title={t("staff:evaluation.title")}

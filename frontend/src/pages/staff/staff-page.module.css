@@ -3,3 +3,19 @@
   gap: var(--space-section);
   padding-block: var(--space-32) var(--space-64);
 }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-block-size: var(--target-min);
+  color: var(--text-accent);
+  font-size: var(--font-size-label);
+  text-underline-offset: var(--space-4);
+}
