@@ -44,26 +44,31 @@ https://my.mts-link.ru/j/softline/28838807109/record-new/28474015886
 
 агент тут ответил
 
+мы не делаем к сдаче, брат. мы просто локально щас пишем решение это
+
+нам нужно чтобы ллм ка попробовала ответить , нам нужна честность + уборку надо сделать + допиши это в план агенту, пойдем доделывать
+
+нет брат мы пишем полностью продукт чисто нам похуй щас на [скрин: видео, расчёт стоимости, тексты формы] это, мы чисто пишем код! и также надо щас с агентом. я хочу после промта твоего чтобы у меня поднялось полностью работающее приложение с поиском и аналитикой и все это как сайт хороший
+
 так. спуллься. пришла дизайн система для всего проекта , чтобы ты по ней присал фронтенд
 
 Да, применяй. Правило уже записано: R1, R4, R8 в work/domain-model.md и этап E1b в work/plan-v1.md — сделай E1b по нему, потом продолжай E3. Если совместимость проверить не по чему, товар в топ-4 не идёт и остаётся в блоке «дополнит решение». Метрику заполнения сначала запиши в docs/validation-plan.md, прогон публикуй рядом с прогоном 1, его не переписывай. Мои правки в work/ и docs/glossary.md закоммить отдельным коммитом docs, не смешивая со своим кодом.
 
 пока все локально брат
 
+Do E5 in work/plan-v1.md (commit 29bc0ee) in order: cleanup, search quality with run 3, live model in the running product with run 4, the website, honesty in the product. Live calls through my local Codex login are authorised. Do not work on video, cost sheet, form texts, public deployment or push. Before deleting any unmerged worktree, branch or stash, show me what it holds and wait. At most two subagents at a time; remove each worktree right after merging. Commit by repository rules. When finished, leave the Compose stand running and tell me the URL and the exact start command, so I can open the site and check search, analytics and the analyst myself with the model on and off.
+
+сделай так, как считаешь нужным и более логичным
+
 ## Current state
 
-- Telegram chat review at `feat/smart-search` / `a53be44e399ba41dff74ac1ed939182c9a3b92af`: [summary and sources](../brief/telegram-case-summary.md) saved at the user’s request. Its approved fill and availability rules were applied in E1b.
+- E5 complete locally on `feat/smart-search`. Product code `f971c45`, [stand and UI evidence](../work/audits/2026-11-26-e5-frontend.md) at `efc6a4d116ca0e6fda957bfe4712a04ff81fda2d`. The primary Compose project is `needle`. Start from the repository root with `docker compose up -d --build --wait`; open http://localhost:8080/ or http://localhost:8080/staff#staff-analyst. The encoder cache is populated. The server reported live with the local login. [Modes and startup](../docs/running.md).
+- Run 3 on rules and run 4 with live language tasks used the same image and all 64 frozen queries. First family 51/58 vs 53/58, four available 55/64 vs 59/64, empty 2/64 vs 0/64. Of 25 live calls, 6 fell back, 0 timed out. Strict clarification match remains 1/2; the catalog category for server software differs from the frozen expectation. [Per-query comparison](../docs/search-run-4-comparison.md).
+- The live analyst made four calls on the synthetic cohort. Three proposals passed the frozen regression and are awaiting user review in the primary database. Use the header model switch for both search and analyst; the trace and proposal record show live, cache or rules. Accepting a proposal changes the shared dictionary. Browser acceptance in both modes used a disposable clean clone and database.
+- Checks passed: 229 backend unit, 6 integration, 332 frontend tests. Browser suite in the clean clone: 12 passed on rules with one live-only skip, 14 passed with login. After the final UI adjustment, 2 mobile cases passed again in the clone and 8 catalog/navigation cases passed on the primary. Both themes and languages were checked at 375 and 1440 px. Only the primary stand remains running.
+- After inventory and the user’s cleanup decision, recovered branch tips were bundled at `.local/e5-recovery/previous-branches.bundle` and the local variant schema diff at `.local/e5-recovery/variant-view.patch`. One distinct old stash `ccba474` and the former main catalog volume `needle-e0-verify_catalog` remain. Worktree list contains the primary checkout only.
+- Previous stages and acceptance criteria: [plan](../work/plan-v1.md), [domain](../work/domain-model.md), [user documentation commit a12e078 and earlier runs](../docs/evidence.md), [brief sources](../brief/telegram-case-summary.md). E3 kept the production ranker after the separately evaluated ONNX experiment missed its gain criterion.
 
-- Active task: implement [plan v1](../work/plan-v1.md) in order; local E0–E4 complete. Branch `feat/smart-search` created from `docs/smart-search-design` at `85e0f334fbe99e177dc2fa4a03337c251df4ce35`.
-- No live model calls or pushes. Freeze evaluation inputs before the first run. The user selected the delivered Needle design system for E2. Stop on a data contradiction and agree the correction.
-- Sources: [brief](../brief/README.md), [catalog analysis](../work/research/catalog-feed.md), [solution](../work/solution.md), [domain](../work/domain-model.md), [schema](../work/schema.md), [ADRs](../docs/adr/).
-- The cabinet shows 28 November at 12:00 MSK, the regulations 10:00. The plan has no time boxes: stages go by order and Done criteria.
-- Previous SDK smoke test with the local login verified the defaults on SDK 0.172.0. Any new live run requires a manual request.
+## Historical E4 handoff
 
-## Verified local delivery
-
-- [E0 through E2 evidence](../docs/evidence.md), including frozen run 1 (08a11e9), E2 on 3e9c93d and keyless demo steps 1–4. Long-query overflow and macOS normalization crash fixed and verified. Compose project needle-e0-verify serves /search and /staff on 18081, API 18001.
-- E1b complete. User's docs: a12e078. Preregistration: d4c1ad0. [Published E1b results](../docs/evidence.md#прогон-e1b-заполнение-первых-четырёх-мест): e4af4f2. Frozen set, run 1 JSON and original report block unchanged. SQL verified the single distinct complement pair. R8 click/shortfall HTTP regression: 16ee8ea.
-- E3.1 (c35dbbe): task adapters and fallback integrated; PostgreSQL cache CHECK mismatch fixed. E3.2 real enrichment snapshot 468eefe verified on clean import, repeated export and whole frozen set. E3.3 paired ONNX experiment failed its preregistered gain test, so the production ranker stays unchanged. [Measurements](../docs/evidence.md).
-- E3.4–7 verified: profiles, synthetic traffic, browser approval with/without SDK (cache only), Astra inventory and RU/EN mobile matrix. Run 2 at 7fc5101; run 1 and E1b unchanged. 213 backend, 327 frontend and 12 HTTPS browser tests passed. No paid model calls or pushes.
-- E4 local delivery on `feat/smart-search` / 82a86ef5afe68c9f952b257f928acab488bc0267. [Jury route](../docs/for-jury.md), [video](../docs/demo.mp4), [cost sheet](../cost-template.xlsx), [six fields](../work/submission/form.ru.md). Fresh Compose verified. Main HTTP 18081 / HTTPS 18443; skaner-vs pending. The first capture timed out; verified retake on separate DB. Scrub preview flags SDK names and internal history; no broken links or cleanup applied. Template slide speech fails sync; video script passes. External deployment/submission awaits user request.
+- E4 local delivery on `feat/smart-search` / 82a86ef5afe68c9f952b257f928acab488bc0267. [Jury route](../docs/for-jury.md), [video](../docs/demo.mp4), [cost sheet](../cost-template.xlsx), [six fields](../work/submission/form.ru.md). Fresh Compose verified. HTTP 18081 / HTTPS 18443 healthy; search and suggestions verified locally at dfa35e8; skaner-vs pending. The first capture timed out; verified retake on separate DB. Scrub preview flags SDK names and internal history; no broken links or cleanup applied. Template slide speech fails sync; video script passes. External deployment/submission awaits user request.
