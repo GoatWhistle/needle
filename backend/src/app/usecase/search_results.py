@@ -1,0 +1,85 @@
+from dataclasses import dataclass
+from datetime import datetime
+from uuid import UUID
+
+from app.domain.inference import JsonSchema
+from app.domain.search import Intent
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Product:
+    family_id: int
+    name: str
+    vendor: str
+    vendor_slug: str
+    category_id: int
+    category: str
+    product_type: str
+    position_id: int
+    position_name: str
+    price_kopecks: int
+    old_price_kopecks: int
+    available: bool
+    url: str
+    picture_url: str | None
+    variant_count: int
+    verdict: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Group:
+    label: str
+    category_id: int | None
+    products: list[Product]
+    shortfall: int
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Block:
+    kind: str
+    reason: str
+    products: list[Product]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class SearchResult:
+    search_id: UUID
+    session_id: UUID
+    query: str
+    engine: str
+    intent: Intent
+    ambiguous: bool
+    first_category: int | None
+    category_vendor: str | None
+    groups: list[Group]
+    blocks: list[Block]
+    available_count: int
+    trace: JsonSchema
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class FailedSearch:
+    search_id: UUID
+    query: str
+    available_count: int
+    clicked: bool
+    created_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class QueryCount:
+    query: str
+    count: int
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class SearchMetrics:
+    searches: int
+    empty: int
+    shortfalls: int
+    failed: int
+    reformulations: int
+    abandoned_failures: int
+    orders: int
+    top_queries: list[QueryCount]
+    failures: list[FailedSearch]

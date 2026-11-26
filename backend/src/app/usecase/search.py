@@ -1,0 +1,134 @@
+import asyncio
+from collections.abc import Callable
+from dataclasses import asdict
+from datetime import UTC, datetime
+from time import perf_counter
+from typing import Literal
+from uuid import UUID, uuid4
+
+from app.domain.inference import JsonSchema
+from app.domain.retrieval import baseline_results, reciprocal_rank
+from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
+from app.usecase.dto import SearchRecord
+from app.usecase.interface import Embeddings
+from app.usecase.interface.index import SuggestionIndex, TextIndex, VectorIndex
+from app.usecase.interface.storage import UnitOfWorkFactory
+from app.usecase.merchandising import Merchandising
+from app.usecase.search_results import Product, SearchResult
+
+
+class Search:
+    def __init__(
+        self,
+        catalog: SearchCatalog,
+        lexical: TextIndex,
+        baseline: TextIndex,
+        vectors: VectorIndex,
+        suggestions: SuggestionIndex,
+        encoder: Embeddings,
+        uow: UnitOfWorkFactory,
+        infer: Callable[[str, SearchCatalog], Intent],
+        assemble: Callable[[Intent, list[Hit], SearchCatalog], PlannedResults],
+    ) -> None:
+        self.catalog = catalog
+        self.lexical = lexical
+        self.baseline = baseline
+        self.vectors = vectors
+        self.suggestions = suggestions
+        self.encoder = encoder
+        self.uow = uow
+        self.infer = infer
+        self.assemble = assemble
+        self.display = Merchandising(catalog)
+
+    async def execute(
+        self,
+        query: str,
+        session_id: UUID,
+        *,
+        engine: Literal["smart", "baseline"] = "smart",
+        synthetic: bool = False,
+        log: bool = True,
+    ) -> SearchResult:
+        steps: list[JsonSchema] = []
+        started = previous = perf_counter()
+
+        def trace(name: str, **detail: object) -> None:
+            nonlocal previous
+            now = perf_counter()
+            steps.append(
+                {
+                    "name": name,
+                    "source": "rules",
+                    "duration_ms": round((now - previous) * 1000, 2),
+                    **detail,
+                }
+            )
+            previous = now
+
+        if engine == "baseline":
+            intent = Intent(normalized=query)
+            hits = await asyncio.to_thread(self.baseline.search, query, 24)
+            planned = baseline_results(hits, self.catalog)
+            trace("baseline_bm25", candidates=len(hits))
+        else:
+            intent = await asyncio.to_thread(self.infer, query, self.catalog)
+            trace("intent", normalized=intent.normalized, confidence=intent.confidence)
+            lexical, encoded = await asyncio.gather(
+                asyncio.to_thread(self.lexical.search, intent.normalized, 60),
+                self.encoder.embed_queries([intent.normalized or query]),
+            )
+            semantic = self.vectors.search(encoded[0], 60)
+            hits = reciprocal_rank(lexical, semantic)
+            trace("hybrid_retrieval", lexical=len(lexical), semantic=len(semantic), fused=len(hits))
+            planned = await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
+            trace("ranking", ambiguous=planned.ambiguous, groups=len(planned.groups))
+        search_id = uuid4()
+        async with self.uow() as tx:
+            groups = await self.display.groups(tx.view, planned, intent.attributes)
+            blocks = await self.display.blocks(tx.view, groups) if engine == "smart" else []
+            products = {p.family_id: p for g in groups for p in g.products}
+            count = sum(p.available for p in products.values())
+            trace("assembly", available=count, blocks=len(blocks))
+            history = {
+                "steps": steps,
+                "duration_ms": round((perf_counter() - started) * 1000, 2),
+                "model_calls": 0,
+            }
+            if log:
+                await tx.journal.append(
+                    SearchRecord(
+                        id=search_id,
+                        session_id=session_id,
+                        customer_id=None,
+                        engine=engine,
+                        query=query,
+                        normalized=intent.normalized,
+                        intent=asdict(intent),
+                        shown_family_ids=list(products),
+                        available_count=count,
+                        trace=history,
+                        synthetic=synthetic,
+                        created_at=datetime.now(UTC),
+                    )
+                )
+                await tx.commit()
+        return SearchResult(
+            search_id=search_id,
+            session_id=session_id,
+            query=query,
+            engine=engine,
+            intent=intent,
+            ambiguous=planned.ambiguous,
+            first_category=planned.first_category,
+            category_vendor=planned.category_vendor,
+            groups=groups,
+            blocks=blocks,
+            available_count=count,
+            trace=history,
+        )
+
+    async def suggest(self, prefix: str, limit: int) -> list[Product]:
+        ids = await asyncio.to_thread(self.suggestions.families, prefix, limit)
+        async with self.uow() as tx:
+            return list((await self.display.products(tx.view, ids, ())).values())
