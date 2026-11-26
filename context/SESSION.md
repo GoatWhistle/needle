@@ -48,6 +48,8 @@ https://my.mts-link.ru/j/softline/28838807109/record-new/28474015886
 
 Да, применяй. Правило уже записано: R1, R4, R8 в work/domain-model.md и этап E1b в work/plan-v1.md — сделай E1b по нему, потом продолжай E3. Если совместимость проверить не по чему, товар в топ-4 не идёт и остаётся в блоке «дополнит решение». Метрику заполнения сначала запиши в docs/validation-plan.md, прогон публикуй рядом с прогоном 1, его не переписывай. Мои правки в work/ и docs/glossary.md закоммить отдельным коммитом docs, не смешивая со своим кодом.
 
+пока все локально брат
+
 ## Current state
 
 - Telegram chat review at `feat/smart-search` / `a53be44e399ba41dff74ac1ed939182c9a3b92af`: [summary and sources](../brief/telegram-case-summary.md) saved at the user’s request. Its approved fill and availability rules were applied in E1b.
@@ -63,4 +65,4 @@ https://my.mts-link.ru/j/softline/28838807109/record-new/28474015886
 - [E0 through E2 evidence](../docs/evidence.md), including frozen run 1 (08a11e9), E2 on 3e9c93d and keyless demo steps 1–4. Long-query overflow and macOS normalization crash fixed and verified. Compose project needle-e0-verify serves /search and /staff on 18081, API 18001.
 - E1b complete. User's docs: a12e078. Preregistration: d4c1ad0. [Published E1b results](../docs/evidence.md#прогон-e1b-заполнение-первых-четырёх-мест): e4af4f2. Frozen set, run 1 JSON and original report block unchanged. SQL verified the single distinct complement pair. R8 click/shortfall HTTP regression: 16ee8ea.
 - E3.1 (c35dbbe): task adapters and fallback integrated; PostgreSQL cache CHECK mismatch fixed. E3.2 real enrichment snapshot 468eefe verified on clean import, repeated export and whole frozen set. E3.3 paired ONNX experiment failed its preregistered gain test, so the production ranker stays unchanged. [Measurements](../docs/evidence.md).
-- E3.4 profiles and segment ordering verified. E3.5 synthetic traffic and comparison verified twice on Compose, results in [evidence](../docs/evidence.md). E3.6 API, frozen gate and queue integrated on `feat/smart-search` at d186ca65dc434d6a8fd4a1b78b3690265f42e1e1. Full backend suite, frontend verify passed. Real keyless analysis produced four proposals, awaiting browser acceptance checks in both modes. E3.7 variants in progress. Next verify the Astra filter, publish run 2, then E4. No live model calls or pushes.
+- E3 complete on `feat/smart-search` / af964125a00fdf629a6bf177fae13c1ba06a6096. E3.4–7 checked on local Compose, including browser review with/without SDK cache-only, actual Astra pagination and RU/EN at 375/1440 in both themes. [Run 2](../docs/evidence.md) on clean dictionary 7fc5101. 213 backend and 327 frontend tests passed. A first browser run collided on its trace output directory; independent reruns passed. Local only, no SDK calls/pushes. Next: E4 local HTTPS, cost sheet, documents, one-take recording, form texts, scrub preview.
