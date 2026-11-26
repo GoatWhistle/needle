@@ -9,7 +9,10 @@
   },
   "shell": {
     "skip": "Skip to content",
-    "system": "System"
+    "system": "System",
+    "navigation": "Main navigation",
+    "search": "Search",
+    "staff": "Analytics"
   },
   "action": {
     "retry": "Try again",

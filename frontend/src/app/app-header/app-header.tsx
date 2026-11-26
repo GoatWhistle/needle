@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router"
+import { Link, NavLink, useLocation } from "react-router"
 import { LocaleSwitch } from "@/features/locale-switch"
 import { ThemeSwitch } from "@/features/theme-switch"
 import { useTranslation } from "@/shared/i18n"
@@ -31,6 +31,16 @@ export function AppHeader() {
           </Link>
         ) : null}
       </div>
+      {pathname === "/search" || pathname === "/staff" ? (
+        <nav className={styles.navigation} aria-label={t("common:shell.navigation")}>
+          <NavLink to="/search" viewTransition>
+            {t("common:shell.search")}
+          </NavLink>
+          <NavLink to="/staff" viewTransition>
+            {t("common:shell.staff")}
+          </NavLink>
+        </nav>
+      ) : null}
       <div className={styles.controls}>
         <LocaleSwitch compact />
         <ThemeSwitch compact />

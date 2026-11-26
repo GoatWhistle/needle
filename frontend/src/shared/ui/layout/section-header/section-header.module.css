@@ -4,6 +4,7 @@
 }
 
 .title {
+  overflow-wrap: anywhere;
   font-size: var(--font-size-heading);
   line-height: var(--line-height-heading);
   letter-spacing: var(--tracking-heading);

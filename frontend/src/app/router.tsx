@@ -11,9 +11,9 @@ export const router = createBrowserRouter([
     errorElement: <RootError />,
     hydrateFallbackElement: <RouteFallback />,
     children: [
-      hasDemoStorefront
-        ? { index: true, loader: () => redirect("/demo") }
-        : { index: true, lazy: lazyPage(() => import("@/pages/home/home-page"), "HomePage") },
+      { index: true, loader: ({ request }) => redirect(`/search${new URL(request.url).search}`) },
+      { path: "search", lazy: lazyPage(() => import("@/pages/search/search-page"), "SearchPage") },
+      { path: "staff", lazy: lazyPage(() => import("@/pages/staff/staff-page"), "StaffPage") },
       ...(hasDemoStorefront
         ? [
             {

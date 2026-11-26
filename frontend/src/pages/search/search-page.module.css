@@ -2,7 +2,7 @@
   display: grid;
   align-content: start;
   gap: var(--space-section);
-  padding: var(--space-page);
+  padding-block: var(--space-page);
   color: var(--text-primary);
 }
 .intro {
@@ -45,11 +45,7 @@
     padding: var(--space-32);
   }
 }
-@media (min-width: 75rem) {
-  .page {
-    padding: var(--space-page-wide);
-  }
-}
+
 @media (max-width: 48rem) {
   .material {
     max-height: var(--panel-min);

@@ -34,6 +34,28 @@
   text-underline-offset: var(--space-4);
 }
 
+.navigation {
+  display: flex;
+  gap: var(--space-12);
+  margin-inline-end: auto;
+  color: var(--text-secondary);
+}
+
+.navigation a {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--target-min);
+  font-size: var(--font-size-label);
+  color: inherit;
+  text-decoration: none;
+}
+
+.navigation a[aria-current="page"] {
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-offset: var(--space-4);
+}
+
 .controls {
   display: flex;
   align-items: center;
