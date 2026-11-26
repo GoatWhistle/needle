@@ -1,7 +1,13 @@
 .disclosure {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: var(--space-16);
+}
+
+.disclosure > button {
+  max-inline-size: 100%;
+  white-space: normal;
 }
 
 .panel {

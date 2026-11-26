@@ -20,6 +20,7 @@ test("Astra variants load on expansion, paginate and filter by a real attribute 
   page,
 }) => {
   test.skip(!process.env.E2E_BASE_URL, "Requires seeded catalog API")
+  await page.setViewportSize({ width: 375, height: 812 })
   const variantRequests: string[] = []
   page.on("request", (request) => {
     if (new URL(request.url()).pathname.endsWith("/positions")) variantRequests.push(request.url())
@@ -76,6 +77,8 @@ test("Astra variants load on expansion, paginate and filter by a real attribute 
   await expect(article.getByRole("listitem").first()).toContainText(
     narrowed.positions[0]?.name ?? "",
   )
+  await article.getByRole("combobox", { name: ru.variantAttribute }).scrollIntoViewIfNeeded()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
   await trigger.click()
   await expect(trigger).toHaveAttribute("aria-expanded", "false")
 })
