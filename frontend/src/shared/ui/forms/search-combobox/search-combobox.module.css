@@ -1,6 +1,5 @@
 .form {
-  display: grid;
-  gap: var(--space-8);
+  position: relative;
 }
 .controls {
   display: grid;
@@ -9,20 +8,32 @@
   gap: var(--space-8);
 }
 .options {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + var(--space-4));
+  z-index: var(--layer-popover);
   padding: var(--space-8);
   border-block: var(--hairline) solid var(--border-control);
   background: var(--surface-overlay);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
 }
 .options [role="option"] {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-12);
   padding: var(--space-8);
   min-height: var(--target-min);
   cursor: pointer;
+}
+.identity {
+  display: grid;
   overflow-wrap: anywhere;
+}
+.vendor {
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
 }
 .options [role="option"][aria-selected="true"] {
   background: var(--surface-selected-soft);
@@ -30,4 +41,5 @@
 .options strong {
   font-variant-numeric: var(--font-numeric);
   text-align: end;
+  white-space: nowrap;
 }

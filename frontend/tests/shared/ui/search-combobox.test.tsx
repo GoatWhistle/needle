@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react"
+import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { useState } from "react"
 import { expect, it, vi } from "vitest"
@@ -22,8 +22,8 @@ function Probe({ submit }: { submit: (value: string) => void }) {
       onSearch={submit}
       pending={false}
       options={[
-        { id: 1, name: "Astra A", detail: "100" },
-        { id: 2, name: "Astra B", detail: "200" },
+        { id: 1, name: "Astra A", vendor: "Astra Group", detail: "100" },
+        { id: 2, name: "Astra B", vendor: "Astra Group", detail: "200" },
       ]}
     />
   )
@@ -49,4 +49,12 @@ it("submits the typed query when no suggestion is selected", async () => {
   await userEvent.click(screen.getByRole("combobox"))
   await userEvent.keyboard("{Enter}")
   expect(submit).toHaveBeenCalledExactlyOnceWith("ast")
+})
+
+it("includes the vendor and price with each suggestion", async () => {
+  render(<Probe submit={vi.fn()} />)
+  await userEvent.click(screen.getByRole("combobox"))
+  const suggestion = within(screen.getByRole("option", { name: /Astra A/ }))
+  expect(suggestion.getByText("Astra Group")).toBeTruthy()
+  expect(suggestion.getByText("100")).toBeTruthy()
 })
