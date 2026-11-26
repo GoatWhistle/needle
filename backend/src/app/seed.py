@@ -7,10 +7,12 @@ from pathlib import Path
 from psycopg import AsyncConnection
 from psycopg_pool import AsyncConnectionPool
 
+from app.adapter.embeddings.snapshot import MODEL, REVISION, checksum, iter_snapshot
 from app.adapter.feed.yml import CatalogFeed
 from app.repository.postgres.uow import PostgresUnitOfWork
 from app.usecase.dto import UpsellRule
 from app.usecase.import_catalog import ImportCatalog
+from app.usecase.import_embeddings import ImportEmbeddings
 
 
 async def import_feed(data: Path, database_url: str) -> bool:
@@ -25,14 +27,42 @@ async def import_feed(data: Path, database_url: str) -> bool:
         return await usecase.execute(expected_digest=checksum, rules=rules)
 
 
+async def install_vectors(data: Path, database_url: str) -> bool:
+    directory = data / "embeddings"
+    feed = data / "feed" / "catalog.xml.gz"
+    digest = checksum(directory / "manifest.json")
+    pool: AsyncConnectionPool[AsyncConnection[tuple[object, ...]]] = AsyncConnectionPool(
+        database_url, min_size=1, max_size=1, open=False
+    )
+    async with pool:
+        installer = ImportEmbeddings(lambda: PostgresUnitOfWork(pool))
+        return await installer.execute(
+            digest=digest,
+            model=f"{MODEL}@{REVISION}",
+            dimensions=1024,
+            read=lambda: iter_snapshot(directory, feed),
+        )
+
+
+async def seed(data: Path, url: str, component: str) -> None:
+    if component in ("all", "catalog"):
+        installed = await import_feed(data, url)
+        print("Catalog imported" if installed else "Catalog already installed", flush=True)
+    if component in ("all", "embeddings"):
+        installed = await install_vectors(data, url)
+        print("Embeddings imported" if installed else "Embeddings already installed", flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "component", nargs="?", choices=("all", "catalog", "embeddings"), default="all"
+    )
     parser.add_argument("--data", type=Path, default=Path(__file__).resolve().parents[2] / "data")
     args = parser.parse_args()
     if not (url := os.environ.get("DATABASE_URL")):
         parser.error("DATABASE_URL must point to the migrated PostgreSQL database")
-    installed = asyncio.run(import_feed(args.data, url))
-    print("Catalog imported" if installed else "Catalog already installed")
+    asyncio.run(seed(args.data, url, args.component))
 
 
 if __name__ == "__main__":
