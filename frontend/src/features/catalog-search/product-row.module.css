@@ -1,9 +1,8 @@
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.65fr);
-  gap: var(--space-24);
-  padding-block: var(--space-card);
-  border-top: var(--hairline) solid var(--border-subtle);
+.row.row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "product product" "variant offer" "variants variants";
+  align-content: start;
+  gap: var(--space-16);
   overflow-wrap: anywhere;
 }
 .identity,
@@ -32,6 +31,7 @@
   font-weight: var(--weight-medium);
 }
 .offer {
+  grid-area: offer;
   align-items: flex-end;
   text-align: right;
 }
@@ -54,8 +54,9 @@
   color: var(--text-secondary);
 }
 @media (max-width: 48rem) {
-  .row {
+  .row.row {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "product" "offer" "variant" "variants";
     gap: var(--space-16);
   }
   .offer {
@@ -65,21 +66,32 @@
 }
 
 .variants {
-  grid-column: 1 / -1;
+  grid-area: variants;
+  padding-block-start: var(--space-12);
+  border-block-start: var(--hairline) solid var(--border-subtle);
   min-inline-size: 0;
 }
 
 .product {
+  grid-area: product;
   display: flex;
   align-items: flex-start;
   gap: var(--space-12);
 }
 .thumb {
-  flex: 0 0 var(--space-64);
-  block-size: var(--space-64);
+  flex: 0 0 var(--space-80);
+  block-size: var(--space-80);
   overflow: clip;
   border-radius: var(--radius-sm);
 }
 .identity {
   min-inline-size: 0;
+}
+
+.variant {
+  grid-area: variant;
+  font-size: var(--font-size-label);
+}
+.offer a {
+  font-weight: var(--weight-semibold);
 }

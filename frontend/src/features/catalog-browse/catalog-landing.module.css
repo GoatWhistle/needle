@@ -1,13 +1,11 @@
 .hero {
+  composes: brandPanel from "../../shared/styles/compose.module.css";
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
   min-inline-size: 0;
   min-block-size: 22rem;
-  border-radius: var(--radius-xl);
-  background: var(--catalog-hero);
-  color: var(--action-primary-text);
 }
 .scenery {
   position: absolute;
@@ -206,7 +204,6 @@
     gap: var(--space-8);
   }
 }
-
 .reason {
   color: var(--text-secondary);
   font-size: var(--font-size-label);

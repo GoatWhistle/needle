@@ -34,18 +34,16 @@ export function AppHeader() {
           </Link>
         ) : null}
       </div>
-      {product ? (
-        <nav className={styles.navigation} aria-label={t("common:shell.navigation")}>
-          <NavLink to="/search" viewTransition>
-            <Icon name="search" size="sm" />
-            {t("common:shell.search")}
-          </NavLink>
-          <NavLink to="/staff" viewTransition>
-            <Icon name="layers" size="sm" />
-            {t("common:shell.staff")}
-          </NavLink>
-        </nav>
-      ) : null}
+      <nav className={styles.navigation} aria-label={t("common:shell.navigation")}>
+        <NavLink className={() => styles.navItem} to="/search" viewTransition>
+          <Icon name="search" size="sm" />
+          {t("common:shell.search")}
+        </NavLink>
+        <NavLink className={() => styles.navItem} to="/staff" viewTransition>
+          <Icon name="activity-chart" size="sm" />
+          {t("common:shell.staff")}
+        </NavLink>
+      </nav>
       {product && <ModelModeSwitch />}
       <div className={styles.controls}>
         <LocaleSwitch compact />

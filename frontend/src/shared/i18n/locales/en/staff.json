@@ -95,5 +95,12 @@
     "input": "Input tokens: {{count, number}}",
     "output": "Output tokens: {{count, number}}",
     "seconds": "{{seconds, number}} s"
-  }
+  },
+  "overview": "Overview",
+  "analyst": "Analyst",
+  "analystIntro": "Review synonyms for unsuccessful searches and decide which ones to add to the dictionary.",
+  "analysisScope": "Analysis scope",
+  "reviewQueue": "Review queue",
+  "runsNav": "Runs",
+  "publishedResults": "Results by engine"
 }

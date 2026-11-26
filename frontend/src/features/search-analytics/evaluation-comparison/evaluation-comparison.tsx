@@ -58,16 +58,12 @@ export function EvaluationComparison() {
 
   return (
     <section
-      id="staff-benchmarks"
+      id="evaluation-report"
       tabIndex={-1}
       className={styles.comparison}
       aria-labelledby="evaluation-heading"
     >
-      <SectionHeader
-        id="evaluation-heading"
-        title={t("staff:evaluation.title")}
-        description={t("staff:evaluation.description")}
-      />
+      <SectionHeader id="evaluation-heading" title={t("staff:publishedResults")} />
       <ReportContent result={reports}>
         {(runs) => <PublishedComparison runs={runs} />}
       </ReportContent>

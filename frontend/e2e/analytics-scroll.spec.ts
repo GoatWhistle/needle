@@ -10,11 +10,14 @@ for (const axis of ["inline", "block"] as const) {
     await expect(table).toBeVisible()
     await table.evaluate((element) => {
       element.scrollIntoView({ block: "center", behavior: "instant" })
-      element.scrollTop = element.scrollHeight
     })
     await table.hover()
-    const before = await page.evaluate(() => window.scrollY)
-    await page.mouse.wheel(0, 240)
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before)
+    const { before, direction } = await table.evaluate((element) => {
+      const direction = document.documentElement.scrollHeight - innerHeight - scrollY > 2 ? 1 : -1
+      element.scrollTop = direction > 0 ? element.scrollHeight : 0
+      return { before: scrollY, direction }
+    })
+    await page.mouse.wheel(0, direction * 240)
+    await expect.poll(() => page.evaluate(() => window.scrollY)).not.toBe(before)
   })
 }

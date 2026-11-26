@@ -1,10 +1,11 @@
 .shell {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
   min-block-size: 100dvh;
 }
 
 .shell[data-storefront="true"] {
+  grid-template-rows: auto minmax(0, 1fr);
   block-size: 100dvh;
 }
 
@@ -43,4 +44,21 @@
 .shell[data-storefront="true"] .main {
   padding: 0;
   min-block-size: 0;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-24);
+  margin-inline: var(--space-page);
+  padding-block: var(--space-12);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  font-size: var(--font-size-label);
+  color: var(--text-secondary);
 }

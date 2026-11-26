@@ -97,6 +97,7 @@ test.describe("live catalog", () => {
     await expect(
       main.locator('a[href*="/search?"]').filter({ hasText: query }).first(),
     ).toBeVisible()
+    await page.getByRole("link", { name: staff.runsNav, exact: true }).click()
     await expect(main.getByRole("columnheader", { name: /BM25/ })).toBeVisible()
   })
 

@@ -31,11 +31,13 @@ function ProposalCard({
   return (
     <Card as="article" title={proposal.synonym_text ?? proposal.gap_description}>
       {target && <p>{t("staff:proposals.target", { target })}</p>}
-      <p>{t("staff:proposals.observations", { count: proposal.search_count })}</p>
-      {Array.isArray(proposal.evidence.observations) && (
-        <p>{t("staff:proposals.followups", { count: proposal.evidence.observations.length })}</p>
-      )}
-      <div className={styles.original}>
+      <div className={styles.observations}>
+        <p>{t("staff:proposals.observations", { count: proposal.search_count })}</p>
+        {Array.isArray(proposal.evidence.observations) && (
+          <p>{t("staff:proposals.followups", { count: proposal.evidence.observations.length })}</p>
+        )}
+      </div>
+      <div className={styles.diagnosisPanel}>
         <strong>{t("staff:diagnosis.original")}</strong>
         <Diagnosis value={proposal.evidence.diagnosis} />
       </div>
@@ -80,7 +82,7 @@ export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: n
   const reviewed = review.data
   return (
     <section
-      id="staff-analyst"
+      id="proposal-review"
       tabIndex={-1}
       className={styles.queue}
       aria-labelledby="proposal-heading"
@@ -88,8 +90,8 @@ export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: n
       <div className={styles.heading}>
         <SectionHeader
           id="proposal-heading"
-          as="h3"
-          title={t("staff:proposals.title")}
+          as="h2"
+          title={t("staff:reviewQueue")}
           description={t(
             synthetic ? "staff:proposals.syntheticSource" : "staff:proposals.liveSource",
           )}

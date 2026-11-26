@@ -71,3 +71,22 @@
     grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.42fr);
   }
 }
+.mobileMeasures {
+  display: grid;
+  gap: var(--space-12);
+}
+.mobileMeasures dl {
+  display: grid;
+  gap: var(--space-8);
+}
+.mobileMeasures dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-12);
+}
+.mobileMeasures dt,
+.mobileMeasures > p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+}

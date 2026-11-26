@@ -95,5 +95,12 @@
     "input": "Входные токены: {{count, number}}",
     "output": "Выходные токены: {{count, number}}",
     "seconds": "{{seconds, number}} с"
-  }
+  },
+  "overview": "Обзор",
+  "analyst": "Аналитик",
+  "analystIntro": "Проверьте, какие синонимы помогут по неудачным запросам, и решите, какие добавить в поиск.",
+  "analysisScope": "Данные для анализа",
+  "reviewQueue": "Очередь проверки",
+  "runsNav": "Прогоны",
+  "publishedResults": "Результаты по движкам"
 }

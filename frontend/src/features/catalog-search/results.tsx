@@ -95,15 +95,17 @@ export function Results({ result }: { result: SearchResult }) {
               {g.shortfall > 0 && (
                 <p className={styles.shortfall}>{t("search:shortfall", { count: g.shortfall })}</p>
               )}
-              {g.products.map((p) => (
-                <ProductRow
-                  key={p.family_id}
-                  product={p}
-                  onClick={click.mutate}
-                  matched={result.intent.attributes}
-                  showVerdict
-                />
-              ))}
+              <div className={styles.grid}>
+                {g.products.map((p) => (
+                  <ProductRow
+                    key={p.family_id}
+                    product={p}
+                    onClick={click.mutate}
+                    matched={result.intent.attributes}
+                    showVerdict
+                  />
+                ))}
+              </div>
             </section>
           ),
       )}
@@ -117,9 +119,16 @@ export function Results({ result }: { result: SearchResult }) {
             title={t(b.kind === "promotion" ? "search:promotion" : "search:complements")}
           />
           {b.reason && <p lang="ru">{b.reason}</p>}
-          {b.products.map((p) => (
-            <ProductRow key={p.family_id} product={p} onClick={click.mutate} showVerdict={false} />
-          ))}
+          <div className={styles.grid}>
+            {b.products.map((p) => (
+              <ProductRow
+                key={p.family_id}
+                product={p}
+                onClick={click.mutate}
+                showVerdict={false}
+              />
+            ))}
+          </div>
         </section>
       ))}
     </div>

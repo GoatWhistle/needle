@@ -50,3 +50,21 @@
     justify-self: start;
   }
 }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+  align-items: start;
+}
+.heading:has([aria-expanded="true"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.heading:has([aria-expanded="true"]) > :last-child {
+  justify-self: stretch;
+}
+@media (max-width: 64rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

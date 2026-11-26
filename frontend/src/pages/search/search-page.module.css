@@ -7,7 +7,6 @@
   color: var(--text-primary);
 }
 .intro {
-  background: var(--surface-sunken);
   padding: var(--space-24);
 }
 .panel {
@@ -61,7 +60,7 @@
   inline-size: min(100%, var(--field-max-width));
 }
 .panel[data-landing="true"] .profile {
-  inline-size: min(100%, 17rem);
+  inline-size: min(100%, 23rem);
 }
 .panel[data-landing="true"] .profile label {
   color: var(--action-primary-text);
@@ -101,4 +100,38 @@
   .scope {
     font-size: var(--font-size-body-sm);
   }
+}
+
+.intro {
+  composes: brandPanel from "../../shared/styles/compose.module.css";
+}
+.intro label {
+  color: var(--action-primary-text);
+}
+.intro search {
+  color: var(--text-primary);
+}
+@media (min-width: 64rem) {
+  .intro .panel {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-12) var(--space-32);
+  }
+  .intro .titleRow {
+    grid-column: 1 / -1;
+  }
+}
+
+.profile button[role="combobox"] > span {
+  white-space: normal;
+  overflow: visible;
+  text-align: start;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-8);
 }

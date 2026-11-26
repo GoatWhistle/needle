@@ -1,7 +1,9 @@
 import {
   ArrowDownRight,
+  ChartNoAxesColumnIncreasing,
   Check,
   CircleCheck,
+  Columns3,
   Download,
   ExternalLink,
   Heart,
@@ -26,6 +28,8 @@ import type { ComponentType } from "react"
 export const ICONS = {
   "arrow-down-right": ArrowDownRight,
   frame: Scan,
+  "activity-chart": ChartNoAxesColumnIncreasing,
+  compare: Columns3,
   "zoom-in": ZoomIn,
   layers: Layers2,
   check: Check,

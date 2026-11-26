@@ -1,21 +1,53 @@
 .page {
   display: grid;
-  gap: var(--space-section);
-  padding-block: var(--space-32) var(--space-64);
+  align-content: start;
+  gap: var(--space-20);
+  padding-block: var(--space-8) var(--space-48);
 }
-
+.banner {
+  composes: brandPanel from "../../shared/styles/compose.module.css";
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-24);
+  padding: var(--space-32) var(--space-40);
+}
+.title {
+  composes: displayText from "../../shared/styles/compose.module.css";
+}
+.banner p {
+  margin-block-start: var(--space-12);
+  max-inline-size: var(--prose-measure);
+}
+.emblem {
+  inline-size: var(--space-64);
+  block-size: var(--space-64);
+  flex: none;
+}
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4) var(--space-16);
+  gap: var(--space-4);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+  padding-block-end: var(--space-8);
 }
-
-.links a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  min-block-size: var(--target-min);
-  color: var(--text-accent);
-  font-size: var(--font-size-label);
-  text-underline-offset: var(--space-4);
+.navItem {
+  composes: sectionLink from "../../shared/styles/compose.module.css";
+  color: inherit;
+}
+.links a[aria-current="page"] {
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+}
+@media (max-width: 48rem) {
+  .banner {
+    padding: var(--space-24) var(--space-20);
+  }
+  .emblem {
+    display: none;
+  }
+  .links a {
+    padding-inline: var(--space-8);
+    font-size: var(--font-size-label);
+  }
 }

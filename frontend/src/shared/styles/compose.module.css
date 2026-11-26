@@ -33,6 +33,8 @@
 }
 
 .statePanel {
+  border-radius: var(--radius-md);
+  background-color: var(--surface-sunken);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -56,4 +58,25 @@
   padding-block: var(--space-8);
   border-block-end: var(--hairline) solid var(--border-subtle);
   overflow-wrap: anywhere;
+}
+
+.brandPanel {
+  background: var(--catalog-hero);
+  color: var(--action-primary-text);
+  border-radius: var(--radius-xl);
+}
+.sectionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-inline: var(--space-16);
+  min-block-size: var(--target-min);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-label);
+  text-decoration: none;
+}
+.evidencePanel {
+  background: var(--surface-sunken);
+  padding: var(--space-12);
+  border-radius: var(--radius-sm);
 }

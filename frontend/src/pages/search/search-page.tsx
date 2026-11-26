@@ -9,7 +9,7 @@ import { SearchForm } from "@/features/catalog-search/search-form"
 import { useDocumentTitle, useErrorText, useTranslation } from "@/shared/i18n"
 import { useModelPreference } from "@/shared/model-preference"
 import { useLoadingIndicator } from "@/shared/motion"
-import { Button, ErrorState, Skeleton } from "@/shared/ui"
+import { Button, ButtonLink, ErrorState, Skeleton } from "@/shared/ui"
 import styles from "./search-page.module.css"
 
 export function SearchPage() {
@@ -53,9 +53,21 @@ export function SearchPage() {
   }
   const panel = (
     <div className={styles.panel} data-landing={!term}>
-      <h1 className={styles.title} tabIndex={-1}>
-        {t(term ? "search:title" : "search:landingTitle")}
-      </h1>
+      <div className={styles.titleRow}>
+        <h1 className={styles.title} tabIndex={-1}>
+          {t(term ? "search:title" : "search:landingTitle")}
+        </h1>
+        {term && (
+          <ButtonLink
+            to={customerId === null ? "/search" : `/search?profile=${customerId}`}
+            variant="secondary"
+            size="compact"
+            icon="home"
+          >
+            {t("search:backToCatalog")}
+          </ButtonLink>
+        )}
+      </div>
       {!term && <p className={styles.scope}>{t("search:catalogScope")}</p>}
       <SearchForm value={value} onChange={setValue} onSearch={submit} pending={result.isFetching} />
       <div className={styles.tools}>

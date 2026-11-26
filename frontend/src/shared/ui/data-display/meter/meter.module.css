@@ -1,0 +1,20 @@
+.meter {
+  display: block;
+  appearance: none;
+  inline-size: min(100%, 10rem);
+  block-size: var(--space-4);
+  margin-block: var(--space-4);
+  border: 0;
+  overflow: clip;
+  background: var(--border-subtle);
+}
+.meter::-webkit-meter-bar {
+  border: 0;
+  background: var(--border-subtle);
+}
+.meter::-webkit-meter-optimum-value {
+  background: var(--text-accent);
+}
+.meter::-moz-meter-bar {
+  background: var(--text-accent);
+}

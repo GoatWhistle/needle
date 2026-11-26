@@ -1,6 +1,7 @@
 import type { EngineMeasurement } from "@/entities/search-analytics"
+import { useMediaQuery } from "@/shared/hooks"
 import { type MessageKey, useFormatters, useTranslation } from "@/shared/i18n"
-import { ScrollArea } from "@/shared/ui"
+import { Card, ScrollArea } from "@/shared/ui"
 import { MeasuredRatio } from "../measured-ratio/measured-ratio"
 import styles from "./evaluation-comparison.module.css"
 
@@ -21,6 +22,35 @@ export function EvaluationTable({ results }: EvaluationTableProps) {
   const { integer } = useFormatters()
   const byEngine = new Map(results.map((result) => [result.engine, result]))
 
+  const narrow = useMediaQuery("(max-width: 48rem)")
+  if (narrow)
+    return (
+      <div className={styles.mobileMeasures}>
+        {measurements.map(({ key, label }) => (
+          <Card key={key} title={t(label)}>
+            <dl>
+              {engines.map((engine) => (
+                <div key={engine}>
+                  <dt>{t(`staff:engines.${engine}`)}</dt>
+                  <dd>
+                    <MeasuredRatio share={byEngine.get(engine)?.[key]} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Card>
+        ))}
+        {engines.map((engine) => {
+          const observed = byEngine.get(engine)?.observed
+          return observed === undefined ? null : (
+            <p key={engine}>
+              {t(`staff:engines.${engine}`)}:{" "}
+              {t("staff:evaluation.observed", { value: integer(observed) })}
+            </p>
+          )
+        })}
+      </div>
+    )
   return (
     <ScrollArea axis="inline" label={t("staff:evaluation.tableLabel")} className={styles.viewport}>
       <table className={styles.table}>

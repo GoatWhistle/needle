@@ -4,13 +4,12 @@
   align-items: center;
 }
 .plate {
+  composes: brandPanel from "../../shared/styles/compose.module.css";
   display: grid;
   place-items: center;
   position: relative;
   isolation: isolate;
   aspect-ratio: 1.8;
-  background: var(--surface-material);
-  color: var(--text-on-material);
   container-type: inline-size;
   overflow: clip;
 }

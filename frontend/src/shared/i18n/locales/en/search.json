@@ -105,5 +105,6 @@
   "catalogEmpty": "The catalogue is empty",
   "catalogScope": "Software, licences and hardware",
   "personalOrder": "Categories and vendors from this profile’s purchases are shown first.",
-  "personalPrice": "Prices are sorted across the catalogue. Ties favour categories and vendors from this profile’s purchases."
+  "personalPrice": "Prices are sorted across the catalogue. Ties favour categories and vendors from this profile’s purchases.",
+  "backToCatalog": "Back to catalogue"
 }

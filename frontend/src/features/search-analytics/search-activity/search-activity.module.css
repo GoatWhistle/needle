@@ -72,3 +72,39 @@
     align-items: end;
   }
 }
+
+.summary .stat {
+  align-content: start;
+  background: var(--surface-sunken);
+}
+.summary > div:first-child {
+  background: var(--catalog-hero);
+  color: var(--action-primary-text);
+}
+.summary > div:first-child dt {
+  color: inherit;
+}
+.summary strong {
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+}
+.summary dd {
+  margin-block-start: var(--space-8);
+}
+@media (min-width: 48rem) {
+  .summary {
+    gap: var(--space-16);
+  }
+}
+@media (max-width: 48rem) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .summary > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .filters button[role="combobox"] > span {
+    white-space: normal;
+    text-align: start;
+  }
+}

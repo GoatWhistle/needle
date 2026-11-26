@@ -85,7 +85,7 @@ export function SearchTrace({ trace }: { trace: SearchResult["trace"] }) {
           const key = titles[step.name as keyof typeof titles]
           const elapsed = step.task_ms ?? step.duration_ms
           return (
-            <li key={`${step.name}-${occurrence}`}>
+            <li className={styles.step} key={`${step.name}-${occurrence}`}>
               <strong>{key ? t(key) : step.name}</strong>
               <div>
                 {typeof elapsed === "number" && (

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import type { SearchMetrics } from "@/entities/search-analytics"
 import { useFormatters, useTranslation } from "@/shared/i18n"
 import { Card, EmptyState, SectionHeader } from "@/shared/ui"
@@ -6,10 +7,11 @@ import { QueryList, type QueryRow } from "../query-list/query-list"
 import styles from "./search-activity.module.css"
 
 interface ActivityReportProps {
+  readonly comparison?: ReactNode
   readonly metrics: SearchMetrics
 }
 
-export function ActivityReport({ metrics }: ActivityReportProps) {
+export function ActivityReport({ metrics, comparison }: ActivityReportProps) {
   const { t } = useTranslation()
   const { dateTime, integer } = useFormatters()
   const failures: QueryRow[] = metrics.failures.map((item) => ({
@@ -28,32 +30,31 @@ export function ActivityReport({ metrics }: ActivityReportProps) {
 
   return (
     <div className={styles.section}>
-      <Card as="div">
-        <dl className={styles.summary}>
-          <div>
-            <dt>{t("staff:activity.searches")}</dt>
-            <dd>
-              <strong>{integer(metrics.searches)}</strong>
-            </dd>
-          </div>
-          <div>
-            <dt>{t("staff:activity.empty")}</dt>
-            <dd>
-              <MeasuredRatio share={{ numerator: metrics.empty, denominator: metrics.searches }} />
-            </dd>
-          </div>
-          <div>
-            <dt>{t("staff:activity.shortfalls")}</dt>
-            <dd>
-              <MeasuredRatio
-                share={{ numerator: metrics.shortfalls, denominator: metrics.shortfalls_measured }}
-              />
-            </dd>
-          </div>
-        </dl>
-      </Card>
+      <dl className={styles.summary}>
+        <Card as="div" className={styles.stat}>
+          <dt>{t("staff:activity.searches")}</dt>
+          <dd>
+            <strong>{integer(metrics.searches)}</strong>
+          </dd>
+        </Card>
+        <Card as="div" className={styles.stat}>
+          <dt>{t("staff:activity.empty")}</dt>
+          <dd>
+            <MeasuredRatio share={{ numerator: metrics.empty, denominator: metrics.searches }} />
+          </dd>
+        </Card>
+        <Card as="div" className={styles.stat}>
+          <dt>{t("staff:activity.shortfalls")}</dt>
+          <dd>
+            <MeasuredRatio
+              share={{ numerator: metrics.shortfalls, denominator: metrics.shortfalls_measured }}
+            />
+          </dd>
+        </Card>
+      </dl>
+      {comparison}
       <div className={styles.lists}>
-        <section className={styles.panel} aria-labelledby="failed-heading">
+        <Card as="section" className={styles.panel} aria-labelledby="failed-heading">
           <SectionHeader
             id="failed-heading"
             as="h3"
@@ -73,8 +74,8 @@ export function ActivityReport({ metrics }: ActivityReportProps) {
           ) : (
             <EmptyState icon="empty" title={t("staff:activity.noFailures")} />
           )}
-        </section>
-        <section className={styles.panel} aria-labelledby="popular-heading">
+        </Card>
+        <Card as="section" className={styles.panel} aria-labelledby="popular-heading">
           <SectionHeader id="popular-heading" as="h3" title={t("staff:activity.popular")} />
           {top.length > 0 ? (
             <QueryList
@@ -90,7 +91,7 @@ export function ActivityReport({ metrics }: ActivityReportProps) {
               description={t("staff:activity.tryFilters")}
             />
           )}
-        </section>
+        </Card>
       </div>
     </div>
   )

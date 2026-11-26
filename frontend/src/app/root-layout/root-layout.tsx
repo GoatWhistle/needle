@@ -1,4 +1,4 @@
-import { Outlet, ScrollRestoration, useMatch } from "react-router"
+import { Link, Outlet, ScrollRestoration, useMatch } from "react-router"
 import { hasDemoStorefront } from "@/features/commerce-preview"
 import { useTranslation } from "@/shared/i18n"
 import { AppHeader } from "../app-header/app-header"
@@ -20,6 +20,13 @@ export function RootLayout() {
       <main id="main" data-preference-content tabIndex={-1} className={styles.main}>
         <Outlet />
       </main>
+      {!storefront && (
+        <footer className={styles.footer}>
+          <Link to="/search">{t("common:shell.search")}</Link>
+          <Link to="/staff">{t("common:shell.staff")}</Link>
+          <Link to="/design-system">{t("design:title")}</Link>
+        </footer>
+      )}
       <ScrollRestoration />
     </div>
   )

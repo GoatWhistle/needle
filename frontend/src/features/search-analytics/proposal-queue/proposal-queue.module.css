@@ -30,7 +30,7 @@
 }
 
 .current,
-.original {
+.diagnosisPanel {
   display: grid;
   gap: var(--space-8);
   overflow-wrap: anywhere;
@@ -74,4 +74,28 @@
 .usage:empty,
 .feedback:empty {
   display: none;
+}
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.cards article {
+  grid-template-rows: auto;
+  align-content: start;
+}
+.observations {
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+}
+.diagnosisPanel {
+  composes: evidencePanel from "../../../shared/styles/compose.module.css";
+}
+.evidence > div {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-8);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+.evidence dd {
+  color: var(--text-accent);
+  font-weight: var(--weight-semibold);
 }

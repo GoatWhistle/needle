@@ -2,8 +2,8 @@
   display: grid;
   min-inline-size: 0;
   gap: var(--space-16);
-  border-inline-start: var(--hairline) solid var(--border-subtle);
-  padding-inline-start: var(--space-16);
+  background-color: var(--surface-sunken);
+  padding: var(--space-12);
 }
 .filters {
   display: grid;
@@ -53,4 +53,11 @@
   .item {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.item strong {
+  white-space: nowrap;
+}
+.panel select {
+  min-inline-size: 0;
 }

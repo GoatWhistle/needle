@@ -23,3 +23,10 @@
 .steps p {
   font-variant-numeric: var(--font-numeric);
 }
+
+.steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.step {
+  composes: evidencePanel from "../../shared/styles/compose.module.css";
+}
