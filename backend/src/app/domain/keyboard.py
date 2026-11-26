@@ -1,8 +1,10 @@
 import re
 from collections import Counter
 
+from app.domain.catalog_identity import catalog_key
 from app.domain.lexicon import Lexicon, correct
 from app.domain.normalization import layout, normalize
+from app.domain.search import CorrectedQuery
 
 
 def _known(text: str, lexicon: Lexicon) -> bool:
@@ -22,7 +24,14 @@ def _support(phrase: str, lexicon: Lexicon) -> tuple[int, int, int]:
     return (0, -unknown, max(shared.values(), default=0))
 
 
-def interpret_words(text: str, lexicon: Lexicon) -> tuple[str, ...]:
+def _cross_script(source: str, target: str) -> bool:
+    return bool(
+        (re.search("[а-яё]", source) and re.search("[a-z]", target))
+        or (re.search("[a-z]", source) and re.search("[а-яё]", target))
+    )
+
+
+def interpret_words(text: str, lexicon: Lexicon) -> tuple[tuple[str, ...], CorrectedQuery | None]:
     words = re.split(r"[\s-]+", text.strip().casefold())
     literal_first = []
     decoded_first = []
@@ -32,8 +41,26 @@ def interpret_words(text: str, lexicon: Lexicon) -> tuple[str, ...]:
         decoded_known = _known(normalize(decoded), lexicon)
         literal_first.append(decoded if decoded_known and not literal_known else word)
         decoded_first.append(word if literal_known and not decoded_known else decoded)
-    candidates = dict.fromkeys(
-        normalize(" ".join(sequence)) for sequence in (words, literal_first, decoded_first)
-    )
+    candidates: dict[str, list[str]] = {}
+    for sequence in (words, literal_first, decoded_first):
+        candidates.setdefault(normalize(" ".join(sequence)), sequence)
     chosen = max(candidates, key=lambda phrase: _support(phrase, lexicon))
-    return tuple(correct(word, lexicon) for word in chosen.split())
+    source = candidates[chosen]
+    result = tuple(correct(word, lexicon) for word in chosen.split())
+    if source != words:
+        return result, CorrectedQuery(text=" ".join(source), kind="layout")
+    surface = catalog_key(text).split()
+    changes = {
+        word: fixed for word, fixed in zip(chosen.split(), result, strict=True) if word != fixed
+    }
+    if changes:
+        display = " ".join(changes.get(normalize(word), word) for word in surface)
+        if all(_cross_script(word, fixed) for word, fixed in changes.items()):
+            return result, CorrectedQuery(text=display, kind="transliteration")
+        return result, CorrectedQuery(text=display, kind="spelling")
+    display_words = [
+        canonical if _cross_script(word, canonical := normalize(word)) else word for word in surface
+    ]
+    if display_words != surface:
+        return result, CorrectedQuery(text=" ".join(display_words), kind="transliteration")
+    return result, None

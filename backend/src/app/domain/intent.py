@@ -52,7 +52,7 @@ def _resolved(term: Term, catalog: SearchCatalog) -> tuple[str | None, int | Non
 
 def infer(query: str, catalog: SearchCatalog) -> Intent:
     lex = lookup(catalog)
-    tokens = interpret_words(query, lex)
+    tokens, correction = interpret_words(query, lex)
     text = " ".join(tokens)
     attrs = tuple(dict.fromkeys((*catalog_key(query).split(), *normalize(query).split(), *tokens)))
     vendor = family_id = category_id = None
@@ -60,7 +60,9 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
     if term:
         vendor, family_id, category_id = _resolved(term, catalog)
     if text in {"сервер", "облако"}:
-        return Intent(normalized=text, attributes=attrs, confidence=0.65)
+        return Intent(
+            normalized=text, attributes=attrs, confidence=0.65, corrected_query=correction
+        )
     if family_id is None:
         for size in range(min(4, len(tokens)), 0, -1):
             for start in range(len(tokens) - size + 1):
@@ -127,6 +129,7 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
     confidence = 0.98 if family_id or term else 0.85 if category_id or vendor else 0.35
     return Intent(
         normalized=text,
+        corrected_query=correction,
         attributes=attrs,
         vendor=vendor,
         family_id=family_id,

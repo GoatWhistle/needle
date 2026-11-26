@@ -4,7 +4,7 @@ from typing import Literal
 from uuid import UUID
 
 from app.domain.inference import JsonSchema
-from app.domain.search import Intent
+from app.domain.search import CorrectedQuery, Intent
 from app.usecase.dto import SearchRecord
 
 type FillRole = Literal["exact", "replacement", "complement", "unpriced"]
@@ -74,6 +74,7 @@ class SearchResult:
     blocks: list[Block]
     available_count: int
     trace: JsonSchema
+    corrected_query: CorrectedQuery | None = None
 
     def record(self, created_at: datetime, *, synthetic: bool) -> SearchRecord:
         shown = dict.fromkeys(p.family_id for g in self.groups for p in g.products)

@@ -68,6 +68,7 @@ class Search:
         customer_id: int | None = None,
         log: bool = True,
         use_model: bool = True,
+        literal: bool = False,
         preview_alias: SearchAlias | None = None,
     ) -> SearchResult:
         if preview_alias is not None and log:
@@ -94,14 +95,17 @@ class Search:
                 customer = await tx.customers.demo_profile(customer_id)
             if customer is None:
                 raise ProfileNotFound()
-        model_enabled = use_model and self.tasks is not None and engine == "smart"
-        if engine == "baseline":
+        smart = engine == "smart" and not literal
+        model_enabled = use_model and self.tasks is not None and smart
+        correction = None
+        if not smart:
             intent = Intent(normalized=query)
             hits = await asyncio.to_thread(self.baseline.search, query, 24)
             planned = baseline_results(hits, self.catalog)
-            trace("baseline_bm25", candidates=len(hits))
+            trace("literal_bm25" if literal else "baseline_bm25", candidates=len(hits))
         else:
             intent = await asyncio.to_thread(self.infer, query, self.catalog)
+            correction = intent.corrected_query
             key = catalog_key(query)
             async with self.uow() as tx:
                 alias_id = await tx.lexicon.accepted_family(key)
@@ -123,7 +127,7 @@ class Search:
         buyer = BuyerContext(customer, self.catalog)
         search_id = uuid4()
         async with self.uow() as tx:
-            if engine == "smart":
+            if smart:
                 groups, blocks = await self.display.fill(
                     tx.view, planned, intent.attributes, intent.family_id, buyer
                 )
@@ -134,7 +138,7 @@ class Search:
                 "buyer_context",
                 customer_id=customer_id,
                 segment=buyer.buyer.segment,
-                applied=engine == "smart",
+                applied=smart,
                 offers=buyer.offers,
                 order=buyer.order,
             )
@@ -145,12 +149,13 @@ class Search:
                 "customer_id": customer_id,
                 "segment": customer.segment if customer else "smb",
                 "steps": steps,
+                "literal": literal,
                 "duration_ms": round((perf_counter() - started) * 1000, 2),
                 "model_mode": ("cache_only" if self.cache_only else "live")
                 if model_enabled
                 else "rules",
                 "model_calls": sum(step.get("model_calls", 0) for step in steps),
-                **fill_trace(groups, baseline=engine == "baseline"),
+                **fill_trace(groups, baseline=not smart),
             }
             result = SearchResult(
                 search_id=search_id,
@@ -158,6 +163,7 @@ class Search:
                 query=query,
                 engine=engine,
                 intent=intent,
+                corrected_query=correction,
                 ambiguous=planned.ambiguous,
                 first_category=planned.first_category,
                 category_vendor=planned.category_vendor,

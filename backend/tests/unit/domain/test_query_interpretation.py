@@ -65,3 +65,23 @@ def test_clarifications_resolve_real_category_ids_and_evidence(
     assert [(g.category_id, [f.id for f in g.families]) for g in planned.groups] == [
         (i, [i]) for i in data.categories if i != 99
     ]
+
+
+@pytest.mark.parametrize(
+    ("typed", "expected"),
+    [
+        ("rfcgthcrbq", ("касперский", "layout")),
+        ("фыекф Linux", ("astra linux", "layout")),
+        ("астра линукс", ("astra linux", "transliteration")),
+        ("астра для серверов", ("astra для серверов", "transliteration")),
+        ("Astra Linxu", ("astra linux", "spelling")),
+        ("  Astra   LINUX ", None),
+        ("для серверов", None),
+    ],
+)
+def test_correction_reports_the_applied_change(
+    typed: str, expected: tuple[str, str] | None
+) -> None:
+    data = catalog(family(1, "Kaspersky"), family(2, "Astra Linux"), family(3, "Сервер"))
+    value = infer(typed, data).corrected_query
+    assert ((value.text, value.kind) if value else None) == expected

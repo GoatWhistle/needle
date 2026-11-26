@@ -202,3 +202,19 @@ def test_full_family_query_precedes_other_suggestions() -> None:
     engine.infer = lambda query, _: Intent(normalized=query, family_id=1)
     products = asyncio.run(engine.suggest("disk бэкап 1 1", 2))
     assert [product.family_id for product in products] == [1, 2]
+
+
+def test_literal_search_keeps_raw_query_and_skips_model_and_fill() -> None:
+    parser, judge = AsyncMock(), AsyncMock()
+    engine, _ = search(parser, judge)
+    raw = Mock()
+    raw.search.return_value = []
+    engine.baseline = raw
+    result = asyncio.run(engine.execute("rfcgthcrbq", uuid4(), literal=True))
+    raw.search.assert_called_once_with("rfcgthcrbq", 24)
+    assert result.intent.normalized == result.query
+    assert result.corrected_query is None and result.trace["literal"]
+    assert result.available_count == 0 and not result.blocks
+    assert result.trace["model_mode"] == "rules" and result.trace["model_calls"] == 0
+    parser.parse.assert_not_called()
+    judge.judge.assert_not_called()
