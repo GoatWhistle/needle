@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 
 from app.repository.memory.activity import MemoryJournal, MemoryModelCache, MemoryProposals
 from app.usecase.dto import Catalog, Customer, Position, Synonym, UpsellRule, VectorRecord
+from app.usecase.interface.enrichment import Enrichment
 
 
 @dataclass(slots=True)
@@ -62,6 +63,7 @@ class MemoryCustomers:
 
 @dataclass(slots=True)
 class MemoryState:
+    enrichments: dict[int, Enrichment] = field(default_factory=dict)
     cache: MemoryModelCache = field(default_factory=MemoryModelCache)
     proposals: MemoryProposals = field(default_factory=MemoryProposals)
     journal: MemoryJournal = field(default_factory=MemoryJournal)

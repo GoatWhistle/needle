@@ -1,5 +1,6 @@
 from collections import defaultdict
 from collections.abc import Sequence
+from dataclasses import replace
 
 from app.domain.catalog import available, representative, synthetic_signals
 from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
@@ -30,6 +31,12 @@ class MemoryView:
                 continue
             first = representative(positions, ())
             popularity, margin = synthetic_signals(family.id)
+            enrichment = self.state.enrichments.get(family.id)
+            attributes = {v for values in first.attributes.values() for v in values}
+            if enrichment:
+                attributes.update(enrichment.attributes)
+                if enrichment.purpose and enrichment.purpose != categories[family.category_id].name:
+                    attributes.add(enrichment.purpose)
             families[family.id] = SearchFamily(
                 id=family.id,
                 name=family.name,
@@ -39,7 +46,7 @@ class MemoryView:
                 category=categories[family.category_id].name,
                 product_type=family.product_type,
                 description=first.description,
-                attributes=sorted({v for values in first.attributes.values() for v in values}),
+                attributes=sorted(attributes),
                 variant_count=len(positions),
                 available_count=sum(available(p) for p in positions),
                 popularity=popularity,
@@ -57,8 +64,14 @@ class MemoryView:
 
     async def positions(self, ids: Sequence[int]) -> list[Position]:
         wanted = set(ids)
+        positions = []
+        for p in self.state.catalog.positions.values():
+            if p.family_id in wanted:
+                row = self.state.enrichments.get(p.family_id)
+                derived = row.offers.get(p.id, {}) if row else {}
+                positions.append(replace(p, attributes=p.attributes | derived))
         return sorted(
-            (p for p in self.state.catalog.positions.values() if p.family_id in wanted),
+            positions,
             key=lambda p: (p.family_id, p.id),
         )
 

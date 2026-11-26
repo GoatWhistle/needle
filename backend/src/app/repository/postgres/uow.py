@@ -5,6 +5,7 @@ from psycopg_pool import AsyncConnectionPool
 
 from app.repository.postgres.activity import PostgresJournal, PostgresModelCache, PostgresProposals
 from app.repository.postgres.catalog import PostgresCatalog
+from app.repository.postgres.enrichment import PostgresEnrichment
 from app.repository.postgres.seed import PostgresCustomers, PostgresLexicon, PostgresUpsell
 from app.repository.postgres.view import PostgresView
 
@@ -24,6 +25,7 @@ class PostgresUnitOfWork:
     async def __aenter__(self) -> Self:
         self.conn = await self.pool.getconn()
         self.view = PostgresView(self.conn)
+        self.enrichment = PostgresEnrichment(self.conn)
         self.journal = PostgresJournal(self.conn)
         self.proposals = PostgresProposals(self.conn)
         self.cache = PostgresModelCache(self.conn)

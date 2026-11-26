@@ -16,6 +16,7 @@ from app.usecase.dto import (
     VectorRecord,
 )
 from app.usecase.interface.catalog_view import CatalogView
+from app.usecase.interface.enrichment import EnrichmentRepository
 
 
 class Feed(Protocol):
@@ -64,6 +65,8 @@ class ModelCache(Protocol):
 
 
 class UnitOfWork(Protocol):
+    @property
+    def enrichment(self) -> EnrichmentRepository: ...
     @property
     def view(self) -> CatalogView: ...
     @property

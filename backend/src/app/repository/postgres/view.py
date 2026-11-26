@@ -20,7 +20,9 @@ SELECT f.id, f.name, v.slug AS vendor, v.name AS vendor_name,
        f.category_id, c.name AS category, f.product_type, r.description,
        ARRAY(SELECT DISTINCT item.value_text FROM jsonb_each(r.attributes) AS attr
              CROSS JOIN LATERAL jsonb_array_elements_text(attr.value) AS item(value_text)
-             ) AS attributes,
+             UNION SELECT jsonb_array_elements_text(f.attributes)
+             UNION SELECT f.purpose WHERE f.purpose <> '' AND f.purpose <> c.name
+             ORDER BY 1) AS attributes,
        i.variant_count, i.available_count, f.popularity, f.margin
 FROM family f JOIN vendor v ON v.id = f.vendor_id JOIN category c ON c.id = f.category_id
 JOIN inventory i ON i.family_id = f.id JOIN representative r ON r.family_id = f.id ORDER BY f.id
@@ -33,8 +35,9 @@ SELECT s.normalized,
 FROM synonym s LEFT JOIN vendor v ON v.id = s.vendor_id ORDER BY s.id
 """
 POSITIONS = """
-SELECT id, family_id, name, url, description, price, old_price, available, picture_url, attributes
-FROM position WHERE family_id = ANY(%s) ORDER BY family_id, id
+SELECT p.id, p.family_id, p.name, p.url, p.description, p.price, p.old_price, p.available,
+       p.picture_url, p.attributes || coalesce(f.offer_compatibility -> p.id::text, '{}'::jsonb) AS attributes
+FROM position p JOIN family f ON f.id = p.family_id WHERE p.family_id = ANY(%s) ORDER BY p.family_id, p.id
 """
 PROMOTIONS = """
 SELECT p.family_id FROM position p JOIN family f ON f.id = p.family_id
