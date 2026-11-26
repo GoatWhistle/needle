@@ -1,0 +1,16 @@
+.steps {
+  display: grid;
+  gap: var(--space-16);
+  list-style: decimal inside;
+  padding-block: var(--space-12);
+  overflow-wrap: anywhere;
+}
+.steps li > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  color: var(--text-secondary);
+}
+.steps p {
+  font-variant-numeric: var(--font-numeric);
+}

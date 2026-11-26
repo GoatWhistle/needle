@@ -1,0 +1,125 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useState } from "react"
+import { type ResultGroup, recordClick, type SearchResult } from "@/entities/catalog"
+import { useErrorText, useTranslation } from "@/shared/i18n"
+import { Button, EmptyState, ErrorState, SectionHeader } from "@/shared/ui"
+import { ProductRow } from "./product-row"
+import styles from "./results.module.css"
+import { SearchTrace } from "./search-trace"
+
+const groupKeys = {
+  hardware: "search:hardware",
+  software: "search:software",
+  results: "search:results",
+} as const
+
+export function Results({ result }: { result: SearchResult }) {
+  const { t } = useTranslation()
+  const errors = useErrorText()
+  const client = useQueryClient()
+  const [selected, setSelected] = useState<number | null>(null)
+  const click = useMutation({
+    mutationFn: (id: number) => recordClick(result.search_id, id),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ["search-metrics"] })
+    },
+  })
+  function groupName(group: ResultGroup) {
+    if (
+      [t("search:serverTerm"), "server"].includes(result.intent.normalized.toLowerCase()) ||
+      result.intent.normalized === t("search:serverTerm", { lng: "ru" })
+    ) {
+      if (group.label === "hardware") return t("search:servers")
+      if (group.label === "software") return t("search:serverSoftware")
+    }
+    const key = groupKeys[group.label as keyof typeof groupKeys]
+    return key ? t(key) : (group.products[0]?.category ?? group.label)
+  }
+  return (
+    <div className={styles.results}>
+      <header className={styles.heading}>
+        <div>
+          <p>{t("search:returned", { count: result.available_count })}</p>
+          <SectionHeader id="search-query" title={result.query} />
+        </div>
+        <SearchTrace trace={result.trace} />
+      </header>
+      {result.ambiguous && (
+        <section className={styles.clarify}>
+          <SectionHeader id="search-clarification" as="h3" title={t("search:clarify")} />
+          <div className={styles.choices}>
+            <Button
+              variant={selected === null ? "primary" : "secondary"}
+              icon="layers"
+              aria-pressed={selected === null}
+              onClick={() => setSelected(null)}
+            >
+              {t("search:all")}
+            </Button>
+            {result.groups.map((g, i) => (
+              <Button
+                key={g.label + g.category_id}
+                icon="layers"
+                aria-pressed={selected === i}
+                variant={selected === i ? "primary" : "secondary"}
+                onClick={() => setSelected(i)}
+              >
+                {groupName(g)}
+              </Button>
+            ))}
+          </div>
+        </section>
+      )}
+      {click.isError && (
+        <ErrorState
+          title={t("search:clickError")}
+          description={errors(click.error)}
+          onRetry={() => click.mutate(click.variables)}
+        />
+      )}
+      {result.groups.map(
+        (g, i) =>
+          (selected === null || selected === i) && (
+            <section className={styles.section} key={g.label + g.category_id}>
+              <SectionHeader
+                id={`group-${i}`}
+                title={
+                  g.label === "results" && result.first_category !== null
+                    ? (g.products.find((p) => p.category_id === result.first_category)?.category ??
+                      groupName(g))
+                    : groupName(g)
+                }
+              />
+              {g.shortfall > 0 && (
+                <p className={styles.shortfall}>{t("search:shortfall", { count: g.shortfall })}</p>
+              )}
+              {g.products.map((p) => (
+                <ProductRow
+                  key={p.family_id}
+                  product={p}
+                  onClick={click.mutate}
+                  matched={result.intent.attributes}
+                  showVerdict
+                />
+              ))}
+            </section>
+          ),
+      )}
+      {result.groups.every((g) => g.products.length === 0) && (
+        <EmptyState icon="empty" title={t("search:empty")} description={t("search:emptyHint")} />
+      )}
+      {result.blocks.map((b) => (
+        <section className={styles.section} key={b.kind + b.reason + b.products[0]?.family_id}>
+          <SectionHeader
+            id={`block-${b.kind}-${b.products[0]?.family_id}`}
+            title={t(b.kind === "promotion" ? "search:promotion" : "search:complements")}
+          />
+          {b.reason && <p lang="ru">{b.reason}</p>}
+          {b.products.map((p) => (
+            <ProductRow key={p.family_id} product={p} onClick={click.mutate} showVerdict={false} />
+          ))}
+        </section>
+      ))}
+    </div>
+  )
+}

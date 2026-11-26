@@ -1,0 +1,33 @@
+.form {
+  display: grid;
+  gap: var(--space-8);
+}
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-8);
+}
+.options {
+  padding: var(--space-8);
+  border-block: var(--hairline) solid var(--border-control);
+  background: var(--surface-overlay);
+  border-radius: var(--radius-md);
+}
+.options [role="option"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-8);
+  min-height: var(--target-min);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.options [role="option"][aria-selected="true"] {
+  background: var(--surface-selected-soft);
+}
+.options strong {
+  font-variant-numeric: var(--font-numeric);
+  text-align: end;
+}
