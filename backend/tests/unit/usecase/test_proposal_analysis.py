@@ -105,6 +105,9 @@ def test_positive_gate_and_observed_followups_required() -> None:
     assert (checked.clusters, checked.checked, checked.created) == (1, 1, 1)
     assert checked.steps[0]["verified"]
     assert asyncio.run(run.execute(True, 7)) == AnalysisSummary(1, 0, 0)
+    replay = asyncio.run(run.execute(True, 7, use_model=False, recheck_pending=True))
+    assert (replay.checked, replay.created) == (1, 0)
+    assert replay.steps[0]["mode"] == "rules" and replay.steps[0]["verified"]
     assert asyncio.run(run.execute(False, 7)) == AnalysisSummary(0, 0, 0)
     q = store.state.proposals.proposals[1]
     assert q.synthetic and q.search_count == 3 and q.evidence["query_counts"] == {"skaner-vs": 3}

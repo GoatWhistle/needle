@@ -69,7 +69,7 @@ async def analyze(body: AnalysisInput, request: Request) -> AnalysisResponse:
     if service is None:
         raise HTTPException(503)
     summary = await service.execute(
-        synthetic=body.synthetic, days=body.days, use_model=body.use_model
+        synthetic=body.synthetic, days=body.days, use_model=body.use_model, recheck_pending=True
     )
     return AnalysisResponse.model_validate(summary)
 

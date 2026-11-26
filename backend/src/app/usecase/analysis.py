@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Protocol
 
+from app.domain.catalog_identity import catalog_key
 from app.domain.inference import JsonSchema
 from app.domain.journal import failure
 from app.domain.query_clusters import QueryCluster, SearchObservation, cluster_queries
@@ -60,14 +61,18 @@ class RunAnalysis:
         self.gate = gate
         self.analyst = analyst
 
-    async def execute(self, synthetic: bool, days: int, use_model: bool = True) -> AnalysisSummary:
+    async def execute(
+        self, synthetic: bool, days: int, use_model: bool = True, *, recheck_pending: bool = False
+    ) -> AnalysisSummary:
         if not 1 <= days <= 365:
             raise ValueError("Expected a lookback of 1 to 365 days")
         async with self.uow() as tx:
+            pending = await tx.proposals.pending(synthetic) if recheck_pending else []
             rows = await tx.journal.since(datetime.now(UTC) - timedelta(days=days))
         clusters = cluster_queries(
             [observation(r) for r in rows if r.engine == "smart" and r.synthetic == synthetic]
         )
+        existing = {catalog_key(p.synonym_text): p.family_id for p in pending if p.synonym_text}
         checked = created = 0
         steps: list[JsonSchema] = []
         for key, cluster in clusters.items():
@@ -75,7 +80,7 @@ class RunAnalysis:
             if fid is None or (family := self.search.catalog.families.get(fid)) is None:
                 continue
             async with self.uow() as tx:
-                if await tx.proposals.analyzed(synthetic, key):
+                if existing.get(key) != fid and await tx.proposals.analyzed(synthetic, key):
                     continue
             queries = tuple(sorted(cluster.queries, key=lambda q: (-cluster.queries[q], q)))
             alias = SearchAlias(queries[0], fid)
@@ -83,7 +88,7 @@ class RunAnalysis:
             checked += 1
             evidence = await self.gate.evaluate(alias, queries)
             steps.append({**diagnosis, "query": alias.text, "verified": evidence is not None})
-            if evidence is None:
+            if evidence is None or key in existing:
                 continue
             proposal = self.proposal(alias, cluster, queries, evidence, diagnosis, synthetic)
             async with self.uow() as tx:
