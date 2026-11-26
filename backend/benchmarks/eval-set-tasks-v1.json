@@ -1,0 +1,659 @@
+{
+  "version": 1,
+  "sources": {
+    "feed": {
+      "path": "data/feed/catalog.xml.gz",
+      "sha256": "8c51712d109c7fa09777bd343eca00a85fccaf01ec6eaff695eb2275d336bef0",
+      "published_local": "2026-11-25 14:12"
+    },
+    "mapping": "Manual selection from the seeded catalog before run 5. Each case records its selection rationale."
+  },
+  "cases": [
+    {
+      "id": "tasks-01",
+      "query": "автокад",
+      "stratum": "replacement",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          189942
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        268540,
+        421937,
+        11571,
+        11657
+      ],
+      "candidate_family_ids": [
+        11571,
+        11657,
+        189942,
+        268540,
+        421937
+      ],
+      "reason": "Искомый AutoCAD отсутствует. Для черчения доступны платформы nanoCAD и КОМПАС."
+    },
+    {
+      "id": "tasks-02",
+      "query": "замена autocad",
+      "stratum": "replacement",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          268540,
+          421937,
+          11571,
+          11657
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        268540,
+        421937,
+        11571,
+        11657
+      ],
+      "candidate_family_ids": [
+        11571,
+        11657,
+        268540,
+        421937
+      ],
+      "reason": "Покупателю нужна доступная самостоятельная САПР для черчения."
+    },
+    {
+      "id": "tasks-03",
+      "query": "аналог microsoft office",
+      "stratum": "replacement",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          316177,
+          397581,
+          326066,
+          326067
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        316177,
+        397581,
+        326066,
+        326067
+      ],
+      "candidate_family_ids": [
+        316177,
+        326066,
+        326067,
+        397581
+      ],
+      "reason": "Офисный пакет другого вендора для работы с документами."
+    },
+    {
+      "id": "tasks-04",
+      "query": "замена microsoft office",
+      "stratum": "replacement",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          316177,
+          397581,
+          326066,
+          326067
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        316177,
+        397581,
+        326066,
+        326067
+      ],
+      "candidate_family_ids": [
+        316177,
+        326066,
+        326067,
+        397581
+      ],
+      "reason": "Офисный пакет другого вендора для работы с документами."
+    },
+    {
+      "id": "tasks-05",
+      "query": "чем заменить фотошоп",
+      "stratum": "replacement",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          355411,
+          265116,
+          433836
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        355411,
+        265116,
+        433836
+      ],
+      "candidate_family_ids": [
+        265116,
+        355411,
+        433836
+      ],
+      "reason": "PaintShop и графические пакеты с растровым редактором подходят для обработки изображений."
+    },
+    {
+      "id": "tasks-06",
+      "query": "российский аналог anydesk",
+      "stratum": "replacement",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          120894,
+          360667
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        120894,
+        360667
+      ],
+      "candidate_family_ids": [
+        120894,
+        360667
+      ],
+      "reason": "Российские программы управления удалённым компьютером."
+    },
+    {
+      "id": "tasks-07",
+      "query": "антивирус для офиса на 10 компьютеров",
+      "stratum": "task",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          3761,
+          3953,
+          3935,
+          3971
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        3761,
+        3953,
+        3935,
+        3971
+      ],
+      "candidate_family_ids": [
+        3761,
+        3935,
+        3953,
+        3971
+      ],
+      "reason": "Антивирусные решения для рабочих мест малого офиса."
+    },
+    {
+      "id": "tasks-08",
+      "query": "защита рабочих станций",
+      "stratum": "task",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          3953,
+          3935,
+          419620,
+          3971
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        3953,
+        3935,
+        419620,
+        3971
+      ],
+      "candidate_family_ids": [
+        3935,
+        3953,
+        3971,
+        419620
+      ],
+      "reason": "Корпоративные редакции защиты конечных точек."
+    },
+    {
+      "id": "tasks-09",
+      "query": "резервное копирование серверов",
+      "stratum": "task",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          173614,
+          173615,
+          344905
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        173614,
+        173615,
+        344905
+      ],
+      "candidate_family_ids": [
+        173614,
+        173615,
+        344905
+      ],
+      "reason": "Системы резервного копирования серверных нагрузок."
+    },
+    {
+      "id": "tasks-10",
+      "query": "видеоконференции для компании",
+      "stratum": "task",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          337262,
+          414326,
+          447242,
+          447243
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        337262,
+        414326,
+        447242,
+        447243
+      ],
+      "candidate_family_ids": [
+        337262,
+        414326,
+        447242,
+        447243
+      ],
+      "reason": "Корпоративные решения для проведения видеовстреч."
+    },
+    {
+      "id": "tasks-11",
+      "query": "удалённый доступ к компьютеру",
+      "stratum": "task",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          120894,
+          360667,
+          306539
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        120894,
+        360667,
+        306539
+      ],
+      "candidate_family_ids": [
+        120894,
+        306539,
+        360667
+      ],
+      "reason": "Средства дистанционного управления рабочим столом."
+    },
+    {
+      "id": "tasks-12",
+      "query": "сканер уязвимостей",
+      "stratum": "task",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          46421
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        46421
+      ],
+      "candidate_family_ids": [
+        46421
+      ],
+      "reason": "СКАНЕР-ВС анализирует защищённость."
+    },
+    {
+      "id": "tasks-13",
+      "query": "электронная подпись",
+      "stratum": "task",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          235886,
+          345579,
+          345591,
+          23021
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        235886,
+        345579,
+        345591,
+        23021
+      ],
+      "candidate_family_ids": [
+        23021,
+        235886,
+        345579,
+        345591
+      ],
+      "reason": "КриптоАРМ создаёт и проверяет электронную подпись."
+    },
+    {
+      "id": "tasks-14",
+      "query": "касперский для бизнеса",
+      "stratum": "vendor_segment",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          3761,
+          3953,
+          3935,
+          419620,
+          3971
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        3761,
+        3953,
+        3935,
+        419620,
+        3971
+      ],
+      "candidate_family_ids": [
+        3761,
+        3935,
+        3953,
+        3971,
+        419620
+      ],
+      "reason": "Корпоративная защита рабочих мест Лаборатории Касперского."
+    },
+    {
+      "id": "tasks-15",
+      "query": "microsoft для дома",
+      "stratum": "vendor_segment",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          391335,
+          391338
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        391335,
+        391338
+      ],
+      "candidate_family_ids": [
+        391335,
+        391338
+      ],
+      "reason": "В наличии домашние редакции Microsoft Office."
+    },
+    {
+      "id": "tasks-16",
+      "query": "1с бухгалтерия",
+      "stratum": "vendor_segment",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          175663,
+          175664,
+          175950,
+          312863,
+          312889
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [],
+      "candidate_family_ids": [
+        175663,
+        175664,
+        175950,
+        312863,
+        312889
+      ],
+      "reason": "Точной бухгалтерской конфигурации в фиде нет. Ожидается обозначенная подборка по 1С."
+    },
+    {
+      "id": "tasks-17",
+      "query": "астра для сервера",
+      "stratum": "vendor_segment",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          121231
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        121231
+      ],
+      "candidate_family_ids": [
+        121231
+      ],
+      "reason": "Astra Linux Special Edition имеет серверные лицензии."
+    },
+    {
+      "id": "tasks-18",
+      "query": "ноутбук для бухгалтера",
+      "stratum": "hardware_purpose",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          -529720,
+          -529712,
+          -501526,
+          -501525
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        -529720,
+        -529712,
+        -501526,
+        -501525
+      ],
+      "candidate_family_ids": [
+        -529720,
+        -529712,
+        -501526,
+        -501525
+      ],
+      "reason": "Деловые ноутбуки ThinkBook подходят для офисной нагрузки."
+    },
+    {
+      "id": "tasks-19",
+      "query": "сервер для 1с",
+      "stratum": "hardware_purpose",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          -531625,
+          -542032,
+          -542029,
+          -482054
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        -531625,
+        -542032,
+        -542029,
+        -482054
+      ],
+      "candidate_family_ids": [
+        -542032,
+        -542029,
+        -531625,
+        -482054
+      ],
+      "reason": "Серверное оборудование для размещения приложений. Без данных о нагрузке конкретный размер не задан."
+    },
+    {
+      "id": "tasks-20",
+      "query": "сервер для малого офиса",
+      "stratum": "hardware_purpose",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          -531625,
+          -542032,
+          -542029
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        -531625,
+        -542032,
+        -542029
+      ],
+      "candidate_family_ids": [
+        -542032,
+        -542029,
+        -531625
+      ],
+      "reason": "Микросервер или сервер с одним процессором для небольшого офиса."
+    },
+    {
+      "id": "tasks-21",
+      "query": "альтернатива anydesk",
+      "stratum": "replacement",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          120894,
+          360667
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        120894,
+        360667
+      ],
+      "candidate_family_ids": [
+        120894,
+        360667
+      ],
+      "reason": "Другое средство удалённого доступа."
+    },
+    {
+      "id": "tasks-22",
+      "query": "программа для онлайн-встреч",
+      "stratum": "task",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          337262,
+          414326,
+          447242,
+          447243
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        337262,
+        414326,
+        447242,
+        447243
+      ],
+      "candidate_family_ids": [
+        337262,
+        414326,
+        447242,
+        447243
+      ],
+      "reason": "Сервисы видеовстреч для совместной работы."
+    },
+    {
+      "id": "tasks-23",
+      "query": "касперский для организаций",
+      "stratum": "vendor_segment",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          3761,
+          3953,
+          3935,
+          3971
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        3761,
+        3953,
+        3935,
+        3971
+      ],
+      "candidate_family_ids": [
+        3761,
+        3935,
+        3953,
+        3971
+      ],
+      "reason": "Линейки Kaspersky для организаций."
+    },
+    {
+      "id": "tasks-24",
+      "query": "офисный ноутбук",
+      "stratum": "hardware_purpose",
+      "reference": {
+        "kind": "family",
+        "family_ids": [
+          -529720,
+          -529712,
+          -501526,
+          -501525
+        ],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [
+        -529720,
+        -529712,
+        -501526,
+        -501525
+      ],
+      "candidate_family_ids": [
+        -529720,
+        -529712,
+        -501526,
+        -501525
+      ],
+      "reason": "Рабочий ноутбук деловой линейки."
+    }
+  ]
+}
