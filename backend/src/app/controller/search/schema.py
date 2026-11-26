@@ -60,6 +60,7 @@ class ProductSchema(ResultSchema):
     picture_url: str | None
     variant_count: int
     verdict: str
+    min_price_kopecks: int | None = None
     in_stock: bool | None = None
     role: Literal["exact", "replacement", "complement", "unpriced"] | None = None
     compatibility: CompatibilitySchema | None = None
