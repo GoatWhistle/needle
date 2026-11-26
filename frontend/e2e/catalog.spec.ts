@@ -3,6 +3,7 @@ import { expect, type Page, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
 
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
+import staff from "../src/shared/i18n/locales/ru/staff.json" with { type: "json" }
 
 function frozenQuery(id: string): string {
   const file = new URL("../../backend/benchmarks/eval-set-v1.json", import.meta.url)
@@ -37,6 +38,9 @@ async function openSearch(page: Page, query: string): Promise<Search> {
 
 test.describe("live catalog", () => {
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded Compose catalog")
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("needle.use-model", "false"))
+  })
 
   test("switching a demo profile resubmits the query in a separate buyer session", async ({
     page,
@@ -97,6 +101,8 @@ test.describe("live catalog", () => {
     expect(substitute).toBeDefined()
     await expect(main.getByText(substitute?.name ?? "", { exact: true }).first()).toBeVisible()
     await page.locator('header nav a[href="/staff"]').click()
+    await page.getByRole("combobox", { name: staff.filters.source }).click()
+    await page.getByRole("option", { name: staff.filters.live }).click()
     await expect(
       main.locator('a[href*="/search?"]').filter({ hasText: query }).first(),
     ).toBeVisible()
