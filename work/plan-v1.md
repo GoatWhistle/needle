@@ -62,7 +62,9 @@ as it goes and decides fields and endpoints itself within this plan.
 **Evaluation set — before the first search run**
 
 - `backend/benchmarks/eval-set-v1.json`: the 10 customer queries with a manual URL → family or
-  category mapping; 40–60 formulations for the same 9 vendors (inflections, typos, keyboard layout,
+  category mapping. For the MTS vendor URL, any of its three families counts as reference first.
+  For the Cyberprotect category URL, accept the vendor-filtered category or a family in that
+  exact vendor/category scope. Include 40–60 formulations for the same 9 vendors (inflections, typos, keyboard layout,
   transliteration, jargon, other products of the line, versions); 5–10 about missing and ambiguous
   products. Each case has a reference answer and a set of acceptable families.
 - `backend/benchmarks/store-baseline-2026-11-26.json`: the top 4 results of store.softline.ru for
