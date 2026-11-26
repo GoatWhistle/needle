@@ -1,10 +1,13 @@
 import asyncio
+from collections.abc import Sequence
+from dataclasses import replace
 
 import pytest
 
 from app.domain.search import PlannedResults, RankedFamily, ResultGroup, SearchCatalog, SearchFamily
 from app.repository.memory.state import MemoryState
 from app.repository.memory.view import MemoryView
+from app.usecase.buyer_context import BuyerContext
 from app.usecase.dto import Position, UpsellRule
 from app.usecase.merchandising import Merchandising
 
@@ -154,3 +157,72 @@ def test_missing_rule_never_promotes_an_attribute_match() -> None:
     groups, blocks = asyncio.run(display.fill(view, PlannedResults(groups=(group(1),)), (), 1))
     assert [p.family_id for p in groups[0].products] == [1]
     assert not blocks
+
+
+class PromotionView(MemoryView):
+    async def promotions(self, category_ids: Sequence[int]) -> list[int]:
+        return [1, 9]
+
+
+def test_matching_promoted_offer_replaces_the_card_and_keeps_the_family_out_of_promotions() -> None:
+    cheapest = offer(1, 1, {"Версия": ["Орёл"]}, price=100)
+    matched = replace(
+        offer(1, 2, {"Версия": ["Воронеж"]}, price=200, name="Voronezh"), old_price=300
+    )
+    unavailable = offer(1, 3, {"Версия": ["Воронеж"]}, price=50, stock=False)
+    other = replace(offer(9, 1, {}, price=150), old_price=250)
+    display, view = fixture([cheapest, matched, unavailable, other])
+    groups, blocks = asyncio.run(
+        display.fill(PromotionView(view.state), PlannedResults(groups=(group(1),)), ["Воронеж"], 1)
+    )
+    (card,) = groups[0].products
+    assert card.position_id == matched.id
+    assert card.min_price_kopecks == cheapest.price
+    (block,) = [block for block in blocks if block.kind == "promotion"]
+    assert [p.family_id for p in block.products] == [9]
+    assert block.products[0].min_price_kopecks is None
+
+
+def test_matching_promoted_complement_keeps_its_compatibility_proof() -> None:
+    main = offer(1, 1, REQUIRED)
+    compatible = offer(2, 1, REQUIRED)
+    promoted = replace(offer(2, 2, REQUIRED, price=200, name="Server"), old_price=300)
+    incompatible = replace(offer(2, 3, {PLATFORM: ["MIPS"]}, name="Server"), old_price=1000)
+    display, view = fixture([main, compatible, promoted, incompatible])
+    groups, _ = asyncio.run(display.fill(view, PlannedResults(groups=(group(1),)), ["Server"], 1))
+    _, complement = groups[0].products
+    assert complement.position_id == promoted.id
+    assert complement.compatibility and complement.compatibility.target_position_id == promoted.id
+
+
+def test_licence_anchors_compatibility_when_the_installation_disc_is_cheaper() -> None:
+    windows = {"Операционная система": ["Windows"]}
+    licence = offer(
+        1,
+        2,
+        windows | {"Тип лицензии": ["Полная версия"]},
+        price=450000,
+        name="КриптоПро JCP 2.0, Лицензия на право использования",
+    )
+    disc = offer(
+        1,
+        3,
+        {"Тип лицензии": ["Дистрибутив"], "Тип поставки": ["физическая"]},
+        price=102500,
+        name="КриптоПро JCP 2.0, Дистрибутив на CD",
+    )
+    companions = [offer(fid, 1, windows) for fid in [2, 3, 4]]
+    display, view = fixture([licence, disc, *companions])
+    buyer = BuyerContext(None, display.catalog)
+    groups, _ = asyncio.run(
+        display.fill(
+            view, PlannedResults(groups=(group(1),)), ["криптопро", "jcp", "2", "0"], 1, buyer
+        )
+    )
+    primary, *supplements = groups[0].products
+    assert primary.position_id == licence.id
+    assert len(supplements) == 3
+    for supplement in supplements:
+        assert supplement.compatibility
+        assert supplement.compatibility.source_position_id == licence.id
+        assert supplement.compatibility.matched == {"os": ["Windows"]}

@@ -86,3 +86,59 @@ def test_history_and_segment_tiebreak_only_within_relevance_and_verdict() -> Non
     assert ctx.order_group(group, products, (), 2)[1] == products[1]
     products[1] = replace(products[1], position_name="Editor Pro")
     assert ctx.order_group(group, products, ("pro",), 1)[1] == products[1]
+
+
+def test_voronezh_licence_wins_over_voronezh_support_for_smb() -> None:
+    ctx = BuyerContext(None, SearchCatalog({}, {}))
+    support = replace(
+        OFFER,
+        id=517995,
+        name="Astra Linux Special Edition 1.8, x86-64, Воронеж, тип Базовая, 12 мес.",
+        price=560000,
+        attributes={
+            "Версия": ["Воронеж"],
+            "Тип лицензии": ["Техподдержка"],
+            "Размер организации": ["Малый и средний бизнес"],
+        },
+    )
+    licence = replace(
+        OFFER,
+        id=487935,
+        name="Astra Linux Special Edition 1.8, Усиленный (Воронеж), серверная",
+        price=11650000,
+        attributes={
+            "Версия": ["Воронеж"],
+            "Тип лицензии": ["Полная версия"],
+            "Размер организации": ["Крупный бизнес"],
+        },
+    )
+    other_edition = replace(
+        licence, id=1, name="Astra Linux Special Edition Орёл", attributes={"Версия": ["Орёл"]}
+    )
+    assert ctx.choose([support, licence, other_edition], ("астра", "линукс", "воронеж")) == licence
+    assert ctx.choose([support, licence], ("техническая", "поддержка")) == support
+
+
+def test_smb_red_os_prefers_the_cheapest_licence_with_matching_buyer_evidence() -> None:
+    family = replace(FAMILY, name="РЕД ОС", vendor="red-soft", vendor_name="РЕД СОФТ")
+    catalog = SearchCatalog({family.id: family}, {})
+    ctx = BuyerContext(None, catalog)
+    support = replace(
+        OFFER,
+        id=447373,
+        name="РЕД СОФТ РЕД ОС (техническая поддержка), неограниченного кол-ва ВМ",
+        price=32025000,
+        attributes={"Тип лицензии": ["Техподдержка"], "Пользователь": ["Юрлицо"]},
+    )
+    licence = replace(
+        OFFER,
+        id=542338,
+        name="РЕД СОФТ РЕД ОС, Простая, неисключительная лицензия",
+        price=2100000,
+        attributes={"Пользователь": ["Юрлицо"]},
+    )
+    cheaper = replace(licence, id=600001, name="Простая, неисключительная лицензия", price=1900000)
+    assert ctx.choose([support, licence, cheaper], ("ред", "ос")) == cheaper
+    customer = Customer(id=1, name="Buyer", segment="corporate", purchases=(), synthetic=True)
+    enterprise = BuyerContext(customer, catalog)
+    assert enterprise.choose([support, licence, cheaper], ("ред", "ос")) == licence

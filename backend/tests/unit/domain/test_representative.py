@@ -21,6 +21,6 @@ def test_availability_precedes_attribute_match_and_sale_uses_real_discount() -> 
     sale = replace(ordinary, id=3, old_price=10000)
     offers = [replace(requested, id=4, price=0), ordinary, requested, sale]
     assert representative(offers, ["воронеж"]) == requested
-    assert representative(offers, (), sale=True) == sale
+    assert representative(offers, ()) == sale
     assert not promotion(ordinary)
     assert not promotion(offers[0])

@@ -39,6 +39,7 @@ class Product:
     picture_url: str | None
     variant_count: int
     verdict: str
+    min_price_kopecks: int | None = None
     in_stock: bool | None = None
     role: FillRole | None = None
     compatibility: CompatibilityProof | None = None

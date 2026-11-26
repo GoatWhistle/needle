@@ -20,9 +20,18 @@ class BuyerContext:
         self.order: list[JsonSchema] = []
 
     def choose(self, positions: Sequence[Position], attrs: Sequence[str]) -> Position:
-        plain = representative(positions, attrs)
+        family = self.catalog.families.get(positions[0].family_id)
+        identity = f"{family.name} {family.vendor_name} {family.vendor}" if family else ""
+        prefer_low_price = self.buyer.segment == "smb"
+        plain = representative(
+            positions, attrs, identity=identity, prefer_low_price=prefer_low_price
+        )
         chosen = representative(
-            positions, attrs, preference=lambda p: self.buyer.evidence(p.attributes)[0]
+            positions,
+            attrs,
+            identity=identity,
+            prefer_low_price=prefer_low_price,
+            preference=lambda p: self.buyer.evidence(p.attributes)[0],
         )
         if chosen.id != plain.id:
             self.offers.append(

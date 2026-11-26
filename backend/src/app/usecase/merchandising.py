@@ -3,7 +3,7 @@ from collections.abc import Sequence
 from dataclasses import replace
 from itertools import batched
 
-from app.domain.catalog import available, representative
+from app.domain.catalog import available, promotion, representative
 from app.domain.search import PlannedResults, SearchCatalog
 from app.domain.upsell import compatibility_attributes, complementary, coverage
 from app.usecase.buyer_context import BuyerContext
@@ -31,17 +31,26 @@ class Merchandising:
             offers[position.family_id].append(position)
         result = {}
         for id_ in ids:
-            if id_ not in offers:
+            positions = offers[id_]
+            candidates = [p for p in positions if promotion(p)] if sale else positions
+            if not candidates:
                 continue
+            family = self.catalog.families[id_]
             p = (
-                buyer.choose(offers[id_], attributes)
+                buyer.choose(candidates, attributes)
                 if buyer
-                else representative(offers[id_], attributes, sale=sale)
+                else representative(
+                    candidates,
+                    attributes,
+                    identity=f"{family.name} {family.vendor_name} {family.vendor}",
+                )
             )
-            result[id_] = self.product(p, verdicts.get(id_, "exact") if verdicts else "exact")
+            result[id_] = self.product(
+                p, verdicts.get(id_, "exact") if verdicts else "exact", positions
+            )
         return result
 
-    def product(self, p: Position, verdict: str) -> Product:
+    def product(self, p: Position, verdict: str, positions: Sequence[Position] = ()) -> Product:
         f = self.catalog.families[p.family_id]
         return Product(
             family_id=p.family_id,
@@ -56,6 +65,10 @@ class Merchandising:
             attributes=p.attributes,
             price_kopecks=p.price,
             old_price_kopecks=p.old_price,
+            min_price_kopecks=min(
+                (offer.price for offer in positions if available(offer) and offer.price < p.price),
+                default=None,
+            ),
             available=available(p),
             in_stock=p.available,
             url=p.url,
@@ -116,7 +129,7 @@ class Merchandising:
             ][:4]
             shortfall = 4 - len(priced)
             if source and shortfall:
-                priced.extend(await self.supplements(view, source, rules, priced, shortfall))
+                priced.extend(await self.supplements(view, source, rules, priced, shortfall, attrs))
             fallback = [
                 replace(p, role="unpriced")
                 for p in group.products
@@ -135,6 +148,7 @@ class Merchandising:
         rules: Sequence[UpsellRule],
         priced: Sequence[Product],
         limit: int,
+        attrs: Sequence[str],
     ) -> list[Product]:
         required = compatibility_attributes(source.attributes)
         if not required.keys() & {"os", "platform"}:
@@ -152,26 +166,36 @@ class Merchandising:
                     if available(position):
                         by_family[position.family_id].append(position)
                 for fid in batch:
-                    for p in by_family[fid]:
-                        matched = coverage(required, p.attributes)
-                        if matched:
-                            proof = CompatibilityProof(
-                                source_family_id=source.family_id,
-                                source_position_id=source.position_id,
-                                target_family_id=fid,
-                                target_position_id=p.id,
-                                rule_reason=rule.reason,
-                                matched=matched,
-                            )
-                            result.append(
-                                replace(
-                                    self.product(p, "complement"),
-                                    role="complement",
-                                    compatibility=proof,
-                                )
-                            )
-                            excluded.add(fid)
-                            break
+                    positions = by_family[fid]
+                    proofs = {
+                        p.id: matched
+                        for p in positions
+                        if (matched := coverage(required, p.attributes))
+                    }
+                    if not proofs:
+                        continue
+                    family = self.catalog.families[fid]
+                    p = representative(
+                        [p for p in positions if p.id in proofs],
+                        attrs,
+                        identity=f"{family.name} {family.vendor_name} {family.vendor}",
+                    )
+                    proof = CompatibilityProof(
+                        source_family_id=source.family_id,
+                        source_position_id=source.position_id,
+                        target_family_id=fid,
+                        target_position_id=p.id,
+                        rule_reason=rule.reason,
+                        matched=proofs[p.id],
+                    )
+                    result.append(
+                        replace(
+                            self.product(p, "complement", positions),
+                            role="complement",
+                            compatibility=proof,
+                        )
+                    )
+                    excluded.add(fid)
                     if len(result) == limit:
                         return result
         return result
@@ -204,8 +228,10 @@ class Merchandising:
                     Block(kind="complements", reason=rule.reason, products=list(products.values()))
                 )
                 shown.update(products)
-        sale = await view.promotions(categories)
-        if sale:
-            products = await self.products(view, sale, (), sale=True)
+        sale = [
+            family_id for family_id in await view.promotions(categories) if family_id not in shown
+        ]
+        products = await self.products(view, sale, (), sale=True) if sale else {}
+        if products:
             blocks.append(Block(kind="promotion", reason="", products=list(products.values())))
         return blocks
