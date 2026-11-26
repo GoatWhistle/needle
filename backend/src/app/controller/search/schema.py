@@ -51,6 +51,7 @@ class ProductSchema(ResultSchema):
     picture_url: str | None
     variant_count: int
     verdict: str
+    in_stock: bool | None = None
     role: Literal["exact", "replacement", "complement", "unpriced"] | None = None
     compatibility: CompatibilitySchema | None = None
 

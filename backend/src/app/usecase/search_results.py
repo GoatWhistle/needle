@@ -38,6 +38,7 @@ class Product:
     picture_url: str | None
     variant_count: int
     verdict: str
+    in_stock: bool | None = None
     role: FillRole | None = None
     compatibility: CompatibilityProof | None = None
 

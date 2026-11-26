@@ -343,6 +343,8 @@ export interface components {
             variant_count: number;
             /** Verdict */
             verdict: string;
+            /** In Stock */
+            in_stock?: boolean | null;
             /** Role */
             role?: ("exact" | "replacement" | "complement" | "unpriced") | null;
             compatibility?: components["schemas"]["CompatibilitySchema"] | null;

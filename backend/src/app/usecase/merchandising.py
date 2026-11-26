@@ -51,6 +51,7 @@ class Merchandising:
             price_kopecks=p.price,
             old_price_kopecks=p.old_price,
             available=available(p),
+            in_stock=p.available,
             url=p.url,
             picture_url=p.picture_url,
             variant_count=f.variant_count,

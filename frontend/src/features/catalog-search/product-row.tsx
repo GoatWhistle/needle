@@ -35,6 +35,7 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
   const id = useId()
   const format = useFormatters()
   const verdict = p.role ? roles[p.role] : verdicts[p.verdict as keyof typeof verdicts]
+  const inStock = p.in_stock ?? p.available
   const attributes = Object.entries(p.attributes)
   const matches = [
     ...new Set(
@@ -99,8 +100,8 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
         {p.price_kopecks > 0 && p.old_price_kopecks > p.price_kopecks && (
           <del>{format.money(p.old_price_kopecks / 100, "RUB")}</del>
         )}
-        <StatusBadge tone={p.available ? "success" : "warning"}>
-          {t(p.available ? "search:inStock" : "search:outStock")}
+        <StatusBadge tone={inStock ? "success" : "warning"}>
+          {t(inStock ? "search:inStock" : "search:outStock")}
         </StatusBadge>
         {href ? (
           <a href={href} target="_blank" rel="noreferrer" onClick={() => onClick(p.family_id)}>
