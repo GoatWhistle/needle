@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+import json
+from argparse import ArgumentParser
+from dataclasses import asdict
+from datetime import UTC, datetime
+from hashlib import sha256
+from pathlib import Path
+from uuid import NAMESPACE_URL, uuid5
+
+import httpx
+
+from app.domain.evaluation import (
+    Card,
+    Reference,
+    clarification_matches,
+    four_available,
+    latency,
+    precision_at_4,
+    reference_first,
+)
+from app.domain.inference import JsonSchema
+
+
+def measure(case: JsonSchema, result: JsonSchema) -> JsonSchema:
+    reference = case["reference"]
+    groups = result["groups"]
+    cards = tuple(
+        Card(p["family_id"], p["available"], p["category_id"], p["vendor_slug"])
+        for group in groups
+        for p in group["products"]
+    )
+    expected_groups = case.get("clarification_groups", [])
+    return {
+        "reference_first": reference_first(
+            Reference(
+                reference["kind"],
+                frozenset(reference["family_ids"]),
+                reference["category_id"],
+                reference["vendor_slug"],
+            ),
+            cards,
+            first_category=result["first_category"],
+            category_vendor=result["category_vendor"],
+        ),
+        "precision_at_4": precision_at_4(cards, frozenset(case["acceptable_family_ids"])),
+        "four_available": four_available(cards),
+        "empty": not cards,
+        "clarification": result["ambiguous"]
+        and clarification_matches(
+            frozenset(g["category_id"] for g in expected_groups), (g["category_id"] for g in groups)
+        )
+        if expected_groups
+        else None,
+        "groups": [
+            {
+                **{k: group[k] for k in ("label", "category_id", "shortfall")},
+                "products": [
+                    {
+                        k: p[k]
+                        for k in (
+                            "family_id",
+                            "position_id",
+                            "name",
+                            "available",
+                            "role",
+                            "price_kopecks",
+                        )
+                    }
+                    for p in group["products"]
+                ],
+            }
+            for group in groups
+        ],
+        "trace": result["trace"],
+    }
+
+
+def main() -> int:
+    parser = ArgumentParser(description="Measure one frozen sample with rules or a live model.")
+    parser.add_argument("--sample", required=True, type=Path)
+    parser.add_argument("--api", default="http://localhost:8000/api/v1/")
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--mode", required=True, choices=["rules", "live"])
+    parser.add_argument("--image", required=True)
+    parser.add_argument("--run", type=int, required=True)
+    args = parser.parse_args()
+    if args.output.exists():
+        parser.error("Output already exists. Choose a new run path.")
+    source = args.sample.read_bytes()
+    cases = json.loads(source)["cases"]
+    dataset = args.sample.stem
+    start = datetime.now(UTC)
+    rows: list[JsonSchema] = []
+    with httpx.Client(base_url=args.api.rstrip("/") + "/", timeout=180) as client:
+        status = client.get("model-status").raise_for_status().json()["mode"]
+        if args.mode == "live" and status != "live":
+            parser.error(f"Live mode requested, server reports {status}.")
+        for case in cases:
+            row = {k: case[k] for k in ("id", "stratum", "query")}
+            session = str(
+                uuid5(NAMESPACE_URL, f"needle/v3/{args.run}/{dataset}/{args.mode}/{case['id']}")
+            )
+            try:
+                result = (
+                    client.post(
+                        "evaluation/search",
+                        json={
+                            "query": case["query"],
+                            "session_id": session,
+                            "use_model": args.mode == "live",
+                        },
+                    )
+                    .raise_for_status()
+                    .json()
+                )
+                if (
+                    result["query"],
+                    result["session_id"],
+                    result["engine"],
+                    result["trace"]["model_mode"],
+                ) != (case["query"], session, "smart", args.mode):
+                    raise ValueError("Evaluation response identity or model mode mismatch")
+                row.update(status="ok", **measure(case, result))
+            except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+                row.update(status="error", error=str(exc))
+            rows.append(row)
+            print(row["id"], row["status"], flush=True)
+    summary: JsonSchema = {}
+    for key in ("reference_first", "precision_at_4", "four_available", "empty", "clarification"):
+        known = [r[key] for r in rows if r.get(key) is not None]
+        summary[key] = {
+            "numerator": sum(known),
+            "denominator": len(known) * (4 if key == "precision_at_4" else 1),
+        }
+    summary["scenario_latency_ms"] = asdict(
+        latency(r.get("trace", {}).get("duration_ms") for r in rows)
+    )
+    report = {
+        "run": args.run,
+        "dataset": dataset,
+        "eval_set_sha256": sha256(source).hexdigest(),
+        "image": args.image,
+        "started_at": start.isoformat(),
+        "completed_at": datetime.now(UTC).isoformat(),
+        "mode": args.mode,
+        "summary": summary,
+        "cases": rows,
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("x") as file:
+        json.dump(report, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+    return int(any(r["status"] != "ok" for r in rows))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
