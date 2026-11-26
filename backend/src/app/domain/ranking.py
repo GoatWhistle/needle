@@ -30,8 +30,8 @@ def _retrieved_relevance(
     evidence = set(normalize(family.category + " " + family.description).split()) | set(name)
     if words.issubset(evidence):
         return "exact"
-    semantic = getattr(hit, "semantic", None) or 0.0
-    lexical = getattr(hit, "lexical", None) or 0.0
+    semantic = hit.semantic or 0.0
+    lexical = hit.lexical or 0.0
     if len(words) >= 2 and (
         semantic >= 0.68
         or (semantic >= 0.54 and lexical > 0 and len(words & evidence) * 2 >= len(words))
