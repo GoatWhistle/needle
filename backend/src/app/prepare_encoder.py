@@ -3,7 +3,7 @@ from pathlib import Path
 from huggingface_hub import hf_hub_download
 from huggingface_hub.constants import HF_HUB_CACHE
 
-from app.adapter.embeddings.snapshot import MODEL, REVISION, checksum
+from app.adapter.embeddings.snapshot import MODEL, REVISION, checksum, model_directory
 
 FILES = (
     "config.json",
@@ -21,7 +21,7 @@ WEIGHTS_DIGEST = "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad
 
 
 def prepare() -> None:
-    location = Path(HF_HUB_CACHE) / ("models--" + MODEL.replace("/", "--")) / "snapshots" / REVISION
+    location = model_directory(Path(HF_HUB_CACHE))
     for name in FILES:
         if not (location / name).is_file():
             hf_hub_download(MODEL, name, revision=REVISION, token=False)

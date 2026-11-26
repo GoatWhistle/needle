@@ -1,10 +1,12 @@
 import asyncio
 from collections.abc import Sequence
+from pathlib import Path
 from threading import Lock
 
+from huggingface_hub.constants import HF_HUB_CACHE
 from sentence_transformers import SentenceTransformer
 
-from app.adapter.embeddings.snapshot import MODEL, REVISION
+from app.adapter.embeddings.snapshot import model_directory
 from app.domain.inference import Vector
 
 MAX_TOKENS = 128
@@ -13,9 +15,13 @@ MAX_TOKENS = 128
 class BgeM3:
     def __init__(self, device: str = "cpu") -> None:
         self._lock = Lock()
+        location = model_directory(Path(HF_HUB_CACHE))
+        if not (location / "pytorch_model.bin").is_file():
+            raise FileNotFoundError(
+                f"Missing local BGE-M3 weights at {location}. Run app.prepare_encoder."
+            )
         self._model: SentenceTransformer | None = SentenceTransformer(
-            MODEL,
-            revision=REVISION,
+            str(location),
             device=device,
             local_files_only=True,
         )

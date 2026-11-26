@@ -1,7 +1,7 @@
 from collections.abc import Iterable, Sequence
 
 import numpy as np
-from faiss import IndexFlatIP, normalize_L2
+from faiss import IndexFlatIP
 
 from app.domain.search import Hit
 from app.usecase.dto import VectorRecord
@@ -31,7 +31,7 @@ class FaissIndex:
             or not np.any(vectors, axis=1).all()
         ):
             raise ValueError("Indexed vectors must be finite, nonempty and nonzero")
-        normalize_L2(vectors)
+        vectors /= np.sqrt(np.einsum("ij,ij->i", vectors, vectors))[:, None]
         self._index = IndexFlatIP(vectors.shape[1])
         self._index.add(vectors)
 
@@ -43,7 +43,7 @@ class FaissIndex:
             raise ValueError("Query vector dimension does not match the index")
         if not np.isfinite(query).all() or not np.any(query):
             return []
-        normalize_L2(query)
+        query /= np.linalg.norm(query)
         size = len(self._hits)
         count = min(limit + 1, size)
         scores, labels = self._index.search(query, count)

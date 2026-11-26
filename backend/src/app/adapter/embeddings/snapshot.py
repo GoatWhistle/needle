@@ -11,6 +11,10 @@ MODEL = "BAAI/bge-m3"
 REVISION = "5617a9f61b028005a4858fdac845db406aefb181"
 
 
+def model_directory(cache: Path) -> Path:
+    return cache / ("models--" + MODEL.replace("/", "--")) / "snapshots" / REVISION
+
+
 def checksum(path: Path) -> str:
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
