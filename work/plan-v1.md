@@ -115,6 +115,39 @@ compares with the store capture and writes a report. **Run 1** → `docs/evidenc
 **Done:** run 1 published as is; every result in the set contains 4+ available families or is
 marked as a shortfall; "сервер" yields two clarifications; an e2e search test over HTTP on Postgres.
 
+## E1b. Top-4 fill rule from the case chat
+
+Added after the customer's answer in the case chat on 26.11
+([answer](https://t.me/c/5814596989/75), items 1–5, 7, 9; summary in
+`brief/telegram-case-summary.md`). Rules R1, R4 and R8 in [domain-model](domain-model.md) are
+updated. Do this before continuing E3; it does not depend on the LLM.
+
+- **Fill order** (`domain/assembly.py`): exact matches with a price → replacements with a price →
+  compatible complements. Families without stock or price appear, clearly labelled, only when no
+  suitable priced result exists at all. Four distinct families;
+  positions of one family take one slot. Every result carries its role: exact, replacement,
+  complement, unpriced. An unpriced family never stands above a priced one.
+- **Compatibility** (`domain/upsell.py`): a complement takes a top-4 slot only if an upsell rule
+  links the categories and its OS, platform and version attributes cover those of the searched
+  family. Attributes come from feed `param` and, after E3.2, from enrichment. When there is nothing
+  to compare, the result is "not verified": it stays in the "completes the solution" block and
+  takes no slot. This is an assumption; the chat question about missing compatibility data is
+  unanswered ([message 77](https://t.me/c/5814596989/77)).
+- **Trace and API:** the role and, for a complement, the compatibility reason (which attributes
+  matched) go into the trace and the search response. The UI labels complements and unpriced
+  results.
+- **Journal** (`domain/journal.py`): R8 as updated. A failed search has no priced exact match or
+  replacement. A shortfall, counted separately, is a top 4 with fewer than four priced exact
+  matches and replacements.
+- **Evaluation:** before the run, add the fill-rule metric definition to
+  `docs/validation-plan.md`. Report "4 families filled" broken down by role. "Acceptable in top 4"
+  counts only exact matches and replacements. Also report the share of complements with a verified
+  compatibility reason, and list every complement pair for manual review. Run on the unchanged
+  `eval-set-v1` and publish it next to run 1 in `docs/evidence.md`; run 1 is not rewritten.
+
+**Done:** no result set shows an unpriced family while a suitable priced one exists; every complement in a top 4 has
+a compatibility reason in its trace; the fill-rule run is published with the per-role breakdown.
+
 ## E2. Interface
 
 - Use the user-selected [Needle design system](../docs/design-system.md), the existing frontend
@@ -139,7 +172,7 @@ Items in order; each can be cut without breaking the previous ones.
    `adapter/analyst/llm.py` on top of `LanguageModel`; transport is `adapter/llm/codex_agent.py`.
    Timeout, cache in `llm_cache`, domain fallback, model and tokens in the trace.
    Selected via `LANGUAGE_MODEL` in `settings.py`, wired in `main.py`.
-2. **Enrichment.** Use case `EnrichFamilies`: batches of 10–20 families, bounded concurrency,
+2. **Enrichment.** Extract the compatibility attributes from E1b (OS, platform, version). Use case `EnrichFamilies`: batches of 10–20 families, bounded concurrency,
    already enriched families skipped. The 9 sample vendors first, then the rest. The result is
    exported as a snapshot to `backend/data/enrichment/` and seeded on the stand without a model.
 3. **Cross-encoder.** `adapter/reranker/bge.py` behind the `Reranker` port, ONNX on CPU. Kept only
