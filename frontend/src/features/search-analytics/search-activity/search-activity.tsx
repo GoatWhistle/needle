@@ -2,6 +2,7 @@ import { useState } from "react"
 import { type MetricsFilters, useSearchMetrics } from "@/entities/search-analytics"
 import { useTranslation } from "@/shared/i18n"
 import { SectionHeader, Select } from "@/shared/ui"
+import { ProposalQueue } from "../proposal-queue/proposal-queue"
 import { ReportContent } from "../report-content/report-content"
 import { SyntheticComparison } from "../synthetic-comparison/synthetic-comparison"
 import { ActivityReport } from "./activity-report"
@@ -52,6 +53,9 @@ export function SearchActivity() {
       </div>
       {synthetic && <SyntheticComparison days={days} />}
       <ReportContent result={metrics}>{(data) => <ActivityReport metrics={data} />}</ReportContent>
+      {engine === "smart" && (
+        <ProposalQueue key={String(synthetic)} synthetic={synthetic} days={days} />
+      )}
     </section>
   )
 }

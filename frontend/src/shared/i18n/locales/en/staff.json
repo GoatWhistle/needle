@@ -53,5 +53,23 @@
     "before": "Before: BM25",
     "after": "After: smart search",
     "failed": "Failed searches"
+  },
+  "proposals": {
+    "title": "Analyst proposals",
+    "target": "Catalogue family: {{target}}",
+    "observations": "Failed searches in this group: {{count, number}}",
+    "cluster": "Distinct group queries that found the target",
+    "first": "Reference ranked first",
+    "slots": "Acceptable families in the first four",
+    "measure": "Before: {{before, number}} of {{total, number}}. After: {{after, number}} of {{total, number}}.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "analyzing": "Checking results…",
+    "analyze": "Analyze failed searches",
+    "summary": "Candidates checked: {{checked, number}}. New proposals: {{count, number}}.",
+    "accepted": "Proposal accepted.",
+    "rejected": "Proposal rejected.",
+    "checkQuery": "Check results for “{{query}}”",
+    "empty": "No proposals awaiting review."
   }
 }

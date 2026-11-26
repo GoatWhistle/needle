@@ -7,3 +7,5 @@ export {
   useEvaluationRuns,
   useSearchMetrics,
 } from "./analytics.queries"
+
+export { type Proposal, useAnalysis, useProposals, useReviewProposal } from "./proposals.queries"

@@ -1,0 +1,125 @@
+import { Link } from "react-router"
+import {
+  type Proposal,
+  useAnalysis,
+  useProposals,
+  useReviewProposal,
+} from "@/entities/search-analytics"
+import { useErrorText, useTranslation } from "@/shared/i18n"
+import { Button, Card, SectionHeader } from "@/shared/ui"
+import { ReportContent } from "../report-content/report-content"
+import styles from "./proposal-queue.module.css"
+
+const evidenceRows = {
+  cluster: "staff:proposals.cluster",
+  reference_first: "staff:proposals.first",
+  acceptable_slots: "staff:proposals.slots",
+} as const
+
+function ProposalCard({
+  proposal,
+  pending,
+  review,
+}: {
+  proposal: Proposal
+  pending: boolean
+  review: (decision: "accept" | "reject") => void
+}) {
+  const { t } = useTranslation()
+  const target = proposal.evidence.target_name ?? String(proposal.family_id ?? "")
+  return (
+    <Card as="article" title={proposal.synonym_text ?? proposal.gap_description}>
+      {target && <p>{t("staff:proposals.target", { target })}</p>}
+      <p>{t("staff:proposals.observations", { count: proposal.search_count })}</p>
+      <dl className={styles.evidence}>
+        {Object.entries(evidenceRows).map(([field, label]) => {
+          const score = proposal.evidence[field as keyof typeof evidenceRows]
+          return score ? (
+            <div key={field}>
+              <dt>{t(label)}</dt>
+              <dd>
+                {t("staff:proposals.measure", {
+                  before: score.before,
+                  after: score.after,
+                  total: score.total,
+                })}
+              </dd>
+            </div>
+          ) : null
+        })}
+      </dl>
+      <div className={styles.actions}>
+        <Button onClick={() => review("accept")} disabled={pending}>
+          {t("staff:proposals.accept")}
+        </Button>
+        <Button variant="secondary" onClick={() => review("reject")} disabled={pending}>
+          {t("staff:proposals.reject")}
+        </Button>
+      </div>
+    </Card>
+  )
+}
+
+export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: number }) {
+  const { t } = useTranslation()
+  const errorText = useErrorText()
+  const proposals = useProposals(synthetic)
+  const analysis = useAnalysis(synthetic, days)
+  const review = useReviewProposal()
+  const reviewed = review.data
+  return (
+    <section className={styles.queue} aria-labelledby="proposal-heading">
+      <div className={styles.heading}>
+        <SectionHeader id="proposal-heading" as="h3" title={t("staff:proposals.title")} />
+        <Button
+          variant="secondary"
+          onClick={() => {
+            review.reset()
+            analysis.mutate()
+          }}
+          disabled={analysis.isPending || review.isPending}
+        >
+          {t(analysis.isPending ? "staff:proposals.analyzing" : "staff:proposals.analyze")}
+        </Button>
+      </div>
+      <p aria-live="polite" className={styles.feedback}>
+        {analysis.isError || review.isError ? errorText(analysis.error ?? review.error) : null}
+        {analysis.isSuccess &&
+          !reviewed &&
+          t("staff:proposals.summary", {
+            count: analysis.data.created,
+            checked: analysis.data.checked,
+          })}
+        {reviewed &&
+          t(
+            reviewed.status === "accepted"
+              ? "staff:proposals.accepted"
+              : "staff:proposals.rejected",
+          )}
+      </p>
+      {reviewed?.status === "accepted" && reviewed.synonym_text && (
+        <Link to={`/search?${new URLSearchParams({ q: reviewed.synonym_text })}`}>
+          {t("staff:proposals.checkQuery", { query: reviewed.synonym_text })}
+        </Link>
+      )}
+      <ReportContent result={proposals}>
+        {(items) =>
+          items.length ? (
+            <div className={styles.cards}>
+              {items.map((proposal) => (
+                <ProposalCard
+                  key={proposal.id}
+                  proposal={proposal}
+                  pending={review.isPending || analysis.isPending}
+                  review={(decision) => review.mutate({ id: proposal.id, decision })}
+                />
+              ))}
+            </div>
+          ) : (
+            <p>{t("staff:proposals.empty")}</p>
+          )
+        }
+      </ReportContent>
+    </section>
+  )
+}

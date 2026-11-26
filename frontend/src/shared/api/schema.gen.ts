@@ -157,10 +157,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/analysis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Analyze */
+        post: operations["analyze_api_v1_analysis_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Proposals */
+        get: operations["proposals_api_v1_proposals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/proposals/{proposal_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review */
+        post: operations["review_api_v1_proposals__proposal_id__review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AnalysisInput */
+        AnalysisInput: {
+            /**
+             * Synthetic
+             * @default false
+             */
+            synthetic: boolean;
+            /**
+             * Days
+             * @default 7
+             */
+            days: number;
+        };
+        /** AnalysisResponse */
+        AnalysisResponse: {
+            /** Clusters */
+            clusters: number;
+            /** Checked */
+            checked: number;
+            /** Created */
+            created: number;
+        };
         /** BlockSchema */
         BlockSchema: {
             /** Kind */
@@ -322,6 +395,17 @@ export interface components {
             /** Failures */
             failures: components["schemas"]["FailureSchema"][];
         };
+        /** PairedMeasure */
+        PairedMeasure: {
+            /** Before */
+            before: number;
+            /** After */
+            after: number;
+            /** Total */
+            total: number;
+        } & {
+            [key: string]: unknown;
+        };
         /** ProductSchema */
         ProductSchema: {
             /** Family Id */
@@ -380,12 +464,56 @@ export interface components {
             /** Synthetic */
             synthetic: boolean;
         };
+        /** ProposalEvidence */
+        ProposalEvidence: {
+            /** Sample Size */
+            sample_size?: number | null;
+            /** Target Name */
+            target_name?: string | null;
+            cluster?: components["schemas"]["PairedMeasure"] | null;
+            reference_first?: components["schemas"]["PairedMeasure"] | null;
+            acceptable_slots?: components["schemas"]["PairedMeasure"] | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /** ProposalResponse */
+        ProposalResponse: {
+            /** Id */
+            id: number;
+            /** Kind */
+            kind: string;
+            /** Cause */
+            cause: string;
+            /** Status */
+            status: string;
+            /** Synthetic */
+            synthetic: boolean;
+            /** Queries */
+            queries: string[];
+            /** Search Count */
+            search_count: number;
+            /** Synonym Text */
+            synonym_text: string | null;
+            /** Family Id */
+            family_id: number | null;
+            /** Gap Description */
+            gap_description: string | null;
+            evidence: components["schemas"]["ProposalEvidence"];
+        };
         /** QueryCountSchema */
         QueryCountSchema: {
             /** Query */
             query: string;
             /** Count */
             count: number;
+        };
+        /** ReviewInput */
+        ReviewInput: {
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "accept" | "reject";
         };
         /** SearchInput */
         SearchInput: {
@@ -805,6 +933,150 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EvaluationRun"][];
+                };
+            };
+        };
+    };
+    analyze_api_v1_analysis_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalysisInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalysisResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    proposals_api_v1_proposals_get: {
+        parameters: {
+            query?: {
+                synthetic?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposalResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    review_api_v1_proposals__proposal_id__review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                proposal_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposalResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
