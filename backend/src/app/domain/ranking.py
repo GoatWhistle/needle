@@ -1,21 +1,62 @@
 from typing import Literal
 
 from app.domain.lexicon import Lexicon
-from app.domain.search import Hit, Intent, RankedFamily, SearchCatalog
+from app.domain.normalization import normalize
+from app.domain.search import Hit, Intent, RankedFamily, SearchCatalog, SearchFamily
+
+_GENERIC = {"программа", "программный", "обеспечение", "решение", "другой", "работа", "по", "и"}
+
+
+def _siblings(category_id: int, catalog: SearchCatalog, lex: Lexicon) -> set[int]:
+    category = catalog.categories.get(category_id)
+    parent = catalog.categories.get(category.parent_id) if category and category.parent_id else None
+    if not category or not parent:
+        return set()
+    topic = set(normalize(category.name).split()) & set(normalize(parent.name).split()) - _GENERIC
+    if not topic:
+        return set()
+    return lex.categories.get(parent.id, set()) - lex.categories.get(category_id, set())
+
+
+def _retrieved_relevance(
+    words: set[str], name: tuple[str, ...], family: SearchFamily, hit: Hit | None
+) -> Literal["exact", "substitute"] | None:
+    if not words:
+        return None
+    if words.issubset(name):
+        return "exact"
+    if not hit:
+        return None
+    evidence = set(normalize(family.category + " " + family.description).split()) | set(name)
+    if words.issubset(evidence):
+        return "exact"
+    semantic = getattr(hit, "semantic", None) or 0.0
+    lexical = getattr(hit, "lexical", None) or 0.0
+    if len(words) >= 2 and (
+        semantic >= 0.68
+        or (semantic >= 0.54 and lexical > 0 and len(words & evidence) * 2 >= len(words))
+    ):
+        return "substitute"
+    return None
 
 
 def candidates(
     intent: Intent, hits: list[Hit], catalog: SearchCatalog, lex: Lexicon
 ) -> list[RankedFamily]:
-    weights = {hit.id: hit.score for hit in hits if hit.kind == "family"}
+    retrieved = {hit.id: hit for hit in hits if hit.kind == "family"}
     words = set(intent.normalized.split())
     category_ids = lex.categories.get(intent.category_id, set()) if intent.category_id else set()
     primary = catalog.families.get(intent.family_id) if intent.family_id is not None else None
-    ids = set(weights) | category_ids
-    if primary:
-        ids.add(primary.id)
-    if intent.vendor:
-        ids.update(f.id for f in catalog.families.values() if f.vendor == intent.vendor)
+    related = _siblings(primary.category_id, catalog, lex) if primary else set()
+    vendor_ids = {f.id for f in catalog.families.values() if f.vendor == intent.vendor}
+    if vendor_ids and not primary and intent.category_id is None:
+        categories = {catalog.families[fid].category_id for fid in vendor_ids}
+        if len(categories) == 1:
+            category_id = next(iter(categories))
+            category = catalog.categories.get(category_id)
+            if category and normalize(category.name) not in {"связь", "утилита", "прочее"}:
+                related = lex.categories.get(category_id, set())
+    ids = set(retrieved) | category_ids | related | vendor_ids
     for word in words:
         ids.update(lex.words.get(word, ()))
     ranked: list[RankedFamily] = []
@@ -25,39 +66,40 @@ def candidates(
             continue
         name = lex.names[fid]
         overlap = words.intersection(name)
-        same_vendor = intent.vendor is not None and intent.vendor == f.vendor
+        same_vendor = fid in vendor_ids
         same_category = fid in category_ids
         if primary and fid == primary.id:
-            verdict = RankedFamily(id=fid, verdict="exact", score=100.0)
-            ranked.append(verdict)
+            ranked.append(RankedFamily(id=fid, verdict="exact", score=100.0))
             continue
         if not f.available_count:
             continue
-        score = (
-            len(overlap) / max(1, len(words)) * 4
-            + len(overlap) / max(1, len(name))
-            + weights.get(fid, 0) * 12
-            + f.popularity * 0.02
-            + f.margin * 0.01
-        )
+        hit = retrieved.get(fid)
         tier: Literal["exact", "substitute", "alternative"]
         if primary:
-            if not same_category:
+            if not same_category and fid not in related:
                 continue
-            tier = "substitute" if same_vendor or overlap else "alternative"
+            tier = "substitute" if same_category and (same_vendor or overlap) else "alternative"
         elif intent.category_id is not None:
             if not same_category:
                 continue
             tier = "exact" if same_vendor or not intent.vendor else "alternative"
         elif intent.vendor:
-            if not same_vendor:
+            if not same_vendor and fid not in related:
                 continue
-            tier = "exact"
+            tier = "exact" if same_vendor else "alternative"
         else:
-            meaningful = {w for w in words if len(w) >= 2}
-            if not meaningful or not meaningful.issubset(name):
+            relevance = _retrieved_relevance(words, name, f, hit)
+            if relevance is None:
                 continue
-            tier = "exact"
+            tier = relevance
+        score = (
+            len(overlap) / max(1, len(words)) * 4
+            + len(overlap) / max(1, len(name))
+            + (hit.score * 12 if hit else 0)
+            + same_category * 0.5
+            + f.popularity * 0.02
+            + f.margin * 0.01
+        )
         ranked.append(RankedFamily(id=fid, verdict=tier, score=score))
     tiers = {"exact": 0, "substitute": 1, "alternative": 2}
     return sorted(ranked, key=lambda r: (tiers[r.verdict], -r.score, r.id))

@@ -149,7 +149,12 @@ def _word(word: str) -> str:
     if word in _ALIASES:
         return _ALIASES[word]
     if len(word) > 2 and re.fullmatch("[а-я]+", word):
-        word = str(_morph().parse(word)[0].normal_form)
+        parses = _morph().parse(word)
+        for parse in parses:
+            alias = _ALIASES.get(str(parse.normal_form))
+            if alias:
+                return alias
+        word = str(parses[0].normal_form)
     return _ALIASES.get(word, word)
 
 
