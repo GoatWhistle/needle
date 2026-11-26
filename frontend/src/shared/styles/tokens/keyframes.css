@@ -47,9 +47,47 @@
   }
 }
 
+@keyframes kf-route-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--route-enter-offset));
+  }
+}
+
+@keyframes kf-route-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--route-exit-offset));
+  }
+}
+
+@keyframes kf-count-up {
+  from {
+    transform: translateY(var(--shift-rise));
+    opacity: 0;
+  }
+}
+
+@keyframes kf-count-down {
+  from {
+    transform: translateY(calc(-1 * var(--shift-rise)));
+    opacity: 0;
+  }
+}
+
 @keyframes kf-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes kf-progress {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(300%);
   }
 }
 

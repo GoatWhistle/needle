@@ -24,8 +24,8 @@ export const ogFile = (locale: Locale): string => `og/og-${locale}.png`
 export const MANIFEST = "site.webmanifest"
 
 export const REQUIRED_HEAD = [
-  '<link rel="icon" href="/favicon.ico" sizes="32x32" />',
-  '<link rel="icon" href="/favicon.svg" type="image/svg+xml" />',
+  '<link rel="icon" href="/favicon.ico?v=%meta.iconVersion%" sizes="16x16 32x32 48x48" />',
+  '<link rel="icon" href="/favicon.svg?v=%meta.iconVersion%" sizes="any" type="image/svg+xml" />',
   '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
   '<link rel="manifest" href="/site.webmanifest" />',
   '<meta name="theme-color" content="%theme.light%" media="(prefers-color-scheme: light)" />',

@@ -1,0 +1,18 @@
+{
+  "ru": {
+    "query": "Офис для бизнеса",
+    "note": "Пример запроса",
+    "collection": [
+      "Находки",
+      "недели"
+    ]
+  },
+  "en": {
+    "query": "Office software for business",
+    "note": "Example search",
+    "collection": [
+      "Weekly",
+      "finds"
+    ]
+  }
+}

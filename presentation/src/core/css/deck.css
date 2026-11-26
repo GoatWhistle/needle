@@ -88,17 +88,15 @@ body {
   position: absolute;
   left: var(--gutter);
   top: 56px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-sans);
-  font-size: var(--fs-micro);
-  font-weight: var(--weight-strong);
-  color: var(--deck-fg-2);
+  display: block;
+  width: 132px;
 }
 
-.chrome-brand .mark {
-  width: 24px;
+.chrome-brand > svg,
+.brand-lockup > svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .chrome-num {

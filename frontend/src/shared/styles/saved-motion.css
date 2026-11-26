@@ -1,0 +1,63 @@
+[data-save] svg path {
+  fill: currentColor;
+  color: transparent;
+  stroke: var(--text-secondary);
+}
+
+[data-save][aria-pressed="true"] svg path {
+  color: var(--text-accent);
+  stroke: var(--text-accent);
+}
+
+[data-count-motion] {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-save-motion] svg path {
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  [data-save-motion="remove"] svg path {
+    transition-duration: var(--dur-fast-exit);
+  }
+
+  [data-save] svg {
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+
+  [data-save-motion] svg {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  [data-save][aria-pressed="true"] svg {
+    transform: scale(1.1);
+  }
+
+  [data-save]:active:not(:focus-visible) svg {
+    transform: scale(var(--enter-scale));
+  }
+
+  [data-count-motion="up"] {
+    animation: var(--motion-count-up);
+  }
+
+  [data-count-motion="down"] {
+    animation: var(--motion-count-down);
+  }
+}
+
+@media (forced-colors: active) {
+  [data-save] svg path {
+    forced-color-adjust: none;
+    stroke: ButtonText;
+    fill: transparent;
+  }
+
+  [data-save][aria-pressed="true"] svg path {
+    stroke: ButtonText;
+    fill: ButtonText;
+  }
+}

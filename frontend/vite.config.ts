@@ -1,6 +1,8 @@
 import { fileURLToPath } from "node:url"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vitest/config"
+import { designSpecimen } from "./scripts/designSpecimen.ts"
+import { designTokens } from "./scripts/designTokens.ts"
 import { htmlMeta } from "./scripts/htmlMeta.ts"
 
 const apiUrl = process.env.API_URL ?? "http://localhost:8000"
@@ -9,7 +11,12 @@ const sourceRoot = fileURLToPath(new URL("./src", import.meta.url))
 const apiProxy = { "/api": { target: apiUrl, changeOrigin: true } }
 
 export default defineConfig({
-  plugins: [react(), htmlMeta(frontendRoot)],
+  plugins: [
+    react(),
+    htmlMeta(frontendRoot),
+    designTokens(frontendRoot),
+    designSpecimen(frontendRoot),
+  ],
   resolve: { alias: { "@": sourceRoot } },
   server: { proxy: apiProxy },
   preview: { proxy: apiProxy },

@@ -1,0 +1,65 @@
+.checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-block-size: var(--target-min);
+  color: var(--text-primary);
+  font-size: var(--font-size-label);
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--icon-md);
+  block-size: var(--icon-md);
+  border: var(--hairline) solid var(--border-control);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--action-primary-text);
+}
+
+.box svg {
+  opacity: 0;
+  transition: var(--transition-fade);
+}
+
+.input:checked + .box {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+}
+
+.input:checked + .box svg {
+  opacity: 1;
+}
+
+.input:focus-visible + .box {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.checkbox[data-disabled="true"] {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.content {
+  display: grid;
+  gap: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.description {
+  composes: secondaryText from "../../../styles/compose.module.css";
+}

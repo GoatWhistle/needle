@@ -1,0 +1,80 @@
+{
+  "title": "Responsive storefront",
+  "intro": "Pick a viewport width to see where the query, exact matches and alternatives move.",
+  "width": "Viewport width",
+  "viewport": "Viewport width {{width, number}} pixels",
+  "device": {
+    "phone": "Phone",
+    "tablet": "Tablet",
+    "desktop": "Desktop",
+    "wide": "Wide screen"
+  },
+  "queryLabel": "Query",
+  "query": "Office software for business on Linux",
+  "exact": "Matches",
+  "alternative": "Alternatives",
+  "caption": "An exact match and a product with unconfirmed OS support. Switch widths to compare layouts.",
+  "rules": {
+    "layout": "Results",
+    "search": "Conditions",
+    "compare": "Comparison"
+  },
+  "behavior": {
+    "phone": {
+      "layout": "Cards sit two across. Alternatives follow the exact matches in a separate group.",
+      "search": "The query and selected filters sit close to the results.",
+      "compare": "Cards show the target audience and pricing model."
+    },
+    "tablet": {
+      "layout": "Products use two columns. Alternatives follow the exact matches.",
+      "search": "The query and selected filters sit close to the results.",
+      "compare": "The product listing explains its licensing terms."
+    },
+    "desktop": {
+      "layout": "Conditions sit on the left and results on the right. Alternatives follow the exact matches.",
+      "search": "The query and selected filters sit close to the results.",
+      "compare": "Platforms and intended use sit beside the product name."
+    },
+    "wide": {
+      "layout": "Conditions, exact matches and alternatives sit alongside each other in distinct groups.",
+      "search": "The query and selected filters sit close to the results.",
+      "compare": "Cards show the target audience and pricing model."
+    }
+  },
+  "stateTitle": "Card and result behaviour",
+  "states": {
+    "exact": {
+      "name": "Exact match",
+      "behavior": "A product enters the first group when it meets every active condition."
+    },
+    "alternative": {
+      "name": "Alternative",
+      "behavior": "The card identifies the requirement to check before buying."
+    },
+    "unavailable": {
+      "name": "Out of stock",
+      "behavior": "The name and specifications stay visible. A label indicates that the product is unavailable."
+    },
+    "photo": {
+      "name": "Missing image",
+      "behavior": "The image area keeps its proportions and shows a message about the missing photograph."
+    },
+    "loading": {
+      "name": "Loading",
+      "behavior": "Results show a loading state. Prices and availability appear when data arrives."
+    },
+    "empty": {
+      "name": "No results",
+      "behavior": "Keep the query and offer to remove a condition that narrows the selection."
+    },
+    "error": {
+      "name": "Error",
+      "behavior": "Keep the query and offer a retry."
+    }
+  },
+  "deviceStatus": "{{device}}, {{width, number}} px",
+  "confirmedProduct": "AlterOffice",
+  "unconfirmedProduct": "MyOffice Standard",
+  "confirmedPlatform": "Linux listed by the supplier",
+  "unconfirmedPlatform": "Linux support needs checking"
+}

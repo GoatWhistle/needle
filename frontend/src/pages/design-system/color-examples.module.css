@@ -1,0 +1,84 @@
+.swatches,
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--term-min)), 1fr));
+  gap: var(--space-12);
+  padding: 0;
+  list-style: none;
+}
+
+.swatches {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 48rem) {
+  .swatches {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--term-min)), 1fr));
+  }
+}
+
+.swatch,
+.tokens {
+  composes: sampleCaption from "./study.module.css";
+  display: grid;
+  gap: var(--space-4);
+}
+
+.inks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--hairline) solid var(--border-subtle);
+}
+
+.ink {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-16);
+}
+
+.ink strong {
+  font-size: var(--font-size-body);
+  letter-spacing: var(--tracking-heading);
+}
+
+.ink code {
+  font-size: var(--font-size-caption);
+}
+
+@media (min-width: 48rem) {
+  .inks {
+    grid-template-columns: 1fr 1.15fr 1fr 0.75fr;
+  }
+  .ink {
+    padding: var(--space-12);
+    gap: var(--space-20);
+  }
+}
+
+.pair {
+  border: var(--hairline) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.surface {
+  display: grid;
+  align-content: center;
+  min-block-size: var(--space-64);
+  padding: var(--space-12);
+  border-start-start-radius: var(--radius-md);
+  border-start-end-radius: var(--radius-md);
+  font-weight: var(--weight-semibold);
+}
+
+.tokens {
+  padding: var(--space-12);
+}
+
+.rule {
+  display: block;
+  block-size: var(--focus-ring-width);
+  margin-block: var(--space-8);
+}

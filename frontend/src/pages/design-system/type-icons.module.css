@@ -1,0 +1,56 @@
+.typeList,
+.glyphList {
+  padding: 0;
+  list-style: none;
+}
+
+.typeRow {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+  padding-block: var(--space-8);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+
+.caption {
+  composes: sampleCaption from "./study.module.css";
+  display: grid;
+  gap: var(--space-4);
+}
+
+.specimen {
+  letter-spacing: var(--tracking-tight);
+  overflow-wrap: anywhere;
+}
+
+.glyphList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.glyph {
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: var(--space-4);
+  min-inline-size: var(--space-80);
+  padding: var(--space-8);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+  font-size: var(--font-size-caption);
+}
+
+.numbers {
+  display: grid;
+  justify-self: start;
+  justify-items: end;
+  font-variant-numeric: var(--font-numeric);
+  font-size: var(--font-size-subheading);
+  color: var(--text-primary);
+}
+
+@media (min-width: 48rem) {
+  .typeRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+}

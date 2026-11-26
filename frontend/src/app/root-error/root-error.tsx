@@ -1,11 +1,12 @@
 import { useEffect } from "react"
 import { useRouteError } from "react-router"
-import { useTranslation } from "@/shared/i18n"
+import { useDocumentTitle, useTranslation } from "@/shared/i18n"
 import { ErrorState } from "@/shared/ui"
 import styles from "./root-error.module.css"
 
 export function RootError() {
   const { t } = useTranslation()
+  useDocumentTitle(t("errors:boundary.title"))
   const error = useRouteError()
   useEffect(() => {
     console.error(error)

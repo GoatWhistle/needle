@@ -1,0 +1,66 @@
+.group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--space-8);
+}
+
+.choice {
+  composes: labelText from "../../../styles/compose.module.css";
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  min-block-size: var(--target-min);
+  border: var(--hairline) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.choice:has(:checked) {
+  border-color: var(--text-primary);
+}
+
+.choice:has(:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.choice input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--icon-sm);
+  block-size: var(--icon-sm);
+  border: var(--hairline) solid var(--border-control);
+  border-radius: var(--radius-pill);
+  cursor: inherit;
+}
+
+.choice input:checked {
+  background: var(--surface-selected);
+  border-color: var(--text-on-selected);
+}
+
+.choice input::before {
+  content: "";
+  inline-size: var(--space-8);
+  block-size: var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--text-on-selected);
+  opacity: 0;
+  transform: scale(var(--enter-scale));
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.choice input:checked::before {
+  opacity: 1;
+  transform: none;
+}
+
+.group[data-instant="true"] input::before {
+  transition: none;
+}

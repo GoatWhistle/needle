@@ -4,9 +4,10 @@ import { fileURLToPath } from "node:url"
 import { chromium, type Page } from "@playwright/test"
 import { ICO_SIZES, type Locale, MANIFEST, META_LOCALE, ogFile, RASTERS } from "./brand/assets.ts"
 import { buildIco, type PngImage } from "./brand/binary.ts"
-import { faviconSvg, paintedMark, readMark, readPalette } from "./brand/marks.ts"
-import { cardHtml, rasterHtml, tileHtml } from "./brand/pages.ts"
-import { FONT_PACKAGES, pickFontFaces } from "./exportTokens.ts"
+import { localFontCss } from "./brand/fonts.ts"
+import { faviconSvg, readArtwork, readPalette } from "./brand/marks.ts"
+import { rasterHtml, tileHtml } from "./brand/pages.ts"
+import { collectionCover, SOCIAL_FORMATS, socialHtml } from "./brand/social.ts"
 
 interface CommonWords {
   readonly app: { readonly name: string; readonly tagline: string }
@@ -21,17 +22,6 @@ const LOCALES: readonly Locale[] = ["ru", "en"]
 function words(locale: Locale): CommonWords {
   const file = join(frontendRoot, "src", "shared", "i18n", "locales", locale, "common.json")
   return JSON.parse(readFileSync(file, "utf8")) as CommonWords
-}
-
-function fontFaces(): string {
-  return FONT_PACKAGES.map((name) => {
-    const packageDir = join(frontendRoot, "node_modules", ...name.split("/"))
-    const faces = pickFontFaces(readFileSync(join(packageDir, "index.css"), "utf8"))
-    return faces.files.reduce((css, file) => {
-      const data = readFileSync(join(packageDir, "files", file)).toString("base64")
-      return css.replaceAll(`url("fonts/${file}")`, `url("data:font/woff2;base64,${data}")`)
-    }, faces.css)
-  }).join("\n")
 }
 
 function fontFamily(): string {
@@ -54,38 +44,68 @@ async function shoot(page: Page, html: string): Promise<Buffer> {
   return page.locator("#asset").screenshot({ omitBackground: true })
 }
 
-const mark = readMark(repoRoot)
 const palette = readPalette(frontendRoot)
-const light = paintedMark(mark, palette.light)
+const artwork = (theme: "light" | "dark") => ({
+  mascot: readArtwork(repoRoot, "mascot", theme),
+  wordmark: readArtwork(repoRoot, "wordmark", theme),
+  lockup: readArtwork(repoRoot, "lockup", theme),
+  micro: readArtwork(repoRoot, "micro", theme),
+})
+const themedArt = { light: artwork("light"), dark: artwork("dark") }
+for (const theme of ["light", "dark"] as const) {
+  for (const [part, svg] of Object.entries(themedArt[theme]))
+    write(`brand/${part}-${theme}.svg`, svg)
+}
+write("brand/sticker.svg", readFileSync(join(repoRoot, "docs/brand/mascot/sticker.svg")))
 const site = process.env.SITE_URL?.replace(/^https?:\/\//, "").replace(/\/$/, "") ?? ""
 
-write("favicon.svg", faviconSvg(mark, palette))
+const tab = faviconSvg(themedArt.light.micro, themedArt.dark.micro)
+write("favicon.svg", tab)
 
 const browser = await chromium.launch()
 const page = await browser.newPage({ deviceScaleFactor: 1 })
 const ico: PngImage[] = []
 for (const size of ICO_SIZES)
-  ico.push({ size, data: await shoot(page, tileHtml(light, size, palette.light, true, 0.78)) })
+  ico.push({
+    size,
+    data: await shoot(page, tileHtml(tab, size)),
+  })
 write("favicon.ico", buildIco(ico))
 for (const asset of RASTERS)
-  write(asset.file, await shoot(page, rasterHtml(light, asset, palette.light)))
-const fonts = fontFaces()
+  write(asset.file, await shoot(page, rasterHtml(themedArt.light.mascot, asset, palette.light)))
+const fonts = localFontCss(frontendRoot)
 const family = fontFamily()
+const mediaCopy = JSON.parse(
+  readFileSync(join(repoRoot, "docs", "brand", "social-copy.json"), "utf8"),
+) as Record<
+  Locale,
+  { readonly query: string; readonly note: string; readonly collection: readonly string[] }
+>
 for (const locale of LOCALES) {
   const text = words(locale)
+  const cover = collectionCover(mediaCopy[locale].collection, themedArt.light, fonts, palette.light)
+  writeFileSync(join(repoRoot, `docs/brand/mascot/cover-${locale}.png`), await shoot(page, cover))
   const card = {
-    name: text.app.name,
     tagline: text.app.tagline,
-    description: text.meta.description,
-    site: site || text.app.name,
+    site,
+    ...mediaCopy[locale],
   }
-  write(ogFile(locale), await shoot(page, cardHtml(light, card, palette.light, fonts, family)))
+  for (const theme of ["light", "dark"] as const) {
+    for (const format of SOCIAL_FORMATS) {
+      const png = await shoot(
+        page,
+        socialHtml(card, palette[theme], fonts, family, format, locale, themedArt[theme]),
+      )
+      write(`social/${format.name}-${locale}-${theme}.png`, png)
+      if (theme === "light" && format.name === "og") write(ogFile(locale), png)
+    }
+  }
 }
 await browser.close()
 
 const meta = words(META_LOCALE)
 const manifest = {
-  name: `${meta.app.name}`,
+  name: meta.app.name,
   short_name: meta.app.name,
   description: meta.meta.description,
   lang: META_LOCALE,

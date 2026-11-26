@@ -1,0 +1,49 @@
+.switch {
+  composes: checkbox from "../checkbox/checkbox.module.css";
+}
+
+.input {
+  composes: input from "../checkbox/checkbox.module.css";
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  inline-size: var(--space-40);
+  block-size: var(--space-24);
+  padding: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+}
+
+.thumb {
+  inline-size: var(--space-20);
+  block-size: var(--space-20);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.input:checked + .track {
+  background: var(--action-primary);
+}
+
+.input:checked + .track .thumb {
+  transform: translateX(var(--space-16));
+  background: var(--text-on-selected);
+}
+
+.switch:dir(rtl) .input:checked + .track .thumb {
+  transform: translateX(calc(-1 * var(--space-16)));
+}
+
+.input:focus-visible + .track {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.switch[data-disabled="true"] {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}

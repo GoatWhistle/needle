@@ -4,6 +4,10 @@
   min-block-size: 100dvh;
 }
 
+.shell[data-storefront="true"] {
+  block-size: 100dvh;
+}
+
 .skip {
   composes: controlText from "../../shared/styles/compose.module.css";
   position: fixed;
@@ -26,12 +30,17 @@
 
 .main {
   min-inline-size: 0;
-  padding: var(--space-page);
+  padding: var(--space-12) var(--space-page);
   outline: none;
 }
 
 @media (min-width: 75rem) {
   .main {
-    padding: var(--space-page-wide);
+    padding: var(--space-16) var(--space-page-wide);
   }
+}
+
+.shell[data-storefront="true"] .main {
+  padding: 0;
+  min-block-size: 0;
 }

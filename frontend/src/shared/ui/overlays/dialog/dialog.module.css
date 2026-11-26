@@ -1,0 +1,84 @@
+.dialog {
+  inline-size: min(calc(100% - var(--space-32)), var(--field-max-width));
+  max-block-size: calc(100dvh - var(--space-48));
+  min-block-size: var(--target-min);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--hairline) solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--surface-overlay);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-float);
+  animation: var(--motion-scale-in);
+}
+
+.dialog::backdrop {
+  background: var(--scrim);
+  animation: var(--motion-fade-in);
+}
+
+.dialog[data-state="closed"] {
+  animation: var(--motion-scale-out);
+}
+
+.dialog[data-state="closed"]::backdrop {
+  animation: var(--motion-fade-out);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-24);
+}
+
+.heading {
+  min-inline-size: 0;
+}
+
+.title {
+  composes: subheadingText from "../../../styles/compose.module.css";
+  overflow-wrap: anywhere;
+}
+
+.description {
+  composes: secondaryText from "../../../styles/compose.module.css";
+  margin-block-start: var(--space-8);
+}
+
+.body {
+  padding: 0 var(--space-24) var(--space-24);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-24);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.sheet {
+  inline-size: 100%;
+  margin-block-end: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  padding-block-end: env(safe-area-inset-bottom);
+}
+
+@media (min-width: 48rem) {
+  .sheet {
+    inline-size: var(--field-max-width);
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    margin-block: 0;
+    margin-inline-end: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: var(--radius-xl);
+  }
+}

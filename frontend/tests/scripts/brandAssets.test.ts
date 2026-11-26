@@ -10,7 +10,8 @@ import {
   REQUIRED_HEAD,
 } from "../../scripts/brand/assets.ts"
 import { icoSizes, pngSize } from "../../scripts/brand/binary.ts"
-import { faviconSvg, readMark, readPalette } from "../../scripts/brand/marks.ts"
+import { faviconSvg, readArtwork } from "../../scripts/brand/marks.ts"
+import { SOCIAL_FORMATS } from "../../scripts/brand/social.ts"
 
 const ROOT = process.cwd()
 const PUBLIC = join(ROOT, "public")
@@ -27,9 +28,36 @@ interface Manifest {
 
 describe("brand assets in public/", () => {
   it(`favicon.svg matches the current mark and tokens (${FIX})`, () => {
-    const expected = faviconSvg(readMark(resolve(ROOT, "..")), readPalette(ROOT))
+    const repo = resolve(ROOT, "..")
+    const expected = faviconSvg(
+      readArtwork(repo, "micro", "light"),
+      readArtwork(repo, "micro", "dark"),
+    )
     expect(readFileSync(join(PUBLIC, "favicon.svg"), "utf8")).toBe(expected)
     expect(expected).toContain("prefers-color-scheme:dark")
+    expect(expected).not.toContain("<rect")
+    expect(expected).toContain('fill="#a6a8ab"')
+    expect(expected).toContain('fill="#a20c33"')
+  })
+
+  it.each(["light", "dark"] as const)("publishes the approved %s SVG artwork", (theme) => {
+    for (const part of ["mascot", "micro", "wordmark", "lockup"] as const) {
+      expect(readFileSync(join(PUBLIC, `brand/${part}-${theme}.svg`), "utf8")).toEqual(
+        readArtwork(resolve(ROOT, ".."), part, theme),
+      )
+    }
+  })
+
+  it.each(SOCIAL_FORMATS)("publishes each language and theme at the $name dimensions", (format) => {
+    for (const theme of ["light", "dark"]) {
+      for (const locale of ["ru", "en"] as const) {
+        const bytes = readFileSync(join(PUBLIC, `social/${format.name}-${locale}-${theme}.png`))
+        expect(pngSize(bytes)).toEqual({ width: format.width, height: format.height })
+        if (format.name === "og" && theme === "light") {
+          expect(bytes.equals(readFileSync(join(PUBLIC, ogFile(locale))))).toBe(true)
+        }
+      }
+    }
   })
 
   it("favicon.ico carries 16, 32 and 48 px", () => {

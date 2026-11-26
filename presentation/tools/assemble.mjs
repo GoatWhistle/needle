@@ -1,6 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import QRCode from "qrcode"
+import { brandArt } from "./brand.mjs"
 
 export const ROOT = path.resolve(import.meta.dirname, "..")
 export const SRC = path.join(ROOT, "src")
@@ -390,7 +391,7 @@ export const assemble = ({ inline, strict = false, slidesDir = SLIDES }) => {
   ]
   const boot = `<script>window.DECK_LOCALE = ${JSON.stringify(locale)}</script>`
 
-  let html = shell
+  let html = fill(shell, "favicon", dataUri(path.join(REPO, "frontend", "public", "favicon.svg")))
   if (inline) {
     const assets = []
     const styles = cssFiles.map((file) => `<style>\n${inlineCss(file, assets)}\n</style>`).join("\n")
@@ -411,5 +412,8 @@ export const assemble = ({ inline, strict = false, slidesDir = SLIDES }) => {
     html = fill(html, "slides", body)
     html = fill(html, "scripts", [boot, ...jsFiles.map((file) => `<script src="${posix(file)}"></script>`)].join("\n"))
   }
+  html = fill(html, "mark", brandArt("mascot", theme))
+  html = fill(html, "lockup", brandArt("lockup", theme))
+  html = html.replaceAll("{{PRODUCT}}", "Needle")
   return { html, warnings, slides: slides.length, theme }
 }

@@ -1,0 +1,60 @@
+.proof-compare > label { flex:none; color:var(--text-secondary); }
+.proof-compare > .picker { inline-size:min(100%,20rem); }
+.proof-compare .picker [role="option"]:first-child { margin-block-end:var(--space-4); }
+.proof-compare .picker [role="option"]:first-child + [role="option"] { border-block-start:var(--hairline) solid var(--border-subtle); }
+fieldset > .picker { margin-block-start:var(--space-4); }
+.sort {
+  position:relative;
+  display:inline-grid;
+  align-items:center;
+  color:var(--text-secondary);
+}
+.sort > i {
+  position:absolute;
+  z-index:var(--layer-raised);
+  inset-inline-start:var(--space-12);
+  display:flex;
+  pointer-events:none;
+}
+.sort > i svg { width:var(--icon-sm); height:var(--icon-sm); }
+.sort .picker > button {
+  justify-content:flex-start;
+  column-gap:var(--space-12);
+  padding-inline:calc(var(--space-12) + var(--icon-sm) + var(--space-8)) var(--space-12);
+  border-color:transparent;
+  background:var(--surface-sunken);
+  color:var(--text-primary);
+}
+.sort .picker > button::after { margin-inline-start:auto; }
+.sort .picker > button[aria-expanded="true"] {
+  border-color:var(--text-accent);
+  color:var(--text-accent);
+  background:var(--surface-overlay);
+}
+.sort:focus-within > i { color:var(--text-accent); }
+.sort .picker [role="listbox"]::before {
+  content:attr(aria-label);
+  display:block;
+  padding:var(--space-8) var(--space-8) var(--space-4);
+  color:var(--text-secondary);
+  font-size:var(--font-size-caption);
+  font-weight:var(--weight-medium);
+}
+.inspection-facet > button {
+  min-block-size:var(--target-min);
+  padding-inline:var(--space-4);
+  border-color:transparent;
+  background:transparent;
+  color:inherit;
+  font-size:inherit;
+}
+.inspection-facet > button[aria-expanded="true"] { border-color:var(--text-accent); }
+@media(hover:hover) and (pointer:fine) {
+  .sort .picker > button[aria-expanded="false"]:hover { border-color:var(--border-control); }
+}
+@media(max-width:47.99rem) {
+  .sort,.sort .picker > button { inline-size:var(--target-min); }
+  .sort > i { inset-inline-start:50%; transform:translateX(-50%); }
+  .sort .picker > button { padding:0; }
+  .sort .picker > button > span,.sort .picker > button::after { display:none; }
+}

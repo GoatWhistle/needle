@@ -31,6 +31,7 @@
   padding-inline: var(--space-12);
   border-radius: var(--radius-md);
   color: var(--text-secondary);
+  background-color: var(--surface-sunken);
   cursor: pointer;
 }
 
@@ -42,12 +43,17 @@
 }
 
 .option[data-checked="true"] {
-  color: var(--text-primary);
+  color: var(--text-on-selected);
+  background-color: transparent;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .option:hover {
     color: var(--text-primary);
+  }
+
+  .option[data-checked="true"]:hover {
+    color: var(--text-on-selected);
   }
 }
 

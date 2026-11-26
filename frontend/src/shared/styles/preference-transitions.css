@@ -1,0 +1,35 @@
+:root[data-preference-transition="theme"]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-preference-transition="theme"]::view-transition-new(root) {
+  animation: var(--motion-theme-in);
+  mix-blend-mode: normal;
+}
+
+:root[data-preference-reveal="true"]::view-transition-new(root) {
+  animation: none;
+}
+
+:root[data-preference-transition="locale"] [data-preference-content] {
+  view-transition-name: preference-content;
+}
+
+:root[data-preference-transition="locale"]::view-transition-old(root),
+:root[data-preference-transition="locale"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-preference-transition="locale"]::view-transition-old(preference-content) {
+  animation: var(--motion-locale-out);
+}
+
+:root[data-preference-transition="locale"]::view-transition-new(preference-content) {
+  animation: var(--motion-locale-in);
+}
+
+::view-transition {
+  pointer-events: none;
+}

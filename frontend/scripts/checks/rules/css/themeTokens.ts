@@ -27,10 +27,12 @@ export const TEXT_SURFACES = [
 ]
 export const ON_SURFACES: Readonly<Record<string, readonly string[]>> = {
   "--action-primary-text": ["--action-primary", "--action-primary-hover", "--action-primary-press"],
+  "--text-on-selected": ["--surface-selected"],
+  "--text-on-material": ["--surface-material"],
+  "--text-on-photo": ["--surface-photo"],
+  "--text-inverse": ["--surface-inverse"],
 }
-export const EXTRA_TEXT: ReadonlyArray<readonly [string, string]> = [
-  ["--text-primary", "--surface-selected"],
-]
+export const EXTRA_TEXT: ReadonlyArray<readonly [string, string]> = []
 export const EXEMPT_TEXT = new Set(["--text-disabled"])
 const NON_TEXT: ReadonlyArray<readonly [string, string]> = [
   ["--focus-ring", "--surface-base"],
@@ -44,15 +46,14 @@ type Pair = readonly [ThemeName, string, string, number]
 
 function themePairs(theme: ThemeName, names: readonly string[]): Pair[] {
   const texts = names.filter(
-    (name) =>
-      name.startsWith("--text-") && !name.startsWith("--text-on-") && !EXEMPT_TEXT.has(name),
+    (name) => name.startsWith("--text-") && !(name in ON_SURFACES) && !EXEMPT_TEXT.has(name),
   )
   const plain = texts.flatMap((text) =>
     TEXT_SURFACES.map((surface): Pair => [theme, text, surface, MIN_CONTRAST]),
   )
-  const on = Object.entries(ON_SURFACES).flatMap(([text, backs]) =>
-    backs.map((back): Pair => [theme, text, back, MIN_CONTRAST]),
-  )
+  const on = Object.entries(ON_SURFACES)
+    .filter(([text]) => text === "--action-primary-text" || names.includes(text))
+    .flatMap(([text, backs]) => backs.map((back): Pair => [theme, text, back, MIN_CONTRAST]))
   const extra = EXTRA_TEXT.map(([text, back]): Pair => [theme, text, back, MIN_CONTRAST])
   const fixed = NON_TEXT.map(([front, back]): Pair => [theme, front, back, MIN_NON_TEXT_CONTRAST])
   return [...plain, ...on, ...extra, ...fixed]

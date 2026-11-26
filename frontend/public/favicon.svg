@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><style>.mark-base{fill:#1a1a1e}.mark-accent{fill:#3d5bd9}@media (prefers-color-scheme:dark){.mark-base{fill:#f6f6f7}.mark-accent{fill:#93a6f2}}</style><path class="mark-base" d="M8 14a6 6 0 0 1 6-6h30v20h20v30a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6Z"/><path class="mark-accent" d="M50 4h18v18H50Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -9 100 100"><title>Needle</title><style>.night{display:none}@media (prefers-color-scheme:dark){.day{display:none}.night{display:inline}}</style><g class="day"><path fill="#a6a8ab" fill-rule="evenodd" d="M2 59L11 45L4 47Q11 33 29 21L19 22Q41 4 59 9Q70 10 77 26Q83 38 96 42Q99 53 77 61L67 65L61 73H54L56 65Q43 68 32 65L25 73H17L18 64Q7 63 2 59ZM72 39a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0-8.6 0ZM12 49Q26 28 46 23L27 42Z"/>
+<path fill="#636c77" fill-rule="evenodd" d="M2 59L11 45L4 47Q11 33 29 21L19 22Q41 4 59 9L67 13Q54 14 42 34Q29 56 12 62ZM12 49Q26 28 46 23L27 42Z"/>
+<path fill="#a20c33" d="M17 24Q38 4 58 6L53 10L65 10L68 14Q45 13 26 26L30 20Z"/>
+<path fill="#a20c33" d="M87 42Q91 38 97 41Q101 45 93 51Q88 50 87 42Z"/></g><g class="night"><path fill="#a6a8ab" fill-rule="evenodd" d="M2 59L11 45L4 47Q11 33 29 21L19 22Q41 4 59 9Q70 10 77 26Q83 38 96 42Q99 53 77 61L67 65L61 73H54L56 65Q43 68 32 65L25 73H17L18 64Q7 63 2 59ZM72 39a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0-8.6 0ZM12 49Q26 28 46 23L27 42Z"/>
+<path fill="#818893" fill-rule="evenodd" d="M2 59L11 45L4 47Q11 33 29 21L19 22Q41 4 59 9L67 13Q54 14 42 34Q29 56 12 62ZM12 49Q26 28 46 23L27 42Z"/>
+<path fill="#d17384" d="M17 24Q38 4 58 6L53 10L65 10L68 14Q45 13 26 26L30 20Z"/>
+<path fill="#d17384" d="M87 42Q91 38 97 41Q101 45 93 51Q88 50 87 42Z"/></g></svg>

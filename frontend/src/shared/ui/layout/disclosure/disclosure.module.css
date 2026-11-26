@@ -1,0 +1,31 @@
+.disclosure {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-16);
+}
+
+.panel {
+  inline-size: 100%;
+  clip-path: inset(0);
+  opacity: 1;
+  transition:
+    clip-path var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.panel[data-state="closed"] {
+  clip-path: inset(0 0 100%);
+  opacity: 0;
+  transition-duration: var(--dur-fast-exit);
+}
+
+@starting-style {
+  .panel[data-state="open"] {
+    clip-path: inset(0 0 100%);
+    opacity: 0;
+  }
+}
+
+.panel[data-instant="true"] {
+  transition: none;
+}

@@ -16,6 +16,7 @@ export {
   type LoadingInput,
   useLoadingIndicator,
 } from "./use-loading-indicator"
+export { usePreferenceTransition } from "./use-preference-transition"
 export { type Presence, type PresenceState, usePresence } from "./use-presence"
 export { prefersReducedMotion, useReducedMotion } from "./use-reduced-motion"
 export {

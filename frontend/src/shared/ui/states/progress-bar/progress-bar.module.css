@@ -1,0 +1,53 @@
+.progress {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  min-inline-size: 0;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-12);
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.caption > span {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  overflow: hidden;
+  block-size: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--border-subtle);
+}
+
+.fill {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--text-accent);
+  transform-origin: left;
+}
+
+.fill[data-indeterminate="true"] {
+  inline-size: 25%;
+  transform: translateX(150%);
+  animation: var(--motion-progress);
+}
+
+@media (forced-colors: active) {
+  .track {
+    background: Canvas;
+    outline: var(--hairline) solid CanvasText;
+  }
+
+  .fill {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

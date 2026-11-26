@@ -15,6 +15,9 @@
   --dur-draw: 900ms;
   --dur-spin: 800ms;
   --dur-breathe: 2400ms;
+  --dur-theme-change: 260ms;
+  --dur-locale-change: 160ms;
+  --dur-locale-change-exit: 110ms;
 
   --stagger: 40ms;
   --press-scale: 0.97;
@@ -23,6 +26,8 @@
   --shift-rise: 6px;
   --shift-anchor: 4px;
   --blur-soft: 2px;
+  --route-enter-offset: var(--space-12);
+  --route-exit-offset: calc(-1 * var(--shift-anchor));
 
   --delay-skeleton: 200ms;
   --hold-skeleton: 300ms;
@@ -46,8 +51,16 @@
   --motion-rise-in: kf-rise-in var(--dur-slow) var(--ease-out) both;
   --motion-swap-in: kf-swap-in var(--dur-fast) var(--ease-out) both;
   --motion-swap-out: kf-swap-out var(--dur-fast-exit) var(--ease-out) both;
+  --motion-count-up: kf-count-up var(--dur-fast) var(--ease-out) both;
+  --motion-count-down: kf-count-down var(--dur-fast-exit) var(--ease-out) both;
   --motion-spin: kf-spin var(--dur-spin) var(--ease-linear) infinite;
+  --motion-progress: kf-progress var(--dur-draw) var(--ease-in-out) infinite alternate;
   --motion-shimmer: kf-shimmer var(--dur-breathe) var(--ease-in-out) infinite;
+  --motion-route-in: kf-route-in var(--dur-base) var(--ease-out) both;
+  --motion-route-out: kf-route-out var(--dur-exit) var(--ease-out) both;
+  --motion-theme-in: kf-fade-in var(--dur-theme-change) var(--ease-out) both;
+  --motion-locale-in: kf-fade-in var(--dur-locale-change) var(--ease-out) both;
+  --motion-locale-out: kf-fade-out var(--dur-locale-change-exit) var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,6 +76,9 @@
     --dur-draw: 1ms;
     --dur-spin: 1ms;
     --dur-breathe: 1ms;
+    --dur-theme-change: 1ms;
+    --dur-locale-change: 1ms;
+    --dur-locale-change-exit: 1ms;
     --stagger: 0ms;
     --press-scale: 1;
     --press-scale-surface: 1;
@@ -71,6 +87,7 @@
     --shift-anchor: 0px;
     --blur-soft: 0px;
     --motion-spin: none;
+    --motion-progress: none;
     --motion-shimmer: none;
   }
 
