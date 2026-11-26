@@ -56,12 +56,10 @@
   },
   "proposals": {
     "title": "Analyst proposals",
-    "target": "Catalogue family: {{target}}",
     "observations": "Failed searches in this group: {{count, number}}",
     "cluster": "Distinct group queries that found the target",
     "first": "Reference ranked first",
     "slots": "Acceptable families in the first four",
-    "measure": "Before: {{before, number}} of {{total, number}}. After: {{after, number}} of {{total, number}}.",
     "accept": "Accept",
     "reject": "Reject",
     "analyzing": "Checking results…",
@@ -102,5 +100,21 @@
   "analysisScope": "Analysis scope",
   "reviewQueue": "Review queue",
   "runsNav": "Runs",
-  "publishedResults": "Results by engine"
+  "publishedResults": "Results by engine",
+  "proof": {
+    "frequency": "“{{query}}” ({{count, number}})",
+    "metric": "Metric",
+    "before": "Before",
+    "after": "After",
+    "delta": "Change",
+    "independent": "Each proposal was tested independently against the same baseline dictionary.",
+    "count": "{{value}}/{{total}}",
+    "regressions": "Regressions: {{count, number}}",
+    "preview": "Results for “{{query}}”",
+    "noProducts": "No priced matches",
+    "history": "Check history ({{count, number}})",
+    "cost": "Estimated ₽{{value, number}}",
+    "selected": "Selected for proposal",
+    "passed": "Passed the check"
+  }
 }

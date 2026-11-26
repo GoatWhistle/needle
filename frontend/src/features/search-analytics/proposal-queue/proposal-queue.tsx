@@ -5,17 +5,13 @@ import {
   useProposals,
   useReviewProposal,
 } from "@/entities/search-analytics"
+import { useAnalysisAttempts } from "@/entities/search-analytics/analysis-attempts"
 import { useErrorText, useTranslation } from "@/shared/i18n"
-import { Button, Card, SectionHeader } from "@/shared/ui"
+import { Button, Card, Disclosure, Icon, SectionHeader } from "@/shared/ui"
 import { ReportContent } from "../report-content/report-content"
 import { AnalysisSteps, Diagnosis } from "./diagnosis"
+import { ProposalEvidence } from "./proposal-evidence"
 import styles from "./proposal-queue.module.css"
-
-const evidenceRows = {
-  cluster: "staff:proposals.cluster",
-  reference_first: "staff:proposals.first",
-  acceptable_slots: "staff:proposals.slots",
-} as const
 
 function ProposalCard({
   proposal,
@@ -29,12 +25,33 @@ function ProposalCard({
   const { t } = useTranslation()
   const target = proposal.evidence.target_name ?? String(proposal.family_id ?? "")
   return (
-    <Card as="article" title={proposal.synonym_text ?? proposal.gap_description}>
-      {target && <p>{t("staff:proposals.target", { target })}</p>}
+    <Card
+      as="article"
+      title={
+        proposal.synonym_text && target ? (
+          <span>
+            {proposal.synonym_text} <Icon name="arrow-right" size="sm" /> {target}
+          </span>
+        ) : (
+          proposal.gap_description
+        )
+      }
+    >
       <div className={styles.observations}>
         <p>{t("staff:proposals.observations", { count: proposal.search_count })}</p>
+        {proposal.evidence.query_counts && typeof proposal.evidence.query_counts === "object" ? (
+          <ul>
+            {Object.entries(proposal.evidence.query_counts).map(([query, count]) => (
+              <li key={query}>{t("staff:proof.frequency", { query, count: Number(count) })}</li>
+            ))}
+          </ul>
+        ) : null}
         {Array.isArray(proposal.evidence.observations) && (
-          <p>{t("staff:proposals.followups", { count: proposal.evidence.observations.length })}</p>
+          <p>
+            {t("staff:proposals.followups", {
+              count: proposal.evidence.observations.length,
+            })}
+          </p>
         )}
       </div>
       <div className={styles.diagnosisPanel}>
@@ -42,25 +59,13 @@ function ProposalCard({
         <Diagnosis value={proposal.evidence.diagnosis} />
       </div>
       {typeof proposal.evidence.sample_size === "number" && (
-        <p>{t("staff:proposals.sample", { count: proposal.evidence.sample_size })}</p>
+        <p>
+          {t("staff:proposals.sample", {
+            count: proposal.evidence.sample_size,
+          })}
+        </p>
       )}
-      <dl className={styles.evidence}>
-        {Object.entries(evidenceRows).map(([field, label]) => {
-          const score = proposal.evidence[field as keyof typeof evidenceRows]
-          return score ? (
-            <div key={field}>
-              <dt>{t(label)}</dt>
-              <dd>
-                {t("staff:proposals.measure", {
-                  before: score.before,
-                  after: score.after,
-                  total: score.total,
-                })}
-              </dd>
-            </div>
-          ) : null
-        })}
-      </dl>
+      <ProposalEvidence evidence={proposal.evidence} />
       <div className={styles.actions}>
         <Button icon="check" onClick={() => review("accept")} disabled={pending}>
           {t("staff:proposals.accept")}
@@ -77,6 +82,7 @@ export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: n
   const { t } = useTranslation()
   const errorText = useErrorText()
   const proposals = useProposals(synthetic)
+  const history = useAnalysisAttempts(synthetic)
   const analysis = useAnalysis(synthetic, days)
   const review = useReviewProposal()
   const reviewed = review.data
@@ -122,7 +128,12 @@ export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: n
               : "staff:proposals.rejected",
           )}
       </p>
-      {analysis.isSuccess && <AnalysisSteps steps={analysis.data.steps ?? []} />}
+      {history.data && history.data.length > 0 && (
+        <Disclosure lazy label={t("staff:proof.history", { count: history.data.length })}>
+          <AnalysisSteps steps={history.data} />
+        </Disclosure>
+      )}
+      {history.isError && <p role="status">{errorText(history.error)}</p>}
       {reviewed?.status === "accepted" && reviewed.synonym_text && (
         <Link to={`/search?${new URLSearchParams({ q: reviewed.synonym_text })}`}>
           {t("staff:proposals.checkQuery", { query: reviewed.synonym_text })}

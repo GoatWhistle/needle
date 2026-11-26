@@ -1,5 +1,6 @@
 import { useTranslation } from "@/shared/i18n"
-import { StatusBadge } from "@/shared/ui"
+import { Disclosure, Icon, StatusBadge } from "@/shared/ui"
+import { ProposalEvidence } from "./proposal-evidence"
 import styles from "./proposal-queue.module.css"
 
 const modes = {
@@ -7,6 +8,12 @@ const modes = {
   cached: "staff:diagnosis.cached",
   rules: "staff:diagnosis.rules",
   unknown: "staff:diagnosis.unknown",
+} as const
+
+const verdicts = {
+  selected: "staff:proof.selected",
+  passed: "staff:proof.passed",
+  rejected: "staff:diagnosis.rejected",
 } as const
 
 const reasons = {
@@ -55,6 +62,14 @@ export function Diagnosis({ value }: { value: unknown }) {
         {typeof step.output_tokens === "number" && (
           <span>{t("staff:diagnosis.output", { count: step.output_tokens })}</span>
         )}
+        {typeof step.cost_rub === "number" && (
+          <span>
+            {t("staff:proof.cost", {
+              value: step.cost_rub,
+              formatParams: { value: { maximumFractionDigits: 4 } },
+            })}
+          </span>
+        )}
         {typeof step.task_ms === "number" && (
           <span>
             {t("staff:diagnosis.seconds", {
@@ -76,11 +91,19 @@ export function AnalysisSteps({ steps }: { steps: readonly Record<string, unknow
       <strong id="current-check-heading">{t("staff:diagnosis.current")}</strong>
       <ul>
         {steps.map((step) => (
-          <li key={String(step.query)}>
+          <li key={[step.query, step.family_id, step.checked_at].join("/")}>
             <div className={styles.outcome}>
               {typeof step.query === "string" && (
                 <strong>
-                  <bdi>{step.query}</bdi>
+                  <bdi>
+                    {typeof step.target_name === "string" ? (
+                      <>
+                        {step.query} <Icon name="arrow-right" size="sm" /> {step.target_name}
+                      </>
+                    ) : (
+                      step.query
+                    )}
+                  </bdi>
                 </strong>
               )}
               {typeof step.verified === "boolean" && (
@@ -89,7 +112,21 @@ export function AnalysisSteps({ steps }: { steps: readonly Record<string, unknow
                 </StatusBadge>
               )}
             </div>
+            {typeof step.verdict === "string" && step.verdict in verdicts && (
+              <span>{t(verdicts[step.verdict as keyof typeof verdicts])}</span>
+            )}
             <Diagnosis value={step} />
+            {step.evidence &&
+            typeof step.evidence === "object" &&
+            "sample_size" in step.evidence &&
+            typeof step.evidence.sample_size === "number" ? (
+              <Disclosure
+                lazy
+                label={t("staff:proposals.sample", { count: step.evidence.sample_size })}
+              >
+                <ProposalEvidence evidence={record(step.evidence)} />
+              </Disclosure>
+            ) : null}
           </li>
         ))}
       </ul>

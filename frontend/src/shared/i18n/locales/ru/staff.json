@@ -56,12 +56,10 @@
   },
   "proposals": {
     "title": "Предложения аналитика",
-    "target": "Семейство каталога: {{target}}",
     "observations": "Неудачных поисков в группе: {{count, number}}",
     "cluster": "Формулировки группы, для которых найден целевой товар",
     "first": "Эталон на первом месте",
     "slots": "Приемлемые семейства в первых четырёх",
-    "measure": "До: {{before, number}} из {{total, number}}. После: {{after, number}} из {{total, number}}.",
     "accept": "Принять",
     "reject": "Отклонить",
     "analyzing": "Проверяем выдачу…",
@@ -102,5 +100,21 @@
   "analysisScope": "Данные для анализа",
   "reviewQueue": "Очередь проверки",
   "runsNav": "Прогоны",
-  "publishedResults": "Результаты по движкам"
+  "publishedResults": "Результаты по движкам",
+  "proof": {
+    "frequency": "«{{query}}» ({{count, number}})",
+    "metric": "Показатель",
+    "before": "До",
+    "after": "После",
+    "delta": "Изменение",
+    "independent": "Каждое предложение проверено отдельно на одном исходном словаре.",
+    "count": "{{value}}/{{total}}",
+    "regressions": "Регрессий: {{count, number}}",
+    "preview": "Выдача для «{{query}}»",
+    "noProducts": "Нет доступных совпадений",
+    "history": "История проверок ({{count, number}})",
+    "cost": "Оценка {{value, number}} ₽",
+    "selected": "Выбран для предложения",
+    "passed": "Прошёл проверку"
+  }
 }

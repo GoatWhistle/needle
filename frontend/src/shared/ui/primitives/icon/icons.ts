@@ -1,5 +1,6 @@
 import {
   ArrowDownRight,
+  ArrowRight,
   ChartNoAxesColumnIncreasing,
   Check,
   CircleCheck,
@@ -26,6 +27,7 @@ import {
 import type { ComponentType } from "react"
 
 export const ICONS = {
+  "arrow-right": ArrowRight,
   "arrow-down-right": ArrowDownRight,
   frame: Scan,
   "activity-chart": ChartNoAxesColumnIncreasing,

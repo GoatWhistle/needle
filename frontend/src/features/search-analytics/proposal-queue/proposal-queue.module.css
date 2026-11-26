@@ -18,13 +18,6 @@
   justify-content: flex-start;
 }
 
-.evidence {
-  display: grid;
-  gap: var(--space-4);
-  font-size: var(--font-size-label);
-  font-variant-numeric: var(--font-numeric);
-}
-
 .feedback {
   color: var(--text-secondary);
 }
@@ -89,13 +82,32 @@
 .diagnosisPanel {
   composes: evidencePanel from "../../../shared/styles/compose.module.css";
 }
-.evidence > div {
-  display: grid;
-  gap: var(--space-4);
-  padding-block: var(--space-8);
+.scores {
+  composes: table from "../report-content/report-content.module.css";
+}
+.scores :is(th, td) {
+  text-align: start;
+  padding: var(--space-4);
+  word-break: normal;
   border-block-end: var(--hairline) solid var(--border-subtle);
 }
-.evidence dd {
-  color: var(--text-accent);
-  font-weight: var(--weight-semibold);
+.scores caption {
+  text-align: start;
+  color: var(--text-secondary);
+}
+.scores [data-direction="1"] {
+  color: var(--text-success);
+}
+.scores [data-direction="-1"] {
+  color: var(--text-danger);
+}
+.preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin-block-start: var(--space-8);
+  overflow-wrap: anywhere;
+}
+.preview ol {
+  padding-inline-start: var(--space-16);
 }
