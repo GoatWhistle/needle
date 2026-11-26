@@ -1,0 +1,2795 @@
+{
+  "run": 5,
+  "dataset": "eval-set-tasks-v1",
+  "eval_set_sha256": "2f2acccd8551741626dad65b52f393a98b1369f6823c0cb031358ea91ad9810f",
+  "image": "sha256:2aed7e0240e46fff6a26cb49faa06be4dc1227e156499dd76f351c001f7ce8ec",
+  "started_at": "2026-11-26T14:53:30.199344+00:00",
+  "completed_at": "2026-11-26T14:53:33.203595+00:00",
+  "mode": "rules",
+  "summary": {
+    "reference_first": {
+      "numerator": 1,
+      "denominator": 24
+    },
+    "precision_at_4": {
+      "numerator": 9,
+      "denominator": 92
+    },
+    "four_available": {
+      "numerator": 12,
+      "denominator": 24
+    },
+    "empty": {
+      "numerator": 6,
+      "denominator": 24
+    },
+    "scenario_latency_ms": {
+      "median": 94.46000000000001,
+      "p95": 316.66,
+      "sample_size": 24
+    }
+  },
+  "cases": [
+    {
+      "id": "tasks-01",
+      "query": "автокад",
+      "stratum": "replacement",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": false,
+      "empty": true,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 4,
+          "products": []
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 46.26,
+            "normalized": "автокад",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 267.36,
+            "lexical": 0,
+            "semantic": 60,
+            "fused": 60
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.86,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 1.18,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 0,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 316.66,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": []
+          }
+        ],
+        "priced_matches": 0,
+        "has_priced_match": false
+      }
+    },
+    {
+      "id": "tasks-02",
+      "query": "замена autocad",
+      "stratum": "replacement",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": false,
+      "empty": true,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 4,
+          "products": []
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.79,
+            "normalized": "замена autocad",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 97.52,
+            "lexical": 51,
+            "semantic": 60,
+            "fused": 99
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 4.82,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 0.71,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 0,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 103.84,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": []
+          }
+        ],
+        "priced_matches": 0,
+        "has_priced_match": false
+      }
+    },
+    {
+      "id": "tasks-03",
+      "query": "аналог microsoft office",
+      "stratum": "replacement",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 0,
+          "products": [
+            {
+              "family_id": 391338,
+              "position_id": 473582,
+              "name": "Microsoft Office 2024 для дома и бизнеса",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 3658400
+            },
+            {
+              "family_id": 391335,
+              "position_id": 473568,
+              "name": "Microsoft Office 2024 для дома и учёбы",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 1654700
+            },
+            {
+              "family_id": 391344,
+              "position_id": 473584,
+              "name": "Microsoft Project Standard 2024",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 10155300
+            },
+            {
+              "family_id": 283494,
+              "position_id": 195982,
+              "name": "Microsoft 365 Personal (Персональный)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 910500
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 1.1,
+            "normalized": "аналог microsoft office",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 91.12,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 90
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.04,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 5.34,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 4,
+            "blocks": 2
+          }
+        ],
+        "duration_ms": 98.61,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": 391338,
+                "position_id": 473582,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 391335,
+                "position_id": 473568,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 391344,
+                "position_id": 473584,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 283494,
+                "position_id": 195982,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 4,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-04",
+      "query": "замена microsoft office",
+      "stratum": "replacement",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 0,
+          "products": [
+            {
+              "family_id": 391338,
+              "position_id": 473582,
+              "name": "Microsoft Office 2024 для дома и бизнеса",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 3658400
+            },
+            {
+              "family_id": 391335,
+              "position_id": 473568,
+              "name": "Microsoft Office 2024 для дома и учёбы",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 1654700
+            },
+            {
+              "family_id": 165034,
+              "position_id": 195981,
+              "name": "Microsoft 365 Family (для семьи)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 1125000
+            },
+            {
+              "family_id": 283494,
+              "position_id": 195982,
+              "name": "Microsoft 365 Personal (Персональный)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 910500
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.74,
+            "normalized": "замена microsoft office",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 99.33,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 107
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 0.96,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 4.54,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 4,
+            "blocks": 2
+          }
+        ],
+        "duration_ms": 105.57,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": 391338,
+                "position_id": 473582,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 391335,
+                "position_id": 473568,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 165034,
+                "position_id": 195981,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 283494,
+                "position_id": 195982,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 4,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-05",
+      "query": "чем заменить фотошоп",
+      "stratum": "replacement",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": false,
+      "empty": true,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 4,
+          "products": []
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 4.3,
+            "normalized": "чем заменить фотошоу",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 98.97,
+            "lexical": 6,
+            "semantic": 60,
+            "fused": 65
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.87,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 0.61,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 0,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 105.76,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": []
+          }
+        ],
+        "priced_matches": 0,
+        "has_priced_match": false
+      }
+    },
+    {
+      "id": "tasks-06",
+      "query": "российский аналог anydesk",
+      "stratum": "replacement",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": false,
+      "empty": true,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 4,
+          "products": []
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.73,
+            "normalized": "российский аналог anydesk",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 86.22,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 96
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.58,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 0.6,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 0,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 89.12,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": []
+          }
+        ],
+        "priced_matches": 0,
+        "has_priced_match": false
+      }
+    },
+    {
+      "id": "tasks-07",
+      "query": "антивирус для офиса на 10 компьютеров",
+      "stratum": "task",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 1,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": 650,
+          "shortfall": 0,
+          "products": [
+            {
+              "family_id": 368980,
+              "position_id": 446657,
+              "name": "PRO32 Office Security Base",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 499000
+            },
+            {
+              "family_id": 3761,
+              "position_id": 503607,
+              "name": "Kaspersky Small Office Security",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 165420
+            },
+            {
+              "family_id": 124091,
+              "position_id": 130063,
+              "name": "Kaspersky Security для Microsoft Office 365",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 282960
+            },
+            {
+              "family_id": 53821,
+              "position_id": 482646,
+              "name": "IObit Malware Fighter PRO",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 85400
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.95,
+            "normalized": "антивирус office 10 компьютер",
+            "confidence": 0.85,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 101.88,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 113
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 0.98,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 11.06,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 4,
+            "blocks": 2
+          }
+        ],
+        "duration_ms": 114.88,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": 650,
+            "products": [
+              {
+                "family_id": 368980,
+                "position_id": 446657,
+                "role": "exact",
+                "compatibility": null
+              },
+              {
+                "family_id": 3761,
+                "position_id": 503607,
+                "role": "exact",
+                "compatibility": null
+              },
+              {
+                "family_id": 124091,
+                "position_id": 130063,
+                "role": "exact",
+                "compatibility": null
+              },
+              {
+                "family_id": 53821,
+                "position_id": 482646,
+                "role": "exact",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 4,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-08",
+      "query": "защита рабочих станций",
+      "stratum": "task",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": false,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 2,
+          "products": [
+            {
+              "family_id": 411213,
+              "position_id": 498367,
+              "name": "Эшелон «Пульсар»",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 2867000
+            },
+            {
+              "family_id": 411204,
+              "position_id": 498364,
+              "name": "Эшелон «Генератор»",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 2970100
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.7,
+            "normalized": "защита рабочий станция",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 83.74,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 110
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.99,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 3.28,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 2,
+            "blocks": 1
+          }
+        ],
+        "duration_ms": 89.71,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": 411213,
+                "position_id": 498367,
+                "role": "exact",
+                "compatibility": null
+              },
+              {
+                "family_id": 411204,
+                "position_id": 498364,
+                "role": "exact",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 2,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-09",
+      "query": "резервное копирование серверов",
+      "stratum": "task",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 1,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": 1033,
+          "shortfall": 0,
+          "products": [
+            {
+              "family_id": 434126,
+              "position_id": 527416,
+              "name": "Резервное копирование",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 178400
+            },
+            {
+              "family_id": 344905,
+              "position_id": 419438,
+              "name": "Хайстекс Акура - резервное копирование",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 131000
+            },
+            {
+              "family_id": 442025,
+              "position_id": 536456,
+              "name": "Кибер Бэкап Облачный",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 117200
+            },
+            {
+              "family_id": 54520,
+              "position_id": 53955,
+              "name": "Uranium Backup",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 1017700
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.87,
+            "normalized": "резервный копирование сервер",
+            "confidence": 0.85,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 98.26,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 109
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 0.99,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 7.67,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 4,
+            "blocks": 1
+          }
+        ],
+        "duration_ms": 107.8,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": 1033,
+            "products": [
+              {
+                "family_id": 434126,
+                "position_id": 527416,
+                "role": "exact",
+                "compatibility": null
+              },
+              {
+                "family_id": 344905,
+                "position_id": 419438,
+                "role": "exact",
+                "compatibility": null
+              },
+              {
+                "family_id": 442025,
+                "position_id": 536456,
+                "role": "exact",
+                "compatibility": null
+              },
+              {
+                "family_id": 54520,
+                "position_id": 53955,
+                "role": "exact",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 4,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-10",
+      "query": "видеоконференции для компании",
+      "stratum": "task",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": false,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 4,
+          "products": [
+            {
+              "family_id": -485133,
+              "position_id": 485133,
+              "name": "Конференц-связь Yealink Терминал видеоконференцсвязи MeetingEye 500",
+              "available": false,
+              "role": "unpriced",
+              "price_kopecks": 59076900
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 1.75,
+            "normalized": "видеоконференция компания",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 85.7,
+            "lexical": 52,
+            "semantic": 60,
+            "fused": 103
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 3.28,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 1.19,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 0,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 91.93,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": -485133,
+                "position_id": 485133,
+                "role": "unpriced",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 0,
+        "has_priced_match": false
+      }
+    },
+    {
+      "id": "tasks-11",
+      "query": "удалённый доступ к компьютеру",
+      "stratum": "task",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 0,
+          "products": [
+            {
+              "family_id": -498152,
+              "position_id": 498152,
+              "name": "Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 26277400
+            },
+            {
+              "family_id": -474351,
+              "position_id": 474351,
+              "name": "Моноблок MSI 14M 9S6-AF8322-804 512 ΓБ",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 13478400
+            },
+            {
+              "family_id": -539400,
+              "position_id": 539400,
+              "name": "Ноутбук Гравитон Н14И-ТП Intel Core i5-1135G7 (черный)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 6616400
+            },
+            {
+              "family_id": -539692,
+              "position_id": 539692,
+              "name": "Ноутбук ASUS VivoBook 15 X1504VA-BQ4056 Intel Core 5 120U (серебристый)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 7915400
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.71,
+            "normalized": "удалённый доступ компьютер",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 98.05,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 110
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.0,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 1.58,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 4,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 101.34,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": -498152,
+                "position_id": 498152,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -474351,
+                "position_id": 474351,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -539400,
+                "position_id": 539400,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -539692,
+                "position_id": 539692,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 4,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-12",
+      "query": "сканер уязвимостей",
+      "stratum": "task",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 0,
+          "products": [
+            {
+              "family_id": -462428,
+              "position_id": 462428,
+              "name": "Сканер Avision FB5100",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 3769400
+            },
+            {
+              "family_id": -432933,
+              "position_id": 432933,
+              "name": "Сканер Avision FB10",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 763000
+            },
+            {
+              "family_id": -425353,
+              "position_id": 425353,
+              "name": "Сканер FUJITSU fi-8190",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 13663000
+            },
+            {
+              "family_id": -527854,
+              "position_id": 527854,
+              "name": "Сканер Avision AV332U",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 3536200
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 2.31,
+            "normalized": "сканер уязвимость",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 97.72,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 98
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 0.9,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 1.38,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 4,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 102.31,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": -462428,
+                "position_id": 462428,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -432933,
+                "position_id": 432933,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -425353,
+                "position_id": 425353,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -527854,
+                "position_id": 527854,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 4,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-13",
+      "query": "электронная подпись",
+      "stratum": "task",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": false,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 3,
+          "products": [
+            {
+              "family_id": 16621,
+              "position_id": 19256,
+              "name": "VentaFax На подпись! Pro",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 1183400
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.53,
+            "normalized": "электронный подпись",
+            "confidence": 0.98,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 87.08,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 114
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.82,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 1.66,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 1,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 91.09,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": 16621,
+                "position_id": 19256,
+                "role": "exact",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 1,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-14",
+      "query": "касперский для бизнеса",
+      "stratum": "vendor_segment",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": false,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 2,
+          "products": [
+            {
+              "family_id": 443377,
+              "position_id": 538293,
+              "name": "Kaspersky Password Manager для бизнеса",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 209430
+            },
+            {
+              "family_id": 217420,
+              "position_id": 263179,
+              "name": "Kaspersky Password Manager",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 149900
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.61,
+            "normalized": "kaspersky бизнес",
+            "confidence": 0.98,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 85.2,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 84
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 2.52,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 5.58,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 2,
+            "blocks": 1
+          }
+        ],
+        "duration_ms": 93.92,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": 443377,
+                "position_id": 538293,
+                "role": "exact",
+                "compatibility": null
+              },
+              {
+                "family_id": 217420,
+                "position_id": 263179,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 2,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-15",
+      "query": "microsoft для дома",
+      "stratum": "vendor_segment",
+      "status": "ok",
+      "reference_first": true,
+      "precision_at_4": 2,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 0,
+          "products": [
+            {
+              "family_id": 391338,
+              "position_id": 473582,
+              "name": "Microsoft Office 2024 для дома и бизнеса",
+              "available": true,
+              "role": "exact",
+              "price_kopecks": 3658400
+            },
+            {
+              "family_id": 391335,
+              "position_id": 473568,
+              "name": "Microsoft Office 2024 для дома и учёбы",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 1654700
+            },
+            {
+              "family_id": 165034,
+              "position_id": 195981,
+              "name": "Microsoft 365 Family (для семьи)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 1125000
+            },
+            {
+              "family_id": 283494,
+              "position_id": 195982,
+              "name": "Microsoft 365 Personal (Персональный)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 910500
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.65,
+            "normalized": "microsoft дом",
+            "confidence": 0.98,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 82.22,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 95
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.56,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 4.34,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 4,
+            "blocks": 2
+          }
+        ],
+        "duration_ms": 88.78,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": 391338,
+                "position_id": 473582,
+                "role": "exact",
+                "compatibility": null
+              },
+              {
+                "family_id": 391335,
+                "position_id": 473568,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 165034,
+                "position_id": 195981,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 283494,
+                "position_id": 195982,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 4,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-16",
+      "query": "1с бухгалтерия",
+      "stratum": "vendor_segment",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": null,
+      "four_available": false,
+      "empty": true,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 4,
+          "products": []
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 1.23,
+            "normalized": "1с бухгалтер",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 81.85,
+            "lexical": 13,
+            "semantic": 60,
+            "fused": 64
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.27,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 0.59,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 0,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 84.94,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": []
+          }
+        ],
+        "priced_matches": 0,
+        "has_priced_match": false
+      }
+    },
+    {
+      "id": "tasks-17",
+      "query": "астра для сервера",
+      "stratum": "vendor_segment",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 0,
+          "products": [
+            {
+              "family_id": 384577,
+              "position_id": 539875,
+              "name": "Astra Monitoring",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 7300000
+            },
+            {
+              "family_id": 397827,
+              "position_id": 482325,
+              "name": "Astra Automation",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 225000000
+            },
+            {
+              "family_id": 397818,
+              "position_id": 482319,
+              "name": "Astra.Disk",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 850000
+            },
+            {
+              "family_id": 39218,
+              "position_id": 222076,
+              "name": "ЦБИ Астра",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 515000
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.75,
+            "normalized": "astra сервер",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 83.99,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 103
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.93,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 5.05,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.01,
+            "available": 4,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 91.73,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": 384577,
+                "position_id": 539875,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 397827,
+                "position_id": 482325,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 397818,
+                "position_id": 482319,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 39218,
+                "position_id": 222076,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 4,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-18",
+      "query": "ноутбук для бухгалтера",
+      "stratum": "hardware_purpose",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 1,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 0,
+          "products": [
+            {
+              "family_id": -530949,
+              "position_id": 530949,
+              "name": "Ноутбук HP Inc. ProBook 460 G11 A38BGET Intel Core Ultra 5 125U (серебристый)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 10599000
+            },
+            {
+              "family_id": -501525,
+              "position_id": 501525,
+              "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 10999000
+            },
+            {
+              "family_id": -504258,
+              "position_id": 504258,
+              "name": "Ноутбук Gigabyte Gaming A16 GA63H AMD Ryzen 7 260 (черный)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 12391400
+            },
+            {
+              "family_id": -495888,
+              "position_id": 495888,
+              "name": "Ноутбук ASUS ExpertBook B1 B1503CVA Intel Core 7 150U (серый)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 12286700
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 1.04,
+            "normalized": "ноутбук бухгалтер",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 85.53,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 87
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 0.88,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 2.02,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 4,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 89.46,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": -530949,
+                "position_id": 530949,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -501525,
+                "position_id": 501525,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -504258,
+                "position_id": 504258,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -495888,
+                "position_id": 495888,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 4,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-19",
+      "query": "сервер для 1с",
+      "stratum": "hardware_purpose",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": false,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 3,
+          "products": [
+            {
+              "family_id": 427450,
+              "position_id": 532522,
+              "name": "Postgres Pro Enterprise для 1С",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 6264500
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 1.12,
+            "normalized": "сервер 1с",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 83.98,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 105
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.4,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 1.79,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 1,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 88.3,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": 427450,
+                "position_id": 532522,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 1,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-20",
+      "query": "сервер для малого офиса",
+      "stratum": "hardware_purpose",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": false,
+      "empty": true,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 4,
+          "products": []
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 2.47,
+            "normalized": "сервер малое office",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 85.9,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 109
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 2.01,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 0.62,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 0,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 91.0,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": []
+          }
+        ],
+        "priced_matches": 0,
+        "has_priced_match": false
+      }
+    },
+    {
+      "id": "tasks-21",
+      "query": "альтернатива anydesk",
+      "stratum": "replacement",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 3,
+          "products": [
+            {
+              "family_id": 306539,
+              "position_id": 402265,
+              "name": "AnyDesk",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 3735800
+            },
+            {
+              "family_id": 4062,
+              "position_id": 5314,
+              "name": "Dr.Web «Малый бизнес» сертифицированный ФСТЭК России (сертификат №3509)",
+              "available": true,
+              "role": "complement",
+              "price_kopecks": 1133000
+            },
+            {
+              "family_id": 43606,
+              "position_id": 528070,
+              "name": "UserGate NGFW",
+              "available": true,
+              "role": "complement",
+              "price_kopecks": 22900000
+            },
+            {
+              "family_id": 53821,
+              "position_id": 482646,
+              "name": "IObit Malware Fighter PRO",
+              "available": true,
+              "role": "complement",
+              "price_kopecks": 85400
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 2.0,
+            "normalized": "альтернатива anydesk",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 88.55,
+            "lexical": 1,
+            "semantic": 60,
+            "fused": 60
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 1.27,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 358.28,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.01,
+            "available": 4,
+            "blocks": 1
+          }
+        ],
+        "duration_ms": 450.12,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": 306539,
+                "position_id": 402265,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 4062,
+                "position_id": 5314,
+                "role": "complement",
+                "compatibility": {
+                  "source_family_id": 306539,
+                  "source_position_id": 402265,
+                  "target_family_id": 4062,
+                  "target_position_id": 5314,
+                  "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+                  "matched": {
+                    "os": [
+                      "Windows"
+                    ]
+                  }
+                }
+              },
+              {
+                "family_id": 43606,
+                "position_id": 528070,
+                "role": "complement",
+                "compatibility": {
+                  "source_family_id": 306539,
+                  "source_position_id": 402265,
+                  "target_family_id": 43606,
+                  "target_position_id": 528070,
+                  "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+                  "matched": {
+                    "os": [
+                      "Windows"
+                    ]
+                  }
+                }
+              },
+              {
+                "family_id": 53821,
+                "position_id": 482646,
+                "role": "complement",
+                "compatibility": {
+                  "source_family_id": 306539,
+                  "source_position_id": 402265,
+                  "target_family_id": 53821,
+                  "target_position_id": 482646,
+                  "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+                  "matched": {
+                    "os": [
+                      "Windows"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "priced_matches": 1,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-22",
+      "query": "программа для онлайн-встреч",
+      "stratum": "task",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 0,
+      "four_available": false,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 2,
+          "products": [
+            {
+              "family_id": 337290,
+              "position_id": 486414,
+              "name": "АвтоДилер Онлайн",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 599000
+            },
+            {
+              "family_id": 426860,
+              "position_id": 519072,
+              "name": "АвтоКаталог-онлайн",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 7500000
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 3.2,
+            "normalized": "программа онлайн встреча",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 85.74,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 113
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 2.46,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 3.6,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [
+              {
+                "family_id": 426860,
+                "previous_position_id": 519066,
+                "position_id": 519072,
+                "matched": {
+                  "Тип организации": [
+                    "Коммерческая"
+                  ]
+                }
+              }
+            ],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 2,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 95.0,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": 337290,
+                "position_id": 486414,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 426860,
+                "position_id": 519072,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 2,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-23",
+      "query": "касперский для организаций",
+      "stratum": "vendor_segment",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 2,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 0,
+          "products": [
+            {
+              "family_id": 428850,
+              "position_id": 524826,
+              "name": "Kaspersky Softline Expert Services",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 800000
+            },
+            {
+              "family_id": 3761,
+              "position_id": 503607,
+              "name": "Kaspersky Small Office Security",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 165420
+            },
+            {
+              "family_id": 3971,
+              "position_id": 5006,
+              "name": "Kaspersky Total Security для бизнеса",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 729990
+            },
+            {
+              "family_id": 4033,
+              "position_id": 5196,
+              "name": "Kaspersky Embedded Systems Security",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 1672920
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.57,
+            "normalized": "kaspersky организация",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 87.01,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 83
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 0.74,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 16.51,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": [
+              {
+                "group": "results",
+                "before": [
+                  428850,
+                  3761,
+                  4033,
+                  3971
+                ],
+                "after": [
+                  428850,
+                  3761,
+                  3971,
+                  4033
+                ],
+                "evidence": [
+                  {
+                    "family_id": 428850,
+                    "matched": {},
+                    "purchased_vendor": false
+                  },
+                  {
+                    "family_id": 3761,
+                    "matched": {
+                      "Тип организации": [
+                        "Коммерческая"
+                      ],
+                      "Пользователь": [
+                        "Юрлицо"
+                      ]
+                    },
+                    "purchased_vendor": false
+                  },
+                  {
+                    "family_id": 3971,
+                    "matched": {
+                      "Тип организации": [
+                        "Коммерческая"
+                      ],
+                      "Пользователь": [
+                        "Юрлицо"
+                      ]
+                    },
+                    "purchased_vendor": false
+                  },
+                  {
+                    "family_id": 4033,
+                    "matched": {
+                      "Тип организации": [
+                        "Коммерческая"
+                      ],
+                      "Пользователь": [
+                        "Юрлицо"
+                      ]
+                    },
+                    "purchased_vendor": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.01,
+            "available": 4,
+            "blocks": 2
+          }
+        ],
+        "duration_ms": 104.83,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": 428850,
+                "position_id": 524826,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 3761,
+                "position_id": 503607,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 3971,
+                "position_id": 5006,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": 4033,
+                "position_id": 5196,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 4,
+        "has_priced_match": true
+      }
+    },
+    {
+      "id": "tasks-24",
+      "query": "офисный ноутбук",
+      "stratum": "hardware_purpose",
+      "status": "ok",
+      "reference_first": false,
+      "precision_at_4": 2,
+      "four_available": true,
+      "empty": false,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "shortfall": 0,
+          "products": [
+            {
+              "family_id": -475627,
+              "position_id": 475627,
+              "name": "Ноутбук LENOVO V15 G4 IRU Intel Core i5-13420H (черный)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 9019000
+            },
+            {
+              "family_id": -501525,
+              "position_id": 501525,
+              "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 10999000
+            },
+            {
+              "family_id": -489135,
+              "position_id": 489135,
+              "name": "Ноутбук HP Inc. ProBook 440 G11 8Z4M8AV Intel Core Ultra 5 125U (серебристый)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 10599000
+            },
+            {
+              "family_id": -501526,
+              "position_id": 501526,
+              "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 240H (серый)",
+              "available": true,
+              "role": "replacement",
+              "price_kopecks": 12098900
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "customer_id": null,
+        "segment": "smb",
+        "steps": [
+          {
+            "name": "intent",
+            "source": "rules",
+            "duration_ms": 0.69,
+            "normalized": "офисный ноутбук",
+            "confidence": 0.35,
+            "alias_family": null
+          },
+          {
+            "name": "hybrid_retrieval",
+            "source": "rules",
+            "duration_ms": 82.89,
+            "lexical": 60,
+            "semantic": 60,
+            "fused": 89
+          },
+          {
+            "name": "ranking",
+            "source": "rules",
+            "duration_ms": 0.88,
+            "ambiguous": false,
+            "groups": 1
+          },
+          {
+            "name": "buyer_context",
+            "source": "rules",
+            "duration_ms": 1.81,
+            "customer_id": null,
+            "segment": "smb",
+            "applied": true,
+            "offers": [],
+            "order": []
+          },
+          {
+            "name": "assembly",
+            "source": "rules",
+            "duration_ms": 0.0,
+            "available": 4,
+            "blocks": 0
+          }
+        ],
+        "duration_ms": 86.27,
+        "model_mode": "rules",
+        "model_calls": 0,
+        "top_four": [
+          {
+            "label": "results",
+            "category_id": null,
+            "products": [
+              {
+                "family_id": -475627,
+                "position_id": 475627,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -501525,
+                "position_id": 501525,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -489135,
+                "position_id": 489135,
+                "role": "replacement",
+                "compatibility": null
+              },
+              {
+                "family_id": -501526,
+                "position_id": 501526,
+                "role": "replacement",
+                "compatibility": null
+              }
+            ]
+          }
+        ],
+        "priced_matches": 4,
+        "has_priced_match": true
+      }
+    }
+  ]
+}
