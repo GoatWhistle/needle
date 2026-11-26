@@ -22,20 +22,25 @@ class CatalogCardSchema(BaseModel):
 class BrowsePageSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     total: int
+    featured: list[CatalogCardSchema]
+    personalized: bool
     items: list[CatalogCardSchema]
 
 
-router = APIRouter(tags=["catalog"], responses={503: {"model": ErrorResponse}})
+router = APIRouter(
+    tags=["catalog"], responses={404: {"model": ErrorResponse}, 503: {"model": ErrorResponse}}
+)
 
 
 @router.get("/catalog")
 async def browse_catalog(
     request: Request,
     order: CatalogOrder = "catalog",
+    customer_id: Annotated[int | None, Query(gt=0)] = None,
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=48)] = 16,
 ) -> BrowsePageSchema:
     catalog = cast(BrowseCatalog | None, request.app.state.browse_catalog)
     if catalog is None:
         raise HTTPException(503)
-    return BrowsePageSchema.model_validate(catalog.execute(offset, limit, order))
+    return BrowsePageSchema.model_validate(catalog.execute(offset, limit, order, customer_id))
