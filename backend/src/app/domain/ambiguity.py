@@ -1,6 +1,7 @@
 from collections import Counter, defaultdict
 from math import log2
 
+from app.domain.catalog_facets import catalog_facets
 from app.domain.lexicon import Lexicon
 from app.domain.normalization import normalize
 from app.domain.search import Hit, Intent, RankedFamily, SearchCatalog
@@ -27,6 +28,9 @@ def clarify(
     token = words[0]
     if len(token) < 3:
         return {}
+    facets = catalog_facets(token, hits, catalog, excluded)
+    if facets:
+        return facets
     groups: dict[str, dict[int, RankedFamily]] = defaultdict(dict)
     ordered_hits = {h.id: h.score for h in hits if h.kind == "family"}
     category_votes: Counter[int] = Counter()
@@ -50,10 +54,14 @@ def clarify(
                 )
     viable = {k: v for k, v in groups.items() if len(v) >= 2}
     if len(viable) >= 2 and entropy([min(10, len(v)) for v in viable.values()]) >= 0.75:
-        return {
-            (key, None): sorted(vals.values(), key=lambda r: (-r.score, r.id))
-            for key, vals in sorted(viable.items())
-        }
+        groups_by_type: dict[tuple[str, int | None], list[RankedFamily]] = {}
+        for key, members in sorted(viable.items()):
+            categories = {catalog.families[fid].category_id for fid in members}
+            category_id = next(iter(categories)) if len(categories) == 1 else None
+            groups_by_type[key, category_id] = sorted(
+                members.values(), key=lambda r: (-r.score, r.id)
+            )
+        return groups_by_type
     if len(ranked) < 4:
         return {}
     by_cat: dict[int, list[RankedFamily]] = defaultdict(list)
