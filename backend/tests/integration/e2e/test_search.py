@@ -41,6 +41,28 @@ def test_catalog_search_click_and_metrics(search_database_url: str) -> None:
         assert {g["label"] for g in server["groups"]} >= {"hardware", "software"}
         assert all(g["shortfall"] == 0 for g in server["groups"])
         assert client.get("/api/v1/metrics").json()["searches"] == 1
+        scarce = client.post("/api/v1/search", json={"query": "Astra Linux Special Edition 99.99"})
+        assert scarce.status_code == 200
+        result = scarce.json()
+        products = result["groups"][0]["products"]
+        priced_matches = [p for p in products if p["role"] in {"exact", "replacement"}]
+        assert 0 < len(priced_matches) < 4
+        assert result["groups"][0]["shortfall"] == 4 - len(priced_matches)
+        endpoint = f"/api/v1/search/{result['search_id']}"
+        trace = client.get(f"{endpoint}/trace").json()
+        assert trace["priced_matches"] == len(priced_matches)
+        assert trace["top_four"][0]["products"] == [
+            {key: p[key] for key in ("family_id", "position_id", "role", "compatibility")}
+            for p in products
+        ]
+        clicked = client.post(
+            f"{endpoint}/interaction",
+            json={"family_id": priced_matches[0]["family_id"], "action": "click"},
+        )
+        assert clicked.status_code == 204
+        metrics = client.get("/api/v1/metrics").json()
+        assert metrics["failed"] == 0
+        assert metrics["shortfalls"] == 1
         suggested = client.get("/api/v1/suggest", params={"q": "кас"})
         assert suggested.status_code == 200
         assert any(p["available"] and p["price_kopecks"] > 0 for p in suggested.json())
