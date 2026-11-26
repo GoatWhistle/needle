@@ -54,15 +54,16 @@ https://my.mts-link.ru/j/softline/28838807109/record-new/28474015886
 
 - Telegram chat review at `feat/smart-search` / `a53be44e399ba41dff74ac1ed939182c9a3b92af`: [summary and sources](../brief/telegram-case-summary.md) saved at the user’s request. Its approved fill and availability rules were applied in E1b.
 
-- Active task: implement [plan v1](../work/plan-v1.md) in order, now on E3. Branch `feat/smart-search` created from `docs/smart-search-design` at `85e0f334fbe99e177dc2fa4a03337c251df4ce35`.
+- Active task: implement [plan v1](../work/plan-v1.md) in order; local E0–E4 complete. Branch `feat/smart-search` created from `docs/smart-search-design` at `85e0f334fbe99e177dc2fa4a03337c251df4ce35`.
 - No live model calls or pushes. Freeze evaluation inputs before the first run. The user selected the delivered Needle design system for E2. Stop on a data contradiction and agree the correction.
 - Sources: [brief](../brief/README.md), [catalog analysis](../work/research/catalog-feed.md), [solution](../work/solution.md), [domain](../work/domain-model.md), [schema](../work/schema.md), [ADRs](../docs/adr/).
 - The cabinet shows 28 November at 12:00 MSK, the regulations 10:00. The plan has no time boxes: stages go by order and Done criteria.
 - Previous SDK smoke test with the local login verified the defaults on SDK 0.172.0. Any new live run requires a manual request.
 
-## E0–E2 verified; E3 in progress
+## Verified local delivery
 
 - [E0 through E2 evidence](../docs/evidence.md), including frozen run 1 (08a11e9), E2 on 3e9c93d and keyless demo steps 1–4. Long-query overflow and macOS normalization crash fixed and verified. Compose project needle-e0-verify serves /search and /staff on 18081, API 18001.
 - E1b complete. User's docs: a12e078. Preregistration: d4c1ad0. [Published E1b results](../docs/evidence.md#прогон-e1b-заполнение-первых-четырёх-мест): e4af4f2. Frozen set, run 1 JSON and original report block unchanged. SQL verified the single distinct complement pair. R8 click/shortfall HTTP regression: 16ee8ea.
 - E3.1 (c35dbbe): task adapters and fallback integrated; PostgreSQL cache CHECK mismatch fixed. E3.2 real enrichment snapshot 468eefe verified on clean import, repeated export and whole frozen set. E3.3 paired ONNX experiment failed its preregistered gain test, so the production ranker stays unchanged. [Measurements](../docs/evidence.md).
-- E3 complete on `feat/smart-search` / af964125a00fdf629a6bf177fae13c1ba06a6096. E3.4–7 checked on local Compose, including browser review with/without SDK cache-only, actual Astra pagination and RU/EN at 375/1440 in both themes. [Run 2](../docs/evidence.md) on clean dictionary 7fc5101. 213 backend and 327 frontend tests passed. A first browser run collided on its trace output directory; independent reruns passed. Local only, no SDK calls/pushes. Next: E4 local HTTPS, cost sheet, documents, one-take recording, form texts, scrub preview.
+- E3.4–7 verified: profiles, synthetic traffic, browser approval with/without SDK (cache only), Astra inventory and RU/EN mobile matrix. Run 2 at 7fc5101; run 1 and E1b unchanged. 213 backend, 327 frontend and 12 HTTPS browser tests passed. No paid model calls or pushes.
+- E4 local delivery on `feat/smart-search` / 82a86ef5afe68c9f952b257f928acab488bc0267. [Jury route](../docs/for-jury.md), [video](../docs/demo.mp4), [cost sheet](../cost-template.xlsx), [six fields](../work/submission/form.ru.md). Fresh Compose verified. Main HTTP 18081 / HTTPS 18443; skaner-vs pending. The first capture timed out; verified retake on separate DB. Scrub preview flags SDK names and internal history; no broken links or cleanup applied. Template slide speech fails sync; video script passes. External deployment/submission awaits user request.
