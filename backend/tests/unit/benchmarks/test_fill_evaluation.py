@@ -145,3 +145,32 @@ def test_publication_preserves_run_one_and_refuses_overwrites(tmp_path: Path) ->
         report.publish(output, {}, evidence, "replace")
     assert json.loads(output.read_bytes()) == {"run": "fill-e1b"}
     assert evidence.read_bytes() == before + marker + after
+
+
+def test_named_unavailable_card_leaves_four_verified_replacement_slots() -> None:
+    observations = import_module("fill_observations")
+    case = import_module("observations").Case(
+        "cad",
+        "autocad",
+        "replacement",
+        Reference("family", frozenset({1}), None, None),
+        frozenset({2, 3, 4, 5}),
+        (),
+    )
+    products = [
+        {
+            "family_id": i,
+            "position_id": i,
+            "role": "requested" if i == 1 else "replacement",
+            "price_kopecks": 0 if i == 1 else 500,
+            "available": i != 1,
+            "compatibility": None,
+        }
+        for i in range(1, 6)
+    ]
+    group = {"label": "results", "category_id": None, "products": products}
+    trace = {**group, "products": [observations.trace_identity(p) for p in products[1:]]}
+    checked = observations.audit_group(case, group, trace)
+    assert not checked.violations
+    assert checked.acceptable_hits == [2, 3, 4, 5]
+    assert checked.priced_matches == 4

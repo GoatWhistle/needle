@@ -157,9 +157,15 @@ def trace_identity(product: TraceCard) -> TraceCard:
 
 
 def audit_group(case: Case, group: Group, trace: TraceGroup | None) -> GroupAudit:
-    slots = group["products"][:4]
+    products = group["products"]
+    requested = [p for p in products if p["role"] == "requested"]
+    slots = [p for p in products if p["role"] != "requested"][:4]
     family_ids = {product["family_id"] for product in slots}
     violations = []
+    if requested and (
+        len(requested) != 1 or requested[0] is not products[0] or priced(requested[0])
+    ):
+        violations.append("invalid unavailable requested product")
     trace_matches = trace is not None and (trace["label"], trace["category_id"]) == (
         group["label"],
         group["category_id"],
