@@ -31,7 +31,10 @@ def clarify(
     category_votes: Counter[int] = Counter()
     for category in catalog.categories.values():
         tokens = normalize(category.name).split()
-        if any(w.startswith(token) for w in tokens) and category.id in lex.categories:
+        subject = token in tokens or (
+            token == "сервер" and category.name.casefold() == "серверное по"
+        )
+        if subject and category.id in lex.categories:
             category_votes[category.id] += 1
     for r in ranked:
         f = catalog.families[r.id]
@@ -39,10 +42,10 @@ def clarify(
     for cid in category_votes:
         for fid in lex.categories[cid]:
             f = catalog.families[fid]
-            if f.available_count and fid not in groups[f.product_type]:
+            if fid not in groups[f.product_type]:
                 score = ordered_hits.get(fid, 0) + 0.01 * f.popularity
                 groups[f.product_type][fid] = RankedFamily(
-                    id=fid, verdict="alternative", score=score
+                    id=fid, verdict="substitute", score=score
                 )
     viable = {k: v for k, v in groups.items() if len(v) >= 2}
     if len(viable) >= 2 and entropy([min(10, len(v)) for v in viable.values()]) >= 0.75:

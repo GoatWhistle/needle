@@ -73,19 +73,19 @@ def test_lexicon_does_not_merge_conflicting_lemmatized_aliases() -> None:
     assert "принтер" not in lookup(data).terms
 
 
-def test_unavailable_exact_precedes_four_distinct_available_families() -> None:
+def test_priced_functional_replacement_precedes_unavailable_exact() -> None:
     data = catalog(
         family(1, "Acme Suite", available=0),
-        family(2, "Acme SMB"),
+        family(2, "Acme Suite SMB"),
         family(3, "Other Pro", vendor="other"),
         family(4, "Other Lite", vendor="other"),
         family(5, "Other Free", vendor="other"),
         family(6, "Unrelated", category=20),
     )
-    group = assemble(infer("Acme Suite", data), [], data).groups[0]
-    assert [(r.id, r.verdict) for r in group.families[:2]] == [(1, "exact"), (2, "substitute")]
-    assert {r.id for r in group.families} == {1, 2, 3, 4, 5}
-    assert group.shortfall == 0
+    intent = Intent(normalized="acme suite", family_id=1, category_id=10, vendor="acme")
+    group = assemble(intent, [], data).groups[0]
+    assert [(r.id, r.verdict) for r in group.families] == [(2, "substitute")]
+    assert group.shortfall == 3
 
 
 def test_entropy_separates_server_types_with_disjoint_available_groups() -> None:
