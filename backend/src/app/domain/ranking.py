@@ -3,6 +3,7 @@ from typing import Literal
 from app.domain.lexicon import Lexicon
 from app.domain.normalization import normalize
 from app.domain.search import Hit, Intent, RankedFamily, SearchCatalog, SearchFamily
+from app.domain.substitution import addon_mismatch, same_photo_editing_task
 
 _GENERIC = {"программа", "программный", "обеспечение", "решение", "другой", "работа", "по", "и"}
 
@@ -53,7 +54,15 @@ def candidates(
     if primary:
         functional_words &= set(lex.names[primary.id])
         functional_words -= set(normalize(primary.vendor_name + " " + primary.vendor).split())
-        functional_words -= {"edition", "special", "pro", "professional", "enterprise", "для", "for"}
+        functional_words -= {
+            "edition",
+            "special",
+            "pro",
+            "professional",
+            "enterprise",
+            "для",
+            "for",
+        }
         functional_words = {w for w in functional_words if not w.isdigit()}
     os_names = {"ос", "os", "linux", "windows", "unix"}
     ids = set(retrieved) | category_ids | related | vendor_ids
@@ -83,7 +92,9 @@ def candidates(
                 and bool(os_names.intersection(lex.names[primary.id]))
                 and bool(os_names.intersection(name))
             )
-            if not shared_name and not os_replacement:
+            if addon_mismatch(primary, f):
+                continue
+            if not (shared_name or os_replacement or same_photo_editing_task(primary, f)):
                 continue
             tier = "substitute"
         elif intent.category_id is not None:

@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import pytest
 
@@ -126,3 +126,23 @@ def test_absent_query_stays_empty_despite_weak_retrieval() -> None:
     group = assemble(infer("Chromatography Spectrometer", data), hits, data).groups[0]
     assert not group.families
     assert group.shortfall == 4
+
+
+def test_unavailable_editor_finds_cross_brand_photo_editors_in_same_leaf() -> None:
+    photo = "Программы для обработки цифрового фото"
+    items = [
+        family(1, "Adobe Photoshop Elements", vendor="adobe", available=0),
+        family(2, "Cyberlink PhotoDirector 365", vendor="cyberlink"),
+        family(3, "ФотоМАСТЕР", vendor="ams"),
+        family(4, "Adobe Photoshop Plug-ins", vendor="digital"),
+        family(5, "Другой продукт", description="Тип лицензии: полная версия"),
+        family(6, "Image Studio", description="Редактор фотографий"),
+    ]
+    data = catalog(*(replace(f, category=photo) for f in items))
+    intent = Intent(
+        normalized="adobe photoshop elements", family_id=1, category_id=10, vendor="adobe"
+    )
+    group = assemble(intent, [], data).groups[0]
+    assert {r.id for r in group.families} == {2, 3, 6}
+    assert {r.verdict for r in group.families} == {"substitute"}
+    assert group.shortfall == 1
