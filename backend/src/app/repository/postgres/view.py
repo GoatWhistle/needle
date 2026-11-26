@@ -6,6 +6,7 @@ from psycopg.rows import class_row, scalar_row
 
 from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
 from app.usecase.dto import Position, UpsellRule, VectorRecord
+from app.usecase.interface.storefront_offer import StorefrontOffer
 from app.usecase.interface.variant_inventory import VariantOffer
 
 FAMILIES = """
@@ -51,6 +52,18 @@ LIMIT 4
 class PostgresView:
     def __init__(self, conn: AsyncConnection[tuple[object, ...]]) -> None:
         self.conn = conn
+
+    async def storefront_offers(self) -> list[StorefrontOffer]:
+        async with self.conn.cursor(row_factory=class_row(StorefrontOffer)) as cur:
+            await cur.execute(
+                """
+                SELECT DISTINCT ON (family_id) family_id, price AS price_kopecks,
+                       (available AND price > 0) AS available, picture_url, url
+                FROM position
+                ORDER BY family_id, (available AND price > 0) DESC, price, id
+                """
+            )
+            return await cur.fetchall()
 
     async def documents(self) -> SearchCatalog:
         async with self.conn.cursor(row_factory=class_row(SearchFamily)) as fs:

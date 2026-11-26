@@ -6,12 +6,28 @@ from app.domain.catalog import available, representative, synthetic_signals
 from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
 from app.repository.memory.state import MemoryState
 from app.usecase.dto import Position, UpsellRule, VectorRecord
+from app.usecase.interface.storefront_offer import StorefrontOffer
 from app.usecase.interface.variant_inventory import VariantOffer
 
 
 class MemoryView:
     def __init__(self, state: MemoryState) -> None:
         self.state = state
+
+    async def storefront_offers(self) -> list[StorefrontOffer]:
+        best: dict[int, Position] = {}
+        for p in self.state.catalog.positions.values():
+            current = best.get(p.family_id)
+            if current is None or (not available(p), p.price, p.id) < (
+                not available(current),
+                current.price,
+                current.id,
+            ):
+                best[p.family_id] = p
+        return [
+            StorefrontOffer(p.family_id, p.price, available(p), p.picture_url, p.url)
+            for p in best.values()
+        ]
 
     async def documents(self) -> SearchCatalog:
         content = self.state.catalog.content

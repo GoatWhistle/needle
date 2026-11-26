@@ -17,6 +17,7 @@ from app.repository.evaluation_reports import PublishedReports
 from app.search_runtime import open_search
 from app.settings import ConfigError, DecisionProvider, LanguageProvider, Settings, load_settings
 from app.simulate_traffic import scenarios
+from app.usecase.browse_catalog import BrowseCatalog
 from app.usecase.evaluation_reports import ListEvaluationRuns
 from app.usecase.family_variants import FamilyVariants
 from app.usecase.interface import DecisionModel, LanguageModel, Logger
@@ -121,6 +122,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 app.state.activity = runtime.activity if runtime else None
                 app.state.analysis = runtime.analysis if runtime else None
                 app.state.review = runtime.review if runtime else None
+                app.state.browse_catalog = (
+                    await BrowseCatalog.load(runtime.engine.catalog, runtime.engine.uow)
+                    if runtime
+                    else None
+                )
                 app.state.family_variants = FamilyVariants(runtime.engine.uow) if runtime else None
                 if runtime and os.environ.get("SEED_SYNTHETIC_TRAFFIC") == "true":
                     offline = copy(runtime.engine)
