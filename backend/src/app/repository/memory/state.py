@@ -42,6 +42,20 @@ class MemoryLexicon:
     accepted: dict[str, int] = field(default_factory=dict)
     terms: dict[str, Synonym] = field(default_factory=dict)
 
+    async def lock_review(self) -> None:
+        return None
+
+    async def add_accepted(self, alias: Synonym) -> bool:
+        if (
+            alias.family is None
+            or alias.normalized in self.terms
+            or alias.normalized in self.accepted
+        ):
+            return False
+        self.terms[alias.normalized] = alias
+        self.accepted[alias.normalized] = alias.family
+        return True
+
     async def accepted_family(self, key: str) -> int | None:
         return self.accepted.get(key)
 

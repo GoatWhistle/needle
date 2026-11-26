@@ -2,6 +2,7 @@ from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime
 from uuid import UUID
 
+from app.domain.inference import JsonSchema
 from app.usecase.dto import ModelAnswer, Recommendation, SearchRecord, StoredProposal
 
 
@@ -37,13 +38,35 @@ class MemoryJournal:
 class MemoryProposals:
     proposals: dict[int, StoredProposal] = field(default_factory=dict)
 
+    analyzed_keys: set[tuple[bool, str]] = field(default_factory=set)
+
+    async def get(self, id_: int) -> StoredProposal | None:
+        return self.proposals.get(id_)
+
+    async def analyzed(self, synthetic: bool, key: str) -> bool:
+        return (synthetic, key) in self.analyzed_keys
+
+    async def add_analysis(self, proposal: Recommendation, key: str) -> bool:
+        if await self.analyzed(proposal.synthetic, key):
+            return False
+        self.analyzed_keys.add((proposal.synthetic, key))
+        await self.create(proposal)
+        return True
+
+    async def save_evidence(self, id_: int, evidence: JsonSchema) -> None:
+        self.proposals[id_] = replace(self.proposals[id_], evidence=evidence)
+
     async def create(self, proposal: Recommendation) -> int:
         id_ = len(self.proposals) + 1
         self.proposals[id_] = StoredProposal(id=id_, status="pending", **asdict(proposal))
         return id_
 
-    async def pending(self) -> list[StoredProposal]:
-        return [p for p in self.proposals.values() if p.status == "pending"]
+    async def pending(self, synthetic: bool | None = None) -> list[StoredProposal]:
+        return [
+            p
+            for p in self.proposals.values()
+            if p.status == "pending" and (synthetic is None or synthetic == p.synthetic)
+        ]
 
     async def decide(self, id_: int, accept: bool) -> bool:
         proposal = self.proposals.get(id_)

@@ -114,6 +114,7 @@ class Recommendation:
     vendor_id: int | None = None
     category_id: int | None = None
     gap_description: str | None = None
+    synthetic: bool = False
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

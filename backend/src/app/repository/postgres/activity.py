@@ -5,6 +5,7 @@ from psycopg import AsyncConnection
 from psycopg.rows import class_row
 from psycopg.types.json import Jsonb
 
+from app.domain.inference import JsonSchema
 from app.usecase.dto import ModelAnswer, Recommendation, SearchRecord, StoredProposal
 
 LOG_COLUMNS = """
@@ -20,13 +21,14 @@ WHERE id = %s AND %s = ANY(shown_family_ids)
 """
 CREATE_PROPOSAL = """
 INSERT INTO proposal (kind, cause, queries, search_count, evidence, synonym_text, family_id,
-                      vendor_id, category_id, gap_description)
-VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id
+                      vendor_id, category_id, gap_description, synthetic, analysis_key)
+VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+ON CONFLICT (synthetic, analysis_key) WHERE analysis_key IS NOT NULL DO NOTHING RETURNING id
 """
-PENDING = """
+PROPOSALS = """
 SELECT id, status, kind, cause, queries, search_count, evidence, synonym_text, family_id,
-       vendor_id, category_id, gap_description
-FROM proposal WHERE status = 'pending' ORDER BY id
+       vendor_id, category_id, gap_description, synthetic
+FROM proposal
 """
 READ_CACHE = """
 SELECT task, input_key, model, output, input_tokens, output_tokens
@@ -83,7 +85,21 @@ class PostgresProposals:
         self.conn = conn
 
     async def create(self, proposal: Recommendation) -> int:
-        p = proposal
+        id_ = await self._insert(proposal, None)
+        if id_ is None:
+            raise RuntimeError("Missing proposal identifier")
+        return id_
+
+    async def add_analysis(self, proposal: Recommendation, key: str) -> bool:
+        return await self._insert(proposal, key) is not None
+
+    async def analyzed(self, synthetic: bool, key: str) -> bool:
+        cur = await self.conn.execute(
+            "SELECT 1 FROM proposal WHERE synthetic=%s AND analysis_key=%s", (synthetic, key)
+        )
+        return await cur.fetchone() is not None
+
+    async def _insert(self, p: Recommendation, key: str | None) -> int | None:
         cur = await self.conn.execute(
             CREATE_PROPOSAL,
             (
@@ -97,16 +113,30 @@ class PostgresProposals:
                 p.vendor_id,
                 p.category_id,
                 p.gap_description,
+                p.synthetic,
+                key,
             ),
         )
         row = await cur.fetchone()
-        if row is None or not isinstance(row[0], int):
-            raise RuntimeError("Missing proposal identifier")
-        return row[0]
+        return row[0] if row and isinstance(row[0], int) else None
 
-    async def pending(self) -> list[StoredProposal]:
+    async def get(self, id_: int) -> StoredProposal | None:
         async with self.conn.cursor(row_factory=class_row(StoredProposal)) as cur:
-            await cur.execute(PENDING)
+            await cur.execute(PROPOSALS + " WHERE id=%s", (id_,))
+            return await cur.fetchone()
+
+    async def save_evidence(self, id_: int, evidence: JsonSchema) -> None:
+        await self.conn.execute(
+            "UPDATE proposal SET evidence=%s WHERE id=%s", (Jsonb(evidence), id_)
+        )
+
+    async def pending(self, synthetic: bool | None = None) -> list[StoredProposal]:
+        async with self.conn.cursor(row_factory=class_row(StoredProposal)) as cur:
+            await cur.execute(
+                PROPOSALS
+                + " WHERE status='pending' AND (%s::boolean IS NULL OR synthetic=%s) ORDER BY id",
+                (synthetic, synthetic),
+            )
             return await cur.fetchall()
 
     async def decide(self, id_: int, accept: bool) -> bool:

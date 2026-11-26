@@ -14,6 +14,18 @@ class PostgresLexicon:
     def __init__(self, conn: AsyncConnection[tuple[object, ...]]) -> None:
         self.conn = conn
 
+    async def lock_review(self) -> None:
+        await self.conn.execute("SELECT pg_advisory_xact_lock(hashtext('needle.proposal.review'))")
+
+    async def add_accepted(self, alias: Synonym) -> bool:
+        cur = await self.conn.execute(
+            """
+            INSERT INTO synonym (text, normalized, family_id, origin) VALUES (%s,%s,%s,'agent')
+            ON CONFLICT (normalized) DO NOTHING""",
+            (alias.text, alias.normalized, alias.family),
+        )
+        return cur.rowcount == 1
+
     async def accepted_family(self, key: str) -> int | None:
         row = await (
             await self.conn.execute(
