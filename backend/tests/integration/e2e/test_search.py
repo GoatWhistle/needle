@@ -47,7 +47,12 @@ def test_catalog_search_click_and_metrics(search_database_url: str) -> None:
         assert {g["label"] for g in server["groups"]} >= {"hardware", "software"}
         assert all(g["shortfall"] == 0 for g in server["groups"])
         assert client.get("/api/v1/metrics").json()["searches"] == 1
-        scarce = client.post("/api/v1/search", json={"query": "Astra Linux Special Edition 99.99"})
+        absent = client.post(
+            "/api/v1/evaluation/search", json={"query": "Astra Linux Special Edition 99.99"}
+        ).json()
+        assert len(absent["groups"][0]["products"]) == 4
+        assert all(p["role"] == "replacement" for p in absent["groups"][0]["products"])
+        scarce = client.post("/api/v1/search", json={"query": "МТС Линк Платиновый Квантовый 741"})
         assert scarce.status_code == 200
         result = scarce.json()
         products = result["groups"][0]["products"]
