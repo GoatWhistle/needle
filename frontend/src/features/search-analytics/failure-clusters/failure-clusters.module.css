@@ -1,0 +1,40 @@
+.panel {
+  display: grid;
+  align-content: start;
+  gap: var(--space-12);
+}
+.clusters {
+  list-style: none;
+  padding: 0;
+}
+.clusters li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-8);
+  padding-block: var(--space-12);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+.clusters a {
+  color: var(--text-accent);
+  overflow-wrap: anywhere;
+}
+.clusters small {
+  display: block;
+  color: var(--text-secondary);
+}
+.clusters .demand {
+  color: var(--text-warning);
+}
+.feedback {
+  grid-column: 1 / -1;
+}
+.feedback a {
+  display: block;
+}
+@media (max-width: 30rem) {
+  .clusters li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}

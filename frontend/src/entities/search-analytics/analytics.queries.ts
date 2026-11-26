@@ -13,8 +13,9 @@ export type EvaluationRun = components["schemas"]["EvaluationRun"]
 export type EngineMeasurement = components["schemas"]["EngineMeasurement"]
 export type MeasuredShare = components["schemas"]["MeasuredShare"]
 
-export function useSearchMetrics(filters: MetricsFilters) {
+export function useSearchMetrics(filters: MetricsFilters, enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ["search-metrics", filters],
     queryFn: ({ signal }) => unwrap(api.GET(metricsPath, { params: { query: filters }, signal })),
   })

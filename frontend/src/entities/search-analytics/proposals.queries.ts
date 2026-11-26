@@ -17,11 +17,21 @@ export function useProposals(synthetic: boolean) {
 export function useAnalysis(synthetic: boolean, days: number) {
   const useModel = useModelPreference()
   const client = useQueryClient()
-  return useMutation({
-    mutationFn: () =>
-      unwrap(api.POST("/api/v1/analysis", { body: { synthetic, days, use_model: useModel } })),
+  const mutation = useMutation({
+    mutationFn: (clusterKey: string | undefined) =>
+      unwrap(
+        api.POST("/api/v1/analysis", {
+          body: {
+            synthetic,
+            days,
+            use_model: useModel,
+            ...(clusterKey ? { cluster_key: clusterKey } : {}),
+          },
+        }),
+      ),
     onSuccess: () => client.invalidateQueries({ queryKey: ["proposals", synthetic] }),
   })
+  return { ...mutation, mutate: (clusterKey?: string) => mutation.mutate(clusterKey) }
 }
 
 export function useReviewProposal() {

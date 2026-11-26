@@ -25,47 +25,31 @@
   gap: var(--space-16);
 }
 
-.summary {
+.cohorts {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-12) var(--space-24);
-  margin: 0;
+  gap: var(--space-16);
 }
-
-.summary > div {
-  display: grid;
-  gap: var(--space-4);
+.sample {
+  align-content: start;
+  gap: var(--space-8);
 }
-
-.summary dt {
+.sample h2 {
+  font-size: var(--font-size-subheading);
+}
+.sample p {
   color: var(--text-secondary);
-  font-size: var(--font-size-label);
-  font-weight: var(--weight-medium);
 }
-
-.summary dd {
-  font-variant-numeric: var(--font-numeric);
-  margin: 0;
+.sample strong {
+  display: block;
+  color: var(--text-primary);
 }
-
-.summary strong {
-  font-size: var(--font-size-heading);
-  font-weight: var(--weight-semibold);
-  line-height: var(--line-height-subheading);
-  letter-spacing: var(--tracking-body);
-}
-
 @media (min-width: 48rem) {
-  .summary {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .lists {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: var(--space-section);
+  .lists,
+  .cohorts {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   }
 }
-
 @media (min-width: 64rem) {
   .heading {
     grid-template-columns: minmax(0, 1fr) minmax(30rem, 1fr);
@@ -73,36 +57,7 @@
   }
 }
 
-.summary .stat {
-  align-content: start;
-  background: var(--surface-sunken);
-}
-.summary > div:first-child {
-  background: var(--catalog-hero);
-  color: var(--action-primary-text);
-}
-.summary > div:first-child dt {
-  color: inherit;
-}
-.summary strong {
-  font-size: var(--font-size-display);
-  line-height: var(--line-height-display);
-}
-.summary dd {
-  margin-block-start: var(--space-8);
-}
-@media (min-width: 48rem) {
-  .summary {
-    gap: var(--space-16);
-  }
-}
 @media (max-width: 48rem) {
-  .summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .summary > div:first-child {
-    grid-column: 1 / -1;
-  }
   .filters button[role="combobox"] > span {
     white-space: normal;
     text-align: start;
