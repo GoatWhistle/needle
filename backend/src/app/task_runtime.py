@@ -13,10 +13,11 @@ def build_tasks(
     uow: UnitOfWorkFactory,
     timeout_s: float,
     cache_only: bool = False,
+    cache_namespace: str = "",
 ) -> TaskProviders | None:
     if language is None:
         return None
-    executor = TaskExecutor(language, uow, language.models, timeout_s, cache_only)
+    executor = TaskExecutor(language, uow, language.models, timeout_s, cache_only, cache_namespace)
     return TaskProviders(
         LlmIntentParser(executor),
         LlmCandidateJudge(executor),

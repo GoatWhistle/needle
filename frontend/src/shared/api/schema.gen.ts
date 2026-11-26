@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/model-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Model Status */
+        get: operations["model_status_api_v1_model_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/families/{family_id}/positions": {
         parameters: {
             query?: never;
@@ -232,6 +249,11 @@ export interface components {
         /** AnalysisInput */
         AnalysisInput: {
             /**
+             * Use Model
+             * @default true
+             */
+            use_model: boolean;
+            /**
              * Synthetic
              * @default false
              */
@@ -250,6 +272,8 @@ export interface components {
             checked: number;
             /** Created */
             created: number;
+            /** Steps */
+            steps?: components["schemas"]["JsonSchema"][];
         };
         /** BlockSchema */
         BlockSchema: {
@@ -419,6 +443,14 @@ export interface components {
             /** Failures */
             failures: components["schemas"]["FailureSchema"][];
         };
+        /** ModelStatus */
+        ModelStatus: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "live" | "cache_only" | "rules";
+        };
         /** PairedMeasure */
         PairedMeasure: {
             /** Before */
@@ -543,6 +575,11 @@ export interface components {
         SearchInput: {
             /** Query */
             query: string;
+            /**
+             * Use Model
+             * @default true
+             */
+            use_model: boolean;
             /** Session Id */
             session_id?: string | null;
             /** Customer Id */
@@ -647,6 +684,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    model_status_api_v1_model_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelStatus"];
                 };
             };
         };

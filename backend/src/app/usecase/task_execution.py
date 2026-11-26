@@ -22,6 +22,10 @@ class TaskFailure(ModelFailure):
         self.usage = usage
 
 
+class TaskTimeout(TaskFailure):
+    pass
+
+
 class CacheMiss(TaskFailure):
     def __init__(self, model: str) -> None:
         super().__init__("No cached language model result", 0, model)
@@ -35,12 +39,14 @@ class TaskExecutor:
         models: Mapping[Tier, str],
         timeout_s: float,
         cache_only: bool = False,
+        cache_namespace: str = "",
     ) -> None:
         self.language = language
         self.uow = uow
         self.models = dict(models)
         self.timeout_s = timeout_s
         self.cache_only = cache_only
+        self.cache_namespace = cache_namespace
 
     async def execute[T](
         self,
@@ -50,6 +56,8 @@ class TaskExecutor:
     ) -> TaskAnswer[T]:
         model = self.models[request.tier]
         payload = json.dumps(asdict(request), sort_keys=True, separators=(",", ":"))
+        if self.cache_namespace:
+            payload = self.cache_namespace + "\0" + payload
         key = hashlib.sha256(payload.encode()).hexdigest()
         async with self.uow() as tx:
             cached = await tx.cache.get(task, key, model)
@@ -66,7 +74,7 @@ class TaskExecutor:
             async with asyncio.timeout(self.timeout_s):
                 answer = await self.language.complete(request)
         except TimeoutError as exc:
-            raise TaskFailure("Language model timed out", 1, model) from exc
+            raise TaskTimeout("Language model timed out", 1, model) from exc
         except ModelFailure as exc:
             raise TaskFailure(str(exc), 1, model) from exc
         try:

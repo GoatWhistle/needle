@@ -2,7 +2,6 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Protocol
 
-from app.domain.errors import ModelFailure
 from app.domain.inference import JsonSchema
 from app.domain.journal import failure
 from app.domain.query_clusters import QueryCluster, SearchObservation, cluster_queries
@@ -12,7 +11,8 @@ from app.usecase.activity import search_outcome
 from app.usecase.dto import Recommendation, SearchRecord
 from app.usecase.interface.proposal_check import ProposalCheck
 from app.usecase.interface.storage import UnitOfWorkFactory
-from app.usecase.interface.tasks import FailureAnalyst
+from app.usecase.interface.tasks import Diagnosis, FailureAnalyst
+from app.usecase.online_search import decide
 
 
 class CatalogSource(Protocol):
@@ -25,6 +25,7 @@ class AnalysisSummary:
     clusters: int
     checked: int
     created: int
+    steps: tuple[JsonSchema, ...] = ()
 
 
 def observation(row: SearchRecord) -> SearchObservation:
@@ -59,7 +60,7 @@ class RunAnalysis:
         self.gate = gate
         self.analyst = analyst
 
-    async def execute(self, synthetic: bool, days: int) -> AnalysisSummary:
+    async def execute(self, synthetic: bool, days: int, use_model: bool = True) -> AnalysisSummary:
         if not 1 <= days <= 365:
             raise ValueError("Expected a lookback of 1 to 365 days")
         async with self.uow() as tx:
@@ -68,6 +69,7 @@ class RunAnalysis:
             [observation(r) for r in rows if r.engine == "smart" and r.synthetic == synthetic]
         )
         checked = created = 0
+        steps: list[JsonSchema] = []
         for key, cluster in clusters.items():
             fid = cluster.target
             if fid is None or (family := self.search.catalog.families.get(fid)) is None:
@@ -77,39 +79,47 @@ class RunAnalysis:
                     continue
             queries = tuple(sorted(cluster.queries, key=lambda q: (-cluster.queries[q], q)))
             alias = SearchAlias(queries[0], fid)
-            diagnosis = await self.diagnose(queries, family)
+            diagnosis = await self.diagnose(queries, family, use_model)
             checked += 1
             evidence = await self.gate.evaluate(alias, queries)
+            steps.append({**diagnosis, "query": alias.text, "verified": evidence is not None})
             if evidence is None:
                 continue
             proposal = self.proposal(alias, cluster, queries, evidence, diagnosis, synthetic)
             async with self.uow() as tx:
                 created += await tx.proposals.add_analysis(proposal, key)
                 await tx.commit()
-        return AnalysisSummary(len(clusters), checked, created)
+        return AnalysisSummary(len(clusters), checked, created, tuple(steps))
 
-    async def diagnose(self, queries: tuple[str, ...], family: SearchFamily) -> JsonSchema:
-        if self.analyst is not None:
-            try:
-                answer = await self.analyst.analyze(queries, (family,))
-            except ModelFailure:
-                pass
-            else:
-                diagnosis = answer.value
-                if (
-                    diagnosis.cause == "not_found"
-                    and diagnosis.family_id == family.id
-                    and diagnosis.synonym in queries
-                ):
-                    return {
-                        "cause": "not_found",
-                        "source": "model",
-                        "model": answer.usage.model,
-                        "cached": answer.cached,
-                        "input_tokens": answer.usage.input_tokens,
-                        "output_tokens": answer.usage.output_tokens,
-                    }
-        return {"cause": "not_found", "source": "observed_reformulation"}
+    async def diagnose(
+        self, queries: tuple[str, ...], family: SearchFamily, use_model: bool
+    ) -> JsonSchema:
+        details: JsonSchema = {"source": "rules", "reason": "rules_only", "model_calls": 0}
+
+        def record(name: str, **detail: object) -> None:
+            details.update(name=name, **detail)
+
+        def validate(value: Diagnosis) -> Diagnosis | None:
+            if (
+                value.cause == "not_found"
+                and value.family_id == family.id
+                and value.synonym in queries
+            ):
+                return value
+            return None
+
+        if self.analyst is not None and use_model:
+            await decide(
+                "failure_analysis", self.analyst.analyze(queries, (family,)), validate, record
+            )
+        details["mode"] = (
+            ("cached" if details.get("cached") else "live")
+            if details["source"] == "model"
+            else "rules"
+        )
+        if details["source"] == "rules":
+            details["source"] = "observed_reformulation"
+        return {"cause": "not_found", **details}
 
     def proposal(
         self,

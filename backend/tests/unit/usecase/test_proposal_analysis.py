@@ -97,9 +97,13 @@ def test_positive_gate_and_observed_followups_required() -> None:
     )
     run = RunAnalysis(store.transaction, CARDS, gate, analyst)
     gate.evidence = None
-    assert asyncio.run(run.execute(True, 7)) == AnalysisSummary(1, 1, 0)
+    unchecked = asyncio.run(run.execute(True, 7))
+    assert (unchecked.clusters, unchecked.checked, unchecked.created) == (1, 1, 0)
+    assert unchecked.steps[0]["mode"] == "live" and not unchecked.steps[0]["verified"]
     gate.evidence = {"dictionary_revision": 0, "checked": 58}
-    assert asyncio.run(run.execute(True, 7)) == AnalysisSummary(1, 1, 1)
+    checked = asyncio.run(run.execute(True, 7))
+    assert (checked.clusters, checked.checked, checked.created) == (1, 1, 1)
+    assert checked.steps[0]["verified"]
     assert asyncio.run(run.execute(True, 7)) == AnalysisSummary(1, 0, 0)
     assert asyncio.run(run.execute(False, 7)) == AnalysisSummary(0, 0, 0)
     q = store.state.proposals.proposals[1]

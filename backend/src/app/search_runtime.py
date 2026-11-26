@@ -42,6 +42,7 @@ async def open_search(
     language: ConfiguredLanguageModel | None = None,
     timeout_s: float = 8.0,
     cache_only: bool = False,
+    cache_namespace: str = "",
 ) -> AsyncIterator[SearchRuntime | None]:
     if database_url is None:
         yield None
@@ -70,7 +71,7 @@ async def open_search(
         suggestions = await asyncio.to_thread(PrefixIndex, catalog, normalize)
         encoder = await asyncio.to_thread(BgeM3)
         try:
-            tasks = build_tasks(language, transaction, timeout_s, cache_only)
+            tasks = build_tasks(language, transaction, timeout_s, cache_only, cache_namespace)
             engine = Search(
                 catalog,
                 lexical,
@@ -82,6 +83,7 @@ async def open_search(
                 infer,
                 assemble,
                 tasks=tasks,
+                cache_only=cache_only,
             )
             cases = load_evaluation_cases(
                 Path(__file__).resolve().parents[2] / "benchmarks" / "eval-set-v1.json"

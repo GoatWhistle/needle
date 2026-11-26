@@ -1,6 +1,7 @@
 from collections.abc import Awaitable, Callable
 from dataclasses import asdict
 from itertools import islice
+from time import perf_counter
 from typing import Protocol
 
 from app.domain.assembly import CandidateVerdict
@@ -9,7 +10,7 @@ from app.domain.grounding import grounded_intent, grounded_verdicts
 from app.domain.inference import Usage
 from app.domain.search import Hit, Intent, SearchCatalog, SearchFamily
 from app.usecase.interface.tasks import TaskAnswer, TaskProviders, Verdict
-from app.usecase.task_execution import CacheMiss
+from app.usecase.task_execution import CacheMiss, TaskTimeout
 
 
 class Trace(Protocol):
@@ -24,6 +25,7 @@ def shortlist(hits: list[Hit], catalog: SearchCatalog) -> tuple[SearchFamily, ..
 async def decide[T, R](
     name: str, task: Awaitable[TaskAnswer[T]], validate: Callable[[T], R | None], trace: Trace
 ) -> R | None:
+    started = perf_counter()
     try:
         answer = await task
     except (ModelFailure, TimeoutError) as exc:
@@ -40,8 +42,15 @@ async def decide[T, R](
         )
         trace(
             name,
+            task_ms=round((perf_counter() - started) * 1000, 2),
             source="rules",
-            reason="cache_miss" if isinstance(exc, CacheMiss) else "provider_failure",
+            reason=(
+                "cache_miss"
+                if isinstance(exc, CacheMiss)
+                else "timeout"
+                if isinstance(exc, (TimeoutError, TaskTimeout))
+                else "provider_failure"
+            ),
             cached=False,
             model_calls=getattr(exc, "model_calls", 1),
             model_duration_ms=detail.pop("duration_ms", None),
@@ -54,6 +63,7 @@ async def decide[T, R](
         detail.update(input_tokens=0, output_tokens=0, cost_usd=0)
     trace(
         name,
+        task_ms=round((perf_counter() - started) * 1000, 2),
         source="model" if decision is not None else "rules",
         cached=answer.cached,
         reason="accepted" if decision is not None else "ungrounded",

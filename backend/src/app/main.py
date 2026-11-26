@@ -1,6 +1,8 @@
+import json
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from copy import copy
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -14,10 +16,12 @@ from app.controller.router import api_router_v1
 from app.repository.evaluation_reports import PublishedReports
 from app.search_runtime import open_search
 from app.settings import ConfigError, DecisionProvider, LanguageProvider, Settings, load_settings
+from app.simulate_traffic import scenarios
 from app.usecase.evaluation_reports import ListEvaluationRuns
 from app.usecase.family_variants import FamilyVariants
 from app.usecase.interface import DecisionModel, LanguageModel, Logger
 from app.usecase.interface.model import ConfiguredLanguageModel
+from app.usecase.synthetic_traffic import SimulateTraffic
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,6 +46,19 @@ def build_decision_model(settings: Settings) -> DecisionModel:
             )
 
 
+def has_login(path: Path) -> bool:
+    try:
+        auth = json.loads(path.read_bytes())
+    except (OSError, ValueError):
+        return False
+    if not isinstance(auth, dict):
+        return False
+    tokens = auth.get("tokens")
+    return bool(
+        auth.get("OPENAI_API_KEY") or isinstance(tokens, dict) and tokens.get("access_token")
+    )
+
+
 def build_language_model(settings: Settings) -> ConfiguredLanguageModel | None:
     match settings.language_provider:
         case LanguageProvider.NONE:
@@ -52,10 +69,16 @@ def build_language_model(settings: Settings) -> ConfiguredLanguageModel | None:
             except ModuleNotFoundError as exc:
                 raise _missing_llm_group(settings, exc) from exc
             return ClaudeAgentModel()
-        case LanguageProvider.CODEX:
+        case LanguageProvider.CODEX | LanguageProvider.AUTO:
+            if settings.language_provider is LanguageProvider.AUTO:
+                login = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "auth.json"
+                if not has_login(login):
+                    return None
             try:
                 from app.adapter.llm.codex_agent import CodexAgentModel
             except ModuleNotFoundError as exc:
+                if settings.language_provider is LanguageProvider.AUTO:
+                    return None
                 raise _missing_llm_group(settings, exc) from exc
             return CodexAgentModel()
 
@@ -70,7 +93,7 @@ def _missing_llm_group(settings: Settings, exc: ModuleNotFoundError) -> ConfigEr
 def create_app(settings: Settings | None = None) -> FastAPI:
     config = settings or load_settings(os.environ)
     language = build_language_model(config)
-    logger = StdlibLogger("app")
+    logger = StdlibLogger("uvicorn.error")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -78,18 +101,34 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             decision=build_decision_model(config), language=language, logger=logger
         )
         app.state.providers = providers
+        mode = (
+            "rules" if language is None else "cache_only" if config.language_cache_only else "live"
+        )
+        app.state.model_mode = mode
+        logger.info("language_tasks", mode=mode, provider=config.language_provider.value)
         app.state.evaluation_runs = ListEvaluationRuns(
             PublishedReports(Path(__file__).resolve().parents[2] / "data" / "evaluation")
         )
         try:
             async with open_search(
-                config.database_url, language, config.language_timeout_s, config.language_cache_only
+                config.database_url,
+                language,
+                config.language_timeout_s,
+                config.language_cache_only,
+                config.language_cache_namespace,
             ) as runtime:
                 app.state.search = runtime.engine if runtime else None
                 app.state.activity = runtime.activity if runtime else None
                 app.state.analysis = runtime.analysis if runtime else None
                 app.state.review = runtime.review if runtime else None
                 app.state.family_variants = FamilyVariants(runtime.engine.uow) if runtime else None
+                if runtime and os.environ.get("SEED_SYNTHETIC_TRAFFIC") == "true":
+                    offline = copy(runtime.engine)
+                    offline.tasks = None
+                    source = Path(__file__).resolve().parents[2] / "benchmarks" / "eval-set-v1.json"
+                    await SimulateTraffic(offline, offline.uow).execute(
+                        "demo-v1", scenarios(source)
+                    )
                 yield
         finally:
             await providers.aclose()

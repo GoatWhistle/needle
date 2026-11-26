@@ -13,6 +13,7 @@ class DecisionProvider(StrEnum):
 
 class LanguageProvider(StrEnum):
     NONE = "none"
+    AUTO = "auto"
     CLAUDE = "claude"
     CODEX = "codex"
 
@@ -31,6 +32,7 @@ class Settings:
     language_provider: LanguageProvider = LanguageProvider.NONE
     language_timeout_s: float = 8.0
     language_cache_only: bool = False
+    language_cache_namespace: str = ""
 
 
 def load_settings(env: Mapping[str, str]) -> Settings:
@@ -45,6 +47,7 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         decision_url=env.get("DECISION_MODEL_URL") or TYPESAFE_URL,
         decision_api_key=env.get("DECISION_MODEL_API_KEY") or None,
         decision_timeout_s=_positive(env, "DECISION_MODEL_TIMEOUT_S", 10.0),
+        language_cache_namespace=env.get("LANGUAGE_MODEL_CACHE_NAMESPACE", ""),
         language_cache_only=cache_policy == "true",
         language_timeout_s=_positive(env, "LANGUAGE_MODEL_TIMEOUT_S", 8.0),
         language_provider=_choice(env, "LANGUAGE_MODEL", LanguageProvider, LanguageProvider.NONE),

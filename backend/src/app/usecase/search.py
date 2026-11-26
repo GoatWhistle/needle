@@ -38,8 +38,10 @@ class Search:
         assemble: Callable[[Intent, list[Hit], SearchCatalog], PlannedResults],
         *,
         tasks: TaskProviders | None = None,
+        cache_only: bool = False,
     ) -> None:
         self.tasks = tasks
+        self.cache_only = cache_only
         self.catalog = catalog
         self.lexical = lexical
         self.baseline = baseline
@@ -64,6 +66,7 @@ class Search:
         synthetic: bool = False,
         customer_id: int | None = None,
         log: bool = True,
+        use_model: bool = True,
         preview_alias: SearchAlias | None = None,
     ) -> SearchResult:
         if preview_alias is not None and log:
@@ -90,6 +93,7 @@ class Search:
                 customer = await tx.customers.demo_profile(customer_id)
             if customer is None:
                 raise ProfileNotFound()
+        model_enabled = use_model and self.tasks is not None and engine == "smart"
         if engine == "baseline":
             intent = Intent(normalized=query)
             hits = await asyncio.to_thread(self.baseline.search, query, 24)
@@ -110,7 +114,10 @@ class Search:
                 alias_family=alias_id,
             )
             hits = await self._retrieve(intent, query, trace)
-            intent, planned = await self._rank(query, intent, hits, trace)
+            if model_enabled:
+                intent, planned = await self._rank(query, intent, hits, trace)
+            else:
+                planned = await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
             trace("ranking", ambiguous=planned.ambiguous, groups=len(planned.groups))
         buyer = BuyerContext(customer, self.catalog)
         search_id = uuid4()
@@ -138,6 +145,9 @@ class Search:
                 "segment": customer.segment if customer else "smb",
                 "steps": steps,
                 "duration_ms": round((perf_counter() - started) * 1000, 2),
+                "model_mode": ("cache_only" if self.cache_only else "live")
+                if model_enabled
+                else "rules",
                 "model_calls": sum(step.get("model_calls", 0) for step in steps),
                 **fill_trace(groups, baseline=engine == "baseline"),
             }

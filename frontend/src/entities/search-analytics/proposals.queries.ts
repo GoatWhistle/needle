@@ -12,10 +12,11 @@ export function useProposals(synthetic: boolean) {
   })
 }
 
-export function useAnalysis(synthetic: boolean, days: number) {
+export function useAnalysis(synthetic: boolean, days: number, useModel = true) {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: () => unwrap(api.POST("/api/v1/analysis", { body: { synthetic, days } })),
+    mutationFn: () =>
+      unwrap(api.POST("/api/v1/analysis", { body: { synthetic, days, use_model: useModel } })),
     onSuccess: () => client.invalidateQueries({ queryKey: ["proposals", synthetic] }),
   })
 }

@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.controller.errors import ErrorResponse
+from app.domain.inference import JsonSchema
 
 if TYPE_CHECKING:
     from app.usecase.analysis import RunAnalysis
@@ -14,6 +15,7 @@ router = APIRouter(tags=["analysis"], responses={503: {"model": ErrorResponse}})
 
 
 class AnalysisInput(BaseModel):
+    use_model: bool = True
     synthetic: bool = False
     days: int = Field(default=7, ge=1, le=365)
 
@@ -23,6 +25,7 @@ class AnalysisResponse(BaseModel):
     clusters: int
     checked: int
     created: int
+    steps: list[JsonSchema] = Field(default_factory=list)
 
 
 class ReviewInput(BaseModel):
@@ -65,7 +68,9 @@ async def analyze(body: AnalysisInput, request: Request) -> AnalysisResponse:
     service: RunAnalysis | None = request.app.state.analysis
     if service is None:
         raise HTTPException(503)
-    summary = await service.execute(synthetic=body.synthetic, days=body.days)
+    summary = await service.execute(
+        synthetic=body.synthetic, days=body.days, use_model=body.use_model
+    )
     return AnalysisResponse.model_validate(summary)
 
 

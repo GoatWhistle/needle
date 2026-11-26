@@ -31,11 +31,12 @@ export function profiles(signal: AbortSignal) {
   return unwrap(api.GET("/api/v1/profiles", { signal }))
 }
 
-export function search(query: string, customerId: number | null = null) {
+export function search(query: string, customerId: number | null = null, useModel = true) {
   return unwrap(
     api.POST("/api/v1/search", {
       body: {
         query,
+        use_model: useModel,
         session_id: buyerSession(customerId),
         engine: "smart",
         customer_id: customerId,

@@ -32,10 +32,11 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
 
 FROM deps-${LLM}
 ENV PYTHONPATH=/srv/src
+COPY --chmod=755 start-backend /usr/local/bin/start-backend
 COPY src ./src
 COPY data ./data
 COPY benchmarks/eval-set-v1.json ./benchmarks/eval-set-v1.json
-RUN install -d -o app -g app /var/cache/needle/models
+RUN install -d -m 700 /run/host-login && install -d -o app -g app /var/cache/needle/models
 USER app
 EXPOSE 8000
 CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]

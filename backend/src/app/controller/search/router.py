@@ -40,7 +40,11 @@ async def profiles(request: Request) -> list[ProfileSchema]:
 @router.post("/search", responses={404: {"model": ErrorResponse}})
 async def search(body: SearchInput, request: Request) -> SearchResponse:
     result = await search_service(request).execute(
-        body.query, body.session_id or uuid4(), customer_id=body.customer_id, engine=body.engine
+        body.query,
+        body.session_id or uuid4(),
+        customer_id=body.customer_id,
+        engine=body.engine,
+        use_model=body.use_model,
     )
     return SearchResponse.model_validate(result)
 
@@ -53,6 +57,7 @@ async def evaluate(body: SearchInput, request: Request) -> SearchResponse:
         customer_id=body.customer_id,
         engine=body.engine,
         log=False,
+        use_model=body.use_model,
     )
     return SearchResponse.model_validate(result)
 

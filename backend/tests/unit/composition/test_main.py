@@ -1,4 +1,5 @@
 import sys
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -72,3 +73,15 @@ def test_missing_llm_group_fails_at_startup(
 
     with pytest.raises(ConfigError, match=f"LANGUAGE_MODEL={provider.value} needs package"):
         create_app(Settings(language_provider=provider))
+
+
+def test_automatic_provider_requires_readable_login(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path))
+    settings = Settings(language_provider=LanguageProvider.AUTO)
+    for data in ("", "{}", "[]", '{"tokens":{}}'):
+        (tmp_path / "auth.json").write_text(data)
+        assert build_language_model(settings) is None
+    (tmp_path / "auth.json").write_text('{"tokens":{"access_token":"test"}}')
+    assert isinstance(build_language_model(settings), CodexAgentModel)
