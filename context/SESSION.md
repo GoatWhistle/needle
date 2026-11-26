@@ -76,6 +76,6 @@ Do E5 in work/plan-v1.md (commit 29bc0ee) in order: cleanup, search quality with
 
 ## Current state
 
-- Active [plan v3](../work/plan-v3.md), branch `feat/smart-search`. F0 frozen at `a82a9f5`, paired run 5 published at `70aa707`. Reproduction command in `backend/benchmarks/run_paired_sample`. [Validation method](../docs/validation-plan.md) · [measurements](../docs/evidence.md).
-- F1 suggestion overlay merged at `0157f22`. Prefix backend under verification. Next verify seven real prefixes and the frozen regression gate, then F2–F11 in order. Earlier runs and both frozen samples are immutable. The historical [E5 checks](../work/audits/2026-11-26-e5-frontend.md) and [stand commands](../docs/running.md) describe the previous build.
-- Temporary raw reports at the top of `backend/data/evaluation` matched the published-report reader and broke its test. Moved run 5 per-query records into the run-5 subdirectory. Backend unit and integration checks passed after this change.
+- Active [plan v3](../work/plan-v3.md) on `feat/smart-search`. F0 frozen in `a82a9f5`; [method](../docs/validation-plan.md), paired [run 5](../docs/evidence.md). F1–F4 integrated through `1f09950`. F5 in progress, then F6–F11 in order.
+- Seven suggestion prefixes passed on the seeded stand. Astra Voronezh/RED show licences. Browser verified layout correction and literal retry with profile in RU/EN. F4 checked AutoCAD unavailable first plus four available CADs, Office replacement excludes Microsoft. For F2, media incorrectly beat JCP licence on first pass; fixed and restored four-available. Gates after F1–F4 retain original rules first 51/58 and four available 55/64. Stage logs, checks and before screenshots are under `.local/v3/`. [Earlier E5 evidence](../work/audits/2026-11-26-e5-frontend.md).
+- New report records live in per-run subdirectories alongside the standard published summary files to preserve the reader contract. [Stand/start command](../docs/running.md).
