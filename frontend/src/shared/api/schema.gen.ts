@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/families/{family_id}/positions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Family Positions */
+        get: operations["family_positions_api_v1_families__family_id__positions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/profiles": {
         parameters: {
             query?: never;
@@ -291,6 +308,13 @@ export interface components {
             model: string;
             /** Engines */
             engines: components["schemas"]["EngineMeasurement"][];
+        };
+        /** FacetSchema */
+        FacetSchema: {
+            /** Name */
+            name: string;
+            /** Values */
+            values: string[];
         };
         /** FailureSchema */
         FailureSchema: {
@@ -574,6 +598,30 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /** VariantPageSchema */
+        VariantPageSchema: {
+            /** Total */
+            total: number;
+            /** Facets */
+            facets: components["schemas"]["FacetSchema"][];
+            /** Positions */
+            positions: components["schemas"]["VariantSchema"][];
+        };
+        /** VariantSchema */
+        VariantSchema: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Price */
+            price: number | null;
+            /** Url */
+            url: string | null;
+            /** Attributes */
+            attributes: {
+                [key: string]: string;
+            };
+        };
     };
     responses: never;
     parameters: never;
@@ -599,6 +647,60 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    family_positions_api_v1_families__family_id__positions_get: {
+        parameters: {
+            query?: {
+                attribute?: string | null;
+                value?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                family_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VariantPageSchema"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
