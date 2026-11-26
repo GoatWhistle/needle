@@ -1,9 +1,18 @@
+.mode {
+  margin-block: var(--space-12) var(--space-4);
+  font-weight: var(--weight-semibold);
+}
+
 .steps {
   display: grid;
   gap: var(--space-16);
-  list-style: decimal inside;
+  list-style: none;
   padding-block: var(--space-12);
   overflow-wrap: anywhere;
+}
+.steps li {
+  padding-block-start: var(--space-8);
+  border-block-start: var(--hairline) solid var(--border-subtle);
 }
 .steps li > div {
   display: flex;

@@ -14,6 +14,7 @@ const titles = {
   assembly: "search:traceAssembly",
 } as const
 const counts = {
+  model_calls: "search:modelCalls",
   lexical: "search:lexical",
   semantic: "search:semantic",
   fused: "search:fused",
@@ -25,20 +26,36 @@ const counts = {
   output_tokens: "search:outputTokens",
 } as const
 
+const reasons = {
+  cache_miss: "search:cacheMiss",
+  provider_failure: "search:modelUnavailable",
+  timeout: "search:modelTimeout",
+  ungrounded: "search:modelUngrounded",
+} as const
+
 function StepSource({ step }: { step: Record<string, unknown> }) {
   const { t } = useTranslation()
+  const reason = reasons[step.reason as keyof typeof reasons]
   return (
     <>
       {step.source === "rules" && <span>{t("search:rules")}</span>}
-      {step.source === "model" && <span>{t("search:model")}</span>}
-      {typeof step.model === "string" && <span>{step.model}</span>}
+      {step.source === "rules" && typeof step.model_calls === "number" && step.model_calls > 0 && (
+        <span>{t("search:modelAttempt")}</span>
+      )}
       {step.cached === true && <span>{t("search:cacheHit")}</span>}
-      {step.reason === "cache_miss" && <span>{t("search:cacheMiss")}</span>}
-      {step.reason === "provider_failure" && <span>{t("search:modelUnavailable")}</span>}
-      {step.reason === "ungrounded" && <span>{t("search:modelUngrounded")}</span>}
+      {step.cached === false && step.source === "model" && <span>{t("search:modelLive")}</span>}
+      {step.cached === undefined && step.source === "model" && <span>{t("search:model")}</span>}
+      {typeof step.model === "string" && <span>{step.model}</span>}
+      {reason && <span>{t(reason)}</span>}
     </>
   )
 }
+
+const traceModes = {
+  live: "search:modeLive",
+  rules: "search:modeRules",
+  cache_only: "search:modeCache",
+} as const
 
 function isStep(value: unknown): value is Record<string, unknown> & { name: string } {
   return (
@@ -50,17 +67,29 @@ export function SearchTrace({ trace }: { trace: SearchResult["trace"] }) {
   const { t } = useTranslation()
   const format = useFormatters()
   const steps: unknown[] = Array.isArray(trace.steps) ? trace.steps : []
+  const recorded = steps.filter(isStep)
+  const occurrences = new Map<string, number>()
+  const mode = traceModes[trace.model_mode as keyof typeof traceModes]
+  const noTasks =
+    (trace.model_mode === "live" || trace.model_mode === "cache_only") &&
+    recorded.length > 0 &&
+    recorded.every((step) => typeof step.model_calls !== "number")
   return (
     <Disclosure label={t("search:trace")}>
+      {mode && <p className={styles.mode}>{t(mode)}</p>}
+      {noTasks && <p>{t("search:tasksSkipped")}</p>}
       <ol className={styles.steps}>
-        {steps.filter(isStep).map((step) => {
+        {recorded.map((step) => {
+          const occurrence = (occurrences.get(step.name) ?? 0) + 1
+          occurrences.set(step.name, occurrence)
           const key = titles[step.name as keyof typeof titles]
+          const elapsed = step.task_ms ?? step.duration_ms
           return (
-            <li key={step.name}>
+            <li key={`${step.name}-${occurrence}`}>
               <strong>{key ? t(key) : step.name}</strong>
               <div>
-                {typeof step.duration_ms === "number" && (
-                  <span>{t("search:duration", { value: format.number(step.duration_ms, 2) })}</span>
+                {typeof elapsed === "number" && (
+                  <span>{t("search:duration", { value: format.number(elapsed, 2) })}</span>
                 )}
                 <StepSource step={step} />
               </div>

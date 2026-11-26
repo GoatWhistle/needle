@@ -85,5 +85,13 @@
   "previousVariants": "Previous",
   "nextVariants": "Next",
   "variantsLoading": "Loading variants",
-  "representativeSpecs": "Featured offer specifications"
+  "representativeSpecs": "Featured offer specifications",
+  "modelCalls": "External calls: {{count, number}}",
+  "modelLive": "Live model response",
+  "modelTimeout": "The model timed out",
+  "modeLive": "Live model available for this search",
+  "modeCache": "Cached model responses available",
+  "modeRules": "This search used rules",
+  "tasksSkipped": "No language tasks were started.",
+  "modelAttempt": "Live model attempted"
 }
