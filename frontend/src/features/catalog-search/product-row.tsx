@@ -95,6 +95,11 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
         <strong>
           {p.price_kopecks > 0 ? format.money(p.price_kopecks / 100, "RUB") : t("search:quote")}
         </strong>
+        {p.min_price_kopecks != null && p.min_price_kopecks < p.price_kopecks && (
+          <span>
+            {t("search:fromPrice", { price: format.money(p.min_price_kopecks / 100, "RUB") })}
+          </span>
+        )}
         {p.price_kopecks > 0 && p.old_price_kopecks > p.price_kopecks && (
           <del>{format.money(p.old_price_kopecks / 100, "RUB")}</del>
         )}

@@ -547,6 +547,8 @@ export interface components {
             variant_count: number;
             /** Verdict */
             verdict: string;
+            /** Min Price Kopecks */
+            min_price_kopecks?: number | null;
             /** In Stock */
             in_stock?: boolean | null;
             /** Role */
