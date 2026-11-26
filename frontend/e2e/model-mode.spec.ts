@@ -26,7 +26,7 @@ test("a buyer compares the same search on rules, with the provider and from cach
       (r) => r.url().endsWith("/api/v1/search") && r.request().method() === "POST",
     )
   const rules = search()
-  await page.goto(`/search?${new URLSearchParams({ q: frozenQuery("variant-06") })}`)
+  await page.goto(`/search?${new URLSearchParams({ q: frozenQuery("variant-02") })}`)
   const initial: SearchResult = await (await rules).json()
   expect(initial.trace.model_mode).toBe("rules")
   expect(initial.trace.model_calls).toBe(0)
