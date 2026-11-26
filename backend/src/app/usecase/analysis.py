@@ -1,6 +1,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from time import perf_counter
 from typing import Protocol
 
 from app.domain.catalog_identity import catalog_key
@@ -128,6 +129,7 @@ class RunAnalysis:
                 )
                 verified = evidence is not None and evidence.get("verified", True)
                 attempt = {
+                    "checked_at": datetime.now(UTC).isoformat(),
                     **diagnosis,
                     "query": alias.text,
                     "family_id": target,
@@ -164,6 +166,7 @@ class RunAnalysis:
     async def diagnose(
         self, queries: tuple[str, ...], family: SearchFamily, use_model: bool
     ) -> JsonSchema:
+        started = perf_counter()
         details: JsonSchema = {"source": "rules", "reason": "rules_only", "model_calls": 0}
 
         def record(name: str, **detail: object) -> None:
@@ -189,6 +192,7 @@ class RunAnalysis:
         )
         if details["source"] == "rules":
             details["source"] = "observed_reformulation"
+        details.setdefault("task_ms", round((perf_counter() - started) * 1000, 2))
         return {"cause": "not_found", "cost_rub": model_cost_rub(details), **details}
 
     def proposal(
