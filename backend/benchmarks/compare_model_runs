@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+from argparse import ArgumentParser
+from pathlib import Path
+
+from model_pair import read_run
+from model_pair_report import render
+from observations import read_inputs
+
+BENCHMARKS = Path(__file__).resolve().parent
+RUNS = BENCHMARKS.parent / "data" / "evaluation"
+
+
+def main() -> None:
+    parser = ArgumentParser(description="Compare frozen search runs 3 and 4 offline.")
+    parser.add_argument("--before", type=Path, default=RUNS / "run-3.json")
+    parser.add_argument("--after", type=Path, default=RUNS / "run-4.json")
+    parser.add_argument("--eval-set", type=Path, default=BENCHMARKS / "eval-set-v1.json")
+    parser.add_argument("--store", type=Path, default=BENCHMARKS / "store-baseline-2026-11-26.json")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    try:
+        inputs = read_inputs(args.eval_set, args.store)
+        report = render(read_run(args.before, inputs, 3), read_run(args.after, inputs, 4))
+        if args.output:
+            if args.output.resolve() in {
+                p.resolve() for p in (args.before, args.after, args.eval_set, args.store)
+            }:
+                parser.error("The output path must differ from all inputs")
+            args.output.write_text(report)
+        else:
+            print(report, end="")
+    except (KeyError, TypeError, ValueError, OSError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()
