@@ -1,0 +1,20 @@
+.placeholder {
+  min-block-size: var(--state-min-height);
+  padding-block: var(--space-16);
+}
+
+.content {
+  min-inline-size: 0;
+}
+
+.content[data-stale="true"] {
+  opacity: 0.75;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--font-size-label);
+  font-variant-numeric: var(--font-numeric);
+}

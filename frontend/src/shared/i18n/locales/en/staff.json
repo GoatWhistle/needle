@@ -1,1 +1,50 @@
-{}
+{
+  "title": "Search analytics",
+  "description": "Inspect search activity and compare results on the evaluation sample.",
+  "loading": "Loading analytics",
+  "notMeasured": "No measurement",
+  "ratio": "{{numerator}} of {{denominator}}",
+  "filters": {
+    "source": "Data source",
+    "live": "Live traffic",
+    "synthetic": "Synthetic data",
+    "period": "Period",
+    "days": "Last {{count, number}} days",
+    "engine": "Search engine"
+  },
+  "engines": {
+    "smart": "Smart search",
+    "baseline": "BM25",
+    "store": "Store snapshot"
+  },
+  "activity": {
+    "title": "Search activity",
+    "searches": "Searches",
+    "empty": "Empty results",
+    "shortfalls": "Fewer than four available",
+    "failed": "Failed searches ({{count, number}})",
+    "failedDefinition": "A search counts as failed if it returned no results, found fewer than four available products, or received no click.",
+    "failedList": "Recent failed searches",
+    "popular": "Popular queries",
+    "query": "Query",
+    "outcome": "Outcome",
+    "clicked": "{{count, number}} available, clicked",
+    "noClick": "{{count, number}} available, no click",
+    "noFailures": "No failed searches for these filters",
+    "noSearches": "No searches for these filters",
+    "tryFilters": "Change the data source, period or search engine."
+  },
+  "evaluation": {
+    "title": "Evaluation runs",
+    "description": "Published measurements compare the engines on a fixed set of queries. Each cell gives the count that met the criterion and the count that could be measured.",
+    "runPicker": "Evaluation run",
+    "runCompleted": "Run {{run}}, {{date}}",
+    "tableLabel": "Evaluation results by engine",
+    "measure": "Metric",
+    "observed": "Responses: {{value}}",
+    "referenceFirst": "Reference product ranked first",
+    "fourAvailable": "At least four available",
+    "precision": "Relevant results in the first four slots",
+    "noRuns": "No evaluation runs have been published"
+  }
+}

@@ -1,0 +1,73 @@
+.comparison {
+  display: grid;
+  gap: var(--space-16);
+  min-inline-size: 0;
+}
+
+.metadata {
+  display: grid;
+  gap: var(--space-12);
+  align-items: end;
+}
+
+.run {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.run p {
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.viewport {
+  border: var(--hairline) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.table {
+  composes: table from "../report-content/report-content.module.css";
+  min-inline-size: 38rem;
+  font-size: var(--font-size-label);
+}
+
+.table th,
+.table td {
+  text-align: start;
+  padding: var(--space-12) var(--space-16);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.table thead {
+  background: var(--surface-sunken);
+}
+
+.table thead th:first-child {
+  inline-size: 28%;
+}
+
+.table tbody th {
+  font-weight: var(--weight-medium);
+}
+
+.table tbody tr {
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.table small {
+  display: block;
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--weight-regular);
+}
+
+.table [data-primary="true"] {
+  background: var(--surface-selected-soft);
+}
+
+@media (min-width: 48rem) {
+  .metadata {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.42fr);
+  }
+}
