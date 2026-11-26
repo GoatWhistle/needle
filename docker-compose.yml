@@ -33,12 +33,18 @@ services:
       - ./backend/migrations/postgres:/db/migrations:ro
     command: ["up"]
 
+  encoder:
+    pull_policy: never
+    image: ${COMPOSE_PROJECT_NAME:-app}-backend:${TAG:-latest}
+    environment:
+      HF_HUB_CACHE: /var/cache/needle/models
+    volumes:
+      - "${BGE_CACHE:-model-cache}:/var/cache/needle/models"
+    command: ["python", "-m", "app.prepare_encoder"]
+
   seed:
     image: ${COMPOSE_PROJECT_NAME:-app}-backend:${TAG:-latest}
-    build: &backend-build
-      context: backend
-      args:
-        LLM: ${LLM:-false}
+    pull_policy: never
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -47,13 +53,22 @@ services:
     command: ["python", "-m", "app.seed"]
 
   backend:
-    build: *backend-build
+    build:
+      context: backend
+      args:
+        LLM: ${LLM:-false}
+    image: ${COMPOSE_PROJECT_NAME:-app}-backend:${TAG:-latest}
     depends_on:
       seed:
         condition: service_completed_successfully
+      encoder:
+        condition: service_completed_successfully
     environment:
       DATABASE_URL: *database-url
-    image: ${COMPOSE_PROJECT_NAME:-app}-backend:${TAG:-latest}
+      HF_HUB_CACHE: /var/cache/needle/models
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - "${BGE_CACHE:-model-cache}:/var/cache/needle/models:ro"
     env_file:
       - path: .env
         required: false
@@ -90,3 +105,4 @@ services:
 
 volumes:
   catalog:
+  model-cache:
