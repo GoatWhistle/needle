@@ -56,5 +56,13 @@
   "unpricedRole": "Price or stock unavailable",
   "compatOs": "Operating system",
   "compatPlatform": "Platform",
-  "compatVersion": "Version"
+  "compatVersion": "Version",
+  "traceRefinement": "Query refinement",
+  "traceJudge": "Candidate review",
+  "inputTokens": "Input tokens: {{count, number}}",
+  "outputTokens": "Output tokens: {{count, number}}",
+  "model": "Model",
+  "cacheHit": "Cached response",
+  "modelUnavailable": "Model unavailable",
+  "modelUngrounded": "The catalog could not confirm the model response"
 }

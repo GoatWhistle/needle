@@ -5,6 +5,8 @@ import styles from "./search-trace.module.css"
 
 const titles = {
   intent: "search:traceIntent",
+  intent_refinement: "search:traceRefinement",
+  candidate_judge: "search:traceJudge",
   baseline_bm25: "search:traceBaseline",
   hybrid_retrieval: "search:traceRetrieval",
   ranking: "search:traceRanking",
@@ -18,7 +20,23 @@ const counts = {
   available: "search:available",
   blocks: "search:blocks",
   candidates: "search:candidates",
+  input_tokens: "search:inputTokens",
+  output_tokens: "search:outputTokens",
 } as const
+
+function StepSource({ step }: { step: Record<string, unknown> }) {
+  const { t } = useTranslation()
+  return (
+    <>
+      {step.source === "rules" && <span>{t("search:rules")}</span>}
+      {step.source === "model" && <span>{t("search:model")}</span>}
+      {typeof step.model === "string" && <span>{step.model}</span>}
+      {step.cached === true && <span>{t("search:cacheHit")}</span>}
+      {step.reason === "provider_failure" && <span>{t("search:modelUnavailable")}</span>}
+      {step.reason === "ungrounded" && <span>{t("search:modelUngrounded")}</span>}
+    </>
+  )
+}
 
 function isStep(value: unknown): value is Record<string, unknown> & { name: string } {
   return (
@@ -42,9 +60,7 @@ export function SearchTrace({ trace }: { trace: SearchResult["trace"] }) {
                 {typeof step.duration_ms === "number" && (
                   <span>{t("search:duration", { value: format.number(step.duration_ms, 2) })}</span>
                 )}
-                {typeof step.source === "string" && (
-                  <span>{step.source === "rules" ? t("search:rules") : step.source}</span>
-                )}
+                <StepSource step={step} />
               </div>
               {typeof step.normalized === "string" && <p lang="ru">{step.normalized}</p>}
               {Object.entries(counts).map(
