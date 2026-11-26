@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
 
+import common from "../src/shared/i18n/locales/ru/common.json" with { type: "json" }
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 import staff from "../src/shared/i18n/locales/ru/staff.json" with { type: "json" }
 
@@ -40,6 +41,7 @@ test.describe("live catalog", () => {
     const query = frozenQuery("organizer-01")
     const anonymous = await openSearch(page, query)
     expect(anonymous.trace.segment).toBe("smb")
+    await page.getByRole("button", { name: common.shell.demo }).click()
     const buyer = page.getByRole("combobox", { name: ru.profileLabel })
     await buyer.click()
     const selected = nextSearch(page, query)
@@ -75,7 +77,8 @@ test.describe("live catalog", () => {
     await expect(main.getByRole("heading", { name: ru.complements }).first()).toBeVisible()
     const trace = main.getByRole("button", { name: ru.trace })
     await trace.click()
-    await expect(trace).toHaveAttribute("aria-expanded", "true")
+    await expect(page.getByRole("dialog", { name: ru.trace })).toBeVisible()
+    await page.keyboard.press("Escape")
     expect(astra.available_count).toBeGreaterThanOrEqual(4)
     const server = await openSearch(page, frozenQuery("edge-05"))
     expect(server.groups.map((group) => group.label).sort()).toEqual(["hardware", "software"])

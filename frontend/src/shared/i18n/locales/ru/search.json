@@ -60,7 +60,7 @@
   "modelUnavailable": "Модель недоступна",
   "modelUngrounded": "Каталог не подтвердил ответ модели",
   "cacheMiss": "Сохранённого ответа модели нет",
-  "profileLabel": "Демопрофиль покупателя",
+  "profileLabel": "Смотреть как",
   "profileAnonymous": "Без профиля (малый и средний бизнес)",
   "profileOption": "{{name}} ({{segment}})",
   "segmentSmb": "Малый и средний бизнес",
@@ -69,6 +69,7 @@
   "segmentIndividual": "Частное лицо",
   "profilesError": "Не удалось загрузить профили покупателей",
   "traceBuyer": "Выбор предложения для покупателя",
+  "offerSpecs": "Характеристики предложения",
   "variantAttribute": "Характеристика",
   "variantValue": "Значение",
   "anyAttribute": "Все характеристики",
@@ -76,7 +77,10 @@
   "variantError": "Не удалось загрузить варианты",
   "variantRange": "Показаны {{first, number}}–{{last, number}} из {{total, number}}",
   "variantEmpty": "Вариантов с таким значением нет.",
+  "previousVariants": "Назад",
+  "nextVariants": "Далее",
   "variantsLoading": "Загрузка вариантов",
+  "representativeSpecs": "Характеристики выбранного предложения",
   "modelCalls": "Внешние вызовы: {{count, number}}",
   "modelLive": "Ответ модели",
   "modelTimeout": "Время ожидания модели истекло",
@@ -135,9 +139,32 @@
     "licence": "Тип лицензии",
     "unknown": "другое или отсутствует,не определено,не указано,не применяется"
   },
+  "categoryShortcuts": "Категории каталога",
+  "categoryLabels": {
+    "os": "ОС",
+    "antivirus": "Антивирусы",
+    "office": "Офис",
+    "backup": "Резервное копирование",
+    "servers": "Серверы",
+    "laptops": "Ноутбуки"
+  },
+  "categoryQueries": {
+    "os": "Операционные системы",
+    "antivirus": "Антивирусы для организаций",
+    "office": "Офисные программы",
+    "backup": "Программное обеспечение для резервного копирования",
+    "servers": "Rack-серверы",
+    "laptops": "Ноутбуки"
+  },
+  "exampleShortcuts": {
+    "layout": "rfcgthcrbq",
+    "server": "сервер",
+    "cad": "автокад",
+    "office": "замена microsoft office"
+  },
   "closeVariants": "Закрыть варианты",
   "facetCount": "{{value}} ({{count, number}})",
-  "lowestPriceFirst": "Сначала дешевле",
   "moreVariants": "Показать ещё",
-  "variantNumber": "Предложение {{id, number}}"
+  "variantNumber": "Предложение {{id, number}}",
+  "lowestPriceFirst": "Сначала дешевле"
 }

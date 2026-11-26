@@ -28,12 +28,6 @@
   column-gap: var(--space-12);
 }
 
-.system {
-  font-size: var(--font-size-label);
-  color: var(--text-secondary);
-  text-underline-offset: var(--space-4);
-}
-
 .navigation {
   display: flex;
   gap: var(--space-4);
@@ -89,10 +83,6 @@
   .brand img {
     block-size: clamp(var(--space-20), 6vw, var(--space-24));
   }
-
-  .system {
-    font-size: var(--font-size-caption);
-  }
 }
 
 @media (max-width: 48rem) {
@@ -118,8 +108,9 @@
     padding-inline: var(--space-4);
   }
 
-  .header[data-product="true"] > :nth-child(3) {
+  .demo {
     grid-area: 2 / 2;
+    justify-self: end;
   }
 }
 @media (max-width: 48rem) {
@@ -130,4 +121,19 @@
   .header[data-product="true"] .navItem {
     gap: var(--space-4);
   }
+}
+
+.demo {
+  position: relative;
+}
+.demoPanel {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-4));
+  inset-inline-end: 0;
+  z-index: var(--layer-popover);
+  inline-size: min(var(--panel-min), calc(100vw - 2 * var(--space-12)));
+}
+
+.demoModel {
+  justify-self: start;
 }
