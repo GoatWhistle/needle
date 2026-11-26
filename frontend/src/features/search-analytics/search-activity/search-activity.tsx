@@ -13,7 +13,7 @@ const periods = [7, 30, 90] as const
 export function SearchActivity() {
   const { t } = useTranslation()
   const [days, setDays] = useState<number>(7)
-  const [synthetic, setSynthetic] = useState(false)
+  const [synthetic, setSynthetic] = useState(true)
   const [engine, setEngine] = useState<MetricsFilters["engine"]>("smart")
   const metrics = useSearchMetrics({ days, synthetic, engine })
 
@@ -53,9 +53,7 @@ export function SearchActivity() {
       </div>
       {synthetic && <SyntheticComparison days={days} />}
       <ReportContent result={metrics}>{(data) => <ActivityReport metrics={data} />}</ReportContent>
-      {engine === "smart" && (
-        <ProposalQueue key={String(synthetic)} synthetic={synthetic} days={days} />
-      )}
+      <ProposalQueue key={`${synthetic}/${days}`} synthetic={synthetic} days={days} />
     </section>
   )
 }

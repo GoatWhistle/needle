@@ -70,6 +70,30 @@
     "accepted": "Proposal accepted.",
     "rejected": "Proposal rejected.",
     "checkQuery": "Check results for “{{query}}”",
-    "empty": "No proposals awaiting review."
+    "empty": "No proposals awaiting review.",
+    "sample": "Verification on {{count, number}} frozen queries",
+    "syntheticSource": "Smart search on synthetic sessions. Proposals take effect after approval.",
+    "liveSource": "Smart search on visitor sessions. Proposals take effect after approval.",
+    "followups": "Clicks on this family after a refined search: {{count, number}}"
+  },
+  "sections": "Analytics sections",
+  "diagnosis": {
+    "current": "Latest check",
+    "original": "Diagnosis when proposed",
+    "live": "Live model answer",
+    "cached": "Cached model answer",
+    "rules": "Journal rules",
+    "unknown": "Decision source was not recorded",
+    "cacheMiss": "No cached answer was available.",
+    "failure": "The model could not provide a valid answer.",
+    "timeout": "The model timed out.",
+    "ungrounded": "The answer did not match the observed reformulation.",
+    "verified": "Verification passed",
+    "rejected": "Verification failed",
+    "cachedAttempt": "A cached answer was checked",
+    "calls": "External calls: {{count, number}}",
+    "input": "Input tokens: {{count, number}}",
+    "output": "Output tokens: {{count, number}}",
+    "seconds": "{{seconds, number}} s"
   }
 }

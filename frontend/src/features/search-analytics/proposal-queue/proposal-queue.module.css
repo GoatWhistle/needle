@@ -28,3 +28,50 @@
 .feedback {
   color: var(--text-secondary);
 }
+
+.current,
+.original {
+  display: grid;
+  gap: var(--space-8);
+  overflow-wrap: anywhere;
+}
+
+.current ul {
+  display: grid;
+  gap: var(--space-12);
+  list-style: none;
+  padding: 0;
+}
+
+.current li {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-12);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.source,
+.usage,
+.outcome {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-12);
+}
+
+.diagnosis {
+  display: grid;
+  gap: var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+  overflow-wrap: anywhere;
+}
+
+.usage {
+  font-variant-numeric: var(--font-numeric);
+}
+
+.usage:empty,
+.feedback:empty {
+  display: none;
+}
