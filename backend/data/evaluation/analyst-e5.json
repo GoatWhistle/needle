@@ -1,0 +1,232 @@
+{
+  "date": "2026-11-26",
+  "cohort": "demo-v1",
+  "synthetic": true,
+  "use_model": true,
+  "cache_namespace": "paired-e5-4",
+  "result": {
+    "clusters": 17,
+    "checked": 4,
+    "created": 3,
+    "steps": [
+      {
+        "cause": "not_found",
+        "source": "model",
+        "reason": "accepted",
+        "model_calls": 1,
+        "name": "failure_analysis",
+        "task_ms": 5704.73,
+        "cached": false,
+        "model_duration_ms": 5610,
+        "model": "gpt-6.2-sol",
+        "input_tokens": 7833,
+        "output_tokens": 29,
+        "cost_usd": null,
+        "mode": "live",
+        "query": "astra linxu",
+        "verified": true
+      },
+      {
+        "cause": "not_found",
+        "source": "model",
+        "reason": "accepted",
+        "model_calls": 1,
+        "name": "failure_analysis",
+        "task_ms": 12151.17,
+        "cached": false,
+        "model_duration_ms": 12076,
+        "model": "gpt-6.2-sol",
+        "input_tokens": 7761,
+        "output_tokens": 30,
+        "cost_usd": null,
+        "mode": "live",
+        "query": "фтнвуыл",
+        "verified": false
+      },
+      {
+        "cause": "not_found",
+        "source": "model",
+        "reason": "accepted",
+        "model_calls": 1,
+        "name": "failure_analysis",
+        "task_ms": 7442.18,
+        "cached": false,
+        "model_duration_ms": 7337,
+        "model": "gpt-6.2-sol",
+        "input_tokens": 7815,
+        "output_tokens": 30,
+        "cost_usd": null,
+        "mode": "live",
+        "query": "skaner-vs",
+        "verified": true
+      },
+      {
+        "cause": "not_found",
+        "source": "model",
+        "reason": "accepted",
+        "model_calls": 1,
+        "name": "failure_analysis",
+        "task_ms": 10720.7,
+        "cached": false,
+        "model_duration_ms": 10651,
+        "model": "gpt-6.2-sol",
+        "input_tokens": 7761,
+        "output_tokens": 31,
+        "cost_usd": null,
+        "mode": "live",
+        "query": "эмтээс линк",
+        "verified": true
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "query": "astra linxu",
+      "family_id": 121231,
+      "status": "pending",
+      "search_count": 1,
+      "eval_set_sha256": "cfd939de9002e668a48592516183a674b410090bde266815c06f047c01a083cb",
+      "sample_size": 64,
+      "cluster": {
+        "before": 0,
+        "after": 1,
+        "total": 1,
+        "cases": [
+          {
+            "after": [
+              121231,
+              165644,
+              232593,
+              372059
+            ],
+            "query": "astra linxu",
+            "before": [
+              384577,
+              397827,
+              397818,
+              377090
+            ]
+          }
+        ]
+      },
+      "reference_first": {
+        "before": 51,
+        "after": 52,
+        "total": 58
+      },
+      "acceptable_slots": {
+        "before": 72,
+        "after": 73,
+        "total": 232
+      },
+      "regressions": [],
+      "observations": [
+        {
+          "family_id": 121231,
+          "failed_search_id": "9e30ebc3-b0dc-516c-93b9-1f4a63c5ef5b",
+          "followup_search_id": "ceeea9c2-03a8-51e5-9be1-15887945893c"
+        }
+      ]
+    },
+    {
+      "query": "skaner-vs",
+      "family_id": 46421,
+      "status": "pending",
+      "search_count": 3,
+      "eval_set_sha256": "cfd939de9002e668a48592516183a674b410090bde266815c06f047c01a083cb",
+      "sample_size": 64,
+      "cluster": {
+        "before": 0,
+        "after": 1,
+        "total": 1,
+        "cases": [
+          {
+            "after": [
+              46421,
+              39170,
+              28574,
+              428013
+            ],
+            "query": "skaner-vs",
+            "before": [
+              -462428,
+              -432933,
+              -527854,
+              -425353
+            ]
+          }
+        ]
+      },
+      "reference_first": {
+        "before": 51,
+        "after": 52,
+        "total": 58
+      },
+      "acceptable_slots": {
+        "before": 72,
+        "after": 73,
+        "total": 232
+      },
+      "regressions": [],
+      "observations": [
+        {
+          "family_id": 46421,
+          "failed_search_id": "66fcda27-6368-57a7-9859-b98c301b4a2a",
+          "followup_search_id": "b17bd5b9-48d3-5f2f-b726-3eadfaa449d8"
+        },
+        {
+          "family_id": 46421,
+          "failed_search_id": "16f841fe-976d-56c5-bc3b-aa8eef1c293a",
+          "followup_search_id": "1952ba48-73f5-574f-b732-578a7a7c649a"
+        },
+        {
+          "family_id": 46421,
+          "failed_search_id": "2d6e9c5c-9eca-5e5f-aec2-8391fce9ecd8",
+          "followup_search_id": "86711958-9fc3-5575-94b1-3f3004fe8b8b"
+        }
+      ]
+    },
+    {
+      "query": "эмтээс линк",
+      "family_id": 447242,
+      "status": "pending",
+      "search_count": 1,
+      "eval_set_sha256": "cfd939de9002e668a48592516183a674b410090bde266815c06f047c01a083cb",
+      "sample_size": 64,
+      "cluster": {
+        "before": 0,
+        "after": 1,
+        "total": 1,
+        "cases": [
+          {
+            "after": [
+              447242,
+              447243,
+              414326
+            ],
+            "query": "эмтээс линк",
+            "before": []
+          }
+        ]
+      },
+      "reference_first": {
+        "before": 51,
+        "after": 52,
+        "total": 58
+      },
+      "acceptable_slots": {
+        "before": 72,
+        "after": 75,
+        "total": 232
+      },
+      "regressions": [],
+      "observations": [
+        {
+          "family_id": 447242,
+          "failed_search_id": "bcf0629d-f726-5ad4-b044-9f5632272ebb",
+          "followup_search_id": "a027cf0a-f106-5831-96a7-45e6f694a8f6"
+        }
+      ]
+    }
+  ]
+}
