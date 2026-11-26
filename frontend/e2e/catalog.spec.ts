@@ -118,6 +118,8 @@ test.describe("live catalog", () => {
     const result = await openSearch(page, "zzqxyz".repeat(36))
     expect(result.available_count).toBe(0)
     await expect(page.getByText(ru.empty, { exact: true })).toBeVisible()
+    await expect(page.locator("main [data-skeleton]")).toHaveCount(0)
+    await expect(page.getByRole("heading", { name: ru.results })).toHaveCount(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
   })
 

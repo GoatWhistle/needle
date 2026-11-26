@@ -17,6 +17,7 @@ export function Results({ result }: { result: SearchResult }) {
   const { t } = useTranslation()
   const errors = useErrorText()
   const client = useQueryClient()
+  const empty = result.groups.every((group) => group.products.length === 0)
   const [selected, setSelected] = useState<number | null>(null)
   const click = useMutation({
     mutationFn: (id: number) => recordClick(result.search_id, id),
@@ -79,6 +80,7 @@ export function Results({ result }: { result: SearchResult }) {
       )}
       {result.groups.map(
         (g, i) =>
+          !empty &&
           (selected === null || selected === i) && (
             <section className={styles.section} key={g.label + g.category_id}>
               <SectionHeader
@@ -105,7 +107,7 @@ export function Results({ result }: { result: SearchResult }) {
             </section>
           ),
       )}
-      {result.groups.every((g) => g.products.length === 0) && (
+      {empty && (
         <EmptyState icon="empty" title={t("search:empty")} description={t("search:emptyHint")} />
       )}
       {result.blocks.map((b) => (

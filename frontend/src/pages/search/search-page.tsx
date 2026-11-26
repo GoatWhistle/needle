@@ -90,7 +90,7 @@ export function SearchPage() {
           />
         )}
       </section>
-      {loading === "skeleton" && <Skeleton lines={4} />}
+      {loading === "skeleton" && !result.data && !result.isError && <Skeleton lines={4} />}
       {result.isError && (
         <ErrorState
           title={t("search:searchError")}
