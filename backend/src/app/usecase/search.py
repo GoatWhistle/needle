@@ -9,6 +9,7 @@ from app.domain.assembly import assemble as assemble_judged
 from app.domain.catalog_identity import catalog_key
 from app.domain.errors import ProfileNotFound
 from app.domain.inference import JsonSchema
+from app.domain.normalization import layout, normalize
 from app.domain.retrieval import baseline_results, reciprocal_rank
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
 from app.domain.search_alias import SearchAlias, alias_intent
@@ -205,21 +206,12 @@ class Search:
         return hits
 
     async def suggest(self, prefix: str, limit: int) -> list[Product]:
-        ids = await asyncio.to_thread(self.suggestions.families, prefix, limit * 3)
+        ids = await asyncio.to_thread(self.suggestions.families, prefix, limit)
         if len(prefix.strip()) >= 3:
             intent = await asyncio.to_thread(self.infer, prefix, self.catalog)
-            corrected = await asyncio.to_thread(
-                self.suggestions.families, intent.normalized, limit * 3
-            )
-            ids = list(dict.fromkeys([*ids, *corrected]))
-            ids.sort(
-                key=lambda i: (
-                    i != intent.family_id,
-                    bool(intent.vendor and self.catalog.families[i].vendor != intent.vendor),
-                    not self.catalog.families[i]
-                    .name.casefold()
-                    .startswith(intent.normalized.casefold()),
-                )
-            )
+            resolved = intent.family_id
+            complete = intent.normalized in {normalize(prefix), normalize(layout(prefix))}
+            if resolved is not None and (resolved in ids or complete):
+                ids = [resolved, *(i for i in ids if i != resolved)]
         async with self.uow() as tx:
             return list((await self.display.products(tx.view, ids[:limit], ())).values())

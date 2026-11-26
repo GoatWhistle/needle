@@ -3,8 +3,12 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
 
+from app.domain.catalog_identity import catalog_key
+from app.domain.normalization import alias_surfaces, layout, transliterate
 from app.domain.search import SearchCatalog, Term
 from app.repository.index.terms import DocumentKey, family_keys, term_key
+
+_PRODUCT_NAMES = {"autocad": "autodesk autocad"}
 
 
 @dataclass(slots=True)
@@ -46,7 +50,10 @@ class _PrefixTree:
         while stack:
             node, previous, before_previous, previous_char = stack.pop()
             for char, child in node.children.items():
-                current = [previous[0] + 1]
+                depth = previous[0]
+                if depth < 2 and char != prefix[depth]:
+                    continue
+                current = [depth + 1]
                 for i, expected in enumerate(prefix, start=1):
                     cost = min(
                         current[-1] + 1, previous[i] + 1, previous[i - 1] + (char != expected)
@@ -72,16 +79,31 @@ class PrefixIndex:
         self._catalog = catalog
         self._normalize = normalize
         self._family_ids = {
-            key: tuple(
-                family_id for family_id in ids if catalog.families[family_id].available_count
-            )
+            key: tuple(i for i in ids if catalog.families[i].available_count)
             for key, ids in family_keys(catalog).items()
         }
+        self._name_words = {i: catalog_key(f.name).split() for i, f in catalog.families.items()}
         self._names = _PrefixTree()
+        self._brands = _PrefixTree()
+        self._canonical: dict[str, set[DocumentKey]] = {}
+        self._official: dict[str, set[DocumentKey]] = {}
         for family in catalog.families.values():
             key: DocumentKey = ("family", str(family.id))
-            if self._family_ids[key]:
-                self._insert(self._names, family.name, key, suffixes=True)
+            self._insert(self._names, family.name, key, suffixes=True)
+            vendor: DocumentKey = ("vendor", family.vendor.casefold())
+            for label in (family.vendor, family.vendor_name):
+                for form in self._forms(label):
+                    self._brands.insert(form, vendor)
+                    for word in {form, *form.split()}:
+                        self._canonical.setdefault(word, set()).add(vendor)
+            for form in self._forms(family.name):
+                vendor_forms = self._forms(family.vendor_name) | self._forms(family.vendor)
+                for label in vendor_forms:
+                    if form.startswith(label + " "):
+                        self._official.setdefault(form[len(label) + 1 :], set()).add(key)
+                self._official.setdefault(form, set()).add(key)
+                for token in {form, *form.split()}:
+                    self._canonical.setdefault(token, set()).add(key)
         for category in catalog.categories.values():
             key = ("category", str(category.id))
             if self._family_ids.get(key):
@@ -92,40 +114,81 @@ class PrefixIndex:
         aliases = _PrefixTree()
         for term in terms:
             key = term_key(term)
-            if self._family_ids.get(key):
-                self._insert(aliases, term.normalized, key, suffixes=False)
+            if key in self._family_ids:
+                for form in (term.normalized, term.surface):
+                    self._insert(aliases, form, key, suffixes=False)
+        preferred = _PrefixTree()
+        for surface, canonical in alias_surfaces():
+            targets = self._canonical.get(canonical, set())
+            vendors = {target for target in targets if target[0] == "vendor"}
+            qualified = self._official.get(_PRODUCT_NAMES.get(canonical, canonical))
+            for target in vendors or qualified or self._official.get(canonical) or targets:
+                preferred.insert(surface, target)
+        self._preferred = preferred
         self._aliases = aliases
 
     def families(self, prefix: str, limit: int) -> list[int]:
         queries = self._forms(prefix)
         if limit <= 0 or not queries:
             return []
+        raw = " ".join(prefix.casefold().split())
+        queries.add(layout(raw))
+        if sum("а" <= c <= "я" for c in raw) >= 3:
+            queries.add(transliterate(raw))
         priorities: dict[int, int] = {}
-        aliases = self._aliases
         for query in queries:
-            for tree, priority in ((self._names, 0), (aliases, 1)):
-                for target, exact in tree.prefixes(query):
-                    self._score(target, priority + (0 if exact else 2), priorities)
-        if len(priorities) < limit:
+            for target, exact in self._preferred.prefixes(query):
+                self._score(target, 1 if exact else 3, priorities, named=True)
+        preferred = bool(priorities)
+        if not preferred:
+            for query in queries:
+                for tree in (self._aliases, self._brands):
+                    for target, exact in tree.prefixes(query):
+                        self._score(target, 1 if exact else 3, priorities, named=True)
+        brand_matches = bool(priorities)
+        for query in queries:
+            for target, exact in self._names.prefixes(query):
+                if brand_matches and not exact:
+                    continue
+                if not preferred or (target[0] == "family" and int(target[1]) in priorities):
+                    self._score(target, 0 if exact else 4, priorities, named=exact)
+        if not brand_matches and len(priorities) < limit / 2:
             for query in queries:
                 if len(query) >= 4:
-                    for tree, priority in ((self._names, 4), (aliases, 5)):
+                    for tree in (self._names, self._aliases, self._brands):
                         for target in tree.near_prefixes(query):
-                            self._score(target, priority, priorities)
+                            if target[0] != "category":
+                                self._score(target, 6, priorities)
+        forms = tuple({*queries, *(transliterate(q) for q in queries if len(q) >= 3)})
 
-        return sorted(
-            priorities,
-            key=lambda family_id: (
+        def order(family_id: int) -> tuple[int, int, int, float, int]:
+            words = self._name_words[family_id]
+            name_match = 2
+            if brand_matches and words:
+                if words[0].startswith(forms):
+                    vendor = self._catalog.families[family_id].vendor
+                    name_match = -int("".join(words).startswith(vendor))
+                elif any(word.startswith(forms) for word in words[1:]):
+                    name_match = 1
+            return (
                 priorities[family_id],
+                name_match,
+                len(words) if name_match < 2 else 0,
                 -self._catalog.families[family_id].popularity,
                 family_id,
-            ),
-        )[:limit]
+            )
 
-    def _score(self, target: DocumentKey, priority: int, priorities: dict[int, int]) -> None:
-        target_priority = priority + (0 if target[0] == "family" else 1)
-        for family_id in self._family_ids[target]:
-            priorities[family_id] = min(priorities.get(family_id, target_priority), target_priority)
+        return sorted(priorities, key=order)[:limit]
+
+    def _score(
+        self, target: DocumentKey, priority: int, scores: dict[int, int], *, named: bool = False
+    ) -> None:
+        ids = self._family_ids[target]
+        if named and target[0] == "family":
+            ids = (int(target[1]),)
+        for family_id in ids:
+            score = priority + (target[0] == "category")
+            scores[family_id] = min(scores.get(family_id, score), score)
 
     def _forms(self, value: str) -> set[str]:
         return {

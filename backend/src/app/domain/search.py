@@ -34,6 +34,7 @@ class Term:
     normalized: str
     kind: TargetKind
     target: str
+    surface: str = ""
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

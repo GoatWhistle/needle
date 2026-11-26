@@ -72,11 +72,15 @@ class MemoryView:
         terms = {}
         for key, t in self.state.lexicon.terms.items():
             if t.vendor is not None:
-                terms[key] = Term(normalized=key, kind="vendor", target=t.vendor)
+                terms[key] = Term(normalized=key, surface=t.text, kind="vendor", target=t.vendor)
             elif t.family is not None:
-                terms[key] = Term(normalized=key, kind="family", target=str(t.family))
+                terms[key] = Term(
+                    normalized=key, surface=t.text, kind="family", target=str(t.family)
+                )
             else:
-                terms[key] = Term(normalized=key, kind="category", target=str(t.category))
+                terms[key] = Term(
+                    normalized=key, surface=t.text, kind="category", target=str(t.category)
+                )
         return SearchCatalog(families, categories, terms)
 
     async def variant_inventory(self, family_id: int) -> list[VariantOffer] | None:
