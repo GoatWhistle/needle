@@ -38,19 +38,28 @@ https://my.mts-link.ru/j/softline/28838807109/record-new/28474015886
 
 убери фиксацию времени вообще во всех задачах. мы не работаем по времени
 
+да, составь задание агенту. будет как второй план лежать. потом запущу его подумать над этой гипотезой
+
+да, вноси правки
+
+агент тут ответил
+
 так. спуллься. пришла дизайн система для всего проекта , чтобы ты по ней присал фронтенд
+
+Да, применяй. Правило уже записано: R1, R4, R8 в work/domain-model.md и этап E1b в work/plan-v1.md — сделай E1b по нему, потом продолжай E3. Если совместимость проверить не по чему, товар в топ-4 не идёт и остаётся в блоке «дополнит решение». Метрику заполнения сначала запиши в docs/validation-plan.md, прогон публикуй рядом с прогоном 1, его не переписывай. Мои правки в work/ и docs/glossary.md закоммить отдельным коммитом docs, не смешивая со своим кодом.
 
 ## Current state
 
-- Active task: implement [plan v1](../work/plan-v1.md) in order, beginning with E0. Branch `feat/smart-search` created from `docs/smart-search-design` at `85e0f334fbe99e177dc2fa4a03337c251df4ce35`. SDK defaults and the required package upgrade belong in the first commit.
+- Telegram chat review at `feat/smart-search` / `a53be44e399ba41dff74ac1ed939182c9a3b92af`: [summary and sources](../brief/telegram-case-summary.md) saved at the user’s request. Its approved fill and availability rules were applied in E1b.
+
+- Active task: implement [plan v1](../work/plan-v1.md) in order, now on E3. Branch `feat/smart-search` created from `docs/smart-search-design` at `85e0f334fbe99e177dc2fa4a03337c251df4ce35`.
 - No live model calls or pushes. Freeze evaluation inputs before the first run. The user selected the delivered Needle design system for E2. Stop on a data contradiction and agree the correction.
 - Sources: [brief](../brief/README.md), [catalog analysis](../work/research/catalog-feed.md), [solution](../work/solution.md), [domain](../work/domain-model.md), [schema](../work/schema.md), [ADRs](../docs/adr/).
 - The cabinet shows 28 November at 12:00 MSK, the regulations 10:00. The plan has no time boxes: stages go by order and Done criteria.
 - Previous SDK smoke test with the local login verified the defaults on SDK 0.172.0. Any new live run requires a manual request.
 
-## E0 and E1 verified; E2 next
+## E0–E2 verified; E3 in progress
 
-- Branch feat/smart-search, E1 report revision 08a11e9. E0 data import, embeddings, frozen labels and store capture are on the branch. [Evaluation and limitations](../docs/evidence.md).
-- E1 verified with Ruff, mypy, backend unit and real Postgres HTTP integration tests. The macOS native normalization crash is resolved. The frozen run covers both engines and the store; each smart result group has four distinct available families or the correct shortfall.
-- Merged origin/main at 5604c17 via 566eca2. The user selected [Needle](../docs/design-system.md) for all frontend work. Frontend verify passed. The local showcase is distinct from the production API search. No outstanding failed stage checks.
-- E2 next: implement the buyer search and staff metrics on the real API with the delivered tokens and components. Verify demo steps 1–4 in both themes and languages. E3 and E4 follow. Keyless Compose project needle-e0-verify uses port 18081; API 18001.
+- [E0 through E2 evidence](../docs/evidence.md), including frozen run 1 (08a11e9), E2 on 3e9c93d and keyless demo steps 1–4. Long-query overflow and macOS normalization crash fixed and verified. Compose project needle-e0-verify serves /search and /staff on 18081, API 18001.
+- E1b complete. User's docs: a12e078. Preregistration: d4c1ad0. [Published E1b results](../docs/evidence.md#прогон-e1b-заполнение-первых-четырёх-мест): e4af4f2. Frozen set, run 1 JSON and original report block unchanged. SQL verified the single distinct complement pair. R8 click/shortfall HTTP regression: 16ee8ea.
+- E3.1 passed on feat/smart-search / c35dbbe. All 64 E1b outputs matched on keyless Compose. A PostgreSQL cache CHECK mismatch found by the new fake-model HTTP test is fixed. All 156 unit, 3 integration and 9 browser tests passed. Evidence 5be7294. E3.2 catalog enrichment in progress in separate worktrees feat/catalog-enrichment (storage/execution) and feat/offer-compatibility (pure offer-level extraction). Next: generate and seed the offline snapshot, verify scope and idempotence, then the preregistered reranking comparison, remaining E3 and E4. No live model calls or push.
