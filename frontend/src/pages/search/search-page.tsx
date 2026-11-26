@@ -3,13 +3,14 @@ import { useEffect, useState } from "react"
 import { useLocation, useSearchParams } from "react-router"
 import { search } from "@/entities/catalog"
 import { CatalogLanding } from "@/features/catalog-browse/catalog-landing"
-import { BuyerProfile } from "@/features/catalog-search/buyer-profile"
+import { CatalogShortcuts } from "@/features/catalog-browse/catalog-shortcuts"
+import { buyerProfileId } from "@/features/catalog-search/buyer-profile"
 import { Results } from "@/features/catalog-search/results"
 import { SearchForm } from "@/features/catalog-search/search-form"
 import { useDocumentTitle, useErrorText, useTranslation } from "@/shared/i18n"
 import { useModelPreference } from "@/shared/model-preference"
 import { useLoadingIndicator } from "@/shared/motion"
-import { Button, ButtonLink, ErrorState, Skeleton } from "@/shared/ui"
+import { ButtonLink, ErrorState, Skeleton } from "@/shared/ui"
 import styles from "./search-page.module.css"
 
 export function SearchPage() {
@@ -19,8 +20,7 @@ export function SearchPage() {
   const location = useLocation()
   const term = (params.get("q") ?? "").trim()
   const literal = params.get("literal") === "1"
-  const profileId = Number(params.get("profile"))
-  const customerId = Number.isSafeInteger(profileId) && profileId > 0 ? profileId : null
+  const customerId = buyerProfileId(params)
   const [value, setValue] = useState(term)
   useEffect(() => setValue(term), [term])
   const client = useQueryClient()
@@ -47,16 +47,9 @@ export function SearchPage() {
     next.set("q", query)
     setParams(next)
   }
-  function changeProfile(id: number | null) {
-    const next = new URLSearchParams(params)
-    if (id === null) next.delete("profile")
-    else next.set("profile", String(id))
-    setParams(next)
-  }
   const form = (
     <SearchForm value={value} onChange={setValue} onSearch={submit} pending={result.isFetching} />
   )
-  const profile = <BuyerProfile value={customerId} onChange={changeProfile} />
   const landing = (
     <div className={styles.panel} data-landing>
       <h1 className={styles.title} tabIndex={-1}>
@@ -64,28 +57,22 @@ export function SearchPage() {
       </h1>
       <p className={styles.scope}>{t("search:catalogScope")}</p>
       {form}
-      <div className={styles.tools}>
-        <div className={styles.profile}>{profile}</div>
-        <div className={styles.examples}>
-          <span>{t("search:try")}</span>
-          <Button variant="ghost" size="compact" onClick={() => submit(t("search:exampleQuery"))}>
-            {t("search:exampleLabel")}
-          </Button>
-        </div>
-      </div>
     </div>
   )
   return (
     <div className={styles.page}>
       {!term ? (
-        <CatalogLanding searchPanel={landing} customerId={customerId} />
+        <CatalogLanding
+          searchPanel={landing}
+          shortcuts={<CatalogShortcuts onSearch={submit} />}
+          customerId={customerId}
+        />
       ) : (
         <section className={styles.searchBar}>
           <h1 className="visually-hidden" tabIndex={-1}>
             {t("search:title")}
           </h1>
           {form}
-          <div className={styles.resultProfile}>{profile}</div>
           <ButtonLink
             to={customerId === null ? "/search" : `/search?profile=${customerId}`}
             variant="secondary"

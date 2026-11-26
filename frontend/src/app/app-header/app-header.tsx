@@ -1,11 +1,11 @@
 import { Link, NavLink, useLocation } from "react-router"
 import { LocaleSwitch } from "@/features/locale-switch"
-import { ModelModeSwitch } from "@/features/model-mode/model-mode-switch"
 import { ThemeSwitch } from "@/features/theme-switch"
 import { useTranslation } from "@/shared/i18n"
 import { useTheme } from "@/shared/theme"
 import { Icon } from "@/shared/ui"
 import styles from "./app-header.module.css"
+import { DemoMenu } from "./demo-menu"
 
 export function AppHeader() {
   const { t } = useTranslation()
@@ -23,16 +23,6 @@ export function AppHeader() {
             alt={t("common:app.name")}
           />
         </Link>
-        {pathname === "/demo" ? (
-          <Link
-            to="/design-system"
-            viewTransition
-            className={styles.system}
-            aria-label={t("design:title")}
-          >
-            {t("common:shell.system")}
-          </Link>
-        ) : null}
       </div>
       <nav className={styles.navigation} aria-label={t("common:shell.navigation")}>
         <NavLink className={() => styles.navItem} to="/search" viewTransition>
@@ -44,7 +34,7 @@ export function AppHeader() {
           {t("common:shell.staff")}
         </NavLink>
       </nav>
-      {product && <ModelModeSwitch />}
+      {pathname === "/search" && <DemoMenu />}
       <div className={styles.controls}>
         <LocaleSwitch compact />
         <ThemeSwitch compact />

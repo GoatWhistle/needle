@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
+import common from "../src/shared/i18n/locales/ru/common.json" with { type: "json" }
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 
 import { frozenQuery } from "./frozen-query"
@@ -29,6 +30,7 @@ test("a buyer compares the same search on rules, with the provider and from cach
   const initial: SearchResult = await (await rules).json()
   expect(initial.trace.model_mode).toBe("rules")
   expect(initial.trace.model_calls).toBe(0)
+  await page.getByRole("button", { name: common.shell.demo }).click()
   const toggle = page.getByRole("switch")
   await expect(toggle).not.toBeChecked()
   const live = search()
@@ -46,6 +48,7 @@ test("a buyer compares the same search on rules, with the provider and from cach
   expect(cached.trace.model_calls).toBe(0)
   await page.getByRole("button", { name: ru.trace }).click()
   await expect(page.getByText(ru.cacheHit).first()).toBeVisible()
+  await page.keyboard.press("Escape")
   await page.locator('header nav a[href="/staff"]').click()
   await expect(toggle).toBeChecked()
   await toggle.focus()

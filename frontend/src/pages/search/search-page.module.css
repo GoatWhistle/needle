@@ -47,38 +47,6 @@
 .panel[data-landing="true"] search input::placeholder {
   color: var(--photo-muted);
 }
-.tools {
-  display: flex;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: var(--space-8) var(--space-24);
-}
-.profile {
-  inline-size: min(100%, var(--field-max-width));
-}
-.panel[data-landing="true"] .profile {
-  inline-size: min(100%, 23rem);
-}
-.panel[data-landing="true"] .profile label {
-  color: var(--action-primary-text);
-}
-.examples {
-  display: flex;
-  align-items: center;
-  color: var(--action-primary-text);
-  gap: var(--space-8);
-  font-size: var(--font-size-label);
-}
-.examples button {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-@media (hover: hover) and (pointer: fine) {
-  .examples button:hover {
-    text-decoration-thickness: 2px;
-  }
-}
 @media (max-width: 48rem) {
   .page {
     padding-block-start: 0;
@@ -101,22 +69,18 @@
   inset-block-start: 0;
   z-index: var(--layer-sticky);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(var(--term-min), 24%) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: var(--space-8) var(--space-16);
   padding-block: var(--space-8) var(--space-12);
   background: var(--surface-base);
   border-block-end: var(--hairline) solid var(--border-subtle);
 }
-.resultProfile {
-  min-width: 0;
-}
 .back {
   justify-self: start;
 }
 @media (max-width: 48rem) {
   .searchBar {
-    grid-template-columns: minmax(0, 1fr) auto;
     column-gap: var(--space-8);
   }
   .searchBar > search {
@@ -125,10 +89,4 @@
   .back {
     padding-inline: var(--space-12);
   }
-}
-
-.profile button[role="combobox"] > span {
-  white-space: normal;
-  overflow: visible;
-  text-align: start;
 }

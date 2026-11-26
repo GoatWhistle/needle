@@ -60,7 +60,7 @@
   "modelUnavailable": "Model unavailable",
   "modelUngrounded": "The catalog could not confirm the model response",
   "cacheMiss": "No cached model response",
-  "profileLabel": "Demo buyer profile",
+  "profileLabel": "View as",
   "profileAnonymous": "Anonymous (small and medium business)",
   "profileOption": "{{name}} ({{segment}})",
   "segmentSmb": "Small and medium business",
@@ -130,5 +130,28 @@
     "term": "Term,Duration,Validity period",
     "licence": "Licence type,License type",
     "unknown": "other or absent,not specified,not applicable"
+  },
+  "categoryShortcuts": "Catalogue categories",
+  "categoryLabels": {
+    "os": "Operating systems",
+    "antivirus": "Antivirus",
+    "office": "Office",
+    "backup": "Backup",
+    "servers": "Servers",
+    "laptops": "Laptops"
+  },
+  "categoryQueries": {
+    "os": "Operating systems",
+    "antivirus": "Business antivirus",
+    "office": "Office applications",
+    "backup": "Backup software",
+    "servers": "Rack servers",
+    "laptops": "Laptops"
+  },
+  "exampleShortcuts": {
+    "layout": "rfcgthcrbq",
+    "server": "server",
+    "cad": "AutoCAD",
+    "office": "Microsoft Office alternative"
   }
 }

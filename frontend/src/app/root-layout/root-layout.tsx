@@ -24,7 +24,6 @@ export function RootLayout() {
         <footer className={styles.footer}>
           <Link to="/search">{t("common:shell.search")}</Link>
           <Link to="/staff">{t("common:shell.staff")}</Link>
-          <Link to="/design-system">{t("design:title")}</Link>
         </footer>
       )}
       <ScrollRestoration />

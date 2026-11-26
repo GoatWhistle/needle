@@ -10,6 +10,11 @@ const segments = {
   individual: "search:segmentIndividual",
 } as const
 
+export function buyerProfileId(params: URLSearchParams): number | null {
+  const id = Number(params.get("profile"))
+  return Number.isSafeInteger(id) && id > 0 ? id : null
+}
+
 export function BuyerProfile({
   value,
   onChange,

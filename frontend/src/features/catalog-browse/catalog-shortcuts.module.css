@@ -1,0 +1,30 @@
+.shortcuts {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+}
+.categories,
+.examples {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: var(--space-8);
+}
+.categories {
+  row-gap: var(--space-12);
+}
+.category.category {
+  --button-surface: var(--surface-base);
+  border-radius: var(--radius-pill);
+  min-block-size: var(--target-min);
+}
+.examples {
+  font-size: var(--font-size-label);
+  color: var(--text-secondary);
+}
+.example.example {
+  min-block-size: var(--target-min);
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-offset: var(--space-2);
+}

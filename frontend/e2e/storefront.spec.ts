@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
+import common from "../src/shared/i18n/locales/en/common.json" with { type: "json" }
 import en from "../src/shared/i18n/locales/en/search.json" with { type: "json" }
 
 test("the storefront browses catalog prices and preserves the buyer profile for search", async ({
@@ -55,6 +56,7 @@ test("changing the demo profile replaces the shelf and background on the same pa
   const cards = page.locator("main article h3")
   await expect(cards).toHaveCount(16)
   const original = await cards.allTextContents()
+  await page.getByRole("button", { name: common.shell.demo }).click()
   const profile = page.getByRole("combobox", { name: en.profileLabel })
   const pick = async (index: number) => {
     await profile.click()

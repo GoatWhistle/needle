@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router"
+import { ModelModeSwitch } from "@/features/model-mode/model-mode-switch"
 import { SearchActivity } from "@/features/search-analytics"
 import { useDocumentTitle, useTranslation } from "@/shared/i18n"
 import { Icon, type IconName } from "@/shared/ui"
@@ -50,19 +51,22 @@ export function StaffPage() {
         </div>
         <Icon className={styles.emblem} name={current.icon} size="xl" />
       </header>
-      <nav className={styles.links} aria-label={t("staff:sections")}>
-        {sections.map((section) => (
-          <Link
-            className={styles.navItem}
-            key={section.id}
-            to={`/staff${section.id}`}
-            aria-current={section === current ? "page" : undefined}
-          >
-            <Icon name={section.icon} size="sm" />
-            {t(section.key)}
-          </Link>
-        ))}
-      </nav>
+      <div className={styles.toolbar}>
+        <nav className={styles.links} aria-label={t("staff:sections")}>
+          {sections.map((section) => (
+            <Link
+              className={styles.navItem}
+              key={section.id}
+              to={`/staff${section.id}`}
+              aria-current={section === current ? "page" : undefined}
+            >
+              <Icon name={section.icon} size="sm" />
+              {t(section.key)}
+            </Link>
+          ))}
+        </nav>
+        <ModelModeSwitch />
+      </div>
       <SearchActivity section={current.id} />
     </div>
   )

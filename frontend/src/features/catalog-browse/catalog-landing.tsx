@@ -15,9 +15,11 @@ const orderLabels = {
 
 export function CatalogLanding({
   searchPanel,
+  shortcuts,
   customerId,
 }: {
   readonly searchPanel: ReactNode
+  readonly shortcuts: ReactNode
   readonly customerId: number | null
 }) {
   const { t } = useTranslation()
@@ -51,6 +53,7 @@ export function CatalogLanding({
         </div>
         <div className={styles.search}>{searchPanel}</div>
       </section>
+      {shortcuts}
       <section className={styles.shelf} aria-labelledby="catalog-heading">
         <div className={styles.toolbar}>
           <div className={styles.heading}>
