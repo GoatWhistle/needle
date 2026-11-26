@@ -10,6 +10,7 @@ from app.domain.inference import JsonSchema
 class SearchInput(BaseModel):
     query: str = Field(min_length=1, max_length=256)
     session_id: UUID | None = None
+    customer_id: int | None = Field(default=None, gt=0, strict=True)
     engine: Literal["smart", "baseline"] = "smart"
 
     @field_validator("query")
@@ -22,6 +23,13 @@ class SearchInput(BaseModel):
 
 class ResultSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+
+
+class ProfileSchema(ResultSchema):
+    id: int
+    name: str
+    segment: Literal["smb", "corporate", "government", "individual"]
+    synthetic: bool
 
 
 class CompatibilitySchema(ResultSchema):

@@ -1,6 +1,7 @@
 from collections.abc import Iterable
 
 from psycopg import AsyncConnection
+from psycopg.rows import class_row
 
 from app.usecase.dto import Customer, Synonym, UpsellRule
 
@@ -47,9 +48,25 @@ class PostgresUpsell:
                 )
 
 
+PROFILES = """
+SELECT id, name, segment, purchased_family_ids AS purchases, synthetic
+FROM customer WHERE synthetic
+"""
+
+
 class PostgresCustomers:
     def __init__(self, conn: AsyncConnection[tuple[object, ...]]) -> None:
         self.conn = conn
+
+    async def demo_profiles(self) -> list[Customer]:
+        async with self.conn.cursor(row_factory=class_row(Customer)) as cur:
+            await cur.execute(PROFILES + " ORDER BY id")
+            return await cur.fetchall()
+
+    async def demo_profile(self, id_: int) -> Customer | None:
+        async with self.conn.cursor(row_factory=class_row(Customer)) as cur:
+            await cur.execute(PROFILES + " AND id = %s", (id_,))
+            return await cur.fetchone()
 
     async def save(self, customers: Iterable[Customer]) -> None:
         async with (

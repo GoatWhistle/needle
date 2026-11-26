@@ -8,6 +8,11 @@ class DomainError(Exception):
         super().__init__(self.message)
 
 
+class ProfileNotFound(DomainError):
+    code = "profile_not_found"
+    message = "Buyer profile not found"
+
+
 class ModelFailure(DomainError):
     code = "model_failure"
     message = "Language model failed"

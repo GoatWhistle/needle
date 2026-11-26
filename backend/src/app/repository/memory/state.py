@@ -57,6 +57,12 @@ class MemoryUpsell:
 class MemoryCustomers:
     profiles: list[Customer] = field(default_factory=list)
 
+    async def demo_profiles(self) -> list[Customer]:
+        return sorted((p for p in self.profiles if p.synthetic), key=lambda p: p.id)
+
+    async def demo_profile(self, id_: int) -> Customer | None:
+        return next((p for p in self.profiles if p.synthetic and p.id == id_), None)
+
     async def save(self, customers: Iterable[Customer]) -> None:
         self.profiles = list(customers)
 

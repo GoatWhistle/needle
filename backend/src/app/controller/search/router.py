@@ -9,6 +9,7 @@ from app.controller.search.schema import (
     InteractionInput,
     MetricsResponse,
     ProductSchema,
+    ProfileSchema,
     SearchInput,
     SearchResponse,
 )
@@ -31,18 +32,27 @@ def activity_service(request: Request) -> SearchActivity:
     return cast(SearchActivity, activity)
 
 
-@router.post("/search")
+@router.get("/profiles")
+async def profiles(request: Request) -> list[ProfileSchema]:
+    return [ProfileSchema.model_validate(p) for p in await search_service(request).profiles()]
+
+
+@router.post("/search", responses={404: {"model": ErrorResponse}})
 async def search(body: SearchInput, request: Request) -> SearchResponse:
     result = await search_service(request).execute(
-        body.query, body.session_id or uuid4(), engine=body.engine
+        body.query, body.session_id or uuid4(), customer_id=body.customer_id, engine=body.engine
     )
     return SearchResponse.model_validate(result)
 
 
-@router.post("/evaluation/search")
+@router.post("/evaluation/search", responses={404: {"model": ErrorResponse}})
 async def evaluate(body: SearchInput, request: Request) -> SearchResponse:
     result = await search_service(request).execute(
-        body.query, body.session_id or uuid4(), engine=body.engine, log=False
+        body.query,
+        body.session_id or uuid4(),
+        customer_id=body.customer_id,
+        engine=body.engine,
+        log=False,
     )
     return SearchResponse.model_validate(result)
 

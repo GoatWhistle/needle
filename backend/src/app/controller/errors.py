@@ -6,13 +6,14 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException
 
-from app.domain.errors import DomainError, InvalidQuestion, ModelFailure
+from app.domain.errors import DomainError, InvalidQuestion, ModelFailure, ProfileNotFound
 from app.usecase.activity import SearchNotFound
 from app.usecase.interface import Logger
 
 STATUS_BY_ERROR: dict[type[DomainError], HTTPStatus] = {
     InvalidQuestion: HTTPStatus.UNPROCESSABLE_ENTITY,
     SearchNotFound: HTTPStatus.NOT_FOUND,
+    ProfileNotFound: HTTPStatus.NOT_FOUND,
     ModelFailure: HTTPStatus.SERVICE_UNAVAILABLE,
 }
 

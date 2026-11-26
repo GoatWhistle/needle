@@ -7,10 +7,11 @@ from typing import Literal
 from uuid import UUID, uuid4
 
 from app.domain.assembly import assemble as assemble_judged
+from app.domain.errors import ProfileNotFound
 from app.domain.inference import JsonSchema
 from app.domain.retrieval import baseline_results, reciprocal_rank
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
-from app.usecase.dto import SearchRecord
+from app.usecase.dto import Customer, SearchRecord
 from app.usecase.fill_trace import fill_trace
 from app.usecase.interface import Embeddings
 from app.usecase.interface.index import SuggestionIndex, TextIndex, VectorIndex
@@ -48,6 +49,10 @@ class Search:
         self.assemble = assemble
         self.display = Merchandising(catalog)
 
+    async def profiles(self) -> list[Customer]:
+        async with self.uow() as tx:
+            return await tx.customers.demo_profiles()
+
     async def execute(
         self,
         query: str,
@@ -55,6 +60,7 @@ class Search:
         *,
         engine: Literal["smart", "baseline"] = "smart",
         synthetic: bool = False,
+        customer_id: int | None = None,
         log: bool = True,
     ) -> SearchResult:
         steps: list[JsonSchema] = []
@@ -73,6 +79,12 @@ class Search:
             )
             previous = now
 
+        customer = None
+        if customer_id is not None:
+            async with self.uow() as tx:
+                customer = await tx.customers.demo_profile(customer_id)
+            if customer is None:
+                raise ProfileNotFound()
         if engine == "baseline":
             intent = Intent(normalized=query)
             hits = await asyncio.to_thread(self.baseline.search, query, 24)
@@ -97,6 +109,8 @@ class Search:
             count = sum(p.available for p in products.values())
             trace("assembly", available=count, blocks=len(blocks))
             history = {
+                "customer_id": customer_id,
+                "segment": customer.segment if customer else "smb",
                 "steps": steps,
                 "duration_ms": round((perf_counter() - started) * 1000, 2),
                 "model_calls": sum(step.get("model_calls", 0) for step in steps),
@@ -109,7 +123,7 @@ class Search:
                     SearchRecord(
                         id=search_id,
                         session_id=session_id,
-                        customer_id=None,
+                        customer_id=customer_id,
                         engine=engine,
                         query=query,
                         normalized=intent.normalized,
