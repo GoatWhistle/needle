@@ -49,13 +49,13 @@ def candidates(
     primary = catalog.families.get(intent.family_id) if intent.family_id is not None else None
     related = _siblings(primary.category_id, catalog, lex) if primary else set()
     vendor_ids = {f.id for f in catalog.families.values() if f.vendor == intent.vendor}
-    if vendor_ids and not primary and intent.category_id is None:
-        categories = {catalog.families[fid].category_id for fid in vendor_ids}
-        if len(categories) == 1:
-            category_id = next(iter(categories))
-            category = catalog.categories.get(category_id)
-            if category and normalize(category.name) not in {"связь", "утилита", "прочее"}:
-                related = lex.categories.get(category_id, set())
+    functional_words = words - _GENERIC
+    if primary:
+        functional_words &= set(lex.names[primary.id])
+        functional_words -= set(normalize(primary.vendor_name + " " + primary.vendor).split())
+        functional_words -= {"edition", "special", "pro", "professional", "enterprise", "для", "for"}
+        functional_words = {w for w in functional_words if not w.isdigit()}
+    os_names = {"ос", "os", "linux", "windows", "unix"}
     ids = set(retrieved) | category_ids | related | vendor_ids
     for word in words:
         ids.update(lex.words.get(word, ()))
@@ -71,22 +71,29 @@ def candidates(
         if primary and fid == primary.id:
             ranked.append(RankedFamily(id=fid, verdict="exact", score=100.0))
             continue
-        if not f.available_count:
-            continue
         hit = retrieved.get(fid)
         tier: Literal["exact", "substitute", "alternative"]
         if primary:
             if not same_category and fid not in related:
                 continue
-            tier = "substitute" if same_category and (same_vendor or overlap) else "alternative"
+            shared_name = functional_words.intersection(name)
+            os_replacement = (
+                "операционный система" in normalize(primary.category)
+                and "операционный система" in normalize(f.category)
+                and bool(os_names.intersection(lex.names[primary.id]))
+                and bool(os_names.intersection(name))
+            )
+            if not shared_name and not os_replacement:
+                continue
+            tier = "substitute"
         elif intent.category_id is not None:
             if not same_category:
                 continue
-            tier = "exact" if same_vendor or not intent.vendor else "alternative"
+            tier = "exact" if same_vendor or not intent.vendor else "substitute"
         elif intent.vendor:
-            if not same_vendor and fid not in related:
+            if not same_vendor:
                 continue
-            tier = "exact" if same_vendor else "alternative"
+            tier = "exact"
         else:
             relevance = _retrieved_relevance(words, name, f, hit)
             if relevance is None:

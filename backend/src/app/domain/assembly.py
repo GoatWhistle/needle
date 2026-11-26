@@ -7,15 +7,15 @@ from app.domain.search import Hit, Intent, PlannedResults, RankedFamily, ResultG
 def _group(
     label: str, category: int | None, ranked: list[RankedFamily], catalog: SearchCatalog
 ) -> ResultGroup:
-    selected: list[RankedFamily] = []
-    available = 0
-    for candidate in ranked:
-        selected.append(candidate)
-        available += bool(catalog.families[candidate.id].available_count)
-        if available >= 4:
-            break
+    relevant = {r.id: r for r in ranked if r.verdict != "alternative"}
+    ordered = sorted(relevant.values(), key=lambda r: (r.verdict != "exact", -r.score, r.id))
+    priced = [r for r in ordered if catalog.families[r.id].available_count][:4]
+    fallback = [r for r in ordered if not catalog.families[r.id].available_count][:4]
     return ResultGroup(
-        label=label, category_id=category, families=tuple(selected), shortfall=max(0, 4 - available)
+        label=label,
+        category_id=category,
+        families=tuple(priced or fallback),
+        shortfall=4 - len(priced),
     )
 
 

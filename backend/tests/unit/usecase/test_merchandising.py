@@ -1,0 +1,156 @@
+import asyncio
+
+import pytest
+
+from app.domain.search import PlannedResults, RankedFamily, ResultGroup, SearchCatalog, SearchFamily
+from app.repository.memory.state import MemoryState
+from app.repository.memory.view import MemoryView
+from app.usecase.dto import Position, UpsellRule
+from app.usecase.merchandising import Merchandising
+
+PLATFORM = "Совместимая архитектура/платформа"
+REQUIRED = {PLATFORM: ["x86-64", "ARMv8"], "Версия": ["12"]}
+RULE = UpsellRule(category_id=1, needed_category_id=2, reason="Резервирование", origin="catalog")
+
+
+def offer(
+    family: int,
+    variant: int,
+    attributes: dict[str, list[str]],
+    price: int = 100,
+    stock: bool = True,
+    name: str = "",
+) -> Position:
+    return Position(
+        id=family * 10 + variant,
+        family_id=family,
+        name=name,
+        url="",
+        description="",
+        price=price,
+        old_price=0,
+        available=stock,
+        picture_url=None,
+        attributes=attributes,
+    )
+
+
+def fixture(offers: list[Position]) -> tuple[Merchandising, MemoryView]:
+    families = {
+        p.family_id: SearchFamily(
+            id=p.family_id,
+            name=str(p.family_id),
+            vendor="vendor",
+            vendor_name="Vendor",
+            category_id=1 if p.family_id in {1, 9} else 2,
+            category="",
+            product_type="software",
+            description="",
+            variant_count=1,
+            available_count=int(p.price > 0 and p.available),
+            popularity=-float(p.family_id),
+            margin=0,
+        )
+        for p in offers
+    }
+    state = MemoryState()
+    state.catalog.positions = {p.id: p for p in offers}
+    state.upsell.rules = [RULE]
+    return Merchandising(SearchCatalog(families, {}, {})), MemoryView(state)
+
+
+def group(fid: int) -> ResultGroup:
+    return ResultGroup(label="results", families=(RankedFamily(id=fid, verdict="exact", score=1),))
+
+
+def test_matching_offer_beyond_first_three_families_and_default_variant() -> None:
+    offers = [
+        offer(1, 1, {PLATFORM: ["Эльбрус (VLIW)"]}),
+        offer(1, 2, REQUIRED, name="Voronezh"),
+        offer(2, 1, {PLATFORM: ["x86-64"]}),
+        offer(3, 1, {"Версия": ["12"]}),
+        offer(4, 1, {PLATFORM: ["другое или отсутствует"]}),
+        offer(5, 1, REQUIRED, stock=False),
+        offer(5, 2, REQUIRED, price=0),
+        offer(5, 3, {PLATFORM: ["ARMv8"]}),
+        offer(5, 4, {PLATFORM: ["armv8", "x86-64"], "Версия": ["8"]}),
+    ]
+    display, view = fixture(offers)
+    groups, blocks = asyncio.run(
+        display.fill(view, PlannedResults(groups=(group(1),)), ["Voronezh"], 1)
+    )
+    products = groups[0].products
+    assert [(p.family_id, p.position_id, p.role) for p in products] == [
+        (1, 12, "exact"),
+        (5, 54, "complement"),
+    ]
+    proof = products[1].compatibility
+    assert proof and (
+        proof.source_family_id,
+        proof.source_position_id,
+        proof.target_family_id,
+        proof.target_position_id,
+    ) == (1, 12, 5, 54)
+    assert proof.rule_reason == RULE.reason
+    assert proof.matched == {"platform": ["x86-64", "ARMv8"]}
+    assert groups[0].shortfall == 3
+    assert [p.family_id for p in blocks[0].products] == [2, 3, 4]
+
+
+@pytest.mark.parametrize(
+    "attrs",
+    [
+        {"Версия": ["12"]},
+        {PLATFORM: ["не применяется"]},
+        {PLATFORM: ["не указано"]},
+        {PLATFORM: ["x86-64"], "Операционная система": ["Windows"]},
+        {PLATFORM: ["x86-64"], "Версия ОС": ["11"]},
+    ],
+)
+def test_incomplete_evidence_leaves_recommendation_in_block(attrs: dict[str, list[str]]) -> None:
+    display, view = fixture(
+        [offer(1, 1, attrs), offer(2, 1, {PLATFORM: ["x86-64"], "Версия": ["12"]})]
+    )
+    groups, blocks = asyncio.run(display.fill(view, PlannedResults(groups=(group(1),)), (), 1))
+    assert [p.family_id for p in groups[0].products] == [1]
+    assert [p.family_id for p in blocks[0].products] == [2]
+
+
+def test_priced_result_suppresses_unpriced_across_groups() -> None:
+    display, view = fixture([offer(1, 1, {}, price=0), offer(9, 1, {})])
+    groups, _ = asyncio.run(
+        display.fill(view, PlannedResults(groups=(group(1), group(9))), (), None)
+    )
+    assert [(g.shortfall, [p.role for p in g.products]) for g in groups] == [
+        (4, []),
+        (3, ["exact"]),
+    ]
+    groups, _ = asyncio.run(display.fill(view, PlannedResults(groups=(group(1),)), (), 1))
+    assert [p.role for p in groups[0].products] == ["unpriced"]
+
+
+def test_fill_caps_four_with_exact_then_replacement_then_verified_distinct_families() -> None:
+    display, view = fixture([offer(fid, 1, REQUIRED) for fid in [1, 9, 2, 3, 4, 5]])
+    planned = ResultGroup(
+        label="results",
+        families=(
+            RankedFamily(id=1, verdict="exact", score=9),
+            RankedFamily(id=9, verdict="substitute", score=2),
+        ),
+    )
+    groups, _ = asyncio.run(display.fill(view, PlannedResults(groups=(planned,)), (), 1))
+    assert [(p.family_id, p.role) for p in groups[0].products] == [
+        (1, "exact"),
+        (9, "replacement"),
+        (2, "complement"),
+        (3, "complement"),
+    ]
+    assert groups[0].shortfall == 2
+
+
+def test_missing_rule_never_promotes_an_attribute_match() -> None:
+    display, view = fixture([offer(1, 1, REQUIRED), offer(2, 1, REQUIRED)])
+    view.state.upsell.rules.clear()
+    groups, blocks = asyncio.run(display.fill(view, PlannedResults(groups=(group(1),)), (), 1))
+    assert [p.family_id for p in groups[0].products] == [1]
+    assert not blocks
