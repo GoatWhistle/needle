@@ -7,7 +7,7 @@ from uuid import uuid4
 import pytest
 from psycopg import AsyncConnection
 from psycopg_pool import AsyncConnectionPool
-from tests.test_storage_contract import check_revision_contract
+from tests.test_storage_contract import check_activity_contract, check_revision_contract
 
 from app.repository.postgres.uow import PostgresUnitOfWork
 from app.seed import import_feed
@@ -65,6 +65,7 @@ async def check_catalog(url: str) -> None:
         await check_revision_contract(lambda: PostgresUnitOfWork(pool))
         results = await asyncio.gather(*(import_feed(BACKEND / "data", url) for _ in range(2)))
         assert sorted(results) == [False, True]
+        await check_activity_contract(lambda: PostgresUnitOfWork(pool), 121231)
         async with pool.connection() as conn:
             cur = await conn.execute("""
                 SELECT (SELECT count(*) FROM position),

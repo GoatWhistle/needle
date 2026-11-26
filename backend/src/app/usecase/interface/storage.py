@@ -1,7 +1,20 @@
 from collections.abc import Callable, Iterable, Iterator
+from datetime import datetime
 from typing import Protocol, Self
+from uuid import UUID
 
-from app.usecase.dto import Catalog, Customer, Position, Synonym, UpsellRule, VectorRecord
+from app.usecase.dto import (
+    Catalog,
+    Customer,
+    ModelAnswer,
+    Position,
+    Recommendation,
+    SearchRecord,
+    StoredProposal,
+    Synonym,
+    UpsellRule,
+    VectorRecord,
+)
 
 
 class Feed(Protocol):
@@ -31,7 +44,31 @@ class CustomerRepository(Protocol):
     async def save(self, customers: Iterable[Customer]) -> None: ...
 
 
+class JournalRepository(Protocol):
+    async def append(self, record: SearchRecord) -> None: ...
+    async def get(self, id_: UUID) -> SearchRecord | None: ...
+    async def since(self, start: datetime) -> list[SearchRecord]: ...
+    async def interact(self, id_: UUID, family_id: int, ordered: bool) -> bool: ...
+
+
+class ProposalRepository(Protocol):
+    async def create(self, proposal: Recommendation) -> int: ...
+    async def pending(self) -> list[StoredProposal]: ...
+    async def decide(self, id_: int, accept: bool) -> bool: ...
+
+
+class ModelCache(Protocol):
+    async def get(self, task: str, key: str, model: str) -> ModelAnswer | None: ...
+    async def save(self, answer: ModelAnswer) -> None: ...
+
+
 class UnitOfWork(Protocol):
+    @property
+    def journal(self) -> JournalRepository: ...
+    @property
+    def proposals(self) -> ProposalRepository: ...
+    @property
+    def cache(self) -> ModelCache: ...
     @property
     def catalog(self) -> CatalogRepository: ...
     @property

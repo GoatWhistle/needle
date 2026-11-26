@@ -4,6 +4,7 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Self
 
+from app.repository.memory.activity import MemoryJournal, MemoryModelCache, MemoryProposals
 from app.usecase.dto import Catalog, Customer, Position, Synonym, UpsellRule, VectorRecord
 
 
@@ -64,6 +65,9 @@ class MemoryCustomers:
 
 @dataclass(slots=True)
 class MemoryState:
+    cache: MemoryModelCache = field(default_factory=MemoryModelCache)
+    proposals: MemoryProposals = field(default_factory=MemoryProposals)
+    journal: MemoryJournal = field(default_factory=MemoryJournal)
     catalog: MemoryCatalog = field(default_factory=MemoryCatalog)
     lexicon: MemoryLexicon = field(default_factory=MemoryLexicon)
     upsell: MemoryUpsell = field(default_factory=MemoryUpsell)
@@ -87,6 +91,18 @@ class MemoryUnitOfWork:
         await self.store.lock.acquire()
         self.state = deepcopy(self.store.state)
         return self
+
+    @property
+    def journal(self) -> MemoryJournal:
+        return self.state.journal
+
+    @property
+    def proposals(self) -> MemoryProposals:
+        return self.state.proposals
+
+    @property
+    def cache(self) -> MemoryModelCache:
+        return self.state.cache
 
     @property
     def catalog(self) -> MemoryCatalog:

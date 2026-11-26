@@ -3,6 +3,7 @@ from typing import Self
 from psycopg import AsyncConnection
 from psycopg_pool import AsyncConnectionPool
 
+from app.repository.postgres.activity import PostgresJournal, PostgresModelCache, PostgresProposals
 from app.repository.postgres.catalog import PostgresCatalog
 from app.repository.postgres.seed import PostgresCustomers, PostgresLexicon, PostgresUpsell
 
@@ -11,6 +12,9 @@ class PostgresUnitOfWork:
     def __init__(self, pool: AsyncConnectionPool[AsyncConnection[tuple[object, ...]]]) -> None:
         self.pool = pool
         self.conn: AsyncConnection[tuple[object, ...]]
+        self.journal: PostgresJournal
+        self.proposals: PostgresProposals
+        self.cache: PostgresModelCache
         self.catalog: PostgresCatalog
         self.lexicon: PostgresLexicon
         self.upsell: PostgresUpsell
@@ -18,6 +22,9 @@ class PostgresUnitOfWork:
 
     async def __aenter__(self) -> Self:
         self.conn = await self.pool.getconn()
+        self.journal = PostgresJournal(self.conn)
+        self.proposals = PostgresProposals(self.conn)
+        self.cache = PostgresModelCache(self.conn)
         self.catalog = PostgresCatalog(self.conn)
         self.lexicon = PostgresLexicon(self.conn)
         self.upsell = PostgresUpsell(self.conn)
