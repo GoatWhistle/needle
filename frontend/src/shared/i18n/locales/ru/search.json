@@ -16,8 +16,7 @@
   "substitute": "Замена",
   "alternative": "Альтернатива",
   "representative": "Предложение из каталога",
-  "variants": "Характеристики, вариантов: {{count, number}}",
-  "noAttributes": "В каталоге нет характеристик для этого предложения.",
+  "variants": "Варианты ({{count, number}})",
   "inStock": "В наличии",
   "outStock": "Нет в наличии",
   "store": "Открыть в Softline",
@@ -74,5 +73,17 @@
   "segmentGovernment": "Государственная организация",
   "segmentIndividual": "Частное лицо",
   "profilesError": "Не удалось загрузить профили покупателей",
-  "traceBuyer": "Выбор предложения для покупателя"
+  "traceBuyer": "Выбор предложения для покупателя",
+  "offerSpecs": "Характеристики предложения",
+  "variantAttribute": "Характеристика",
+  "variantValue": "Значение",
+  "anyAttribute": "Все характеристики",
+  "anyValue": "Все значения",
+  "variantError": "Не удалось загрузить варианты",
+  "variantRange": "Показаны {{first, number}}–{{last, number}} из {{total, number}}",
+  "variantEmpty": "Вариантов с таким значением нет.",
+  "previousVariants": "Назад",
+  "nextVariants": "Далее",
+  "variantsLoading": "Загрузка вариантов",
+  "representativeSpecs": "Характеристики выбранного предложения"
 }

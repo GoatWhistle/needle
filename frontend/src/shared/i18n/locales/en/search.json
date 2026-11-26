@@ -16,8 +16,7 @@
   "substitute": "Substitute",
   "alternative": "Alternative",
   "representative": "Catalogue offer",
-  "variants": "Specifications, variants: {{count, number}}",
-  "noAttributes": "The catalogue lists no specifications for this offer.",
+  "variants": "Variants ({{count, number}})",
   "inStock": "In stock",
   "outStock": "Out of stock",
   "store": "View at Softline",
@@ -74,5 +73,17 @@
   "segmentGovernment": "Government",
   "segmentIndividual": "Individual",
   "profilesError": "Buyer profiles could not load",
-  "traceBuyer": "Buyer offer selection"
+  "traceBuyer": "Buyer offer selection",
+  "offerSpecs": "Offer specifications",
+  "variantAttribute": "Attribute",
+  "variantValue": "Value",
+  "anyAttribute": "All attributes",
+  "anyValue": "All values",
+  "variantError": "Variants could not load",
+  "variantRange": "Showing {{first, number}}–{{last, number}} of {{total, number}}",
+  "variantEmpty": "No variants match this value.",
+  "previousVariants": "Previous",
+  "nextVariants": "Next",
+  "variantsLoading": "Loading variants",
+  "representativeSpecs": "Featured offer specifications"
 }

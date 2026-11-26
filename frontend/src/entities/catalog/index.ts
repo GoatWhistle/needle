@@ -52,3 +52,22 @@ export function recordClick(searchId: string, familyId: number) {
     }),
   )
 }
+
+export function familyPositions(
+  familyId: number,
+  attribute: string,
+  value: string,
+  limit: number,
+  offset: number,
+  signal: AbortSignal,
+) {
+  return unwrap(
+    api.GET("/api/v1/families/{family_id}/positions", {
+      params: {
+        path: { family_id: familyId },
+        query: { limit, offset, ...(attribute && value ? { attribute, value } : {}) },
+      },
+      signal,
+    }),
+  )
+}

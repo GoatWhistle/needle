@@ -5,11 +5,12 @@ import styles from "./disclosure.module.css"
 
 export interface DisclosureProps {
   readonly label: string
+  readonly lazy?: boolean
   readonly closeLabel?: string
   readonly children: ReactNode
 }
 
-export function Disclosure({ label, closeLabel = label, children }: DisclosureProps) {
+export function Disclosure({ label, closeLabel = label, lazy = false, children }: DisclosureProps) {
   const id = useId()
   const [open, setOpen] = useState(false)
   const input = useInputModality()
@@ -39,7 +40,7 @@ export function Disclosure({ label, closeLabel = label, children }: DisclosurePr
           if (event.propertyName === "clip-path") presence.onTransitionEnd(event)
         }}
       >
-        {children}
+        {(!lazy || presence.mounted) && children}
       </div>
     </div>
   )

@@ -2,6 +2,7 @@ import { useId } from "react"
 import type { Product } from "@/entities/catalog"
 import { useFormatters, useTranslation } from "@/shared/i18n"
 import { Disclosure, Icon, SectionHeader, StatusBadge } from "@/shared/ui"
+import { FamilyVariants } from "./family-variants/family-variants"
 import styles from "./product-row.module.css"
 
 const roles = {
@@ -81,17 +82,6 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
             {format.list(matches)}
           </strong>
         )}
-        <Disclosure label={t("search:variants", { count: p.variant_count })}>
-          <dl className={styles.attributes} lang="ru">
-            {attributes.map(([name, values]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{format.list(values)}</dd>
-              </div>
-            ))}
-          </dl>
-          {attributes.length === 0 && <p>{t("search:noAttributes")}</p>}
-        </Disclosure>
       </div>
       <div className={styles.offer}>
         <strong>
@@ -111,6 +101,23 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
         ) : (
           <span>{t("search:noLink")}</span>
         )}
+      </div>
+      <div className={styles.variants}>
+        <Disclosure lazy label={t("search:variants", { count: p.variant_count })}>
+          {attributes.length > 0 && (
+            <Disclosure label={t("search:representativeSpecs")}>
+              <dl className={styles.attributes} lang="ru">
+                {attributes.map(([name, values]) => (
+                  <div key={name}>
+                    <dt>{name}</dt>
+                    <dd>{format.list(values)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Disclosure>
+          )}
+          <FamilyVariants key={p.family_id} familyId={p.family_id} onClick={onClick} />
+        </Disclosure>
       </div>
     </article>
   )
