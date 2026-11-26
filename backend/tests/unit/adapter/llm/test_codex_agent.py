@@ -88,7 +88,7 @@ async def test_returns_structured_output_and_usage(monkeypatch: pytest.MonkeyPat
     completion = await CodexAgentModel().complete(REQUEST)
 
     assert completion.output == {"answer": "pong"}
-    assert completion.usage.model == "gpt-6.1-sol"
+    assert completion.usage.model == "gpt-6.2-sol"
     assert completion.usage.duration_ms == 120
     assert completion.usage.input_tokens == 10
     assert completion.usage.output_tokens == 5

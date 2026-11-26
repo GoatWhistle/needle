@@ -66,6 +66,8 @@
 Адаптер `CodexAgentModel` в `backend/src/app/adapter/llm/codex_agent.py` реализует порт
 `LanguageModel` через Python SDK `openai-codex`. SDK запускает локальный `codex app-server` из
 пакета `openai-codex-cli-bin` и переиспользует сохранённую авторизацию Codex.
+Минимальная версия SDK 0.172.0 включает app-server, который видит GPT-6.2 в каталоге при входе
+с учётной записью, которой доступны эти модели.
 
 | Правило | Какой сбой предотвращает | Чем закреплено | Остаточный предел |
 |---|---|---|---|
@@ -73,7 +75,7 @@
 | `base_instructions` заменяет системный промпт Codex на `StructuredRequest.system` | Инструкции агента-программиста влияют на ответ продукта | `CodexAgentModel._run` | Поведение без базовых инструкций Codex не проверено живым вызовом |
 | Ответ — `final_response` турна с `output_schema`, разобранный как JSON-объект | Use case парсит прозу | `CodexAgentModel.complete` | Схему проверяет модель, а не SDK: адаптер проверяет только, что пришёл объект |
 | `CodexError`, `RuntimeError` упавшего турна, статус не `completed`, пустой или не-JSON ответ превращаются в `ModelFailure` | Исключение SDK доходит до контроллера как неизвестная 500 | `CodexAgentModel.complete` | SDK бросает `RuntimeError` при `TurnStatus.failed`; нет повторов, `retry_on_overload` не используется |
-| `Tier.FAST` → `gpt-6-luna`, `Tier.SMART` → `gpt-6.1-sol` | Имя модели зашито в use case | `DEFAULT_MODELS`, параметр `models` | Выбор по описаниям каталога `models()` в `openai-codex` 0.162.1 на 2026-10-14, без замеров; `cost_usd` не заполняется — SDK не отдаёт стоимость |
+| `Tier.FAST` → `gpt-6.1-terra`, `Tier.SMART` → `gpt-6.2-sol` | Имя модели зашито в use case | `DEFAULT_MODELS`, параметр `models` | Выбор команды от 2026-11-26. SDK не возвращает стоимость, поэтому `cost_usd` остаётся пустым |
 | Каждый вызов запускает свой `app-server` | Общее состояние процесса между запросами | `async with AsyncCodex(...)` в `_run` | Запуск процесса добавляет задержку к каждому запросу |
 
 ## Как decision-модели (Jev, Laya, OpenJev) остаются заменяемыми?

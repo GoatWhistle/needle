@@ -8,7 +8,7 @@ from openai_codex.types import ReasoningEffort, TurnStatus
 from app.domain.errors import ModelFailure
 from app.domain.inference import Completion, StructuredRequest, Tier, Usage
 
-DEFAULT_MODELS = {Tier.FAST: "gpt-6-luna", Tier.SMART: "gpt-6.1-sol"}
+DEFAULT_MODELS = {Tier.FAST: "gpt-6.1-terra", Tier.SMART: "gpt-6.2-sol"}
 ISOLATION_OVERRIDES = (
     "features.shell_tool=false",
     "features.unified_exec=false",
