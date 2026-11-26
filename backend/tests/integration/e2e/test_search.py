@@ -25,6 +25,16 @@ def test_catalog_search_click_and_metrics(search_database_url: str) -> None:
             f"{endpoint}/interaction", json={"family_id": first["family_id"], "action": "click"}
         )
         assert clicked.status_code == 204
+        recommendation = next(
+            b["products"][0] for b in result["blocks"] if b["kind"] == "complements"
+        )
+        assert (
+            client.post(
+                f"{endpoint}/interaction",
+                json={"family_id": recommendation["family_id"], "action": "click"},
+            ).status_code
+            == 204
+        )
         assert client.get("/api/v1/metrics").json()["failed"] == 0
         server = client.post("/api/v1/evaluation/search", json={"query": "сервер"}).json()
         assert server["ambiguous"]

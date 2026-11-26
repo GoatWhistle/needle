@@ -96,6 +96,8 @@ class Search:
                 "model_calls": 0,
             }
             if log:
+                shown = dict.fromkeys(products)
+                shown.update((p.family_id, None) for block in blocks for p in block.products)
                 await tx.journal.append(
                     SearchRecord(
                         id=search_id,
@@ -105,7 +107,7 @@ class Search:
                         query=query,
                         normalized=intent.normalized,
                         intent=asdict(intent),
-                        shown_family_ids=list(products),
+                        shown_family_ids=list(shown),
                         available_count=count,
                         trace=history,
                         synthetic=synthetic,
