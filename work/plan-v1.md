@@ -203,10 +203,12 @@ Items in order; each can be cut without breaking the previous ones.
 - Texts for the six form sections (`submission-texts`), `bash .claude/scripts/strip-ai.sh` in
   preview mode.
 
-## E5. Cleanup, quality fixes and a live model run
+## E5. Working product
 
-Added after the local E0–E4 review on 26.11. Submission work (public stand, push, video link) is
-out of scope. Items in order.
+Added after the local E0–E4 review on 26.11. The goal is a complete product: one command brings up
+a good website with search and analytics, backed by a live model. Submission materials (video,
+cost sheet, form texts, public stand, push) are out of scope: do not work on them, do not delete
+them. Items in order.
 
 1. **Cleanup.**
    - Remove every worktree whose branch is merged into `feat/smart-search`, then delete those local
@@ -214,36 +216,43 @@ out of scope. Items in order.
      touching them.
    - Inspect each stash. Drop it if its changes are already in `feat/smart-search`; otherwise show
      the user what it holds.
-   - Stop and remove leftover test containers and volumes. Keep the main Compose stand.
+   - Stop and remove leftover test containers and volumes. Keep one main Compose stand.
    - From now on: at most two subagents at a time, and each worktree is removed right after its
      branch is merged.
-2. **Quality fixes, without the model.**
+2. **Search quality, without the model.**
    - Empty results: 11 of 64 in runs 1 and 2. A missing product gets replacements from its category
      or vendor line. A multi-word query in the wrong keyboard layout is converted word by word.
    - "4 available families": it fell from 68.8% in run 1 to 59.4% in run 2, and from 9 to 6 of 10 on
      customer queries. Find which rule causes it and fix it within R1–R4.
    - Clarification groups for «сервер» and «облако» carry their category ids so they match the
      labels (currently 0/2).
-   - **Run 3** on the unchanged `eval-set-v1`, without the model, published next to runs 1 and 2.
-3. **Live model run.** The user authorised live calls through the local Codex login for this item.
-   - Pre-register in `docs/validation-plan.md`: which tasks call the model, the model names, the
-     timeout, and the metrics. Metrics are the same as run 3, plus calls per query, live vs cached
-     calls, timeouts, fallback rate, tokens and latency per task.
-   - Use an empty or separate cache namespace so that every answer is live. Mark cached answers if
-     any appear.
-   - **Run 4** on `eval-set-v1` on the same build as run 3, with `LANGUAGE_MODEL=codex`. Compare
-     with run 3 query by query: where the model helped, where it hurt, where it fell back.
-   - Run the analyst on the synthetic cohort with the live model. Record its proposals and whether
-     they passed verification.
-   - Publish the results as they come out, including a loss or a failure to run. Tokens become a
-     cost estimate at the API price list with its date; the subscription itself is noted separately.
-4. **Honesty audit.** Every statement about the model in `README.md`, `docs/` and
-   `work/submission/` must say how the model ran: live, cache only or fake model. Earlier demos and
-   checks ran on cache only; say so wherever they are cited. Remove any claim that runs 3 and 4 do
-   not support.
+   - **Run 3** on the unchanged `eval-set-v1`, without the model, next to runs 1 and 2.
+3. **Live model in the running product.** The user authorised live calls through the local Codex
+   login.
+   - The Compose stand uses the live model when the login is available and falls back to rules
+     when it is not; startup logs and the trace say which mode is active. Mount or pass the login so
+     the backend container can reach it; never copy credentials into the image or the repository.
+   - Use an empty or separate cache namespace for measurement so answers are live.
+   - **Run 4** on `eval-set-v1` on the same build as run 3, with the live model. Compare with run 3
+     query by query: where the model helped, where it hurt, where it fell back. Record calls per
+     query, timeouts, fallback rate, tokens and latency per task.
+   - The analyst runs on the synthetic cohort with the live model; its proposals appear on the
+     staff screen with their verification.
+   - Publish the results as they come out, including a loss or a failure to run.
+4. **The website.** Buyer search and staff analytics read as one finished product, not a set of
+   demo screens.
+   - One entry point with clear navigation between the storefront search and the staff area.
+   - Every state is designed: empty, loading, error, shortfall, unavailable offer, clarification,
+     long names, live model vs rules.
+   - Run `frontend-audit` and `break-ui` and fix what they find. Check 375 and 1440 px, both themes,
+     both languages.
+5. **Honesty in the product.** The trace and the staff screen show for every model step whether it
+   was live, cached or rules. Docs that describe the model name the mode it ran in.
 
-**Done:** no stale worktrees, stashes or test containers; runs 3 and 4 are published with
-per-query comparisons; every model claim in the docs names its mode.
+**Done:** from a clean clone, `docker compose up` brings up the site; the user opens it in a browser
+and can search with suggestions, see results, trace and variants, open analytics, run the analyst
+and accept a proposal, with the live model on and with it off. Runs 3 and 4 are published. The
+agent leaves the stand running and reports its URL and the exact start command.
 
 ## P2 — after P0 and P1 are done
 
