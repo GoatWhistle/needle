@@ -111,3 +111,12 @@
 .preview ol {
   padding-inline-start: var(--space-16);
 }
+
+.scores thead th:first-child {
+  inline-size: 43%;
+}
+.cards h2 svg,
+.current strong svg {
+  display: inline-block;
+  vertical-align: middle;
+}

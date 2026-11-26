@@ -53,9 +53,9 @@
   "proposals": {
     "title": "Analyst proposals",
     "observations": "Failed searches in this group: {{count, number}}",
-    "cluster": "Distinct group queries that found the target",
-    "first": "Reference ranked first",
-    "slots": "Acceptable families in the first four",
+    "cluster": "Queries with target",
+    "first": "Reference first",
+    "slots": "Relevant in top 4",
     "accept": "Accept",
     "reject": "Reject",
     "analyzing": "Checking results…",
