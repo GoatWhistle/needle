@@ -60,6 +60,8 @@ class LlmIntentParser:
                 confidence=float(out["confidence"]),
             )
 
+        prior = asdict(previous)
+        prior.pop("corrected_query")
         return await self.executor.execute(
             "intent",
             *request(
@@ -69,7 +71,7 @@ class LlmIntentParser:
                 schema,
                 {
                     "query": query,
-                    "previous": asdict(previous),
+                    "previous": prior,
                     "candidates": [facts(f) for f in candidates],
                 },
                 decode,

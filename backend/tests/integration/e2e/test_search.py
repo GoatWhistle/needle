@@ -165,3 +165,17 @@ def test_buyer_profiles_and_search_context(search_database_url: str) -> None:
         )
         assert anon.json()["trace"]["segment"] == "smb"
         assert anon.json()["trace"]["customer_id"] is None
+
+
+def test_buyer_and_evaluation_routes_can_repeat_literal_query(search_database_url: str) -> None:
+    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
+        for route in ("/api/v1/search", "/api/v1/evaluation/search"):
+            corrected = client.post(route, json={"query": "rfcgthcrbq"}).json()
+            assert corrected["corrected_query"] == {"text": "касперский", "kind": "layout"}
+            literal = client.post(route, json={"query": "rfcgthcrbq", "literal": True}).json()
+            assert literal["corrected_query"] is None and literal["trace"]["literal"]
+            assert literal["intent"]["normalized"] == "rfcgthcrbq"
+            assert literal["available_count"] == literal["trace"]["model_calls"] == 0
+            if route == "/api/v1/search":
+                trace = client.get(f"/api/v1/search/{literal['search_id']}/trace").json()
+                assert trace["literal"]

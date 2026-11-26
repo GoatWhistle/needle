@@ -10,6 +10,7 @@ from app.domain.inference import JsonSchema
 class SearchInput(BaseModel):
     query: str = Field(min_length=1, max_length=256)
     use_model: bool = True
+    literal: bool = False
     session_id: UUID | None = None
     customer_id: int | None = Field(default=None, gt=0, strict=True)
     engine: Literal["smart", "baseline"] = "smart"
@@ -88,7 +89,13 @@ class IntentSchema(ResultSchema):
     confidence: float
 
 
+class CorrectedQuerySchema(ResultSchema):
+    text: str
+    kind: Literal["layout", "transliteration", "spelling"]
+
+
 class SearchResponse(ResultSchema):
+    corrected_query: CorrectedQuerySchema | None
     search_id: UUID
     session_id: UUID
     query: str

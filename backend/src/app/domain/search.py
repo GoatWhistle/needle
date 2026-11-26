@@ -47,6 +47,12 @@ class Hit:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class CorrectedQuery:
+    text: str
+    kind: Literal["layout", "transliteration", "spelling"]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Intent:
     normalized: str
     vendor: str | None = None
@@ -54,6 +60,7 @@ class Intent:
     category_id: int | None = None
     attributes: tuple[str, ...] = ()
     confidence: float = 0.0
+    corrected_query: CorrectedQuery | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
