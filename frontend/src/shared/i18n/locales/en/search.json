@@ -111,5 +111,8 @@
   "correctLayout": "Keyboard layout corrected",
   "correctTransliteration": "Transliteration recognised",
   "correctSpelling": "Spelling corrected",
-  "searchLiteral": "Search for “{{query}}”"
+  "searchLiteral": "Search for “{{query}}”",
+  "unavailableReplacements": "{{name}} is currently unavailable. Closest alternatives include {{alternatives}}.",
+  "unavailableSought": "{{name}} is currently unavailable.",
+  "sought": "You searched for"
 }

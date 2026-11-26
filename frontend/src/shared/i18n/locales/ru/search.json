@@ -111,5 +111,8 @@
   "correctLayout": "Исправлена раскладка",
   "correctTransliteration": "Распознана транслитерация",
   "correctSpelling": "Исправлена опечатка",
-  "searchLiteral": "Искать «{{query}}»"
+  "searchLiteral": "Искать «{{query}}»",
+  "unavailableReplacements": "{{name}} сейчас нет в наличии. Его могут заменить {{alternatives}}.",
+  "unavailableSought": "{{name}} сейчас нет в наличии.",
+  "sought": "Вы искали"
 }

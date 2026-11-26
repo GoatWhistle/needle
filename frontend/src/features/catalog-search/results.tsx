@@ -3,10 +3,17 @@ import { useState } from "react"
 import { type ResultGroup, recordClick, type SearchResult } from "@/entities/catalog"
 import { useErrorText, useTranslation } from "@/shared/i18n"
 import { Button, EmptyState, ErrorState, SectionHeader } from "@/shared/ui"
+import { GroupAvailability } from "./group-availability"
 import { ProductRow } from "./product-row"
 import { QueryCorrection } from "./query-correction"
 import styles from "./results.module.css"
 import { SearchTrace } from "./search-trace"
+
+const blockTitles = {
+  promotion: "search:promotion",
+  requested: "search:sought",
+  complements: "search:complements",
+} as const
 
 const groupKeys = {
   hardware: "search:hardware",
@@ -101,9 +108,7 @@ export function Results({ result }: { result: SearchResult }) {
                     : groupName(g)
                 }
               />
-              {g.shortfall > 0 && (
-                <p className={styles.shortfall}>{t("search:shortfall", { count: g.shortfall })}</p>
-              )}
+              <GroupAvailability group={g} />
               <div className={styles.grid}>
                 {g.products.map((p) => (
                   <ProductRow
@@ -125,7 +130,7 @@ export function Results({ result }: { result: SearchResult }) {
         <section className={styles.section} key={b.kind + b.reason + b.products[0]?.family_id}>
           <SectionHeader
             id={`block-${b.kind}-${b.products[0]?.family_id}`}
-            title={t(b.kind === "promotion" ? "search:promotion" : "search:complements")}
+            title={t(blockTitles[b.kind as keyof typeof blockTitles] ?? "search:complements")}
           />
           {b.reason && <p lang="ru">{b.reason}</p>}
           <div className={styles.grid}>

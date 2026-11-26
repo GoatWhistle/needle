@@ -11,6 +11,7 @@ const roles = {
   replacement: "search:substitute",
   complement: "search:complementRole",
   unpriced: "search:unpricedRole",
+  requested: "search:outStock",
 } as const
 
 const dimensions = {

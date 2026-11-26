@@ -562,7 +562,7 @@ export interface components {
             /** In Stock */
             in_stock?: boolean | null;
             /** Role */
-            role?: ("exact" | "replacement" | "complement" | "unpriced") | null;
+            role?: ("exact" | "replacement" | "complement" | "unpriced" | "requested") | null;
             compatibility?: components["schemas"]["CompatibilitySchema"] | null;
         };
         /** ProfileSchema */
