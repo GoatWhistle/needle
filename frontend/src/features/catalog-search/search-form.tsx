@@ -41,6 +41,7 @@ export function SearchForm({ value, onChange, onSearch, pending }: Props) {
         options={(hints.data ?? []).map((p) => ({
           id: p.family_id,
           name: p.name,
+          vendor: p.vendor,
           detail:
             p.price_kopecks > 0 ? format.money(p.price_kopecks / 100, "RUB") : t("search:quote"),
         }))}

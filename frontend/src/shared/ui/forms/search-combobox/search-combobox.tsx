@@ -23,7 +23,7 @@ interface Props {
   onOpen: (value: boolean) => void
   onChange: (value: string) => void
   onSearch: (query: string) => void
-  options: readonly { id: number; name: string; detail: string }[]
+  options: readonly { id: number; name: string; vendor: string; detail: string }[]
 }
 export function SearchCombobox({
   value,
@@ -123,7 +123,10 @@ export function SearchCombobox({
                 if (event.key === "Enter") submit(p.name)
               }}
             >
-              <span lang="ru">{p.name}</span>
+              <span className={styles.identity} lang="ru">
+                <span>{p.name}</span>
+                {p.vendor && <span className={styles.vendor}>{p.vendor}</span>}
+              </span>
               <strong>{p.detail}</strong>
             </div>
           ))}

@@ -1,7 +1,6 @@
 .hero {
   composes: brandPanel from "../../shared/styles/compose.module.css";
   position: relative;
-  isolation: isolate;
   display: grid;
   place-items: center;
   min-inline-size: 0;
