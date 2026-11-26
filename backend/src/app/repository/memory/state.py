@@ -39,7 +39,14 @@ class MemoryCatalog:
 
 @dataclass(slots=True)
 class MemoryLexicon:
+    accepted: dict[str, int] = field(default_factory=dict)
     terms: dict[str, Synonym] = field(default_factory=dict)
+
+    async def accepted_family(self, key: str) -> int | None:
+        return self.accepted.get(key)
+
+    async def revision(self) -> int:
+        return len(self.accepted)
 
     async def add_catalog_terms(self, terms: Iterable[Synonym]) -> None:
         self.terms.update((t.normalized, t) for t in terms)

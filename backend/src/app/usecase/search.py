@@ -6,10 +6,12 @@ from typing import Literal
 from uuid import UUID, uuid4
 
 from app.domain.assembly import assemble as assemble_judged
+from app.domain.catalog_identity import catalog_key
 from app.domain.errors import ProfileNotFound
 from app.domain.inference import JsonSchema
 from app.domain.retrieval import baseline_results, reciprocal_rank
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
+from app.domain.search_alias import SearchAlias, alias_intent
 from app.usecase.buyer_context import BuyerContext
 from app.usecase.dto import Customer
 from app.usecase.fill_trace import fill_trace
@@ -62,7 +64,10 @@ class Search:
         synthetic: bool = False,
         customer_id: int | None = None,
         log: bool = True,
+        preview_alias: SearchAlias | None = None,
     ) -> SearchResult:
+        if preview_alias is not None and log:
+            raise ValueError("A synonym preview must be evaluated without journal writes")
         steps: list[JsonSchema] = []
         started = previous = perf_counter()
 
@@ -92,7 +97,18 @@ class Search:
             trace("baseline_bm25", candidates=len(hits))
         else:
             intent = await asyncio.to_thread(self.infer, query, self.catalog)
-            trace("intent", normalized=intent.normalized, confidence=intent.confidence)
+            key = catalog_key(query)
+            async with self.uow() as tx:
+                alias_id = await tx.lexicon.accepted_family(key)
+            if preview_alias and preview_alias.key == key:
+                alias_id = preview_alias.family_id
+            intent = alias_intent(intent, alias_id, self.catalog)
+            trace(
+                "intent",
+                normalized=intent.normalized,
+                confidence=intent.confidence,
+                alias_family=alias_id,
+            )
             hits = await self._retrieve(intent, query, trace)
             intent, planned = await self._rank(query, intent, hits, trace)
             trace("ranking", ambiguous=planned.ambiguous, groups=len(planned.groups))

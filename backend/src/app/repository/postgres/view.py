@@ -32,7 +32,7 @@ SELECT s.normalized,
        CASE WHEN s.vendor_id IS NOT NULL THEN 'vendor'
             WHEN s.category_id IS NOT NULL THEN 'category' ELSE 'family' END AS kind,
        coalesce(v.slug, s.category_id::text, s.family_id::text) AS target
-FROM synonym s LEFT JOIN vendor v ON v.id = s.vendor_id ORDER BY s.id
+FROM synonym s LEFT JOIN vendor v ON v.id = s.vendor_id WHERE s.origin <> 'agent' ORDER BY s.id
 """
 POSITIONS = """
 SELECT p.id, p.family_id, p.name, p.url, p.description, p.price, p.old_price, p.available,

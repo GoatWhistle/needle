@@ -14,6 +14,24 @@ class PostgresLexicon:
     def __init__(self, conn: AsyncConnection[tuple[object, ...]]) -> None:
         self.conn = conn
 
+    async def accepted_family(self, key: str) -> int | None:
+        row = await (
+            await self.conn.execute(
+                "SELECT family_id FROM synonym WHERE normalized = %s AND origin = 'agent'", (key,)
+            )
+        ).fetchone()
+        return row[0] if row and isinstance(row[0], int) else None
+
+    async def revision(self) -> int:
+        row = await (
+            await self.conn.execute(
+                "SELECT coalesce(max(id), 0) FROM synonym WHERE origin = 'agent'"
+            )
+        ).fetchone()
+        if row and isinstance(row[0], int):
+            return row[0]
+        raise RuntimeError("Missing dictionary revision")
+
     async def add_catalog_terms(self, terms: Iterable[Synonym]) -> None:
         cur = await self.conn.execute("SELECT slug, id FROM vendor")
         vendors = {slug: id_ for slug, id_ in await cur.fetchall()}
