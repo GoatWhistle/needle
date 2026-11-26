@@ -6,6 +6,8 @@ that owns each one. Scrubbed at submission.
 
 | Path | Written by | What |
 |---|---|---|
+| `plan-v1.md` | design session | Implementation plan E0–E4 for the implementing agent; start here |
+| `solution.md`, `domain-model.md`, `schema.md` | design session | Solution, rules R1–R8, entities, tables |
 | `naming.md` | `naming` | Name candidates, scores, finalists, taglines, name origin |
 | `brand/` | `brand-identity` | Logo gallery and the chosen mark's rationale |
 | `design/` | `refero-style` | Style extraction, source-site screenshots, conflicts resolved |
