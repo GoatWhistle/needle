@@ -8,6 +8,7 @@ that owns each one. Scrubbed at submission.
 |---|---|---|
 | `plan-v1.md` | design session | Implementation plan E0–E4 for the implementing agent; start here |
 | `plan-v2.md` | design session | Hypothesis: support-chat phrasing as evaluation set v2 and synonym source |
+| `plan-v3.md` | review session | Fixes from the jury-style review of the stand: search, suggestions, UI, analytics, analyst |
 | `solution.md`, `domain-model.md`, `schema.md` | design session | Solution, rules R1–R8, entities, tables |
 | `naming.md` | `naming` | Name candidates, scores, finalists, taglines, name origin |
 | `brand/` | `brand-identity` | Logo gallery and the chosen mark's rationale |
