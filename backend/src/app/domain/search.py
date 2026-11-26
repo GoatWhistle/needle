@@ -41,6 +41,8 @@ class Hit:
     kind: Literal["family", "category"]
     id: int
     score: float
+    semantic: float | None = None
+    lexical: float | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

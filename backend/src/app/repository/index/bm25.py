@@ -49,10 +49,7 @@ class Bm25Index:
         )
         self._add_field(
             1,
-            [
-                " ".join((f.category, f.product_type, *getattr(f, "attributes", ()), f.description))
-                for f in families
-            ]
+            [" ".join((f.category, f.product_type, *f.attributes, f.description)) for f in families]
             + [""] * len(categories),
         )
         self._target_rows: dict[DocumentKey, tuple[int, ...]] = {

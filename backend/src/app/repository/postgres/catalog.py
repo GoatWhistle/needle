@@ -1,9 +1,9 @@
 from collections.abc import Iterable
-from random import Random
 
 from psycopg import AsyncConnection
 from psycopg.types.json import Jsonb
 
+from app.domain.catalog import synthetic_signals
 from app.usecase.dto import Catalog, Position, VectorRecord
 
 COPY_FAMILY = """
@@ -46,7 +46,6 @@ class PostgresCatalog:
                     await copy.write_row((category.id, category.name, category.parent_id))
             async with cur.copy(COPY_FAMILY) as copy:
                 for f in catalog.families:
-                    seed = Random(f"needle:{f.id}")
                     await copy.write_row(
                         (
                             f.id,
@@ -55,8 +54,7 @@ class PostgresCatalog:
                             vendor_ids[f.vendor],
                             f.category_id,
                             f.product_type,
-                            seed.random(),
-                            seed.random(),
+                            *synthetic_signals(f.id),
                         )
                     )
 

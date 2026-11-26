@@ -7,11 +7,19 @@ from app.domain.search import Hit, PlannedResults, RankedFamily, ResultGroup, Se
 
 def reciprocal_rank(lexical: Sequence[Hit], semantic: Sequence[Hit]) -> list[Hit]:
     scores: dict[tuple[Literal["family", "category"], int], float] = defaultdict(float)
+    lexical_scores = {(h.kind, h.id): h.score for h in lexical}
+    semantic_scores = {(h.kind, h.id): h.score for h in semantic}
     for listing in (lexical, semantic):
         for rank, hit in enumerate(listing, start=1):
             scores[hit.kind, hit.id] += 1 / (60 + rank)
     return [
-        Hit(kind=kind, id=id_, score=score)
+        Hit(
+            kind=kind,
+            id=id_,
+            score=score,
+            lexical=lexical_scores.get((kind, id_)),
+            semantic=semantic_scores.get((kind, id_)),
+        )
         for (kind, id_), score in sorted(scores.items(), key=lambda entry: (-entry[1], entry[0]))
     ]
 

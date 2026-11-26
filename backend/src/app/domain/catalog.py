@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from random import Random
 from typing import Protocol
 
 from app.domain.catalog_identity import catalog_key
@@ -39,3 +40,8 @@ def representative[T: Offer](
         return available(offer), sale and promotion(offer), matches, -offer.id
 
     return max(positions, key=priority)
+
+
+def synthetic_signals(family_id: int) -> tuple[float, float]:
+    source = Random(f"needle:{family_id}")
+    return source.random(), source.random()

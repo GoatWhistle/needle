@@ -1,5 +1,7 @@
+from collections import defaultdict
 from collections.abc import Sequence
 
+from app.domain.catalog import available, representative, synthetic_signals
 from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
 from app.repository.memory.state import MemoryState
 from app.usecase.dto import Position, UpsellRule, VectorRecord
@@ -19,9 +21,15 @@ class MemoryView:
             for c in content.categories
         }
         families = {}
+        by_family: dict[int, list[Position]] = defaultdict(list)
+        for position in self.state.catalog.positions.values():
+            by_family[position.family_id].append(position)
         for family in content.families:
-            positions = await self.positions([family.id])
-            available = [p for p in positions if p.available and p.price > 0]
+            positions = by_family[family.id]
+            if not positions:
+                continue
+            first = representative(positions, ())
+            popularity, margin = synthetic_signals(family.id)
             families[family.id] = SearchFamily(
                 id=family.id,
                 name=family.name,
@@ -30,11 +38,12 @@ class MemoryView:
                 category_id=family.category_id,
                 category=categories[family.category_id].name,
                 product_type=family.product_type,
-                description=(available or positions)[0].description if positions else "",
+                description=first.description,
+                attributes=sorted({v for values in first.attributes.values() for v in values}),
                 variant_count=len(positions),
-                available_count=len(available),
-                popularity=0.0,
-                margin=0.0,
+                available_count=sum(available(p) for p in positions),
+                popularity=popularity,
+                margin=margin,
             )
         terms = {}
         for key, t in self.state.lexicon.terms.items():
