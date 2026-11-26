@@ -262,6 +262,115 @@ SHA-256 выборки — `cfd939de9002e668a48592516183a674b410090bde266815c06f
 </details>
 <!-- evaluation:run-1:end -->
 
+<!-- evaluation:fill-e1b:start -->
+## Прогон E1b. Заполнение первых четырёх мест
+
+2026-11-26 UTC · гибридный поиск в Compose, оценочный HTTP-метод, без LLM. Проверка на замороженном наборе [eval-set-v1](../backend/benchmarks/eval-set-v1.json). [Результаты по запросам и трассировка](../backend/data/evaluation/fill-e1b.json).
+
+| Метрика | Умный поиск, прогон 1 | Умный поиск, E1b |
+| --- | --- | --- |
+| Четыре разных семейства в каждой группе | 44/64 (68.8%) | 28/64 (43.8%) |
+| Пустая выдача | 11/64 (17.2%) | 11/64 (17.2%) |
+| Приемлемое семейство в первых четырёх | Роли не записывались | 47/58 (81.0%) |
+| Сопутствующие места с подтверждением | Роли не записывались | 2/2 (100.0%) |
+| Нехватка точных совпадений и замен | Роли не записывались | 36/64 (56.2%) |
+| Поиск без доступного точного совпадения или замены | Роли не записывались | 11/64 (17.2%) |
+| Ошибки получения ответа | 0/64 | 0/64 (0.0%) |
+| Ответы с нарушениями | — | 0/64 (0.0%) |
+
+Места в первых четвёрках по ролям, число из всех показанных мест:
+
+- Точные совпадения — 67/157
+- Замены — 88/157
+- Сопутствующие товары — 2/157
+- Без цены или наличия — 0/157
+- Неизвестная роль — 0/157
+
+### Пары сопутствующих товаров
+
+| Запрос и группа | Место | Семейство/позиция источника → цели | Правило | Совпавшие характеристики | Подтверждение |
+| --- | ---: | --- | --- | --- | --- |
+| для астры линукс специальная редакция · results (None) | 3 | 121231/482091 → 406074/491290 | Для резервной копии данных и конфигурации рабочих станций. | {"platform": ["x86-64"]} | да |
+| Astra Linux Special Edition 99.99 · results (None) | 2 | 121231/482091 → 406074/491290 | Для резервной копии данных и конфигурации рабочих станций. | {"platform": ["x86-64"]} | да |
+
+<details>
+
+<summary>Первые четыре места по запросам и группам</summary>
+
+| Запрос | Группа и категория | Семейство/позиция и роль в порядке показа | Разных семейств | Точных и замен с ценой | Приемлемые | Нарушения и ошибки |
+| --- | --- | --- | ---: | ---: | --- | --- |
+| organizer-01 · astra linux | results (None) | 121231/482091 exact, 372059/450476 replacement, 165644/447373 replacement, 232593/278861 replacement | 4 | 4 | 121231 | — |
+| organizer-02 · Microsoft Office для дома и бизнеса | results (None) | 391338/473582 exact, 391335/473568 replacement, 316177/471393 replacement, 422094/500696 replacement | 4 | 4 | 391338 | — |
+| organizer-03 · kaspersky small office security | results (None) | 3761/248970 exact, 124091/130063 replacement, 3971/5006 replacement, 4033/5196 replacement | 4 | 4 | 3761 | — |
+| organizer-04 · крипто про csp 5.0 | results (None) | 22268/25266 exact, 385280/365837 replacement, 68266/455757 replacement, 61032/224215 replacement | 4 | 4 | 22268 | — |
+| organizer-05 · anydesk | results (None) | 306539/402265 exact | 1 | 1 | 306539 | — |
+| organizer-06 · кибер бэкап | results (1033) | 442025/536456 exact, 444870/539763 exact, 173614/418697 exact, 173615/418698 exact | 4 | 4 | 442025, 444870, 173614, 173615 | — |
+| organizer-07 · сканер-вс | results (None) | 46421/486957 exact | 1 | 1 | 46421 | — |
+| organizer-08 · мтс | results (None) | 447242/541589 exact, 447243/541591 exact, 414326/535950 exact | 3 | 3 | 447242, 447243, 414326 | — |
+| organizer-09 · max patrol | results (None) | 437421/531243 exact | 1 | 1 | 437421 | — |
+| organizer-10 · 365 | results (None) | 165034/195981 exact | 1 | 1 | 165034 | — |
+| variant-01 · астра линукс | results (None) | 121231/482091 exact, 372059/450476 replacement, 165644/447373 replacement, 232593/278861 replacement | 4 | 4 | 121231 | — |
+| variant-02 · для астры линукс специальная редакция | results (None) | 121231/482091 replacement, 397818/482319 replacement, 406074/491290 complement | 3 | 2 | 121231 | — |
+| variant-03 · astra linxu | results (None) | 384577/539853 replacement, 397827/482325 replacement, 397818/482319 replacement, 377090/456042 replacement | 4 | 4 | — | — |
+| variant-04 · фыекф дштгч | results (None) | — | 0 | 0 | — | — |
+| variant-05 · astra linux special edition | results (None) | 121231/482091 exact, 372059/450476 replacement, 165644/447373 replacement, 232593/278861 replacement | 4 | 4 | 121231 | — |
+| variant-06 · альд про | results (None) | — | 0 | 0 | — | — |
+| variant-07 · майкрософт офис 2024 дом бизнес | results (None) | 391338/473582 exact, 391335/473568 replacement, 316177/471393 replacement, 422170/500693 replacement | 4 | 4 | 391338 | — |
+| variant-08 · microsoft office home and business 2024 | results (None) | 391338/473582 replacement, 391335/473568 replacement, 391344/473584 replacement, 391347/473585 replacement | 4 | 4 | 391338 | — |
+| variant-09 · микрософт оффис для домашнего бизнеса 2024 | results (None) | 391338/473582 replacement, 391335/473568 replacement, 391347/473585 replacement, 391344/473584 replacement | 4 | 4 | 391338 | — |
+| variant-10 · офис 2024 для дома и учебы | results (None) | 391335/473568 exact, 391338/473582 replacement | 2 | 2 | 391335 | — |
+| variant-11 · майкрософт 365 семейный | results (None) | 165034/195981 replacement, 283494/195982 replacement, 124091/130063 replacement | 3 | 3 | 165034 | — |
+| variant-12 · microsoft 365 personal | results (None) | 283494/195982 exact | 1 | 1 | 283494 | — |
+| variant-13 · vbrhjcjan 365 lkz ctvmb | results (None) | 165034/195981 replacement, 283494/195982 replacement, 124091/130063 replacement | 3 | 3 | 165034 | — |
+| variant-14 · ксос касперского | results (None) | 3761/248970 exact, 124091/130063 replacement, 3971/5006 replacement, 4033/5196 replacement | 4 | 4 | 3761 | — |
+| variant-15 · kasperski smal office securty | results (None) | 3761/248970 exact, 124091/130063 replacement, 3971/5006 replacement, 4033/5196 replacement | 4 | 4 | 3761 | — |
+| variant-16 · касперский смолл офис секьюрити | results (None) | 3761/248970 replacement, 124091/130063 replacement, 305682/373084 replacement, 3971/5006 replacement | 4 | 4 | 3761 | — |
+| variant-17 · rfcgthcrbq cvjkk jabc ctrm.hbnb | results (None) | — | 0 | 0 | — | — |
+| variant-18 · kaspersky endpoint security cloud | results (None) | 4052/222172 exact, 3935/4845 replacement, 3953/4926 replacement, 419620/503504 replacement | 4 | 4 | 4052 | — |
+| variant-19 · криптопро цсп 5 | results (None) | 22268/25266 exact, 385280/365837 replacement, 68266/455757 replacement, 61032/224215 replacement | 4 | 4 | 22268 | — |
+| variant-20 · крипто про сп 5.0 | results (None) | 22268/25266 replacement, 22211/198100 replacement | 2 | 2 | 22268 | — |
+| variant-21 · rhbgnj ghj csp 5.0 | results (None) | 22268/25266 replacement | 1 | 1 | 22268 | — |
+| variant-22 · cryptopro csp 5.0 | results (None) | 22268/25266 exact, 385280/365837 replacement, 68266/455757 replacement, 61032/224215 replacement | 4 | 4 | 22268 | — |
+| variant-23 · криптопро jcp 2.0 | results (None) | 22211/198099 exact, 354844/455759 replacement | 2 | 2 | 22211 | — |
+| variant-24 · криптопро csp tls | results (None) | 385280/365837 exact, 22268/509628 replacement, 68266/455757 replacement, 61032/224215 replacement | 4 | 4 | 385280 | — |
+| variant-25 · энидеск | results (None) | 306539/402265 exact | 1 | 1 | 306539 | — |
+| variant-26 · anydsek | results (None) | 306539/402265 exact | 1 | 1 | 306539 | — |
+| variant-27 · any desk | results (None) | 306539/402265 exact | 1 | 1 | 306539 | — |
+| variant-28 · фтнвуыл | results (None) | — | 0 | 0 | — | — |
+| variant-29 · кибербэкап | results (1033) | 442025/536456 exact, 444870/539763 exact, 173614/418697 exact, 173615/418698 exact | 4 | 4 | 442025, 444870, 173614, 173615 | — |
+| variant-30 · кибер бекап | results (1033) | 442025/536456 exact, 444870/539763 exact, 173614/418697 exact, 173615/418698 exact | 4 | 4 | 442025, 444870, 173614, 173615 | — |
+| variant-31 · резервное копирование от киберпротекта | results (1033) | 442025/536456 exact, 444870/539763 exact, 173614/418697 exact, 173615/418698 exact | 4 | 4 | 442025, 444870, 173614, 173615 | — |
+| variant-32 · кибер бэкап облачный | results (None) | 442025/536456 exact, 444870/539763 replacement, 173614/418697 replacement, 173615/418698 replacement | 4 | 4 | 442025 | — |
+| variant-33 · кибер бэкап расширенка | results (1033) | 442025/536456 exact, 444870/539763 exact, 173614/418697 exact, 173615/418698 exact | 4 | 4 | 173615 | — |
+| variant-34 · сканера вс от эшелона | results (None) | 46421/486957 exact | 1 | 1 | 46421 | — |
+| variant-35 · skaner-vs | results (None) | -462428/462428 replacement, -432933/432933 replacement, -527854/527854 replacement, -425353/425353 replacement | 4 | 4 | — | — |
+| variant-36 · сканер вc | results (None) | 46421/486957 exact | 1 | 1 | 46421 | — |
+| variant-37 · crfyth-dc | results (None) | -462428/462428 replacement, -404987/404987 replacement, -194010/194010 replacement, -389529/389529 replacement | 4 | 4 | — | — |
+| variant-38 · эшелон рубикон | results (None) | 46451/519563 exact | 1 | 1 | 46451 | — |
+| variant-39 · мтс линк для видеовстреч | results (None) | 447242/541589 replacement | 1 | 1 | 447242 | — |
+| variant-40 · vnc kbyr | results (None) | — | 0 | 0 | — | — |
+| variant-41 · эмтээс линк | results (None) | — | 0 | 0 | — | — |
+| variant-42 · мтс линк оптимум 30 | results (None) | 414326/535950 exact | 1 | 1 | 414326 | — |
+| variant-43 · мтс линк про | results (None) | 447243/541591 exact | 1 | 1 | 447243 | — |
+| variant-44 · макс патрол епп | results (None) | 437421/531243 replacement | 1 | 1 | 437421 | — |
+| variant-45 · maxpatroll endpoint protection | results (None) | 437421/531243 exact, 325675/398794 replacement, 329406/398991 replacement, 4052/222172 replacement | 4 | 4 | 437421 | — |
+| variant-46 · ьфчзфекщд узз | results (None) | — | 0 | 0 | — | — |
+| variant-47 · maxpatrol endpoint protection platform | results (None) | 437421/531243 exact, 325675/398794 replacement, 329406/398991 replacement, 4052/222172 replacement | 4 | 4 | 437421 | — |
+| variant-48 · позитив xspider про | results (None) | — | 0 | 0 | — | — |
+| edge-01 · Adobe Photoshop Лунная серия 2099 | results (None) | — | 0 | 0 | — | — |
+| edge-02 · Astra Linux Special Edition 99.99 | results (None) | 121231/482091 replacement, 406074/491290 complement | 2 | 1 | — | — |
+| edge-03 · Kaspersky HyperOffice Lunar 729Q | results (None) | — | 0 | 0 | — | — |
+| edge-04 · МТС Линк Платиновый Квантовый 741 | results (None) | — | 0 | 0 | — | — |
+| edge-05 · сервер | hardware (None) | -438239/438239 exact, -467607/467607 exact, -528224/528224 exact, -528223/528223 exact | 4 | 4 | — | — |
+| edge-05 · сервер | software (None) | 45102/46667 exact, 396089/479118 exact, 182531/217686 exact, 403731/488951 exact | 4 | 4 | — | — |
+| edge-06 · облако | hardware (None) | -535335/535335 exact | 1 | 1 | — | — |
+| edge-06 · облако | software (None) | 381187/460622 exact, 301361/368293 exact, 120302/525111 exact, 438603/534194 exact | 4 | 4 | — | — |
+
+</details>
+<!-- evaluation:fill-e1b:end -->
+
+Обе сопутствующие позиции в этом прогоне относятся к одной паре. Сверка с PostgreSQL стенда 26.11.2026 подтвердила значение «x86-64» у предложений Astra Linux Special Edition (482091) и RuBackup OneClick (491290), наличие и положительную цену у обеих позиций, а также правило резервного копирования между их категориями. Фид для этой пары подтверждает только архитектуру.
+
 ## Приёмка интерфейса поиска
 
 26 ноября 2026 года проверили production-сборку в локальном Compose с PostgreSQL, закреплёнными весами BGE-M3 и отключённой языковой моделью. Playwright в Chromium прошёл все 9 тестов. Сквозные сценарии открывали браузерные маршруты и обращались к работающему API. Поиск Astra показал представителя с атрибутом «Воронеж», блок дополнений и трассировку. «Сервер» дал две группы по четыре доступных семейства. При вводе в неверной раскладке появились подсказки Kaspersky. Для отсутствующей версии Astra нашлась замена, запрос появился в журнале сотрудника.
