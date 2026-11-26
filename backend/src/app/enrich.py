@@ -32,7 +32,10 @@ async def export(data: Path, settings: Settings, batch_size: int, concurrency: i
             if await tx.catalog.reserve("catalog", digest):
                 raise ValueError("Seed catalog before enriching families")
         tasks = build_tasks(
-            build_language_model(settings), transaction, settings.language_timeout_s
+            build_language_model(settings),
+            transaction,
+            settings.language_timeout_s,
+            settings.language_cache_only,
         )
         count = await EnrichFamilies(
             transaction, explicit_compatibility, tasks.enrichment if tasks else None

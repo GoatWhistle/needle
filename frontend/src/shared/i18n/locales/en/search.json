@@ -64,5 +64,6 @@
   "model": "Model",
   "cacheHit": "Cached response",
   "modelUnavailable": "Model unavailable",
-  "modelUngrounded": "The catalog could not confirm the model response"
+  "modelUngrounded": "The catalog could not confirm the model response",
+  "cacheMiss": "No cached model response"
 }

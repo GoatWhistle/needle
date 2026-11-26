@@ -34,6 +34,7 @@ async def open_search(
     database_url: str | None,
     language: ConfiguredLanguageModel | None = None,
     timeout_s: float = 8.0,
+    cache_only: bool = False,
 ) -> AsyncIterator[SearchRuntime | None]:
     if database_url is None:
         yield None
@@ -62,7 +63,7 @@ async def open_search(
         suggestions = await asyncio.to_thread(PrefixIndex, catalog, normalize)
         encoder = await asyncio.to_thread(BgeM3)
         try:
-            tasks = build_tasks(language, transaction, timeout_s)
+            tasks = build_tasks(language, transaction, timeout_s, cache_only)
             engine = Search(
                 catalog,
                 lexical,

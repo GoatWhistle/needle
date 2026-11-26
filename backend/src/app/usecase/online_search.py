@@ -9,6 +9,7 @@ from app.domain.grounding import grounded_intent, grounded_verdicts
 from app.domain.inference import Usage
 from app.domain.search import Hit, Intent, SearchCatalog, SearchFamily
 from app.usecase.interface.tasks import TaskAnswer, TaskProviders, Verdict
+from app.usecase.task_execution import CacheMiss
 
 
 class Trace(Protocol):
@@ -40,7 +41,7 @@ async def decide[T, R](
         trace(
             name,
             source="rules",
-            reason="provider_failure",
+            reason="cache_miss" if isinstance(exc, CacheMiss) else "provider_failure",
             cached=False,
             model_calls=getattr(exc, "model_calls", 1),
             model_duration_ms=detail.pop("duration_ms", None),

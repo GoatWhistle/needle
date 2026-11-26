@@ -22,6 +22,11 @@ class TaskFailure(ModelFailure):
         self.usage = usage
 
 
+class CacheMiss(TaskFailure):
+    def __init__(self, model: str) -> None:
+        super().__init__("No cached language model result", 0, model)
+
+
 class TaskExecutor:
     def __init__(
         self,
@@ -29,11 +34,13 @@ class TaskExecutor:
         uow: UnitOfWorkFactory,
         models: Mapping[Tier, str],
         timeout_s: float,
+        cache_only: bool = False,
     ) -> None:
         self.language = language
         self.uow = uow
         self.models = dict(models)
         self.timeout_s = timeout_s
+        self.cache_only = cache_only
 
     async def execute[T](
         self,
@@ -53,6 +60,8 @@ class TaskExecutor:
                 raise TaskFailure("Cached task output failed validation", 0, model) from exc
             else:
                 return TaskAnswer(value, Usage(model, input_tokens=0, output_tokens=0), True)
+        if self.cache_only:
+            raise CacheMiss(model)
         try:
             async with asyncio.timeout(self.timeout_s):
                 answer = await self.language.complete(request)

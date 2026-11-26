@@ -11,7 +11,7 @@ from app.domain.inference import Completion, JsonSchema, StructuredRequest, Tier
 from app.domain.search import Intent, SearchFamily
 from app.repository.memory.uow import MemoryStore
 from app.usecase.interface.tasks import Diagnosis, FamilyFacts, Verdict
-from app.usecase.task_execution import TaskExecutor, TaskFailure
+from app.usecase.task_execution import CacheMiss, TaskExecutor, TaskFailure
 
 FAMILY = SearchFamily(
     id=3,
@@ -163,3 +163,15 @@ def test_analyst_validates_causes_availability_and_observed_phrase() -> None:
         fixture.output = proposal | bad
         with pytest.raises(TaskFailure):
             asyncio.run(analyst.analyze(("Alpha OS",), FAMILIES))
+
+
+def test_cache_only_search_reads_valid_results_and_never_calls_transport() -> None:
+    fixture = Fixture(INTENT)
+    parser = LlmIntentParser(fixture.executor)
+    previous = Intent(normalized="alpha os")
+    first = asyncio.run(parser.parse("Alpha", previous, FAMILIES))
+    fixture.executor.cache_only = True
+    assert asyncio.run(parser.parse("Alpha", previous, FAMILIES)).value == first.value
+    with pytest.raises(CacheMiss) as missed:
+        asyncio.run(parser.parse("Beta", previous, FAMILIES))
+    assert len(fixture.requests) == 1 and missed.value.model_calls == 0

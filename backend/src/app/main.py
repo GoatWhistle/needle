@@ -82,7 +82,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
         try:
             async with open_search(
-                config.database_url, language, config.language_timeout_s
+                config.database_url, language, config.language_timeout_s, config.language_cache_only
             ) as runtime:
                 app.state.search = runtime.engine if runtime else None
                 app.state.activity = runtime.activity if runtime else None

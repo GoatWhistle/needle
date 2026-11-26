@@ -80,6 +80,7 @@ uv run uvicorn app.main:create_app --factory --reload
 | `DECISION_MODEL_API_KEY` | пусто | Ключ для `system_one`; без него заголовок `Authorization` не отправляется |
 | `DECISION_MODEL_TIMEOUT_S` | `10` | Таймаут запроса к модели, секунды |
 | `LANGUAGE_MODEL` | `none` | `none`, `claude` или `codex` |
+| `LANGUAGE_MODEL_CACHE_ONLY` | `false` | При `true` задачи читают сохранённые ответы выбранной модели. При промахе кэша работают доменные правила. Обращений к провайдеру нет |
 | `LANGUAGE_MODEL_TIMEOUT_S` | `8` | Время ожидания одной языковой задачи в секундах. При истечении поиск возвращается к правилам |
 | `BACKEND_PORT` | `8000` | Порт бэкенда на хосте в Compose |
 | `LLM` | `false` | Сборка: `true` ставит в образ SDK Claude и Codex |

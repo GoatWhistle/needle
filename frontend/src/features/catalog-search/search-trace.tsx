@@ -32,6 +32,7 @@ function StepSource({ step }: { step: Record<string, unknown> }) {
       {step.source === "model" && <span>{t("search:model")}</span>}
       {typeof step.model === "string" && <span>{step.model}</span>}
       {step.cached === true && <span>{t("search:cacheHit")}</span>}
+      {step.reason === "cache_miss" && <span>{t("search:cacheMiss")}</span>}
       {step.reason === "provider_failure" && <span>{t("search:modelUnavailable")}</span>}
       {step.reason === "ungrounded" && <span>{t("search:modelUngrounded")}</span>}
     </>

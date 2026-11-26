@@ -9,11 +9,14 @@ from app.usecase.task_execution import TaskExecutor
 
 
 def build_tasks(
-    language: ConfiguredLanguageModel | None, uow: UnitOfWorkFactory, timeout_s: float
+    language: ConfiguredLanguageModel | None,
+    uow: UnitOfWorkFactory,
+    timeout_s: float,
+    cache_only: bool = False,
 ) -> TaskProviders | None:
     if language is None:
         return None
-    executor = TaskExecutor(language, uow, language.models, timeout_s)
+    executor = TaskExecutor(language, uow, language.models, timeout_s, cache_only)
     return TaskProviders(
         LlmIntentParser(executor),
         LlmCandidateJudge(executor),

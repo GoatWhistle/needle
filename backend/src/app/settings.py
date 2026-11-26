@@ -30,9 +30,13 @@ class Settings:
     decision_timeout_s: float = 10.0
     language_provider: LanguageProvider = LanguageProvider.NONE
     language_timeout_s: float = 8.0
+    language_cache_only: bool = False
 
 
 def load_settings(env: Mapping[str, str]) -> Settings:
+    cache_policy = (env.get("LANGUAGE_MODEL_CACHE_ONLY") or "false").lower()
+    if cache_policy not in ("false", "true"):
+        raise ConfigError("LANGUAGE_MODEL_CACHE_ONLY must be true or false")
     return Settings(
         database_url=env.get("DATABASE_URL") or None,
         decision_provider=_choice(
@@ -41,6 +45,7 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         decision_url=env.get("DECISION_MODEL_URL") or TYPESAFE_URL,
         decision_api_key=env.get("DECISION_MODEL_API_KEY") or None,
         decision_timeout_s=_positive(env, "DECISION_MODEL_TIMEOUT_S", 10.0),
+        language_cache_only=cache_policy == "true",
         language_timeout_s=_positive(env, "LANGUAGE_MODEL_TIMEOUT_S", 8.0),
         language_provider=_choice(env, "LANGUAGE_MODEL", LanguageProvider, LanguageProvider.NONE),
     )
