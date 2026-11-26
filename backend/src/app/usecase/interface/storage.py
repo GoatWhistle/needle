@@ -15,6 +15,7 @@ from app.usecase.dto import (
     UpsellRule,
     VectorRecord,
 )
+from app.usecase.interface.catalog_view import CatalogView
 
 
 class Feed(Protocol):
@@ -63,6 +64,8 @@ class ModelCache(Protocol):
 
 
 class UnitOfWork(Protocol):
+    @property
+    def view(self) -> CatalogView: ...
     @property
     def journal(self) -> JournalRepository: ...
     @property

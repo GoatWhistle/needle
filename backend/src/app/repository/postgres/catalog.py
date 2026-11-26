@@ -84,7 +84,7 @@ class PostgresCatalog:
             cur.copy("COPY embedding (family_id, category_id, model, vector) FROM STDIN") as copy,
         ):
             for row in vectors:
-                await copy.write_row((row.family_id, row.category_id, row.model, row.vector))
+                await copy.write_row((row.family_id, row.category_id, row.model, list(row.vector)))
 
     async def family_ids(self) -> set[int]:
         cur = await self.conn.execute("SELECT id FROM family")

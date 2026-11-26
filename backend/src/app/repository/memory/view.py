@@ -1,0 +1,78 @@
+from collections.abc import Sequence
+
+from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
+from app.repository.memory.state import MemoryState
+from app.usecase.dto import Position, UpsellRule, VectorRecord
+
+
+class MemoryView:
+    def __init__(self, state: MemoryState) -> None:
+        self.state = state
+
+    async def documents(self) -> SearchCatalog:
+        content = self.state.catalog.content
+        if content is None:
+            return SearchCatalog({}, {}, {})
+        vendors = {v.slug: v.name for v in content.vendors}
+        categories = {
+            c.id: SearchCategory(id=c.id, name=c.name, parent_id=c.parent_id)
+            for c in content.categories
+        }
+        families = {}
+        for family in content.families:
+            positions = await self.positions([family.id])
+            available = [p for p in positions if p.available and p.price > 0]
+            families[family.id] = SearchFamily(
+                id=family.id,
+                name=family.name,
+                vendor=family.vendor,
+                vendor_name=vendors[family.vendor],
+                category_id=family.category_id,
+                category=categories[family.category_id].name,
+                product_type=family.product_type,
+                description=(available or positions)[0].description if positions else "",
+                variant_count=len(positions),
+                available_count=len(available),
+                popularity=0.0,
+                margin=0.0,
+            )
+        terms = {}
+        for key, t in self.state.lexicon.terms.items():
+            if t.vendor is not None:
+                terms[key] = Term(normalized=key, kind="vendor", target=t.vendor)
+            elif t.family is not None:
+                terms[key] = Term(normalized=key, kind="family", target=str(t.family))
+            else:
+                terms[key] = Term(normalized=key, kind="category", target=str(t.category))
+        return SearchCatalog(families, categories, terms)
+
+    async def positions(self, ids: Sequence[int]) -> list[Position]:
+        wanted = set(ids)
+        return sorted(
+            (p for p in self.state.catalog.positions.values() if p.family_id in wanted),
+            key=lambda p: (p.family_id, p.id),
+        )
+
+    async def vectors(self, model: str) -> list[VectorRecord]:
+        return [v for v in self.state.catalog.vectors if v.model == model]
+
+    async def rules(self, category_ids: Sequence[int]) -> list[UpsellRule]:
+        return [r for r in self.state.upsell.rules if r.category_id in category_ids]
+
+    async def promotions(self, category_ids: Sequence[int]) -> list[int]:
+        content = self.state.catalog.content
+        selected = (
+            {f.id for f in content.families if f.category_id in category_ids} if content else set()
+        )
+        discounts: dict[int, float] = {}
+        for position in self.state.catalog.positions.values():
+            if (
+                position.family_id in selected
+                and position.available
+                and 0 < position.price < position.old_price
+            ):
+                discount = (position.old_price - position.price) / position.old_price
+                discounts[position.family_id] = max(
+                    discounts.get(position.family_id, 0.0), discount
+                )
+        return sorted(discounts, key=lambda i: (-discounts[i], i))[:4]

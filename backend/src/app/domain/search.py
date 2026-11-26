@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -18,6 +19,7 @@ class SearchFamily:
     available_count: int
     popularity: float
     margin: float
+    attributes: Sequence[str] = ()
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

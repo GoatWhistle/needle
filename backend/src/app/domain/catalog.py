@@ -1,0 +1,41 @@
+from collections.abc import Sequence
+from typing import Protocol
+
+from app.domain.catalog_identity import catalog_key
+
+
+class Offer(Protocol):
+    @property
+    def id(self) -> int: ...
+    @property
+    def name(self) -> str: ...
+    @property
+    def attributes(self) -> dict[str, list[str]]: ...
+    @property
+    def available(self) -> bool: ...
+    @property
+    def price(self) -> int: ...
+    @property
+    def old_price(self) -> int: ...
+
+
+def available(offer: Offer) -> bool:
+    return offer.available and offer.price > 0
+
+
+def promotion(offer: Offer) -> bool:
+    return available(offer) and offer.old_price > offer.price
+
+
+def representative[T: Offer](
+    positions: Sequence[T], attributes: Sequence[str], *, sale: bool = False
+) -> T:
+    def priority(offer: Offer) -> tuple[bool, bool, int, int]:
+        matches = 0
+        if attributes:
+            values = [offer.name, *(v for entries in offer.attributes.values() for v in entries)]
+            text = catalog_key(" ".join(values))
+            matches = sum(catalog_key(attr) in text for attr in attributes if attr)
+        return available(offer), sale and promotion(offer), matches, -offer.id
+
+    return max(positions, key=priority)

@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID
@@ -80,7 +81,7 @@ class VectorRecord:
     family_id: int | None
     category_id: int | None
     model: str
-    vector: list[float]
+    vector: Sequence[float]
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
