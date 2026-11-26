@@ -1,8 +1,8 @@
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Protocol
 
 from app.domain.decision import Decision, DecisionRequest
-from app.domain.inference import Completion, StructuredRequest, Vector
+from app.domain.inference import Completion, StructuredRequest, Tier, Vector
 
 type LogValue = str | int | float | bool | None
 
@@ -19,6 +19,11 @@ class Logger(Protocol):
 
 class LanguageModel(Protocol):
     async def complete(self, request: StructuredRequest) -> Completion: ...
+
+
+class ConfiguredLanguageModel(LanguageModel, Protocol):
+    @property
+    def models(self) -> Mapping[Tier, str]: ...
 
 
 class Embeddings(Protocol):

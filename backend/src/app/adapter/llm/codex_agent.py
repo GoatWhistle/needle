@@ -22,6 +22,10 @@ class CodexAgentModel:
     def __init__(self, models: Mapping[Tier, str] = DEFAULT_MODELS) -> None:
         self._models = dict(models)
 
+    @property
+    def models(self) -> Mapping[Tier, str]:
+        return self._models
+
     async def _run(self, request: StructuredRequest, cwd: str) -> TurnResult:
         config = CodexConfig(config_overrides=ISOLATION_OVERRIDES, cwd=cwd)
         async with AsyncCodex(config) as codex:

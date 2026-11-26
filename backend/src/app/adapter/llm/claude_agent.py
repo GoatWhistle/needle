@@ -13,6 +13,10 @@ class ClaudeAgentModel:
     def __init__(self, models: Mapping[Tier, str] = DEFAULT_MODELS) -> None:
         self._models = dict(models)
 
+    @property
+    def models(self) -> Mapping[Tier, str]:
+        return self._models
+
     def _options(self, request: StructuredRequest, cwd: str) -> ClaudeAgentOptions:
         return ClaudeAgentOptions(
             model=self._models[request.tier],

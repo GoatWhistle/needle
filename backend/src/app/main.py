@@ -16,6 +16,7 @@ from app.search_runtime import open_search
 from app.settings import ConfigError, DecisionProvider, LanguageProvider, Settings, load_settings
 from app.usecase.evaluation_reports import ListEvaluationRuns
 from app.usecase.interface import DecisionModel, LanguageModel, Logger
+from app.usecase.interface.model import ConfiguredLanguageModel
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,7 +41,7 @@ def build_decision_model(settings: Settings) -> DecisionModel:
             )
 
 
-def build_language_model(settings: Settings) -> LanguageModel | None:
+def build_language_model(settings: Settings) -> ConfiguredLanguageModel | None:
     match settings.language_provider:
         case LanguageProvider.NONE:
             return None
