@@ -135,3 +135,10 @@
   flex-wrap: wrap;
   gap: var(--space-8);
 }
+
+.titleRow a {
+  color: var(--action-primary-text);
+}
+.titleRow a:focus-visible {
+  outline-color: var(--action-primary-text);
+}
