@@ -60,7 +60,11 @@ Do E5 in work/plan-v1.md (commit 29bc0ee) in order: cleanup, search quality with
 
 сделай так, как считаешь нужным и более логичным
 
+это пиздец image file: /Users/kaifarikman/.codex/attachments/48386c7d-5100-44bc-b5d0-c745358a837a/image-1.png нужно сделать так чтобы на вот этой главной странице на котором у нас доступен поиск на заднем фоне были все карточки в котором мы смотрим для этого получается ну эти карточку отрисовывать их по прису блин посмотри нужно сделать как-то вот так это красиво очень сырой фронт очень плохой UI отвратительнейший UX ничего не понятно ну хотя нет типа UX как бы интуитивно понятный потому что фронтенд UI дерьма именно и из-за этого это все очень плохо выглядит и ну я Хз как это решать брат давай пожалуйста подумай хорошо и придумай что делать
+
 ## Current state
+
+- Storefront redesign on `feat/smart-search` / `b44447d` (catalog API `466fcd3`). The landing page at http://localhost:8080/search?profile=2 shows catalog covers behind search and browsable offers below. Verified every family and offer against PostgreSQL across all three sort orders, including ascending and descending price. RU/EN and both themes at 375/1440 px have no detected horizontal overflow or axe violations. When a remote image cannot load, the card shows vendor initials. The previous observation about the search landing fitting in one viewport described the old design.
 
 - Follow-up on trackpad scrolling, `feat/smart-search` / `0390b50`. Analytics tables consumed vertical wheel gestures at their boundaries. Rebuilt the primary frontend, verified two new browser regressions, horizontal table movement, vertical list movement, and the frontend verification suite. The initial search screen fits entirely in a 1440 × 800 viewport.
 
