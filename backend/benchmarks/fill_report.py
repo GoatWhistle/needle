@@ -8,7 +8,8 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import TypedDict, cast
 
-from fill_observations import ROLES, CaseAudit, Product
+from fill_observations import ROLES, CaseAudit
+from fill_response import Product
 from observations import Inputs
 
 from app.domain.evaluation import Ratio, ratio

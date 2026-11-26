@@ -2,7 +2,8 @@ from typing import cast
 from uuid import NAMESPACE_URL, uuid5
 
 import httpx
-from fill_observations import CaseAudit, Result, audit
+from fill_observations import CaseAudit, audit
+from fill_response import Result
 from observations import Case
 
 

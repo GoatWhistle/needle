@@ -5,7 +5,7 @@ from uuid import NAMESPACE_URL, uuid5
 
 import httpx
 import psycopg
-from fill_observations import Product, Result
+from fill_response import Product, Result
 from observations import Case
 from rerank_pair import Item, Pair, reference_hit, reordered, reordered_trace, violations
 

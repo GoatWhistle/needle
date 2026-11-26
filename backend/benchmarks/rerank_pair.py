@@ -3,7 +3,8 @@ from dataclasses import asdict, dataclass
 from math import isfinite
 from typing import TypedDict
 
-from fill_observations import Result, audit, trace_identity
+from fill_observations import audit, trace_identity
+from fill_response import Result
 from observations import Case
 
 from app.domain.evaluation import Card, latency, ratio, reference_first
