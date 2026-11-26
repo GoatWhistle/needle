@@ -1,0 +1,28 @@
+{
+  "model": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "max_tokens": 128,
+  "feed_sha256": "8c51712d109c7fa09777bd343eca00a85fccaf01ec6eaff695eb2275d336bef0",
+  "format": "le-u8-kind-i64-id-1024-f16-v1",
+  "kinds": [
+    "family",
+    "category"
+  ],
+  "shards": [
+    {
+      "name": "vectors-000000-5572ab4c5695.bin.gz",
+      "count": 8192,
+      "sha256": "5572ab4c5695c39fbe8f53061b1d04f7dc505f3c4c42326686b395ff610559be"
+    },
+    {
+      "name": "vectors-008192-464a11d45904.bin.gz",
+      "count": 8192,
+      "sha256": "464a11d4590427a2607fd088b373ed85bf01fa274a27c4586354e9d4c6e97425"
+    },
+    {
+      "name": "vectors-016384-01c4b1ffa73b.bin.gz",
+      "count": 5465,
+      "sha256": "01c4b1ffa73b98698cc65e184f6132e40a8fd5b5d0e8c543b3d0104413fa0c7e"
+    }
+  ]
+}
