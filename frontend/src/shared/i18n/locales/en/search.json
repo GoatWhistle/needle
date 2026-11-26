@@ -91,7 +91,7 @@
   "modeLive": "Live model available for this search",
   "modeCache": "Cached model responses available",
   "modeRules": "This search used rules",
-  "tasksSkipped": "No language tasks were started.",
+  "tasksSkipped": "The rules resolved the query. Model calls cost ₽0.",
   "modelAttempt": "Live model attempted",
   "landingTitle": "Softline catalogue",
   "catalogHeading": "All products",
@@ -116,5 +116,7 @@
   "unavailableSought": "{{name}} is currently unavailable.",
   "sought": "You searched for",
   "vendorFallback": "No exact match. Available products from {{name}}.",
-  "ecosystemFallback": "No exact match. Available products in the {{name}} ecosystem."
+  "ecosystemFallback": "No exact match. Available products in the {{name}} ecosystem.",
+  "closeTrace": "Close trace",
+  "traceTotal": "Total search time {{value}} ms"
 }

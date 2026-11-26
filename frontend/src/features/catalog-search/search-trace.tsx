@@ -1,6 +1,7 @@
+import { useState } from "react"
 import type { SearchResult } from "@/entities/catalog"
 import { useFormatters, useTranslation } from "@/shared/i18n"
-import { Disclosure } from "@/shared/ui"
+import { Button, Sheet } from "@/shared/ui"
 import styles from "./search-trace.module.css"
 
 const titles = {
@@ -65,6 +66,7 @@ function isStep(value: unknown): value is Record<string, unknown> & { name: stri
 
 export function SearchTrace({ trace }: { trace: SearchResult["trace"] }) {
   const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
   const format = useFormatters()
   const steps: unknown[] = Array.isArray(trace.steps) ? trace.steps : []
   const recorded = steps.filter(isStep)
@@ -75,36 +77,54 @@ export function SearchTrace({ trace }: { trace: SearchResult["trace"] }) {
     recorded.length > 0 &&
     recorded.every((step) => typeof step.model_calls !== "number")
   return (
-    <Disclosure label={t("search:trace")}>
-      {mode && <p className={styles.mode}>{t(mode)}</p>}
-      {noTasks && <p>{t("search:tasksSkipped")}</p>}
-      <ol className={styles.steps}>
-        {recorded.map((step) => {
-          const occurrence = (occurrences.get(step.name) ?? 0) + 1
-          occurrences.set(step.name, occurrence)
-          const key = titles[step.name as keyof typeof titles]
-          const elapsed = step.task_ms ?? step.duration_ms
-          return (
-            <li className={styles.step} key={`${step.name}-${occurrence}`}>
-              <strong>{key ? t(key) : step.name}</strong>
-              <div>
-                {typeof elapsed === "number" && (
-                  <span>{t("search:duration", { value: format.number(elapsed, 2) })}</span>
+    <div>
+      <Button
+        variant="secondary"
+        size="compact"
+        aria-haspopup="dialog"
+        onClick={() => setOpen(true)}
+      >
+        {t("search:trace")}
+      </Button>
+      <Sheet
+        open={open}
+        onOpenChange={setOpen}
+        title={t("search:trace")}
+        closeLabel={t("search:closeTrace")}
+      >
+        {typeof trace.duration_ms === "number" && (
+          <p>{t("search:traceTotal", { value: format.number(trace.duration_ms, 0) })}</p>
+        )}
+        {mode && <p className={styles.mode}>{t(mode)}</p>}
+        {noTasks && <p>{t("search:tasksSkipped")}</p>}
+        <ol className={styles.steps}>
+          {recorded.map((step) => {
+            const occurrence = (occurrences.get(step.name) ?? 0) + 1
+            occurrences.set(step.name, occurrence)
+            const key = titles[step.name as keyof typeof titles]
+            const elapsed = step.task_ms ?? step.duration_ms
+            return (
+              <li className={styles.step} key={`${step.name}-${occurrence}`}>
+                <strong>{key ? t(key) : step.name}</strong>
+                <div>
+                  {typeof elapsed === "number" && (
+                    <span>{t("search:duration", { value: format.number(elapsed, 2) })}</span>
+                  )}
+                  <StepSource step={step} />
+                </div>
+                {typeof step.normalized === "string" && <p lang="ru">{step.normalized}</p>}
+                {Object.entries(counts).map(
+                  ([field, label]) =>
+                    typeof step[field] === "number" && (
+                      <p key={field}>{t(label, { count: step[field] })}</p>
+                    ),
                 )}
-                <StepSource step={step} />
-              </div>
-              {typeof step.normalized === "string" && <p lang="ru">{step.normalized}</p>}
-              {Object.entries(counts).map(
-                ([field, label]) =>
-                  typeof step[field] === "number" && (
-                    <p key={field}>{t(label, { count: step[field] })}</p>
-                  ),
-              )}
-            </li>
-          )
-        })}
-      </ol>
-      <p>{t("search:synthetic")}</p>
-    </Disclosure>
+              </li>
+            )
+          })}
+        </ol>
+        <p>{t("search:synthetic")}</p>
+      </Sheet>
+    </div>
   )
 }

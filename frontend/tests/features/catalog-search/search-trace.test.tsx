@@ -1,9 +1,18 @@
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { expect, it } from "vitest"
+import { beforeAll, expect, it } from "vitest"
 import { SearchTrace } from "@/features/catalog-search/search-trace"
 import { createI18n, LocaleProvider } from "@/shared/i18n"
 import en from "@/shared/i18n/locales/en/search.json"
+
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute("open", "")
+  }
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute("open")
+  }
+})
 
 it("separates the applied decision from live attempts, cached answers and timeouts", async () => {
   const steps = [
@@ -22,6 +31,7 @@ it("separates the applied decision from live attempts, cached answers and timeou
     </LocaleProvider>,
   )
   await userEvent.click(screen.getByRole("button", { name: en.trace }))
+  expect(screen.getByRole("dialog", { name: en.trace })).toBeTruthy()
   for (const label of [en.modeLive, en.rules, en.modelAttempt, en.modelTimeout, en.cacheHit]) {
     expect(screen.getByText(label)).toBeTruthy()
   }
