@@ -1,7 +1,44 @@
 name: ${COMPOSE_PROJECT_NAME:-app}
 
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: needle
+      POSTGRES_USER: needle
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-needle_local}
+    volumes:
+      - catalog:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U needle -d needle"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    image: ghcr.io/amacneil/dbmate:2.36.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: &database-url postgres://needle:${POSTGRES_PASSWORD:-needle_local}@postgres:5432/needle?sslmode=disable
+      DBMATE_MIGRATIONS_DIR: /db/migrations
+      DBMATE_NO_DUMP_SCHEMA: "true"
+      DBMATE_STRICT: "true"
+      DBMATE_WAIT: "true"
+      DBMATE_MIGRATION_LOCK: "true"
+    volumes:
+      - ./backend/migrations/postgres:/db/migrations:ro
+    command: ["up"]
+
   backend:
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: *database-url
     image: ${COMPOSE_PROJECT_NAME:-app}-backend:${TAG:-latest}
     pull_policy: never
     env_file:
@@ -34,3 +71,6 @@ services:
       timeout: 3s
       retries: 5
     restart: unless-stopped
+
+volumes:
+  catalog:
