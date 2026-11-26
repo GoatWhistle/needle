@@ -1,0 +1,11 @@
+.page {
+  display: grid;
+  gap: var(--space-section);
+  padding: var(--space-32) var(--space-page) var(--space-64);
+}
+
+@media (min-width: 75rem) {
+  .page {
+    padding-inline: var(--space-page-wide);
+  }
+}

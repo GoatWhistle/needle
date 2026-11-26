@@ -1,0 +1,62 @@
+.viewport {
+  max-block-size: 22rem;
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+
+.table {
+  composes: table from "../report-content/report-content.module.css";
+}
+
+.table th,
+.table td {
+  text-align: start;
+  border-block-end: var(--hairline) solid var(--border-subtle);
+  overflow-wrap: anywhere;
+}
+
+.table th {
+  font-weight: var(--weight-medium);
+}
+
+.table td {
+  padding: var(--space-8) var(--space-12);
+}
+
+.table small {
+  display: block;
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--layer-sticky);
+  background: var(--surface-sunken);
+}
+
+.table thead th {
+  padding: var(--space-8) var(--space-12);
+  color: var(--text-secondary);
+}
+
+.table thead th:first-child {
+  inline-size: 62%;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-block-size: var(--target-min);
+  padding: var(--space-8) var(--space-12);
+  color: var(--text-accent);
+}
+
+.link svg {
+  flex: 0 0 auto;
+}
+
+.link:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
