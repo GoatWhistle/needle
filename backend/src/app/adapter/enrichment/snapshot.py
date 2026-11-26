@@ -19,15 +19,18 @@ def write_snapshot(path: Path, rows: Sequence[Enrichment], catalog_digest: str) 
         "families": [asdict(r) for r in sorted(rows, key=lambda r: r.family_id)],
     }
     path.parent.mkdir(parents=True, exist_ok=True)
-    compressed = gzip.compress(
-        json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode(),
-        mtime=0,
-    )
+    content = json.dumps(
+        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode()
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
         name = temp.name
         try:
-            temp.write(compressed)
+            with gzip.GzipFile(
+                filename="", fileobj=temp, mode="wb", compresslevel=9, mtime=0
+            ) as stream:
+                stream.write(content)
             temp.flush()
+            os.fchmod(temp.fileno(), 0o644)
             os.replace(name, path)
         finally:
             Path(name).unlink(missing_ok=True)

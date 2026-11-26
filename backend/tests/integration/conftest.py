@@ -6,7 +6,7 @@ from uuid import uuid4
 
 import pytest
 
-from app.seed import import_feed, install_vectors
+from app.seed import import_feed, install_enrichment, install_vectors
 
 BACKEND = Path(__file__).resolve().parents[2]
 
@@ -56,5 +56,6 @@ def database_url() -> Iterator[str]:
 @pytest.fixture(scope="module")
 def search_database_url(database_url: str) -> str:
     asyncio.run(import_feed(BACKEND / "data", database_url))
+    asyncio.run(install_enrichment(BACKEND / "data", database_url))
     asyncio.run(install_vectors(BACKEND / "data", database_url))
     return database_url
