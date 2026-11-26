@@ -28,6 +28,21 @@ def grounded_intent(
     rewrite = normalize(proposed.normalized)
     if not rewrite:
         return None
+    if any(
+        earlier is not None and later is not None and earlier != later
+        for earlier, later in (
+            (prior.vendor, proposed.vendor),
+            (prior.category_id, proposed.category_id),
+            (prior.family_id, proposed.family_id),
+        )
+    ):
+        return None
+    proposed = replace(
+        proposed,
+        vendor=prior.vendor if prior.vendor is not None else proposed.vendor,
+        category_id=prior.category_id if prior.category_id is not None else proposed.category_id,
+        family_id=prior.family_id if prior.family_id is not None else proposed.family_id,
+    )
     previous = set(prior.normalized.split())
     for card in cards:
         if proposed.family_id is not None and proposed.family_id != card.id:

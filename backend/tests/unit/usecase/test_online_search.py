@@ -176,3 +176,19 @@ def test_rule_based_clarification_is_preserved() -> None:
     assert result.trace["model_calls"] == 0
     parser.parse.assert_not_called()
     judge.judge.assert_not_called()
+
+
+def test_refinement_preserves_known_catalog_constraints() -> None:
+    cards = (card(1), replace(card(2), vendor="other", category_id=30))
+    proposed = Intent(normalized="disk")
+    prior = replace(proposed, vendor="acme", category_id=20, family_id=1)
+    assert grounded_intent("disk", prior, proposed, cards) == prior
+    assert grounded_intent("disk", prior, replace(proposed, vendor="other"), cards) is None
+    assert grounded_intent("disk", prior, replace(proposed, category_id=30), cards) is None
+    assert grounded_intent("disk", prior, replace(proposed, family_id=2), cards) is None
+    assert (
+        grounded_intent(
+            "disk", replace(prior, family_id=None), replace(proposed, family_id=2), cards
+        )
+        is None
+    )
