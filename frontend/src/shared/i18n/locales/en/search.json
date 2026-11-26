@@ -73,5 +73,6 @@
   "segmentCorporate": "Enterprise",
   "segmentGovernment": "Government",
   "segmentIndividual": "Individual",
-  "profilesError": "Buyer profiles could not load"
+  "profilesError": "Buyer profiles could not load",
+  "traceBuyer": "Buyer offer selection"
 }

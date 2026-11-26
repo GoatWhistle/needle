@@ -5,6 +5,7 @@ import styles from "./search-trace.module.css"
 
 const titles = {
   intent: "search:traceIntent",
+  buyer_context: "search:traceBuyer",
   intent_refinement: "search:traceRefinement",
   candidate_judge: "search:traceJudge",
   baseline_bm25: "search:traceBaseline",
