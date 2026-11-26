@@ -6,7 +6,8 @@ from pathlib import Path
 import httpx
 from metrics import Evaluation, score
 from observations import Case, Engine, Observation, fetch, read_inputs, store_observation
-from report import ENGINES, publish
+from report import publish
+from report_tables import ENGINES
 
 BENCHMARKS = Path(__file__).resolve().parent
 BACKEND = BENCHMARKS.parent
