@@ -1,6 +1,5 @@
 .area {
   min-inline-size: 0;
-  overscroll-behavior: contain;
 }
 
 .area[data-axis="block"] {
@@ -9,6 +8,7 @@
 }
 
 .area[data-axis="inline"] {
+  overscroll-behavior-inline: contain;
   overflow-inline: auto;
   overflow-block: hidden;
 }
