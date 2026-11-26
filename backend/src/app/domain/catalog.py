@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from random import Random
 from typing import Protocol
 
@@ -28,16 +28,29 @@ def promotion(offer: Offer) -> bool:
     return available(offer) and offer.old_price > offer.price
 
 
+def attribute_matches(name: str, facts: dict[str, list[str]], attributes: Sequence[str]) -> int:
+    if not attributes:
+        return 0
+    values = [name, *(v for entries in facts.values() for v in entries)]
+    text = catalog_key(" ".join(values))
+    return sum(catalog_key(attr) in text for attr in attributes if attr)
+
+
 def representative[T: Offer](
-    positions: Sequence[T], attributes: Sequence[str], *, sale: bool = False
+    positions: Sequence[T],
+    attributes: Sequence[str],
+    *,
+    sale: bool = False,
+    preference: Callable[[T], int] | None = None,
 ) -> T:
-    def priority(offer: Offer) -> tuple[bool, bool, int, int]:
-        matches = 0
-        if attributes:
-            values = [offer.name, *(v for entries in offer.attributes.values() for v in entries)]
-            text = catalog_key(" ".join(values))
-            matches = sum(catalog_key(attr) in text for attr in attributes if attr)
-        return available(offer), sale and promotion(offer), matches, -offer.id
+    def priority(offer: T) -> tuple[bool, bool, int, int, int]:
+        return (
+            available(offer),
+            sale and promotion(offer),
+            attribute_matches(offer.name, offer.attributes, attributes),
+            preference(offer) if preference else 0,
+            -offer.id,
+        )
 
     return max(positions, key=priority)
 

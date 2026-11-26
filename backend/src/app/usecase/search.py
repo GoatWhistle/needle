@@ -11,6 +11,7 @@ from app.domain.errors import ProfileNotFound
 from app.domain.inference import JsonSchema
 from app.domain.retrieval import baseline_results, reciprocal_rank
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
+from app.usecase.buyer_context import BuyerContext
 from app.usecase.dto import Customer, SearchRecord
 from app.usecase.fill_trace import fill_trace
 from app.usecase.interface import Embeddings
@@ -96,15 +97,24 @@ class Search:
             hits = await self._retrieve(intent, query, trace)
             intent, planned = await self._rank(query, intent, hits, trace)
             trace("ranking", ambiguous=planned.ambiguous, groups=len(planned.groups))
+        buyer = BuyerContext(customer, self.catalog)
         search_id = uuid4()
         async with self.uow() as tx:
             if engine == "smart":
                 groups, blocks = await self.display.fill(
-                    tx.view, planned, intent.attributes, intent.family_id
+                    tx.view, planned, intent.attributes, intent.family_id, buyer
                 )
             else:
                 groups = await self.display.groups(tx.view, planned, intent.attributes)
                 blocks = []
+            trace(
+                "buyer_context",
+                customer_id=customer_id,
+                segment=buyer.buyer.segment,
+                applied=engine == "smart",
+                offers=buyer.offers,
+                order=buyer.order,
+            )
             products = {p.family_id: p for g in groups for p in g.products}
             count = sum(p.available for p in products.values())
             trace("assembly", available=count, blocks=len(blocks))

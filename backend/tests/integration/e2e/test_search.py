@@ -3,6 +3,7 @@ from typing import ClassVar
 
 import pytest
 from fastapi.testclient import TestClient
+from psycopg import connect
 
 from app.domain.inference import Completion, StructuredRequest, Tier, Usage
 from app.main import create_app
@@ -114,3 +115,48 @@ def test_configured_search_reuses_postgres_task_cache(
         assert len(cached) == first_trace["model_calls"]
         assert all(step["input_tokens"] == step["output_tokens"] == 0 for step in cached)
         assert repeated.json()["groups"] == first.json()["groups"]
+
+
+def test_buyer_profiles_and_search_context(search_database_url: str) -> None:
+    with connect(search_database_url) as conn:
+        conn.execute("""
+            INSERT INTO customer (id, name, segment, purchased_family_ids, synthetic)
+            VALUES (999999, 'Private', 'government', '{}', false)
+        """)
+    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
+        profiles = client.get("/api/v1/profiles")
+        assert profiles.status_code == 200
+        rows = profiles.json()
+        assert len(rows) == 16 and [p["id"] for p in rows] == sorted(p["id"] for p in rows)
+        assert all(
+            p["synthetic"] and set(p) == {"id", "name", "segment", "synthetic"} for p in rows
+        )
+        by_segment = {p["segment"]: p["id"] for p in rows}
+        assert set(by_segment) == {"smb", "government", "corporate", "individual"}
+        for route in ("search", "evaluation/search"):
+            path = f"/api/v1/{route}"
+            assert client.post(path, json={"query": "Office", "customer_id": 0}).status_code == 422
+            missing = client.post(path, json={"query": "Office", "customer_id": 999999})
+            assert missing.status_code == 404 and missing.json()["code"] == "profile_not_found"
+            response = client.post(
+                path, json={"query": "Office", "customer_id": by_segment["individual"]}
+            )
+            assert response.status_code == 200
+            result = response.json()
+            assert result["trace"]["customer_id"] == by_segment["individual"]
+            assert result["trace"]["segment"] == "individual"
+            with connect(search_database_url) as conn:
+                journal = conn.execute(
+                    "SELECT customer_id FROM search_log WHERE id = %s", (result["search_id"],)
+                ).fetchone()
+            assert journal == ((by_segment["individual"],) if route == "search" else None)
+            if route == "search":
+                assert (
+                    client.get(f"/api/v1/search/{result['search_id']}/trace").json()
+                    == result["trace"]
+                )
+        anon = client.post(
+            "/api/v1/evaluation/search", json={"query": "Office", "customer_id": None}
+        )
+        assert anon.json()["trace"]["segment"] == "smb"
+        assert anon.json()["trace"]["customer_id"] is None

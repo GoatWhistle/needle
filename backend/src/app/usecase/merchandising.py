@@ -6,6 +6,7 @@ from itertools import batched
 from app.domain.catalog import available, representative
 from app.domain.search import PlannedResults, SearchCatalog
 from app.domain.upsell import compatibility_attributes, complementary, coverage
+from app.usecase.buyer_context import BuyerContext
 from app.usecase.dto import Position, UpsellRule
 from app.usecase.interface.catalog_view import CatalogView
 from app.usecase.search_results import Block, CompatibilityProof, Group, Product
@@ -23,6 +24,7 @@ class Merchandising:
         *,
         verdicts: dict[int, str] | None = None,
         sale: bool = False,
+        buyer: BuyerContext | None = None,
     ) -> dict[int, Product]:
         offers: dict[int, list[Position]] = defaultdict(list)
         for position in await view.positions(ids):
@@ -31,7 +33,11 @@ class Merchandising:
         for id_ in ids:
             if id_ not in offers:
                 continue
-            p = representative(offers[id_], attributes, sale=sale)
+            p = (
+                buyer.choose(offers[id_], attributes)
+                if buyer
+                else representative(offers[id_], attributes, sale=sale)
+            )
             result[id_] = self.product(p, verdicts.get(id_, "exact") if verdicts else "exact")
         return result
 
@@ -59,19 +65,29 @@ class Merchandising:
         )
 
     async def groups(
-        self, view: CatalogView, planned: PlannedResults, attrs: Sequence[str]
+        self,
+        view: CatalogView,
+        planned: PlannedResults,
+        attrs: Sequence[str],
+        buyer: BuyerContext | None = None,
+        primary_id: int | None = None,
     ) -> list[Group]:
         roles = {f.id: f.verdict for g in planned.groups for f in g.families}
-        products = await self.products(view, list(roles), attrs, verdicts=dict(roles))
-        return [
-            Group(
-                label=g.label,
-                category_id=g.category_id,
-                shortfall=g.shortfall,
-                products=[products[f.id] for f in g.families if f.id in products],
+        products = await self.products(view, list(roles), attrs, verdicts=dict(roles), buyer=buyer)
+        result = []
+        for group in planned.groups:
+            cards = [products[f.id] for f in group.families if f.id in products]
+            if buyer:
+                cards = buyer.order_group(group, cards, attrs, primary_id)
+            result.append(
+                Group(
+                    label=group.label,
+                    category_id=group.category_id,
+                    shortfall=group.shortfall,
+                    products=cards,
+                )
             )
-            for g in planned.groups
-        ]
+        return result
 
     async def fill(
         self,
@@ -79,11 +95,12 @@ class Merchandising:
         planned: PlannedResults,
         attrs: Sequence[str],
         primary_id: int | None,
+        buyer: BuyerContext | None = None,
     ) -> tuple[list[Group], list[Block]]:
-        groups = await self.groups(view, planned, attrs)
+        groups = await self.groups(view, planned, attrs, buyer, primary_id)
         primary = next((p for g in groups for p in g.products if p.family_id == primary_id), None)
         if primary_id is not None and primary is None:
-            primary = (await self.products(view, [primary_id], attrs)).get(primary_id)
+            primary = (await self.products(view, [primary_id], attrs, buyer=buyer)).get(primary_id)
         sources: list[Product | None] = []
         for group in groups:
             lead = group.products[0] if group.products else None
