@@ -226,3 +226,34 @@ def test_licence_anchors_compatibility_when_the_installation_disc_is_cheaper() -
         assert supplement.compatibility
         assert supplement.compatibility.source_position_id == licence.id
         assert supplement.compatibility.matched == {"os": ["Windows"]}
+
+
+@pytest.mark.parametrize("explicit", [False, True])
+def test_requested_source_preserves_four_priced_replacements(explicit: bool) -> None:
+    source = offer(1, 1, {}, stock=False)
+    display, view = fixture([source, *(offer(i, 1, {}) for i in (2, 3, 4, 5))])
+    planned = PlannedResults(
+        groups=(
+            ResultGroup(
+                label="results",
+                families=tuple(
+                    RankedFamily(id=i, verdict="substitute", score=1) for i in (2, 3, 4, 5)
+                ),
+            ),
+        ),
+        requested_family_id=1,
+        explicit_replacement=explicit,
+    )
+    groups, blocks = asyncio.run(display.fill(view, planned, (), 1))
+    results = groups[0].products
+    assert [(p.family_id, p.role) for p in results if p.available] == [
+        (i, "replacement") for i in (2, 3, 4, 5)
+    ]
+    assert groups[0].shortfall == 0
+    if explicit:
+        assert len(results) == 4
+        requested = next(block for block in blocks if block.kind == "requested").products[0]
+    else:
+        assert len(results) == 5
+        requested = results[0]
+    assert requested.role == "requested" and requested.position_id == source.id

@@ -50,6 +50,14 @@ _TRANSLIT = dict(
 )
 _ALIASES = {
     "автокад": "autocad",
+    "автодеск": "autodesk",
+    "фотошоп": "photoshop",
+    "ворд": "word",
+    "эксель": "excel",
+    "аутлук": "outlook",
+    "вмвар": "vmware",
+    "зум": "zoom",
+    "тимс": "teams",
     "астра": "astra",
     "линукс": "linux",
     "linuks": "linux",

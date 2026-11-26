@@ -4,6 +4,7 @@ from app.domain.ambiguity import clarify
 from app.domain.lexicon import lookup
 from app.domain.ranking import candidates
 from app.domain.search import Hit, Intent, PlannedResults, RankedFamily, ResultGroup, SearchCatalog
+from app.domain.task_results import task_results
 
 
 def _group(
@@ -31,6 +32,9 @@ def assemble(
     verdicts: dict[int, CandidateVerdict] | None = None,
 ) -> PlannedResults:
     lex = lookup(catalog)
+    scoped = task_results(intent, hits, catalog, lex)
+    if scoped is not None:
+        return scoped
     ranked = candidates(intent, hits, catalog, lex)
     if verdicts:
         existing = {candidate.id: candidate for candidate in ranked}

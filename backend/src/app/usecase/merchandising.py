@@ -128,7 +128,7 @@ class Merchandising:
                 if p.available and p.verdict in {"exact", "substitute"}
             ][:4]
             shortfall = 4 - len(priced)
-            if source and shortfall:
+            if source and shortfall and not planned.explicit_replacement:
                 priced.extend(await self.supplements(view, source, rules, priced, shortfall, attrs))
             fallback = [
                 replace(p, role="unpriced")
@@ -139,7 +139,18 @@ class Merchandising:
         if any(p.available for g in filled for p in g.products):
             filled = [replace(g, products=[p for p in g.products if p.available]) for g in filled]
         shown = {p.family_id for g in filled for p in g.products}
-        return filled, await self.recommendations(view, leads, shown, rules)
+        blocks = (
+            []
+            if planned.explicit_replacement
+            else await self.recommendations(view, leads, shown, rules)
+        )
+        if primary and primary.family_id == planned.requested_family_id:
+            requested = replace(primary, role="requested")
+            if planned.explicit_replacement:
+                blocks.append(Block(kind="requested", reason="", products=[requested]))
+            elif not primary.available and filled:
+                filled[0] = replace(filled[0], products=[requested, *filled[0].products])
+        return filled, blocks
 
     async def supplements(
         self,

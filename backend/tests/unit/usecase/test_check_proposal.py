@@ -203,3 +203,21 @@ def test_operational_failure_cannot_produce_proposal_evidence() -> None:
     search = Mock(uow=store.transaction, execute=AsyncMock(side_effect=TimeoutError()))
     gate = CheckProposal(search, load_evaluation_cases(FROZEN))
     assert asyncio.run(gate.evaluate(ALIAS, (ALIAS.text,))) is None
+
+
+def test_requested_card_preserves_reference_first_and_all_four_priced_slots() -> None:
+    requested = replace(product(1, "requested"), available=False, in_stock=False)
+    alternatives = [product(fid, "replacement") for fid in (2, 3, 4, 5)]
+    response = result("q", [requested, *alternatives])
+    response = replace(response, intent=replace(response.intent, family_id=1))
+    observation, _ = observe(response)
+    case = replace(
+        load_evaluation_cases(FROZEN).cases[0],
+        reference=Reference("family", frozenset({1}), None, None),
+        acceptable=frozenset({2, 3, 4, 5}),
+    )
+    assert observation.score(case) == (True, 4)
+    assert response.trace["priced_matches"] == 4
+    assert response.trace["has_priced_match"] is True
+    with pytest.raises(InvalidObservation):
+        observe(replace(response, intent=replace(response.intent, family_id=6)))
