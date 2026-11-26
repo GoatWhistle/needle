@@ -15,11 +15,14 @@ class Outcome:
     created_at: datetime
     shown: bool
     priced_matches: int | None
+    has_priced_match: bool | None = None
 
 
 def failure(outcome: Outcome) -> bool | None:
     if not outcome.clicked or not outcome.shown or outcome.available_count == 0:
         return True
+    if outcome.has_priced_match is not None:
+        return not outcome.has_priced_match
     if outcome.priced_matches is None:
         return None
     return outcome.priced_matches == 0

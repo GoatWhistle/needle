@@ -49,6 +49,7 @@ class SearchActivity:
                 r.created_at,
                 bool(r.shown_family_ids),
                 r.trace.get("priced_matches"),
+                r.trace.get("has_priced_match"),
             )
             for r in records
         ]
