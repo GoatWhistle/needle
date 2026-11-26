@@ -1,16 +1,19 @@
 import { Link, NavLink, useLocation } from "react-router"
 import { LocaleSwitch } from "@/features/locale-switch"
+import { ModelModeSwitch } from "@/features/model-mode/model-mode-switch"
 import { ThemeSwitch } from "@/features/theme-switch"
 import { useTranslation } from "@/shared/i18n"
 import { useTheme } from "@/shared/theme"
+import { Icon } from "@/shared/ui"
 import styles from "./app-header.module.css"
 
 export function AppHeader() {
   const { t } = useTranslation()
   const { theme } = useTheme()
   const { pathname } = useLocation()
+  const product = pathname === "/search" || pathname === "/staff"
   return (
-    <header className={styles.header} data-route-header>
+    <header className={styles.header} data-route-header data-product={product}>
       <div className={styles.identity}>
         <Link to="/" viewTransition className={styles.brand}>
           <img
@@ -31,16 +34,19 @@ export function AppHeader() {
           </Link>
         ) : null}
       </div>
-      {pathname === "/search" || pathname === "/staff" ? (
+      {product ? (
         <nav className={styles.navigation} aria-label={t("common:shell.navigation")}>
           <NavLink to="/search" viewTransition>
+            <Icon name="search" size="sm" />
             {t("common:shell.search")}
           </NavLink>
           <NavLink to="/staff" viewTransition>
+            <Icon name="layers" size="sm" />
             {t("common:shell.staff")}
           </NavLink>
         </nav>
       ) : null}
+      {product && <ModelModeSwitch />}
       <div className={styles.controls}>
         <LocaleSwitch compact />
         <ThemeSwitch compact />

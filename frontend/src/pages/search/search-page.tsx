@@ -6,6 +6,7 @@ import { BuyerProfile } from "@/features/catalog-search/buyer-profile"
 import { Results } from "@/features/catalog-search/results"
 import { SearchForm } from "@/features/catalog-search/search-form"
 import { useDocumentTitle, useErrorText, useTranslation } from "@/shared/i18n"
+import { useModelPreference } from "@/shared/model-preference"
 import { useLoadingIndicator } from "@/shared/motion"
 import { Button, ErrorState, Skeleton } from "@/shared/ui"
 import styles from "./search-page.module.css"
@@ -22,16 +23,18 @@ export function SearchPage() {
   useEffect(() => setValue(term), [term])
   const client = useQueryClient()
   const errors = useErrorText()
+  const useModel = useModelPreference()
   const result = useQuery({
-    queryKey: ["buyer-search", location.key, term, customerId],
+    queryKey: ["buyer-search", location.key, term, customerId, useModel],
     queryFn: async () => {
-      const response = await search(term, customerId)
+      const response = await search(term, customerId, useModel)
       void client.invalidateQueries({ queryKey: ["search-metrics"] })
       return response
     },
     enabled: Boolean(term),
     retry: false,
-    staleTime: Infinity,
+    staleTime: 0,
+    refetchOnWindowFocus: false,
     refetchOnReconnect: false,
   })
   const loading = useLoadingIndicator({ pending: result.isFetching, hasData: !!result.data })
