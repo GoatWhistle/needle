@@ -81,7 +81,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             PublishedReports(Path(__file__).resolve().parents[2] / "data" / "evaluation")
         )
         try:
-            async with open_search(config.database_url) as runtime:
+            async with open_search(
+                config.database_url, language, config.language_timeout_s
+            ) as runtime:
                 app.state.search = runtime.engine if runtime else None
                 app.state.activity = runtime.activity if runtime else None
                 yield

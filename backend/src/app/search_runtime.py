@@ -15,7 +15,10 @@ from app.repository.index.bm25 import Bm25Index
 from app.repository.index.suggest import PrefixIndex
 from app.repository.index.vector import FaissIndex
 from app.repository.postgres.uow import PostgresUnitOfWork
+from app.task_runtime import build_tasks
 from app.usecase.activity import SearchActivity
+from app.usecase.interface.model import ConfiguredLanguageModel
+from app.usecase.interface.tasks import TaskProviders
 from app.usecase.search import Search
 
 
@@ -23,10 +26,15 @@ from app.usecase.search import Search
 class SearchRuntime:
     engine: Search
     activity: SearchActivity
+    tasks: TaskProviders | None
 
 
 @asynccontextmanager
-async def open_search(database_url: str | None) -> AsyncIterator[SearchRuntime | None]:
+async def open_search(
+    database_url: str | None,
+    language: ConfiguredLanguageModel | None = None,
+    timeout_s: float = 8.0,
+) -> AsyncIterator[SearchRuntime | None]:
     if database_url is None:
         yield None
         return
@@ -54,6 +62,7 @@ async def open_search(database_url: str | None) -> AsyncIterator[SearchRuntime |
         suggestions = await asyncio.to_thread(PrefixIndex, catalog, normalize)
         encoder = await asyncio.to_thread(BgeM3)
         try:
+            tasks = build_tasks(language, transaction, timeout_s)
             engine = Search(
                 catalog,
                 lexical,
@@ -64,7 +73,8 @@ async def open_search(database_url: str | None) -> AsyncIterator[SearchRuntime |
                 transaction,
                 infer,
                 assemble,
+                tasks=tasks,
             )
-            yield SearchRuntime(engine, SearchActivity(transaction))
+            yield SearchRuntime(engine, SearchActivity(transaction), tasks)
         finally:
             await encoder.aclose()
