@@ -10,6 +10,7 @@ from app.domain.inference import JsonSchema
 from app.domain.retrieval import baseline_results, reciprocal_rank
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
 from app.usecase.dto import SearchRecord
+from app.usecase.fill_trace import fill_trace
 from app.usecase.interface import Embeddings
 from app.usecase.interface.index import SuggestionIndex, TextIndex, VectorIndex
 from app.usecase.interface.storage import UnitOfWorkFactory
@@ -85,8 +86,13 @@ class Search:
             trace("ranking", ambiguous=planned.ambiguous, groups=len(planned.groups))
         search_id = uuid4()
         async with self.uow() as tx:
-            groups = await self.display.groups(tx.view, planned, intent.attributes)
-            blocks = await self.display.blocks(tx.view, groups) if engine == "smart" else []
+            if engine == "smart":
+                groups, blocks = await self.display.fill(
+                    tx.view, planned, intent.attributes, intent.family_id
+                )
+            else:
+                groups = await self.display.groups(tx.view, planned, intent.attributes)
+                blocks = []
             products = {p.family_id: p for g in groups for p in g.products}
             count = sum(p.available for p in products.values())
             trace("assembly", available=count, blocks=len(blocks))
@@ -94,6 +100,7 @@ class Search:
                 "steps": steps,
                 "duration_ms": round((perf_counter() - started) * 1000, 2),
                 "model_calls": 0,
+                **fill_trace(groups, baseline=engine == "baseline"),
             }
             if log:
                 shown = dict.fromkeys(products)
