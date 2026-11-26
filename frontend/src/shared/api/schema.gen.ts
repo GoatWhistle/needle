@@ -123,6 +123,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/evaluation/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Evaluation Runs */
+        get: operations["list_evaluation_runs_api_v1_evaluation_runs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -136,12 +153,37 @@ export interface components {
             /** Products */
             products: components["schemas"]["ProductSchema"][];
         };
+        /** EngineMeasurement */
+        EngineMeasurement: {
+            /** Engine */
+            engine: string;
+            /** Observed */
+            observed: number;
+            reference_first: components["schemas"]["MeasuredShare"];
+            four_available: components["schemas"]["MeasuredShare"];
+            precision_at_4: components["schemas"]["MeasuredShare"];
+            empty: components["schemas"]["MeasuredShare"];
+        };
         /** ErrorResponse */
         ErrorResponse: {
             /** Code */
             code: string;
             /** Message */
             message: string;
+        };
+        /** EvaluationRun */
+        EvaluationRun: {
+            /** Run */
+            run: number;
+            /**
+             * Completed At
+             * Format: date-time
+             */
+            completed_at: string;
+            /** Model */
+            model: string;
+            /** Engines */
+            engines: components["schemas"]["EngineMeasurement"][];
         };
         /** FailureSchema */
         FailureSchema: {
@@ -213,6 +255,13 @@ export interface components {
         };
         JsonSchema: {
             [key: string]: unknown;
+        };
+        /** MeasuredShare */
+        MeasuredShare: {
+            /** Numerator */
+            numerator: number;
+            /** Denominator */
+            denominator: number;
         };
         /** MetricsResponse */
         MetricsResponse: {
@@ -630,6 +679,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_evaluation_runs_api_v1_evaluation_runs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvaluationRun"][];
                 };
             };
         };

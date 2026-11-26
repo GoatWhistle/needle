@@ -2,6 +2,7 @@ import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
+from pathlib import Path
 
 from fastapi import FastAPI
 
@@ -10,8 +11,10 @@ from app.adapter.decision.system_one import SystemOneModel
 from app.adapter.log.stdlib import StdlibLogger
 from app.controller.errors import ErrorHandlers
 from app.controller.router import api_router_v1
+from app.repository.evaluation_reports import PublishedReports
 from app.search_runtime import open_search
 from app.settings import ConfigError, DecisionProvider, LanguageProvider, Settings, load_settings
+from app.usecase.evaluation_reports import ListEvaluationRuns
 from app.usecase.interface import DecisionModel, LanguageModel, Logger
 
 
@@ -73,6 +76,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             decision=build_decision_model(config), language=language, logger=logger
         )
         app.state.providers = providers
+        app.state.evaluation_runs = ListEvaluationRuns(
+            PublishedReports(Path(__file__).resolve().parents[2] / "data" / "evaluation")
+        )
         try:
             async with open_search(config.database_url) as runtime:
                 app.state.search = runtime.engine if runtime else None
