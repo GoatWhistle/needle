@@ -16,7 +16,9 @@
         4069,
         271197,
         325675,
-        329406
+        329406,
+        3971,
+        420044
       ],
       "acceptable_top_four": [
         4052,
@@ -28,7 +30,9 @@
         4069,
         271197,
         325675,
-        329406
+        329406,
+        3971,
+        420044
       ],
       "absence": "none",
       "absence_evidence": "",
@@ -42,7 +46,8 @@
       "credible_four": true,
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Workstation security suites and endpoint agents only. Mail/server protection, network firewalls, DLP, on-demand scanners and services do not meet this scope.",
-        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added Kaspersky Total Security and EDR Optimal for business; both include Kaspersky Endpoint Security for workstations."
       ]
     },
     {
@@ -94,26 +99,24 @@
       "id": "P03",
       "stratum": "discovery",
       "query": "бухгалтерия микропредприятия",
-      "expected_first": "Bookkeeping software or service for a small business",
-      "acceptable_first": [
-        257258
-      ],
+      "expected_first": "Explicitly disclose that general bookkeeping software for a company is absent",
+      "acceptable_first": [],
       "acceptable_top_four": [],
-      "absence": "unavailable",
-      "absence_evidence": "The matching catalog family has one white-label Bot-accountant license without active positive-price stock. Standalone declaration and tax-payment helpers do not provide general bookkeeping.",
-      "required_roles": [
-        "requested",
-        "unpriced"
-      ],
+      "absence": "absent",
+      "absence_evidence": "The fixed feed has no general bookkeeping product for a company. Family 257258 and the declaration, tax-payment and registration helpers target individual entrepreneurs and have no active positive-price position.",
+      "required_roles": [],
       "forbidden_roles": [
         "complement",
         "exact"
       ],
-      "alternatives": [],
+      "alternatives": [
+        257258
+      ],
       "credible_four": false,
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Family 257258 names the bookkeeping bot for entrepreneurs; other accounting-category rows are specialized housing, tax-report or add-on tools.",
-        "0 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+        "0 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): a micro-enterprise may be a company; the entrepreneur-only bot is no longer an exact target and remains a disclosed alternative."
       ]
     },
     {
@@ -167,7 +170,9 @@
         257514,
         354934,
         123760,
-        182531
+        182531,
+        16940,
+        394683
       ],
       "acceptable_top_four": [
         316177,
@@ -184,7 +189,9 @@
         257514,
         354934,
         182531,
-        123760
+        123760,
+        16940,
+        394683
       ],
       "absence": "none",
       "absence_evidence": "",
@@ -199,7 +206,8 @@
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Hosted mailboxes and actual mail servers qualify. Standalone mail clients, delivery toolkits, security gateways, spam filters and archives do not.",
         "15 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
-        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm"
+        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added deployable MDaemon mail server families 16940 and 394683."
       ]
     },
     {
@@ -222,7 +230,9 @@
         257514,
         354934,
         123760,
-        182531
+        182531,
+        16940,
+        394683
       ],
       "acceptable_top_four": [
         316177,
@@ -239,7 +249,9 @@
         257514,
         354934,
         182531,
-        123760
+        123760,
+        16940,
+        394683
       ],
       "absence": "none",
       "absence_evidence": "",
@@ -254,7 +266,8 @@
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Hosted mailboxes and actual mail servers qualify. Standalone mail clients, delivery toolkits, security gateways, spam filters and archives do not.",
         "15 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
-        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm"
+        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added deployable MDaemon mail server families 16940 and 394683."
       ]
     },
     {
@@ -415,7 +428,9 @@
         345591,
         23021,
         68266,
-        385279
+        385279,
+        345586,
+        61032
       ],
       "acceptable_top_four": [
         22268,
@@ -427,7 +442,9 @@
         68266,
         385279,
         354844,
-        354845
+        354845,
+        345586,
+        61032
       ],
       "absence": "none",
       "absence_evidence": "",
@@ -441,7 +458,9 @@
       "credible_four": true,
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Document-signing tools and usable cryptographic providers qualify. Certificates, USB tokens, time-stamping alone, unrelated gateways and installation services do not solve the request on their own.",
-        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added the КриптоАРМ ViPNet signing application.",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added the ЛИССИ-CSP cryptographic provider."
       ]
     },
     {
@@ -459,7 +478,9 @@
         4069,
         271197,
         325675,
-        329406
+        329406,
+        3971,
+        420044
       ],
       "acceptable_top_four": [
         4052,
@@ -471,7 +492,9 @@
         4069,
         271197,
         325675,
-        329406
+        329406,
+        3971,
+        420044
       ],
       "absence": "none",
       "absence_evidence": "",
@@ -485,7 +508,8 @@
       "credible_four": true,
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Workstation security suites and endpoint agents only. Mail/server protection, network firewalls, DLP, on-demand scanners and services do not meet this scope.",
-        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added Kaspersky Total Security and EDR Optimal for business; both include Kaspersky Endpoint Security for workstations."
       ]
     },
     {
@@ -496,13 +520,15 @@
       "acceptable_first": [
         128056,
         301361,
-        301367
+        301367,
+        369144
       ],
       "acceptable_top_four": [
         128056,
         301361,
         301367,
-        269946
+        269946,
+        369144
       ],
       "absence": "none",
       "absence_evidence": "",
@@ -516,7 +542,8 @@
       "credible_four": true,
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Stock-level or warehouse inventory tools; mobile integrations allowed in top four if dependency is disclosed. IT asset discovery and generic business apps are excluded.",
-        "4 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+        "4 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added Consid.WMS warehouse management with stock balances."
       ]
     },
     {
@@ -572,12 +599,16 @@
       "acceptable_first": [
         354934,
         123760,
-        182531
+        182531,
+        16940,
+        394683
       ],
       "acceptable_top_four": [
         354934,
         182531,
-        123760
+        123760,
+        16940,
+        394683
       ],
       "absence": "none",
       "absence_evidence": "",
@@ -588,11 +619,12 @@
         "complement"
       ],
       "alternatives": [],
-      "credible_four": false,
+      "credible_four": true,
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Deployable mail server families only; hosted-mail-only bundles, mail clients, archival tools and spam/security appliances are excluded.",
         "3 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
-        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm"
+        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added deployable MDaemon mail server families 16940 and 394683."
       ]
     },
     {
@@ -701,7 +733,8 @@
         277036,
         54520,
         444870,
-        442025
+        442025,
+        344905
       ],
       "acceptable_top_four": [
         173614,
@@ -711,7 +744,8 @@
         442025,
         277036,
         54520,
-        444870
+        444870,
+        344905
       ],
       "absence": "none",
       "absence_evidence": "",
@@ -725,7 +759,8 @@
       "credible_four": true,
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: General backup products as first picks; workload-specific backup products may appear below. Foreign or English interfaces are acceptable. Pure disaster recovery, disks and maintenance are excluded.",
-        "8 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+        "8 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added Хайстекс Акура backup."
       ]
     },
     {
@@ -740,7 +775,8 @@
         166587,
         388019,
         232593,
-        372062
+        372062,
+        403713
       ],
       "acceptable_top_four": [
         121231,
@@ -751,7 +787,8 @@
         99019,
         166587,
         232593,
-        372062
+        372062,
+        403713
       ],
       "absence": "none",
       "absence_evidence": "",
@@ -765,7 +802,8 @@
       "credible_four": true,
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Russian desktop/server operating systems. Prefers workstation-capable distributions for Windows replacement; management tools, virtualizers and developer bundles are excluded.",
-        "9 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+        "9 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added UBLinux Desktop Enterprise, a Russian desktop OS."
       ]
     },
     {
@@ -1034,7 +1072,33 @@
         -521166,
         -527758,
         -527795,
-        -530592
+        -530592,
+        -82161,
+        -82165,
+        -82167,
+        -237951,
+        -366210,
+        -366282,
+        -366283,
+        -440720,
+        -484504,
+        -519789,
+        -519790,
+        -519792,
+        -519822,
+        -521184,
+        -521497,
+        -533051,
+        -345875,
+        -366373,
+        -519795,
+        -527757,
+        -528683,
+        -530780,
+        -351962,
+        -358593,
+        -483074,
+        -539553
       ],
       "acceptable_top_four": [
         -82106,
@@ -1177,7 +1241,33 @@
         -533790,
         -534600,
         -534928,
-        -535152
+        -535152,
+        -82161,
+        -82165,
+        -82167,
+        -237951,
+        -366210,
+        -366282,
+        -366283,
+        -440720,
+        -484504,
+        -519789,
+        -519790,
+        -519792,
+        -519822,
+        -521184,
+        -521497,
+        -533051,
+        -345875,
+        -366373,
+        -519795,
+        -527757,
+        -528683,
+        -530780,
+        -351962,
+        -358593,
+        -483074,
+        -539553
       ],
       "absence": "none",
       "absence_evidence": "",
@@ -1191,7 +1281,8 @@
       "credible_four": true,
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Full rack-mountable or server-class UPS from UPS titles and form-factor/online evidence. Separate batteries, PDUs, filters and mounting accessories are excluded; exact load/runtime require sizing.",
-        "141 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+        "141 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added available rack-mount UPS families by model designation (RM/RMI/RT/1U/2U, Powercom King Pro RM and Smart King Pro+ SPR, Ippon Smart Winner II rack/tower series); the feed has no form-factor attribute."
       ]
     },
     {
@@ -1951,14 +2042,18 @@
         4052,
         3935,
         3953,
-        419620
+        419620,
+        3971,
+        420044
       ],
       "acceptable_top_four": [
         4052,
         3935,
         3953,
         419620,
-        3761
+        3761,
+        3971,
+        420044
       ],
       "absence": "none",
       "absence_evidence": "",
@@ -1972,7 +2067,8 @@
       "credible_four": true,
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Kaspersky-branded corporate endpoint products, including qualifying endpoint suite editions. Do not admit security for mail, cloud workloads, internet gateways or support.",
-        "5 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+        "5 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added Kaspersky Total Security and EDR Optimal for business, higher editions of Kaspersky Endpoint Security for business."
       ]
     },
     {
@@ -2347,13 +2443,16 @@
         354934,
         14622,
         182531,
-        123760
+        123760,
+        16940,
+        394683
       ],
       "credible_four": false,
       "review_evidence": [
         "Pinned backend/data/feed/catalog.xml.gz: Named IceWarp mail server family, regardless of the first SKU being a desktop client component. Other mail servers are separate alternatives.",
         "0 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
-        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm"
+        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm",
+        "Amendment 2026-11-28 (owner review before the first discovery/blind run): added MDaemon mail server families 16940 and 394683 as IceWarp alternatives."
       ]
     },
     {
