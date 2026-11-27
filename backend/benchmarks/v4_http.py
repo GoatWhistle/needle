@@ -89,7 +89,7 @@ def request_search(
 
 def summarize(rows: Iterable[JsonSchema]) -> JsonSchema:
     cases = tuple(rows)
-    return {
+    summary = {
         "latency_ms": asdict(
             latency(sample["client_ms"] for row in cases for sample in row["passes"])
         ),
@@ -99,3 +99,11 @@ def summarize(rows: Iterable[JsonSchema]) -> JsonSchema:
         "generic_empty": sum(row["score"].get("generic_empty", False) for row in cases),
         "priced_four": sum(row["score"]["priced_matches"] >= 4 for row in cases),
     }
+    if any("first_family_relevant" in row["score"] for row in cases):
+        summary.update(
+            first_family_relevant=sum(row["score"]["first_family_relevant"] for row in cases),
+            first_role_and_license_correct=sum(
+                row["score"]["first_role_and_license_correct"] for row in cases
+            ),
+        )
+    return summary

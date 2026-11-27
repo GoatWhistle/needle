@@ -119,6 +119,13 @@ def shows_absence(result: JsonSchema, expected: str) -> bool:
     return bool(absence and absence["kind"] == expected and absence.get("reason"))
 
 
+def first_family_matches(label: JsonSchema, result: JsonSchema, first: JsonSchema) -> bool:
+    if not first:
+        return label["absence"] != "none" and shows_absence(result, label["absence"])
+    families = label["alternatives"] if label["absence"] == "absent" else label["acceptable_first"]
+    return bool(first["family_id"] in families)
+
+
 def first_is_correct(label: JsonSchema, result: JsonSchema, first: JsonSchema) -> bool:
     if not first:
         return label["absence"] != "none" and shows_absence(result, label["absence"])
@@ -145,9 +152,12 @@ def score_search(label: JsonSchema, result: JsonSchema) -> JsonSchema:
     accepted = ids.intersection(label["acceptable_top_four"])
     duplicates = Counter(p["family_id"] for p in shown)
     priced_matches = [p for p in slots if p.get("role") in PRODUCT_ROLES and is_priced(p)]
+    strict_first = first_is_correct(label, result, first)
     return {
         "first_family_id": first.get("family_id"),
-        "first_correct": first_is_correct(label, result, first),
+        "first_family_relevant": first_family_matches(label, result, first),
+        "first_role_and_license_correct": strict_first,
+        "first_correct": strict_first,
         "generic_empty": not shown
         and not any(shows_absence(result, kind) for kind in ("absent", "unavailable")),
         "visible": len(ids),

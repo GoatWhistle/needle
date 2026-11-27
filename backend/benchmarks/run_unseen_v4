@@ -22,7 +22,8 @@ from app.search_runtime import open_search
 BENCHMARKS = Path(__file__).resolve().parent
 SUITES = {
     "discovery": "eval-set-unseen-v4.json",
-    "blind": "eval-set-blind-v4.json",
+    "vendor": "eval-set-supplement-v4.json",
+    "vendorless": "eval-set-supplement-v4.json",
     "original": "eval-set-v1.json",
     "tasks": "eval-set-tasks-v1.json",
     "sku": "sku-contract-v1.json",
@@ -31,7 +32,17 @@ CONTROLS = {"P01", "P05", "P14"}
 BLIND_STRATA = {
     name: 8 for name in ("category", "task", "brand_typo", "replacement", "purchase_availability")
 }
-EXPECTED = {"discovery": 46, "blind": 40, "original": 64, "tasks": 24, "sku": 18}
+EXPECTED = {
+    "discovery": 46,
+    "blind": 40,
+    "vendor": 30,
+    "vendorless": 20,
+    "original": 64,
+    "tasks": 24,
+    "sku": 18,
+}
+LEGACY = ("original", "tasks", "sku")
+SUPPLEMENT = ("vendor", "vendorless")
 WARM_UP = "подобрать оборудование для переговорной зоны"
 
 
@@ -52,22 +63,41 @@ def prototype_queries(node: object) -> list[str]:
     return []
 
 
-def load_labels(suite: str, prototype_path: Path) -> list[JsonSchema]:
-    document = source(BENCHMARKS / SUITES[suite])
-    if suite in {"discovery", "blind"}:
+def label_path(suite: str, blind_path: Path | None) -> Path:
+    if suite != "blind":
+        return BENCHMARKS / SUITES[suite]
+    if blind_path is None:
+        raise ValueError("The blind suite requires an explicit private label file.")
+    return blind_path
+
+
+def load_labels(
+    suite: str, prototype_path: Path, blind_path: Path | None = None
+) -> list[JsonSchema]:
+    document = source(label_path(suite, blind_path))
+    if suite in LEGACY:
+        labels = cast(list[JsonSchema], document["cases"])
+    else:
         previous = [
             row["query"]
-            for existing in ("original", "tasks", "sku")
+            for existing in LEGACY
             for row in source(BENCHMARKS / SUITES[existing])["cases"]
         ]
         previous.extend(prototype_queries(source(prototype_path)))
-        if suite == "blind":
+        if suite != "discovery":
             previous.extend(row["query"] for row in load_labels("discovery", prototype_path))
+        if suite == "blind":
+            for cohort in SUPPLEMENT:
+                previous.extend(row["query"] for row in load_labels(cohort, prototype_path))
         labels = validate_labels(document, previous)
         if suite == "blind" and Counter(row["stratum"] for row in labels) != BLIND_STRATA:
             raise ValueError("Blind set must have eight cases in each of its five strata")
-    else:
-        labels = cast(list[JsonSchema], document["cases"])
+        if suite in SUPPLEMENT:
+            if Counter(row["stratum"] for row in labels) != {
+                cohort: EXPECTED[cohort] for cohort in SUPPLEMENT
+            }:
+                raise ValueError("Invalid supplement cohort counts")
+            labels = [row for row in labels if row["stratum"] == suite]
     if len(labels) != EXPECTED[suite]:
         raise ValueError(f"Unexpected case count for {suite}: {len(labels)}")
     return labels
@@ -81,7 +111,7 @@ def collect_http(args: argparse.Namespace, labels: list[JsonSchema]) -> list[Jso
     rows: dict[str, JsonSchema] = {
         row["id"]: {"id": row["id"], "stratum": row["stratum"], "passes": []} for row in labels
     }
-    scorer = score_search if args.suite in {"discovery", "blind"} else legacy_score
+    scorer = legacy_score if args.suite in LEGACY else score_search
     order = shuffled(labels)
     with httpx.Client(base_url=args.api.rstrip("/") + "/", timeout=90) as client:
         if (
@@ -128,17 +158,20 @@ async def collect_sku(labels: list[JsonSchema]) -> list[JsonSchema]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Capture the frozen v4 search observations.")
-    parser.add_argument("--suite", choices=SUITES, required=True)
+    parser.add_argument("--suite", choices=EXPECTED, required=True)
     parser.add_argument("--mode", choices=("rules", "live"), default="rules")
     parser.add_argument("--api", default="http://127.0.0.1:8080/api/v1/")
     parser.add_argument("--metadata", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--prototype", type=Path, required=True)
+    parser.add_argument("--blind-labels", type=Path)
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Output already exists. Choose a new run path.")
     if args.mode == "live" and args.suite != "discovery":
         parser.error("Live mode is bounded to discovery controls P01, P05 and P14.")
+    if (args.suite == "blind") != (args.blind_labels is not None):
+        parser.error("Only the blind suite requires --blind-labels.")
     metadata = source(args.metadata)
     for key in (
         "commit",
@@ -153,7 +186,7 @@ def main() -> int:
     ):
         if key not in metadata:
             parser.error(f"Run metadata is missing {key}")
-    labels = load_labels(args.suite, args.prototype)
+    labels = load_labels(args.suite, args.prototype, args.blind_labels)
     if args.mode == "live":
         labels = [row for row in labels if row["id"] in CONTROLS]
         if len(labels) != len(CONTROLS):
@@ -168,7 +201,10 @@ def main() -> int:
             "date": start.date().isoformat(),
             "started_at": start.isoformat(),
             "finished_at": datetime.now(UTC).isoformat(),
-            "sample_sha256": digest(BENCHMARKS / SUITES[args.suite]),
+            "sample_sha256": digest(label_path(args.suite, args.blind_labels)),
+            "cohort_sha256": sha256(
+                json.dumps(labels, ensure_ascii=False, sort_keys=True).encode()
+            ).hexdigest(),
             "warm_up": WARM_UP,
             "pass_order": [row["id"] for row in shuffled(labels)],
             "metadata": metadata,

@@ -1,5 +1,7 @@
+from hashlib import sha256
 from importlib import import_module
 from pathlib import Path
+from runpy import run_path
 
 import pytest
 
@@ -59,10 +61,28 @@ def test_one_family_repeated_occupies_one_slot() -> None:
     assert score["duplicates"] == [1]
 
 
+@pytest.mark.parametrize(
+    ("role", "state", "strict"),
+    [("replacement", "verified", False), ("exact", "mismatch", False), ("exact", "verified", True)],
+)
+def test_family_relevance_is_independent_of_role_and_license_fit(
+    role: str, state: str, strict: bool
+) -> None:
+    scoring = import_module("v4_scoring")
+    expected = dict(label(), required_roles=["exact"])
+    result = {"groups": [{"products": [card(1, role, state)]}]}
+    score = scoring.score_search(expected, result)
+    assert score["first_family_relevant"] is True
+    assert score["first_role_and_license_correct"] is strict
+    assert score["first_correct"] is strict
+
+
 def test_absent_brand_requires_an_explicit_explanation_or_labelled_alternative() -> None:
     scoring = import_module("v4_scoring")
     absent = dict(label(), absence="absent", acceptable_first=[], absence_evidence="no vendor")
     score = scoring.score_search(absent, {"groups": [], "trace": {"absent": True}})
+    assert score["first_family_relevant"] is False
+    assert score["first_role_and_license_correct"] is False
     assert score["first_correct"] is False
     assert score["generic_empty"] is True
 
@@ -77,6 +97,26 @@ def test_freeze_requires_a_valid_date_and_token_unique_queries() -> None:
         )
     with pytest.raises(ValueError, match="duplicate"):
         scoring.validate_labels({"date": "2026-11-28", "queries": [label("цвет")]}, ["ЦВЕТ?"])
+
+
+def test_supplement_keeps_the_two_frozen_cohorts_and_original_wording() -> None:
+    runner = run_path(str(BENCHMARKS / "run_unseen_v4"))
+    prototype = BENCHMARKS.parent.parent / "work/design/search-eval/queries.json"
+    vendor = runner["load_labels"]("vendor", prototype)
+    vendorless = runner["load_labels"]("vendorless", prototype)
+    assert [row["id"] for row in vendor] == [f"V{i:02}" for i in range(1, 31)]
+    assert [row["id"] for row in vendorless] == [f"T{i:02}" for i in range(1, 21)]
+    frozen = "".join(f"{row['query']}\t{row['expected_first']}\n" for row in vendor + vendorless)
+    assert sha256(frozen.encode()).hexdigest() == (
+        "0be175f1f13977ea7e4fc91001bc1ba806da8437f27a016cccc024000d1e6955"
+    )
+
+
+def test_blind_run_requires_an_explicit_private_label_file() -> None:
+    runner = run_path(str(BENCHMARKS / "run_unseen_v4"))
+    prototype = BENCHMARKS.parent.parent / "work/design/search-eval/queries.json"
+    with pytest.raises(ValueError, match="private"):
+        runner["load_labels"]("blind", prototype)
 
 
 def test_run_artifacts_fail_loudly_on_missing_data_and_refuse_overwrite(tmp_path: Path) -> None:
