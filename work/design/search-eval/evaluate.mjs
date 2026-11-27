@@ -15,7 +15,7 @@ const scope = createContext({
   location:{search:""}, URLSearchParams, window:{addEventListener() {}},
   document:{querySelector:selector => selector === "#data" ? {textContent:data} : null}
 })
-runInContext(["model.js","search-matching.js","templates.js","suggestions.js"].map(software).join("\n"), scope)
+runInContext(["query-language.js","model.js","search-matching.js","templates.js","suggestions.js"].map(software).join("\n"), scope)
 const search = raw => {
   scope.__q = raw
   return runInContext("(() => { const r = interpretQuery(__q); const g = partition(r.conditions, false); return {exact:g.exact.map(p => p.id), alternatives:g.alternatives.map(p => p.id)} })()", scope)
@@ -90,10 +90,13 @@ function evaluate(queries) {
   }
 }
 
-const chosen = split === "all" ? ["dev", "test"] : [split]
+const chosen = split === "all" ? Object.keys(sets) : [split]
+const minimum = Number(process.env.MIN_EXACT_ACCURACY || 0)
+let belowMinimum = false
 const lines = []
 for (const name of chosen) {
   const r = evaluate(sets[name])
+  if (name !== "fresh" && r.exactSetAccuracy < minimum) belowMinimum = true
   lines.push(`## ${name} (n=${r.n})`, "",
     "| Metric | Value |", "|---|---|",
     `| Exact-set accuracy | ${pct(r.exactSetAccuracy)} |`,
@@ -112,3 +115,7 @@ for (const name of chosen) {
 const text = lines.join("\n")
 if (reportPath) writeFileSync(reportPath, text)
 console.log(text)
+if (belowMinimum) {
+  console.error(`Exact-set accuracy fell below ${minimum}`)
+  process.exit(1)
+}

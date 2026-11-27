@@ -1115,5 +1115,299 @@
     "category": "office"
    }
   }
+ ],
+ "fresh": [
+  {
+   "q": "нужен офисный пакет для работы в компании под линукс",
+   "intent": {
+    "category": "office",
+    "audience": "business",
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "какой антивирус поставить на домашний мак",
+   "intent": {
+    "category": "security",
+    "audience": "home",
+    "platform": "macOS"
+   }
+  },
+  {
+   "q": "антивирус для офиса",
+   "intent": {
+    "category": "security"
+   }
+  },
+  {
+   "q": "редактор таблиц для macbook",
+   "intent": {
+    "category": "office",
+    "platform": "macOS"
+   }
+  },
+  {
+   "q": "пакет офисных программ на windows для дома",
+   "intent": {
+    "category": "office",
+    "audience": "home",
+    "platform": "Windows"
+   }
+  },
+  {
+   "q": "антивирусы для организаций до 7000 руб",
+   "intent": {
+    "category": "security",
+    "audience": "business",
+    "budget": 7000
+   }
+  },
+  {
+   "q": "антивирус до 500 рублей",
+   "intent": {
+    "category": "security",
+    "budget": 500
+   }
+  },
+  {
+   "q": "антивирус не более 3 тыс",
+   "intent": {
+    "category": "security",
+    "budget": 3000
+   }
+  },
+  {
+   "q": "защита для компании с открытой ценой",
+   "intent": {
+    "category": "security",
+    "audience": "business",
+    "known": true
+   }
+  },
+  {
+   "q": "р7 офис linux",
+   "intent": {
+    "ids": [
+     "r7-business",
+     "r7-home"
+    ],
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "касперский для мака",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office"
+    ],
+    "platform": "macOS"
+   }
+  },
+  {
+   "q": "доктор веб для бизнеса до 7000",
+   "intent": {
+    "ids": [
+     "drweb-desktop",
+     "drweb-security-space"
+    ],
+    "audience": "business",
+    "budget": 7000
+   }
+  },
+  {
+   "q": "лаборатория касперского",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office"
+    ]
+   }
+  },
+  {
+   "q": "dr.web security",
+   "intent": {
+    "ids": [
+     "drweb-desktop",
+     "drweb-security-space"
+    ]
+   }
+  },
+  {
+   "q": "мойофис стандарт",
+   "intent": {
+    "ids": [
+     "myoffice-standard"
+    ]
+   }
+  },
+  {
+   "q": "АЛМИ партнер",
+   "intent": {
+    "ids": [
+     "alteroffice"
+    ]
+   }
+  },
+  {
+   "q": "office suite for a company on ubuntu",
+   "intent": {
+    "category": "office",
+    "audience": "business",
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "antivirus for a home mac",
+   "intent": {
+    "category": "security",
+    "audience": "home",
+    "platform": "macOS"
+   }
+  },
+  {
+   "q": "antivirus below 600 rub",
+   "intent": {
+    "category": "security",
+    "budget": 600
+   }
+  },
+  {
+   "q": "spreadsheet software for windows",
+   "intent": {
+    "category": "office",
+    "platform": "Windows"
+   }
+  },
+  {
+   "q": "kaspersky small office security for windows",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office"
+    ],
+    "platform": "Windows"
+   }
+  },
+  {
+   "q": "doctor web for linux",
+   "intent": {
+    "ids": [
+     "drweb-desktop",
+     "drweb-security-space"
+    ],
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "r7 business",
+   "intent": {
+    "ids": [
+     "r7-business"
+    ]
+   }
+  },
+  {
+   "q": "антвирус",
+   "intent": {
+    "category": "security"
+   }
+  },
+  {
+   "q": "офсный пакет",
+   "intent": {
+    "category": "office"
+   }
+  },
+  {
+   "q": "protecton for business",
+   "intent": {
+    "category": "security",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "офис lkz ljvf",
+   "intent": {
+    "category": "office",
+    "audience": "home"
+   }
+  },
+  {
+   "q": "бухгалтерия для бизнеса",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "антивирус для android",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "офис для iphone",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "excel для дома",
+   "intent": {
+    "category": "office",
+    "audience": "home"
+   }
+  },
+  {
+   "q": "графический редактор",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "crm для компании",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "1с предприятие",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "doctor who",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "дом",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "космос",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "windows",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "security camera",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "office chair",
+   "intent": {
+    "none": true
+   }
+  }
  ]
 }

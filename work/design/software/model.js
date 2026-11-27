@@ -13,10 +13,11 @@ const platforms = [...new Set(products.flatMap(p => p.platforms))]
 const platformNames = new Map(platforms.flatMap(platform => [
   platform, ...(catalog.ru.words.platformAliases[platform] || []), ...(catalog.en.words.platformAliases[platform] || [])
 ].map(alias => [normalize(alias), platform])))
+const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 const numberTerm = String.raw`(\d+(?:[ .,]\d{3})*(?:[.,]\d{1,2})?)`
 const multiplierTerm = "(?:" + words("thousands").join("|") + ")"
 const budgetPattern = new RegExp(
-  "(?:^|\\s)(?:" + words("limits").join("|") + ")\\s*₽?\\s*" + numberTerm +
+  "(?:^|\\s)(?:" + words("limits").sort((a,b) => b.length - a.length).map(escapePattern).join("|") + ")\\s*₽?\\s*" + numberTerm +
   "(?:\\s*(" + multiplierTerm + ")\\.?(?![\\p{L}]))?", "u")
 const publicPricePhrases = words("publicPrice").sort((a,b) => b.length - a.length)
 let query = t("defaultQuery")
@@ -61,17 +62,7 @@ function parseQuery(raw) {
     parsed.known = true
     text = text.replace(publicPrice," ")
   }
-  const leftovers = []
-  for(const term of tokensOf(text)) {
-    if(words("office").includes(term)) parsed.category = "office"
-    else if(words("security").includes(term)) parsed.category = "security"
-    else if(words("business").includes(term)) parsed.audience = "business"
-    else if(words("home").includes(term)) parsed.audience = "home"
-    else if(platformNames.has(term)) parsed.platform = platformNames.get(term)
-    else if(!words("stop").includes(term)) leftovers.push(term)
-  }
-  parsed.text = leftovers.join(" ")
-  return parsed
+  return readTerms(text, parsed)
 }
 function descriptions(p, criteria = conditions) {
   const reasons = []
@@ -86,9 +77,7 @@ function partition(criteria = conditions, onlySaved = savedOnly) {
   const relevant = products.filter(p => {
     if(onlySaved && !saved.has(p.id)) return false
     if(criteria.category && p.category !== criteria.category || criteria.audience && p.audience !== criteria.audience) return false
-    const terms = tokensOf(criteria.text)
-    const searchable = productText(p)
-    return terms.every(term => searchable.some(token => token.startsWith(term)))
+    return textMatches(p, criteria.text)
   })
   const position = (a,b) => {
     if(sort === "price") return (a.priceFrom ?? Infinity) - (b.priceFrom ?? Infinity) || localName(a,"name").localeCompare(localName(b,"name"),locale)

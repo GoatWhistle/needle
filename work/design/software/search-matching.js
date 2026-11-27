@@ -3,7 +3,7 @@ for (const key of ["office", "security", "business", "home"]) {
   for (const word of words(key)) lookupTerms.set(word, word)
 }
 for (const p of products) {
-  for (const label of [p.name.ru, p.name.en, p.vendor.ru, p.vendor.en]) {
+  for (const label of namesOf(p)) {
     for (const token of label.match(/[\p{L}\d]+/gu) || []) {
       if (!lookupTerms.has(normalize(token))) lookupTerms.set(normalize(token), token)
     }
@@ -45,12 +45,15 @@ function correctedToken(term) {
   if (lookupTerms.has(shifted)) return lookupTerms.get(shifted)
   if (ignoredWords.has(shifted)) return shifted
   if (term.length < 4 || !/^[\p{L}]+$/u.test(term)) return null
-  const candidates = new Set()
+  const candidates = new Map()
   for (const [spelling, value] of lookupTerms) {
-    if (singleEdit(term, spelling)) candidates.add(value)
+    if (!singleEdit(term, spelling)) continue
+    const concept = conceptOf(spelling)
+    const key = concept && concept.kind !== "stop" ? concept.kind + ":" + concept.value : value
+    if (!candidates.has(key)) candidates.set(key, value)
     if (candidates.size > 1) return null
   }
-  return candidates.size ? [...candidates][0] : null
+  return candidates.size ? [...candidates.values()][0] : null
 }
 
 function interpretQuery(raw, allowCorrection = true) {

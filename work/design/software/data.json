@@ -98,7 +98,10 @@
     ],
     "priceFrom": 3368.7,
     "url": "https://store.softline.ru/kaspersky/kaspersky-small-office-security/",
-    "image": "/design/software/kaspersky-small-office.webp"
+    "image": "/design/software/kaspersky-small-office.webp",
+    "aliases": [
+      "Касперский"
+    ]
   },
   {
     "id": "drweb-desktop",

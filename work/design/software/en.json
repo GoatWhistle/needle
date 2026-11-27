@@ -71,7 +71,21 @@
   "words": {
     "office": [
       "office",
-      "productivity"
+      "productivity",
+      "suite",
+      "documents",
+      "document",
+      "spreadsheet",
+      "spreadsheets",
+      "presentation",
+      "presentations",
+      "word",
+      "excel",
+      "microsoft",
+      "ms",
+      "text",
+      "editor",
+      "editors"
     ],
     "security": [
       "antivirus",
@@ -79,7 +93,10 @@
       "virus",
       "security",
       "protection",
-      "endpoint"
+      "endpoint",
+      "malware",
+      "viruses",
+      "av"
     ],
     "business": [
       "business",
@@ -87,13 +104,25 @@
       "enterprise",
       "organisation",
       "organization",
-      "commercial"
+      "commercial",
+      "companies",
+      "corporate",
+      "enterprises",
+      "businesses",
+      "organisations",
+      "organizations",
+      "smb"
     ],
     "home": [
       "home",
       "personal",
       "household",
-      "family"
+      "family",
+      "homes",
+      "families",
+      "myself",
+      "private",
+      "individual"
     ],
     "stop": [
       "for",
@@ -133,13 +162,58 @@
       "some",
       "running",
       "that",
-      "runs"
+      "runs",
+      "small",
+      "medium",
+      "alternative",
+      "replacement",
+      "analog",
+      "cheap",
+      "cheapest",
+      "affordable",
+      "processor",
+      "use",
+      "my",
+      "in",
+      "is",
+      "it",
+      "computer",
+      "computers",
+      "pc",
+      "laptop",
+      "os",
+      "version",
+      "tool",
+      "tools",
+      "program",
+      "programs",
+      "apps",
+      "app",
+      "suites",
+      "what",
+      "which",
+      "best",
+      "good",
+      "recommend",
+      "install",
+      "download",
+      "choose",
+      "should",
+      "can",
+      "i",
+      "we"
     ],
     "limits": [
       "under",
       "below",
       "upto",
-      "max"
+      "max",
+      "less than",
+      "no more than",
+      "at most",
+      "within",
+      "budget",
+      "cheaper than"
     ],
     "thousands": [
       "thousand",
@@ -155,16 +229,24 @@
     ],
     "platformAliases": {
       "Linux": [
-        "linux"
+        "linux",
+        "ubuntu",
+        "debian",
+        "astra",
+        "mint"
       ],
       "Windows": [
         "windows",
-        "win"
+        "win",
+        "win10",
+        "win11"
       ],
       "macOS": [
         "mac",
         "macos",
-        "osx"
+        "osx",
+        "macbook",
+        "apple"
       ]
     }
   },

@@ -52,8 +52,7 @@ function evidenceFor(product) {
   const c = conditions
   const price = product.priceFrom
   const platformMet = product.platforms.includes(c.platform)
-  const searchable = productText(product)
-  const textMet = tokensOf(c.text).every(term => searchable.some(word => word.startsWith(term)))
+  const textMet = textMatches(product, c.text)
   const status = (active,match) => active ? match ? "met" : "mismatch" : ""
   const facts = [
     {key:"category", label:t("category"), value:t(product.category), tag:status(c.category,c.category===product.category)},
