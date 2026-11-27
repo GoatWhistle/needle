@@ -1,0 +1,2487 @@
+{
+  "date": "2026-11-28",
+  "queries": [
+    {
+      "id": "P01",
+      "stratum": "discovery",
+      "query": "антивирус сотрудникам филиала",
+      "expected_first": "Endpoint antivirus for workstations",
+      "acceptable_first": [
+        4052,
+        3935,
+        3953,
+        419620,
+        3761,
+        4062,
+        4069,
+        271197,
+        325675,
+        329406
+      ],
+      "acceptable_top_four": [
+        4052,
+        3935,
+        3953,
+        419620,
+        3761,
+        4062,
+        4069,
+        271197,
+        325675,
+        329406
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Workstation security suites and endpoint agents only. Mail/server protection, network firewalls, DLP, on-demand scanners and services do not meet this scope.",
+        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P02",
+      "stratum": "discovery",
+      "query": "офисный пакет в отдел снабжения",
+      "expected_first": "Office productivity suite",
+      "acceptable_first": [
+        391338,
+        397581,
+        316177,
+        422088,
+        422091,
+        422094,
+        422165,
+        422167,
+        422170,
+        439073
+      ],
+      "acceptable_top_four": [
+        391338,
+        397581,
+        316177,
+        422088,
+        422091,
+        422094,
+        422165,
+        422167,
+        422170,
+        439073
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: General productivity suites for documents, spreadsheets and presentations. Single editors, technical APIs, Microsoft Project and mail-only subscriptions do not qualify.",
+        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://r7-office.ru/business/products/redaktory-dlya-biznesa.html"
+      ]
+    },
+    {
+      "id": "P03",
+      "stratum": "discovery",
+      "query": "бухгалтерия микропредприятия",
+      "expected_first": "Bookkeeping software or service for a small business",
+      "acceptable_first": [
+        257258
+      ],
+      "acceptable_top_four": [],
+      "absence": "unavailable",
+      "absence_evidence": "The matching catalog family has one white-label Bot-accountant license without active positive-price stock. Standalone declaration and tax-payment helpers do not provide general bookkeeping.",
+      "required_roles": [
+        "requested",
+        "unpriced"
+      ],
+      "forbidden_roles": [
+        "complement",
+        "exact"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Family 257258 names the bookkeeping bot for entrepreneurs; other accounting-category rows are specialized housing, tax-report or add-on tools.",
+        "0 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P04",
+      "stratum": "discovery",
+      "query": "впн между филиалами",
+      "expected_first": "VPN software or gateway",
+      "acceptable_first": [
+        167189,
+        52577
+      ],
+      "acceptable_top_four": [
+        167189,
+        52577
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Named gateways and WinGate gateway editions can connect sites; a desktop-control application or VPN-client-only license cannot stand in for site-to-site VPN.",
+        "2 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://cryptopro.ru/products/ngate/info",
+        "https://www.wingate.com/purchase/wingate-vpn/purchase.php",
+        "https://www.s-terra.ru/catalog/complex_solutions/zashchita-mezhfilialnykh-vzaimodeystviy/"
+      ]
+    },
+    {
+      "id": "P05",
+      "stratum": "discovery",
+      "query": "почта для небольшой фирмы",
+      "expected_first": "Business email hosting or mail server",
+      "acceptable_first": [
+        316177,
+        422088,
+        422091,
+        422094,
+        422165,
+        422167,
+        422170,
+        439073,
+        445423,
+        445420,
+        445421,
+        257514,
+        354934,
+        123760,
+        182531
+      ],
+      "acceptable_top_four": [
+        316177,
+        422088,
+        422091,
+        422094,
+        422165,
+        422167,
+        422170,
+        439073,
+        445423,
+        445420,
+        445421,
+        257514,
+        354934,
+        182531,
+        123760
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Hosted mailboxes and actual mail servers qualify. Standalone mail clients, delivery toolkits, security gateways, spam filters and archives do not.",
+        "15 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm"
+      ]
+    },
+    {
+      "id": "P06",
+      "stratum": "discovery",
+      "query": "корпоративные почтовые ящики",
+      "expected_first": "Business email hosting or mail server",
+      "acceptable_first": [
+        316177,
+        422088,
+        422091,
+        422094,
+        422165,
+        422167,
+        422170,
+        439073,
+        445423,
+        445420,
+        445421,
+        257514,
+        354934,
+        123760,
+        182531
+      ],
+      "acceptable_top_four": [
+        316177,
+        422088,
+        422091,
+        422094,
+        422165,
+        422167,
+        422170,
+        439073,
+        445423,
+        445420,
+        445421,
+        257514,
+        354934,
+        182531,
+        123760
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Hosted mailboxes and actual mail servers qualify. Standalone mail clients, delivery toolkits, security gateways, spam filters and archives do not.",
+        "15 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm"
+      ]
+    },
+    {
+      "id": "P07",
+      "stratum": "discovery",
+      "query": "делать копии виртуальных машин",
+      "expected_first": "VM backup software",
+      "acceptable_first": [
+        173614,
+        173615,
+        406074,
+        239661
+      ],
+      "acceptable_top_four": [
+        173614,
+        173615,
+        406074,
+        239661,
+        442025
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: VM backup products must explicitly support hypervisor/VM copies. Hypervisor, host scope and SKU must still be confirmed; storage and generic file-only copy tools are excluded.",
+        "5 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://kb.cyberprotect.ru/articles/vm-standard"
+      ]
+    },
+    {
+      "id": "P08",
+      "stratum": "discovery",
+      "query": "созваниваться с коллегами по видео",
+      "expected_first": "Video meeting service or server",
+      "acceptable_first": [
+        337262,
+        414326,
+        447242,
+        447243
+      ],
+      "acceptable_top_four": [
+        337262,
+        346573,
+        414326,
+        447242,
+        447243,
+        445423,
+        445420,
+        445421
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Meeting service/server families, including first-party bundles when meeting functionality is included. Audio-only softphones, cameras and image zoom do not qualify.",
+        "8 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P09",
+      "stratum": "discovery",
+      "query": "удаленно видеть рабочий стол клиента",
+      "expected_first": "Remote desktop control",
+      "acceptable_first": [
+        306539,
+        5508,
+        120894,
+        33846,
+        46113,
+        360667,
+        48080
+      ],
+      "acceptable_top_four": [
+        306539,
+        5508,
+        120894,
+        33846,
+        46113,
+        360667,
+        48080,
+        445243,
+        445244,
+        445245
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Remote desktop access/control software; USB redirection, screenshot-only products, CALs and training or support contracts are excluded.",
+        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P10",
+      "stratum": "discovery",
+      "query": "чертить детали в трех измерениях",
+      "expected_first": "Mechanical 3D CAD",
+      "acceptable_first": [
+        11571,
+        377575,
+        404984
+      ],
+      "acceptable_top_four": [
+        11571,
+        377575,
+        268540,
+        172616,
+        404984,
+        404996,
+        405000
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Mechanical solid/part modeling or a family with a specific 3D/mechanical edition. Generic GFX tools, drawing-only CAD and standalone CAM/PDM do not qualify.",
+        "7 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://go.nanocad.ru/"
+      ]
+    },
+    {
+      "id": "P11",
+      "stratum": "discovery",
+      "query": "чем подписывать документы электронной подписью",
+      "expected_first": "Document signing software or CSP",
+      "acceptable_first": [
+        22268,
+        235886,
+        345579,
+        345591,
+        23021,
+        68266,
+        385279
+      ],
+      "acceptable_top_four": [
+        22268,
+        22211,
+        235886,
+        345579,
+        345591,
+        23021,
+        68266,
+        385279,
+        354844,
+        354845
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Document-signing tools and usable cryptographic providers qualify. Certificates, USB tokens, time-stamping alone, unrelated gateways and installation services do not solve the request on their own.",
+        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P12",
+      "stratum": "discovery",
+      "query": "защитить ноутбуки фирмы от вирусов",
+      "expected_first": "Endpoint antivirus for workstations",
+      "acceptable_first": [
+        4052,
+        3935,
+        3953,
+        419620,
+        3761,
+        4062,
+        4069,
+        271197,
+        325675,
+        329406
+      ],
+      "acceptable_top_four": [
+        4052,
+        3935,
+        3953,
+        419620,
+        3761,
+        4062,
+        4069,
+        271197,
+        325675,
+        329406
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Workstation security suites and endpoint agents only. Mail/server protection, network firewalls, DLP, on-demand scanners and services do not meet this scope.",
+        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P13",
+      "stratum": "discovery",
+      "query": "управление остатками на складе",
+      "expected_first": "Inventory management software",
+      "acceptable_first": [
+        128056,
+        301361,
+        301367
+      ],
+      "acceptable_top_four": [
+        128056,
+        301361,
+        301367,
+        269946
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Stock-level or warehouse inventory tools; mobile integrations allowed in top four if dependency is disclosed. IT asset discovery and generic business apps are excluded.",
+        "4 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P14",
+      "stratum": "discovery",
+      "query": "офисные таблицы и презентации",
+      "expected_first": "Office suite including sheets and slides",
+      "acceptable_first": [
+        391338,
+        397581,
+        316177,
+        422088,
+        422091,
+        422094,
+        422165,
+        422167,
+        422170,
+        439073
+      ],
+      "acceptable_top_four": [
+        391338,
+        397581,
+        316177,
+        422088,
+        422091,
+        422094,
+        422165,
+        422167,
+        422170,
+        439073
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Integrated spreadsheet and presentation editors, including valid complete suites. Standalone Excel/PowerPoint, infrastructure, scheduling and mail-only families are excluded.",
+        "10 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://r7-office.ru/business/products/redaktory-dlya-biznesa.html"
+      ]
+    },
+    {
+      "id": "P15",
+      "stratum": "discovery",
+      "query": "почтовый сервер для организации",
+      "expected_first": "Mail server",
+      "acceptable_first": [
+        354934,
+        123760,
+        182531
+      ],
+      "acceptable_top_four": [
+        354934,
+        182531,
+        123760
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Deployable mail server families only; hosted-mail-only bundles, mail clients, archival tools and spam/security appliances are excluded.",
+        "3 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm"
+      ]
+    },
+    {
+      "id": "P16",
+      "stratum": "discovery",
+      "query": "безопасный туннель в офис",
+      "expected_first": "VPN software or gateway",
+      "acceptable_first": [
+        167189,
+        52577
+      ],
+      "acceptable_top_four": [
+        167189,
+        52577,
+        61018
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: VPN gateways and software with actual encrypted office access. Client components may appear only with their gateway requirement disclosed; remote desktop tools are outside scope.",
+        "3 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://cryptopro.ru/products/ngate/info",
+        "https://www.wingate.com/purchase/wingate-vpn/purchase.php",
+        "https://www.s-terra.ru/catalog/complex_solutions/zashchita-mezhfilialnykh-vzaimodeystviy/"
+      ]
+    },
+    {
+      "id": "P17",
+      "stratum": "discovery",
+      "query": "программа для бухучета предпринимателя",
+      "expected_first": "Bookkeeping software or service",
+      "acceptable_first": [
+        257258
+      ],
+      "acceptable_top_four": [],
+      "absence": "unavailable",
+      "absence_evidence": "The matching catalog family has one white-label Bot-accountant license without active positive-price stock. Standalone declaration and tax-payment helpers do not provide general bookkeeping.",
+      "required_roles": [
+        "requested",
+        "unpriced"
+      ],
+      "forbidden_roles": [
+        "complement",
+        "exact"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Family 257258 names the bookkeeping bot for entrepreneurs; other accounting-category rows are specialized housing, tax-report or add-on tools.",
+        "0 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P18",
+      "stratum": "discovery",
+      "query": "система для видеосовещаний",
+      "expected_first": "Video meeting service or server",
+      "acceptable_first": [
+        337262,
+        414326,
+        447242,
+        447243
+      ],
+      "acceptable_top_four": [
+        337262,
+        346573,
+        414326,
+        447242,
+        447243,
+        445423,
+        445420,
+        445421
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Meeting service/server families, including first-party bundles when meeting functionality is included. Audio-only softphones, cameras and image zoom do not qualify.",
+        "8 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P19",
+      "stratum": "discovery",
+      "query": "английский интерфейс неважен нужен бэкап",
+      "expected_first": "General backup software",
+      "acceptable_first": [
+        173614,
+        173615,
+        406074,
+        277036,
+        54520,
+        444870,
+        442025
+      ],
+      "acceptable_top_four": [
+        173614,
+        173615,
+        406074,
+        239661,
+        442025,
+        277036,
+        54520,
+        444870
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: General backup products as first picks; workload-specific backup products may appear below. Foreign or English interfaces are acceptable. Pure disaster recovery, disks and maintenance are excluded.",
+        "8 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P20",
+      "stratum": "discovery",
+      "query": "хочу российскую замену виндовс",
+      "expected_first": "Desktop or server OS from a Russian vendor",
+      "acceptable_first": [
+        121231,
+        165644,
+        407730,
+        166587,
+        388019,
+        232593,
+        372062
+      ],
+      "acceptable_top_four": [
+        121231,
+        165644,
+        407730,
+        408335,
+        388019,
+        99019,
+        166587,
+        232593,
+        372062
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "replacement"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Russian desktop/server operating systems. Prefers workstation-capable distributions for Windows replacement; management tools, virtualizers and developer bundles are excluded.",
+        "9 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P21",
+      "stratum": "discovery",
+      "query": "альтернатива ворду и экселю",
+      "expected_first": "Non-Microsoft office productivity suite",
+      "acceptable_first": [
+        397581,
+        316177,
+        422088,
+        422091,
+        422094,
+        422165,
+        422167,
+        422170,
+        439073
+      ],
+      "acceptable_top_four": [
+        397581,
+        316177,
+        422088,
+        422091,
+        422094,
+        422165,
+        422167,
+        422170,
+        439073
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "replacement"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Non-Microsoft office suites with Word- and Excel-style editors. Microsoft products, standalone spreadsheet apps and viewers do not qualify.",
+        "9 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://r7-office.ru/business/products/redaktory-dlya-biznesa.html"
+      ]
+    },
+    {
+      "id": "P22",
+      "stratum": "discovery",
+      "query": "импортозамещение autocad для чертежей",
+      "expected_first": "Russian CAD platform",
+      "acceptable_first": [
+        268540,
+        11657,
+        11571,
+        377575
+      ],
+      "acceptable_top_four": [
+        268540,
+        11571,
+        11657,
+        377575
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "replacement"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Russian CAD platforms able to create engineering drawings. Foreign CAD, AutoCAD itself, viewer-only programs and discipline-specific non-CAD suites do not qualify.",
+        "4 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://go.nanocad.ru/"
+      ]
+    },
+    {
+      "id": "P23",
+      "stratum": "discovery",
+      "query": "что взять вместо anydesk для поддержки",
+      "expected_first": "Remote access product other than AnyDesk",
+      "acceptable_first": [
+        5508,
+        120894,
+        33846,
+        46113,
+        360667,
+        48080
+      ],
+      "acceptable_top_four": [
+        5508,
+        120894,
+        33846,
+        46113,
+        360667,
+        48080,
+        445243,
+        445244,
+        445245
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "replacement"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Remote-support alternatives exclude AnyDesk, remote desktop accessories and service contracts.",
+        "9 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P24",
+      "stratum": "discovery",
+      "query": "ноутбук в отдел закупок",
+      "expected_first": "Business/general-purpose laptop, exclude gaming",
+      "acceptable_first": [
+        -475627,
+        -476180,
+        -489135,
+        -495888,
+        -496936,
+        -501525,
+        -501526,
+        -501535,
+        -501536,
+        -501702,
+        -501853,
+        -503322,
+        -529712,
+        -529720,
+        -529722,
+        -530949,
+        -532884,
+        -533072,
+        -539400
+      ],
+      "acceptable_top_four": [
+        -436655,
+        -460304,
+        -475627,
+        -476180,
+        -489135,
+        -495888,
+        -496397,
+        -496935,
+        -496936,
+        -501525,
+        -501526,
+        -501535,
+        -501536,
+        -501702,
+        -501853,
+        -503322,
+        -529712,
+        -529720,
+        -529722,
+        -530901,
+        -530949,
+        -532884,
+        -533072,
+        -539400,
+        -539692,
+        -541348,
+        -541868
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Laptop-category devices checked against titles and models; business lines are preferred at rank one. Exclude gaming configurations and the ASUS tablet.",
+        "27 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P25",
+      "stratum": "discovery",
+      "query": "стоечный сервер в филиал",
+      "expected_first": "Rack server hardware",
+      "acceptable_first": [
+        -438239,
+        -467607,
+        -467610,
+        -482054,
+        -528223,
+        -528224,
+        -542026,
+        -542027,
+        -542028,
+        -542029,
+        -542030,
+        -542031,
+        -542032
+      ],
+      "acceptable_top_four": [
+        -438239,
+        -467607,
+        -467610,
+        -482054,
+        -528223,
+        -528224,
+        -542026,
+        -542027,
+        -542028,
+        -542029,
+        -542030,
+        -542031,
+        -542032
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Physical rack servers; exclude two DEPO Race workstations found in the same category, chassis/platforms and server options.",
+        "13 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P26",
+      "stratum": "discovery",
+      "query": "ибп в серверную",
+      "expected_first": "UPS hardware, exclude accessories",
+      "acceptable_first": [
+        -233945,
+        -237825,
+        -237844,
+        -237879,
+        -237883,
+        -307330,
+        -358589,
+        -358590,
+        -358591,
+        -358592,
+        -366361,
+        -478268,
+        -485097,
+        -485098,
+        -485672,
+        -486895,
+        -489303,
+        -500410,
+        -519798,
+        -519799,
+        -521164,
+        -521166,
+        -527758,
+        -527795,
+        -530592
+      ],
+      "acceptable_top_four": [
+        -82106,
+        -82183,
+        -82185,
+        -82186,
+        -233945,
+        -237825,
+        -237844,
+        -237879,
+        -237881,
+        -237883,
+        -307330,
+        -320184,
+        -345893,
+        -358589,
+        -358590,
+        -358591,
+        -358592,
+        -366290,
+        -366361,
+        -413780,
+        -427441,
+        -428504,
+        -428505,
+        -430397,
+        -444954,
+        -445798,
+        -463914,
+        -478263,
+        -478268,
+        -478271,
+        -483070,
+        -483071,
+        -483072,
+        -483073,
+        -484503,
+        -484510,
+        -484713,
+        -484795,
+        -485097,
+        -485098,
+        -485672,
+        -485861,
+        -486895,
+        -489301,
+        -489303,
+        -493752,
+        -493769,
+        -493771,
+        -493773,
+        -493775,
+        -493777,
+        -493802,
+        -493803,
+        -493804,
+        -493806,
+        -493813,
+        -493818,
+        -493823,
+        -493826,
+        -494593,
+        -494762,
+        -494771,
+        -494777,
+        -494779,
+        -494803,
+        -494811,
+        -494814,
+        -495051,
+        -495055,
+        -497334,
+        -500410,
+        -500468,
+        -500470,
+        -507147,
+        -507222,
+        -507245,
+        -507283,
+        -509210,
+        -509217,
+        -509754,
+        -509850,
+        -509883,
+        -509884,
+        -509890,
+        -509938,
+        -511035,
+        -513681,
+        -516824,
+        -518211,
+        -519798,
+        -519799,
+        -519803,
+        -519804,
+        -519805,
+        -519808,
+        -521164,
+        -521166,
+        -521169,
+        -521182,
+        -521192,
+        -521215,
+        -521216,
+        -521247,
+        -521254,
+        -521271,
+        -521375,
+        -521386,
+        -526479,
+        -526481,
+        -526490,
+        -526519,
+        -526579,
+        -527212,
+        -527758,
+        -527762,
+        -527795,
+        -527861,
+        -527864,
+        -528569,
+        -528677,
+        -529863,
+        -530535,
+        -530568,
+        -530587,
+        -530592,
+        -531548,
+        -531550,
+        -533044,
+        -533045,
+        -533047,
+        -533048,
+        -533050,
+        -533052,
+        -533053,
+        -533054,
+        -533063,
+        -533064,
+        -533790,
+        -534600,
+        -534928,
+        -535152
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Full rack-mountable or server-class UPS from UPS titles and form-factor/online evidence. Separate batteries, PDUs, filters and mounting accessories are excluded; exact load/runtime require sizing.",
+        "141 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P27",
+      "stratum": "discovery",
+      "query": "монитор на стол сотруднику",
+      "expected_first": "Desktop monitor, exclude mounts",
+      "acceptable_first": [
+        -210743,
+        -345026,
+        -345242,
+        -375780,
+        -411052,
+        -423446,
+        -424635,
+        -424828,
+        -425157,
+        -425615,
+        -434817,
+        -434818,
+        -436717,
+        -437427,
+        -438148,
+        -438933,
+        -442851,
+        -444175,
+        -444775,
+        -447689,
+        -447690,
+        -449051,
+        -449297,
+        -452539,
+        -452610,
+        -453318,
+        -453381,
+        -453516,
+        -455131,
+        -455429,
+        -457839,
+        -459559,
+        -459562,
+        -459569,
+        -459570,
+        -459572,
+        -459575,
+        -461024,
+        -461234,
+        -461328,
+        -461741,
+        -461742,
+        -462252,
+        -462349,
+        -463319,
+        -464286,
+        -464289,
+        -464675,
+        -465160,
+        -465189,
+        -465887,
+        -466301,
+        -466330,
+        -466739,
+        -467418,
+        -467425,
+        -467866,
+        -468321,
+        -468986,
+        -468988,
+        -469954,
+        -470241,
+        -470247,
+        -470610,
+        -470611,
+        -471103,
+        -471844,
+        -472214,
+        -472419,
+        -473413,
+        -476113,
+        -476254,
+        -478159,
+        -478160,
+        -478898,
+        -480320,
+        -482752,
+        -486312,
+        -486427,
+        -486925,
+        -488245,
+        -488249,
+        -488364,
+        -488365,
+        -488582,
+        -488935,
+        -489314,
+        -491234,
+        -492330,
+        -492439,
+        -492513,
+        -492593,
+        -492626,
+        -492697,
+        -492704,
+        -492709,
+        -492712,
+        -492714,
+        -492998,
+        -493083,
+        -493093,
+        -493323,
+        -493325,
+        -494491,
+        -495037,
+        -495199,
+        -495887,
+        -496313,
+        -497333,
+        -498404,
+        -498410,
+        -499239,
+        -499501,
+        -502201,
+        -502202,
+        -502208,
+        -502605,
+        -502606,
+        -502616,
+        -502623,
+        -502627,
+        -502671,
+        -502672,
+        -502673,
+        -503689,
+        -503924,
+        -503925,
+        -503927,
+        -504963,
+        -504964,
+        -504966,
+        -504967,
+        -504968,
+        -504969,
+        -504970,
+        -504973,
+        -504998,
+        -505000,
+        -505008,
+        -505010,
+        -505012,
+        -505666,
+        -505669,
+        -505686,
+        -505689,
+        -505690,
+        -505708,
+        -505715,
+        -506221,
+        -506426,
+        -506841,
+        -506846,
+        -507628,
+        -510922,
+        -513184,
+        -513516,
+        -513956,
+        -513976,
+        -514160,
+        -514927,
+        -514945,
+        -514950,
+        -515204,
+        -515366,
+        -515373,
+        -515436,
+        -515577,
+        -515579,
+        -516821,
+        -517103,
+        -517105,
+        -517107,
+        -518700,
+        -518734,
+        -519301,
+        -520053,
+        -520975,
+        -526250,
+        -529096,
+        -529097,
+        -529521,
+        -530190,
+        -532840,
+        -533038,
+        -533039,
+        -533969,
+        -533971,
+        -534436,
+        -534444,
+        -534449,
+        -534451,
+        -534452,
+        -534458,
+        -534459,
+        -534460,
+        -534461,
+        -534465,
+        -534607,
+        -534609,
+        -534610,
+        -534611,
+        -534612,
+        -534613,
+        -534909,
+        -534910,
+        -535450,
+        -535451,
+        -535453,
+        -535454,
+        -535455,
+        -539407,
+        -539990,
+        -539991,
+        -540878,
+        -540882,
+        -540886,
+        -540887,
+        -540888
+      ],
+      "acceptable_top_four": [
+        -210743,
+        -345026,
+        -345242,
+        -375780,
+        -411052,
+        -423446,
+        -424635,
+        -424828,
+        -425157,
+        -425615,
+        -434817,
+        -434818,
+        -436717,
+        -437427,
+        -438148,
+        -438933,
+        -442851,
+        -444175,
+        -444775,
+        -447689,
+        -447690,
+        -449051,
+        -449297,
+        -452539,
+        -452610,
+        -453318,
+        -453381,
+        -453516,
+        -455131,
+        -455429,
+        -457839,
+        -459559,
+        -459562,
+        -459569,
+        -459570,
+        -459572,
+        -459575,
+        -461024,
+        -461234,
+        -461328,
+        -461741,
+        -461742,
+        -462252,
+        -462349,
+        -463319,
+        -464286,
+        -464289,
+        -464675,
+        -465160,
+        -465189,
+        -465887,
+        -466301,
+        -466330,
+        -466739,
+        -467418,
+        -467425,
+        -467866,
+        -468321,
+        -468986,
+        -468988,
+        -469954,
+        -470241,
+        -470247,
+        -470610,
+        -470611,
+        -471103,
+        -471844,
+        -472214,
+        -472419,
+        -473413,
+        -476113,
+        -476254,
+        -478159,
+        -478160,
+        -478898,
+        -480320,
+        -482752,
+        -486312,
+        -486427,
+        -486925,
+        -488245,
+        -488249,
+        -488364,
+        -488365,
+        -488582,
+        -488935,
+        -489314,
+        -491234,
+        -492330,
+        -492439,
+        -492513,
+        -492593,
+        -492626,
+        -492697,
+        -492704,
+        -492709,
+        -492712,
+        -492714,
+        -492998,
+        -493083,
+        -493093,
+        -493323,
+        -493325,
+        -494491,
+        -495037,
+        -495199,
+        -495887,
+        -496313,
+        -497333,
+        -498404,
+        -498410,
+        -499239,
+        -499501,
+        -502201,
+        -502202,
+        -502208,
+        -502605,
+        -502606,
+        -502616,
+        -502623,
+        -502627,
+        -502671,
+        -502672,
+        -502673,
+        -503689,
+        -503924,
+        -503925,
+        -503927,
+        -504963,
+        -504964,
+        -504966,
+        -504967,
+        -504968,
+        -504969,
+        -504970,
+        -504973,
+        -504998,
+        -505000,
+        -505008,
+        -505010,
+        -505012,
+        -505666,
+        -505669,
+        -505686,
+        -505689,
+        -505690,
+        -505708,
+        -505715,
+        -506221,
+        -506426,
+        -506841,
+        -506846,
+        -507628,
+        -510922,
+        -513184,
+        -513516,
+        -513956,
+        -513976,
+        -514160,
+        -514927,
+        -514945,
+        -514950,
+        -515204,
+        -515366,
+        -515373,
+        -515436,
+        -515577,
+        -515579,
+        -516821,
+        -517103,
+        -517105,
+        -517107,
+        -518700,
+        -518734,
+        -519301,
+        -520053,
+        -520975,
+        -526250,
+        -529096,
+        -529097,
+        -529521,
+        -530190,
+        -532840,
+        -533038,
+        -533039,
+        -533969,
+        -533971,
+        -534436,
+        -534444,
+        -534449,
+        -534451,
+        -534452,
+        -534458,
+        -534459,
+        -534460,
+        -534461,
+        -534465,
+        -534607,
+        -534609,
+        -534610,
+        -534611,
+        -534612,
+        -534613,
+        -534909,
+        -534910,
+        -535450,
+        -535451,
+        -535453,
+        -535454,
+        -535455,
+        -539407,
+        -539990,
+        -539991,
+        -540878,
+        -540882,
+        -540886,
+        -540887,
+        -540888
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Desktop monitors from hardware families. Prefer ordinary office display form factors at rank one; exclude mounts, portable displays and interactive signage.",
+        "218 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P28",
+      "stratum": "discovery",
+      "query": "принтер лазерный в канцелярию",
+      "expected_first": "Laser printer or laser MFP",
+      "acceptable_first": [
+        -93656,
+        -93657,
+        -93696,
+        -93858,
+        -93868,
+        -160491,
+        -172660,
+        -312024,
+        -321361,
+        -321396,
+        -363868,
+        -363871,
+        -363875,
+        -363879,
+        -363880,
+        -363881,
+        -363882,
+        -363883,
+        -368439,
+        -368440,
+        -370569,
+        -372649,
+        -374499,
+        -387158,
+        -400189,
+        -423632,
+        -423635,
+        -423638,
+        -423683,
+        -423688,
+        -423691,
+        -423694,
+        -423695,
+        -424058,
+        -427516,
+        -427888,
+        -428923,
+        -428924,
+        -428925,
+        -431624,
+        -432494,
+        -432498,
+        -432630,
+        -432636,
+        -432641,
+        -439340,
+        -441165,
+        -442773,
+        -443708,
+        -444028,
+        -444785,
+        -446150,
+        -446151,
+        -446950,
+        -450723,
+        -450888,
+        -451664,
+        -452460,
+        -453528,
+        -455533,
+        -456791,
+        -456930,
+        -456931,
+        -461045,
+        -461221,
+        -463966,
+        -464678,
+        -464681,
+        -465227,
+        -465228,
+        -466034,
+        -471870,
+        -476349,
+        -476350,
+        -482877,
+        -482916,
+        -482917,
+        -482918,
+        -485881,
+        -487061,
+        -487154,
+        -493292,
+        -493931,
+        -498357,
+        -501186,
+        -501187,
+        -504041,
+        -505445,
+        -506451,
+        -509860,
+        -513629,
+        -513980,
+        -513981,
+        -513982,
+        -513989,
+        -513994,
+        -513995,
+        -514197,
+        -514959,
+        -514960,
+        -514965,
+        -514968,
+        -514971,
+        -514978,
+        -516391,
+        -518049,
+        -518613,
+        -521379,
+        -521380,
+        -521382,
+        -526412,
+        -526644,
+        -526646,
+        -526649,
+        -526650,
+        -526652,
+        -526685,
+        -526860,
+        -527846,
+        -527855,
+        -529745,
+        -530016,
+        -530209,
+        -530498,
+        -530964,
+        -532261,
+        -532732,
+        -535335,
+        -537669,
+        -537687,
+        -538247,
+        -541840
+      ],
+      "acceptable_top_four": [
+        -93656,
+        -93657,
+        -93696,
+        -93858,
+        -93868,
+        -160491,
+        -172660,
+        -312024,
+        -321361,
+        -321396,
+        -363868,
+        -363871,
+        -363875,
+        -363879,
+        -363880,
+        -363881,
+        -363882,
+        -363883,
+        -368439,
+        -368440,
+        -370569,
+        -372649,
+        -374499,
+        -387158,
+        -400189,
+        -423632,
+        -423635,
+        -423638,
+        -423683,
+        -423688,
+        -423691,
+        -423694,
+        -423695,
+        -424058,
+        -427516,
+        -427888,
+        -428923,
+        -428924,
+        -428925,
+        -431624,
+        -432494,
+        -432498,
+        -432630,
+        -432636,
+        -432641,
+        -439340,
+        -441165,
+        -442773,
+        -443708,
+        -444028,
+        -444785,
+        -446150,
+        -446151,
+        -446950,
+        -450723,
+        -450888,
+        -451664,
+        -452460,
+        -453528,
+        -455533,
+        -456791,
+        -456930,
+        -456931,
+        -461045,
+        -461221,
+        -463966,
+        -464678,
+        -464681,
+        -465227,
+        -465228,
+        -466034,
+        -471870,
+        -476349,
+        -476350,
+        -482877,
+        -482916,
+        -482917,
+        -482918,
+        -485881,
+        -487061,
+        -487154,
+        -493292,
+        -493931,
+        -498357,
+        -501186,
+        -501187,
+        -504041,
+        -505445,
+        -506451,
+        -509860,
+        -513629,
+        -513980,
+        -513981,
+        -513982,
+        -513989,
+        -513994,
+        -513995,
+        -514197,
+        -514959,
+        -514960,
+        -514965,
+        -514968,
+        -514971,
+        -514978,
+        -516391,
+        -518049,
+        -518613,
+        -521379,
+        -521380,
+        -521382,
+        -526412,
+        -526644,
+        -526646,
+        -526649,
+        -526650,
+        -526652,
+        -526685,
+        -526860,
+        -527846,
+        -527855,
+        -529745,
+        -530016,
+        -530209,
+        -530498,
+        -530964,
+        -532261,
+        -532732,
+        -535335,
+        -537669,
+        -537687,
+        -538247,
+        -541840
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Laser printer or MFP with laser technology evidenced in offer names or descriptions; exclude thermal and inkjet devices, toner and print-monitoring software.",
+        "132 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P29",
+      "stratum": "discovery",
+      "query": "касперсикй endpoint",
+      "expected_first": "Endpoint protection from Kaspersky",
+      "acceptable_first": [
+        4052,
+        3935,
+        3953,
+        419620
+      ],
+      "acceptable_top_four": [
+        4052,
+        3935,
+        3953,
+        419620,
+        3761
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Kaspersky-branded corporate endpoint products, including qualifying endpoint suite editions. Do not admit security for mail, cloud workloads, internet gateways or support.",
+        "5 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P30",
+      "stratum": "discovery",
+      "query": "dr web для рабочих компьютеров",
+      "expected_first": "Dr.Web endpoint protection",
+      "acceptable_first": [
+        4062,
+        4069,
+        271197
+      ],
+      "acceptable_top_four": [
+        4062,
+        4069,
+        271197
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Dr.Web business workstation endpoint suites. Security Space/Katana target home use, CureNet is an on-demand tool and mobile/mail/server offerings are separate.",
+        "3 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P31",
+      "stratum": "discovery",
+      "query": "астра линкуc special edition",
+      "expected_first": "Astra Linux Special Edition",
+      "acceptable_first": [
+        121231
+      ],
+      "acceptable_top_four": [
+        121231
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Astra Linux Special Edition family; distinct OS identities, ALD Pro and navigation/sales bundles outside this family do not satisfy the named edition.",
+        "1 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P32",
+      "stratum": "discovery",
+      "query": "р7 офис юрлицам",
+      "expected_first": "R7 office suite for legal entities/business",
+      "acceptable_first": [
+        222227,
+        330399
+      ],
+      "acceptable_top_four": [],
+      "absence": "unavailable",
+      "absence_evidence": "Both matching R7 business families are in the catalog, with zero active positions. Keep the requested identity visible with an explicit unavailable status.",
+      "required_roles": [
+        "requested",
+        "unpriced"
+      ],
+      "forbidden_roles": [
+        "complement",
+        "exact"
+      ],
+      "alternatives": [
+        410395,
+        410230,
+        344604,
+        414853,
+        316177,
+        422088,
+        422091,
+        422094,
+        422165,
+        422167,
+        422170,
+        439073,
+        397581
+      ],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Families 222227 and 330399 are business/legal-entity variants. Family 222293 targets higher education and does not match this audience.",
+        "0 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://r7-office.ru/business/products/redaktory-dlya-biznesa.html"
+      ]
+    },
+    {
+      "id": "P33",
+      "stratum": "discovery",
+      "query": "крипто про цсп версия 5",
+      "expected_first": "КриптоПро CSP 5.0",
+      "acceptable_first": [
+        22268
+      ],
+      "acceptable_top_four": [
+        22268
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: CryptoPro CSP 5.0 only; other signing frontends, JCP, CSP TLS and related certificates or tokens are different products.",
+        "1 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P34",
+      "stratum": "discovery",
+      "query": "эннидеск для техподдержки",
+      "expected_first": "AnyDesk",
+      "acceptable_first": [
+        306539
+      ],
+      "acceptable_top_four": [
+        306539
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [
+        120894,
+        360667,
+        5508,
+        46113
+      ],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: AnyDesk family only; alternative remote control products are not the named request.",
+        "1 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P35",
+      "stratum": "discovery",
+      "query": "труконф для переговоров",
+      "expected_first": "TrueConf conferencing software",
+      "acceptable_first": [
+        50590
+      ],
+      "acceptable_top_four": [],
+      "absence": "unavailable",
+      "absence_evidence": "TrueConf Server is represented by 50 positions in the pinned feed and none is active with positive price.",
+      "required_roles": [
+        "requested",
+        "unpriced"
+      ],
+      "forbidden_roles": [
+        "complement",
+        "exact"
+      ],
+      "alternatives": [
+        337262,
+        414326,
+        336767
+      ],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: TrueConf Server is the sole named conferencing family; other meeting providers may appear only as labeled alternatives.",
+        "0 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P36",
+      "stratum": "discovery",
+      "query": "макспатрол защита конечных точек",
+      "expected_first": "MaxPatrol Endpoint Protection Platform",
+      "acceptable_first": [
+        437421
+      ],
+      "acceptable_top_four": [],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: The MaxPatrol EPP identity is present, but all six feed positions are renewals. For this named-product request a visible renewal-only family is relevant; a claim of a new full license is unsupported.",
+        "0 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P37",
+      "stratum": "discovery",
+      "query": "1с транспортная логистика",
+      "expected_first": "1C transport logistics/TMS software",
+      "acceptable_first": [
+        175664,
+        175950
+      ],
+      "acceptable_top_four": [
+        175664,
+        175950,
+        175663
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Explicit 1C transport logistics/TMS systems at rank one; fleet management family can support the task at lower ranks. Generic 1C and third-party add-ons are excluded.",
+        "3 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P38",
+      "stratum": "discovery",
+      "query": "zoom видеовстречи коллегам",
+      "expected_first": "Zoom meetings or explicitly identified absence, exclude image zoom",
+      "acceptable_first": [],
+      "acceptable_top_four": [],
+      "absence": "absent",
+      "absence_evidence": "No Zoom Meetings family exists in the pinned feed. Dart PowerWEB Zoom is a web-image control, and name matches for lens/zoom functions or Zoom-compatible hardware are different identities.",
+      "required_roles": [],
+      "forbidden_roles": [
+        "complement",
+        "exact"
+      ],
+      "alternatives": [
+        337262,
+        414326,
+        336767,
+        340554
+      ],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: After feed title and offer-identity check, no product from the Zoom meetings vendor matches. A named absence must precede any replacement.",
+        "0 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://www.zoom.com/en/products/virtual-meetings/"
+      ]
+    },
+    {
+      "id": "P39",
+      "stratum": "discovery",
+      "query": "softphone pro рабочее место",
+      "expected_first": "Softphone.Pro",
+      "acceptable_first": [
+        327084
+      ],
+      "acceptable_top_four": [
+        327084
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Softphone.Pro family only. Other SIP clients, desk phones, PBX software and conferencing platforms are distinct identities.",
+        "1 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P40",
+      "stratum": "discovery",
+      "query": "wingate vpn туннель",
+      "expected_first": "WinGate VPN",
+      "acceptable_first": [
+        65631
+      ],
+      "acceptable_top_four": [],
+      "absence": "unavailable",
+      "absence_evidence": "WinGate VPN 8 family is present, with no active positive-price feed offer. Vendor licensing confirms WinGate VPN is offered as a gateway or end-user VPN license.",
+      "required_roles": [
+        "requested",
+        "unpriced"
+      ],
+      "forbidden_roles": [
+        "complement",
+        "exact"
+      ],
+      "alternatives": [
+        167189,
+        52577,
+        58373
+      ],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: WinGate VPN 8 only. A WinGate proxy or general remote desktop tool is outside the named request.",
+        "0 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://www.wingate.com/purchase/wingate-vpn/purchase.php"
+      ]
+    },
+    {
+      "id": "P41",
+      "stratum": "discovery",
+      "query": "nanocad платформа 26",
+      "expected_first": "Платформа nanoCAD 26",
+      "acceptable_first": [
+        268540
+      ],
+      "acceptable_top_four": [
+        268540
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Version 26 of the nanoCAD platform. A discipline add-on or older nanoCAD product family is not a platform 26 result.",
+        "1 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://go.nanocad.ru/"
+      ]
+    },
+    {
+      "id": "P42",
+      "stratum": "discovery",
+      "query": "icewarp сервер писем",
+      "expected_first": "IceWarp mail server",
+      "acceptable_first": [
+        99090
+      ],
+      "acceptable_top_four": [],
+      "absence": "unavailable",
+      "absence_evidence": "Family 99090 is labeled IceWarp Почтовый сервер and includes 73 core IceWarp Suite positions for email or general server functionality. None of its 178 positions is in stock.",
+      "required_roles": [
+        "requested",
+        "unpriced"
+      ],
+      "forbidden_roles": [
+        "complement",
+        "exact"
+      ],
+      "alternatives": [
+        354934,
+        14622,
+        182531,
+        123760
+      ],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Named IceWarp mail server family, regardless of the first SKU being a desktop client component. Other mail servers are separate alternatives.",
+        "0 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts.",
+        "https://docs.icewarp.com/Content/Administrator_options/General/Server%20Options.htm"
+      ]
+    },
+    {
+      "id": "P43",
+      "stratum": "discovery",
+      "query": "handy backup от новософт",
+      "expected_first": "Новософт Handy Backup",
+      "acceptable_first": [
+        277036
+      ],
+      "acceptable_top_four": [
+        277036
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Novosoft Handy Backup family, not third-party backup software or backup-related accessories.",
+        "1 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P44",
+      "stratum": "discovery",
+      "query": "lenovo thinkbook для менеджера",
+      "expected_first": "Lenovo ThinkBook laptop",
+      "acceptable_first": [
+        -476180,
+        -501525,
+        -501526,
+        -501535,
+        -501536,
+        -501853,
+        -503322,
+        -529712,
+        -529720
+      ],
+      "acceptable_top_four": [
+        -476180,
+        -501525,
+        -501526,
+        -501535,
+        -501536,
+        -501853,
+        -503322,
+        -529712,
+        -529720
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Lenovo ThinkBook hardware families, matched by pinned series/model names. ThinkPad, IdeaPad, accessories and gaming systems are different identities.",
+        "9 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P45",
+      "stratum": "discovery",
+      "query": "depo storm rack",
+      "expected_first": "Rack server from the DEPO Storm line",
+      "acceptable_first": [
+        -438239,
+        -467607,
+        -467610,
+        -528223,
+        -528224
+      ],
+      "acceptable_top_four": [
+        -438239,
+        -467607,
+        -467610,
+        -528223,
+        -528224
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": true,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: DEPO Storm physical rack servers verified by category and exact series name. Exclude DEPO Race workstations and other rack-server brands.",
+        "5 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    },
+    {
+      "id": "P46",
+      "stratum": "discovery",
+      "query": "операционная система ред ос для предприятия",
+      "expected_first": "РЕД ОС operating system",
+      "acceptable_first": [
+        165644
+      ],
+      "acceptable_top_four": [
+        165644
+      ],
+      "absence": "none",
+      "absence_evidence": "",
+      "required_roles": [
+        "exact"
+      ],
+      "forbidden_roles": [
+        "complement"
+      ],
+      "alternatives": [],
+      "credible_four": false,
+      "review_evidence": [
+        "Pinned backend/data/feed/catalog.xml.gz: Exact enterprise RED OS family; distinguish RED OS from RED ADM, RED Virtualization and RED BPM.",
+        "1 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
+      ]
+    }
+  ]
+}
