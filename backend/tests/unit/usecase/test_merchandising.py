@@ -165,11 +165,11 @@ class PromotionView(MemoryView):
 
 
 def test_matching_promoted_offer_replaces_the_card_and_keeps_the_family_out_of_promotions() -> None:
-    cheapest = offer(1, 1, {"Версия": ["Орёл"]}, price=100)
+    cheapest = offer(1, 1, {"Версия": ["Орёл"], "Тип лицензии": ["Полная версия"]}, price=100)
     matched = replace(
-        offer(1, 2, {"Версия": ["Воронеж"]}, price=200, name="Voronezh"), old_price=300
+        offer(1, 2, {"Версия": ["Воронеж"], "Тип лицензии": ["Полная версия"]}, price=200, name="Voronezh"), old_price=300
     )
-    unavailable = offer(1, 3, {"Версия": ["Воронеж"]}, price=50, stock=False)
+    unavailable = offer(1, 3, {"Версия": ["Воронеж"], "Тип лицензии": ["Полная версия"]}, price=50, stock=False)
     other = replace(offer(9, 1, {}, price=150), old_price=250)
     display, view = fixture([cheapest, matched, unavailable, other])
     groups, blocks = asyncio.run(
@@ -257,3 +257,10 @@ def test_requested_source_preserves_four_priced_replacements(explicit: bool) -> 
         assert len(results) == 5
         requested = results[0]
     assert requested.role == "requested" and requested.position_id == source.id
+
+
+def test_minimum_price_excludes_renewals_from_a_new_license_card() -> None:
+    new = offer(1, 1, {"Тип лицензии": ["Базовая"]}, price=50000)
+    renewal = offer(1, 2, {"Тип лицензии": ["Продление"]}, price=10000)
+    display, _ = fixture([new, renewal])
+    assert display.product(new, "exact", [new, renewal]).min_price_kopecks is None

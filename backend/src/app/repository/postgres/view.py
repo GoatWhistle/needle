@@ -5,7 +5,7 @@ from psycopg import AsyncConnection
 from psycopg.rows import class_row, scalar_row
 
 from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
-from app.usecase.dto import Position, UpsellRule, VectorRecord
+from app.usecase.dto import LicenseOffer, Position, UpsellRule, VectorRecord
 from app.usecase.interface.storefront_offer import StorefrontOffer
 from app.usecase.interface.variant_inventory import VariantOffer
 
@@ -39,8 +39,15 @@ FROM synonym s LEFT JOIN vendor v ON v.id = s.vendor_id WHERE s.origin <> 'agent
 """
 POSITIONS = """
 SELECT p.id, p.family_id, p.name, p.url, p.description, p.price, p.old_price, p.available,
-       p.picture_url, p.attributes || coalesce(f.offer_compatibility -> p.id::text, '{}'::jsonb) AS attributes
-FROM position p JOIN family f ON f.id = p.family_id WHERE p.family_id = ANY(%s) ORDER BY p.family_id, p.id
+       p.picture_url, p.attributes AS source_attributes, p.attributes || coalesce(f.offer_compatibility -> p.id::text, '{}'::jsonb) AS attributes
+FROM position p JOIN family f ON f.id = p.family_id
+WHERE p.family_id = ANY(%s) AND (%s::bigint[] IS NULL OR p.id = ANY(%s))
+ORDER BY p.family_id, p.id
+"""
+LICENSE_OFFERS = """
+SELECT id, family_id, name, attributes FROM position
+WHERE family_id = ANY(%s) AND available AND price > 0
+ORDER BY family_id, id
 """
 PROMOTIONS = """
 SELECT p.family_id FROM position p JOIN family f ON f.id = p.family_id
@@ -115,9 +122,17 @@ class PostgresView:
         family = await self.conn.execute("SELECT 1 FROM family WHERE id=%s", (family_id,))
         return [] if await family.fetchone() else None
 
-    async def positions(self, ids: Sequence[int]) -> list[Position]:
+    async def license_offers(self, ids: Sequence[int]) -> list[LicenseOffer]:
+        async with self.conn.cursor(row_factory=class_row(LicenseOffer)) as cur:
+            await cur.execute(LICENSE_OFFERS, (list(ids),))
+            return await cur.fetchall()
+
+    async def positions(
+        self, ids: Sequence[int], *, position_ids: Sequence[int] | None = None
+    ) -> list[Position]:
+        wanted = None if position_ids is None else list(position_ids)
         async with self.conn.cursor(row_factory=class_row(Position)) as cur:
-            await cur.execute(POSITIONS, (list(ids),))
+            await cur.execute(POSITIONS, (list(ids), wanted, wanted))
             return await cur.fetchall()
 
     async def rules(self, category_ids: Sequence[int]) -> list[UpsellRule]:

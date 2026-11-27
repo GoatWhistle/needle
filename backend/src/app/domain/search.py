@@ -2,6 +2,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Literal
 
+from app.domain.license_constraints import LicenseConstraints
+
 type ProductTask = Literal[
     "cad",
     "office",
@@ -76,6 +78,7 @@ class Intent:
     attributes: tuple[str, ...] = ()
     confidence: float = 0.0
     corrected_query: CorrectedQuery | None = None
+    constraints: LicenseConstraints = field(default_factory=LicenseConstraints)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -98,6 +101,9 @@ class ResultGroup:
     category_id: int | None = None
     shortfall: int = 0
     vendor_fallback: VendorFallback | None = None
+    candidates: tuple[RankedFamily, ...] = ()
+    named_vendor: str | None = None
+    prefer_three: bool = False
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

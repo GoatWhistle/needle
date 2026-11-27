@@ -56,7 +56,7 @@ def search(parser: AsyncMock, judge: AsyncMock, confidence: float = 0.35) -> tup
             old_price=0,
             available=True,
             picture_url=None,
-            attributes={},
+            attributes={"Тип лицензии": ["Полная версия"]},
         )
     engine = Search(
         SearchCatalog(cards, {}),
@@ -218,5 +218,43 @@ def test_literal_search_keeps_raw_query_and_skips_model_and_fill() -> None:
     assert result.corrected_query is None and result.trace["literal"]
     assert result.available_count == 0 and not result.blocks
     assert result.trace["model_mode"] == "rules" and result.trace["model_calls"] == 0
+    parser.parse.assert_not_called()
+    judge.judge.assert_not_called()
+
+
+def test_license_constraints_verify_beyond_the_legacy_four_and_hold_unknown_apart() -> None:
+    from app.domain.search import PlannedResults, RankedFamily, ResultGroup
+
+    parser, judge = AsyncMock(), AsyncMock()
+    engine, lexical = search(parser, judge)
+    pool = tuple(RankedFamily(id=i, verdict="exact", score=6 - i) for i in range(1, 7))
+    engine.assemble = lambda *args: PlannedResults(
+        groups=(ResultGroup(label="results", families=pool[:4], candidates=pool),)
+    )
+
+    async def scenario() -> None:
+        async with engine.uow() as tx:
+            view = tx.view
+            positions = await view.positions([1, 2, 3, 4, 5, 6])
+            updated = [
+                replace(
+                    p,
+                    name=f"{p.name} на 10 ПК" if p.id < 6 else p.name,
+                    attributes={"Тип лицензии": ["Миграция" if p.id < 5 else "Базовая"]},
+                )
+                for p in positions
+            ]
+            await tx.catalog.add_positions(updated)
+            await tx.commit()
+        result = await engine.execute("disk backup на 10 ПК", uuid4(), log=False)
+        assert [c.position_id for g in result.groups for c in g.products] == [5]
+        assert result.available_count == 1
+        assert result.groups[0].shortfall == 3
+        (block,) = result.blocks
+        assert block.kind == "unverified" and block.products[0].position_id == 6
+        assert block.products[0].constraint_checks[-1].state == "unknown"
+
+    asyncio.run(scenario())
+    assert lexical.search.call_args.args[0] == "disk backup"
     parser.parse.assert_not_called()
     judge.judge.assert_not_called()

@@ -2,7 +2,7 @@ from collections import Counter
 from collections.abc import Sequence
 
 from app.domain.lexicon import Lexicon
-from app.domain.search import Intent, RankedFamily, SearchCatalog
+from app.domain.search import Intent, RankedFamily, ResultGroup, SearchCatalog, VendorFallback
 
 
 def named_supplier(intent: Intent, lex: Lexicon) -> str | None:
@@ -39,3 +39,30 @@ def select_suppliers(
             if len(chosen) == 4:
                 return tuple(chosen)
     return tuple(chosen)
+
+
+LICENSE_FAMILY_LIMIT = 32
+
+
+def ranked_group(
+    ordered: Sequence[RankedFamily],
+    catalog: SearchCatalog,
+    vendor: str | None,
+    *,
+    label: str = "results",
+    category: int | None = None,
+    fallback: Sequence[RankedFamily] = (),
+    vendor_fallback: VendorFallback | None = None,
+    prefer_three: bool = False,
+) -> ResultGroup:
+    top = select_suppliers(ordered, catalog, vendor, prefer_three=prefer_three)
+    return ResultGroup(
+        label=label,
+        category_id=category,
+        families=top or tuple(fallback[:4]),
+        shortfall=4 - len(top),
+        vendor_fallback=vendor_fallback,
+        candidates=tuple(ordered[:LICENSE_FAMILY_LIMIT]),
+        named_vendor=vendor,
+        prefer_three=prefer_three,
+    )

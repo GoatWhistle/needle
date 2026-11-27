@@ -1,9 +1,9 @@
 from app.domain.lexicon import Lexicon
 from app.domain.product_tasks import product_task, task_fit
 from app.domain.ranking import candidates
-from app.domain.search import Hit, Intent, PlannedResults, RankedFamily, ResultGroup, SearchCatalog
+from app.domain.search import Hit, Intent, PlannedResults, RankedFamily, SearchCatalog
 from app.domain.substitution import addon_mismatch, same_photo_editing_task
-from app.domain.supplier_selection import named_supplier, select_suppliers
+from app.domain.supplier_selection import named_supplier, ranked_group
 
 
 def task_results(
@@ -48,11 +48,11 @@ def task_results(
         and (excluded_vendor is None or catalog.families[r.id].vendor != excluded_vendor)
         and r.verdict != "alternative"
     )
-    top = select_suppliers(
+    group = ranked_group(
         sorted(scored, key=lambda r: (-r.score, r.id)), catalog, named_supplier(intent, lex)
     )
     return PlannedResults(
-        groups=(ResultGroup(label="results", families=top, shortfall=4 - len(top)),),
+        groups=(group,),
         requested_family_id=source.id if source else None,
         explicit_replacement=intent.explicit_replacement,
     )

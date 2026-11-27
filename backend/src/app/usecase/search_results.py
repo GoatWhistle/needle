@@ -3,7 +3,9 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
+from app.domain.catalog_identity import catalog_key
 from app.domain.inference import JsonSchema
+from app.domain.license_constraints import ConstraintCheck
 from app.domain.search import CorrectedQuery, Intent, VendorFallback
 from app.usecase.activity_measurements import ActivityMeasurements
 from app.usecase.dto import SearchRecord
@@ -44,6 +46,7 @@ class Product:
     in_stock: bool | None = None
     role: FillRole | None = None
     compatibility: CompatibilityProof | None = None
+    constraint_checks: tuple[ConstraintCheck, ...] = ()
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -53,6 +56,7 @@ class Group:
     products: list[Product]
     shortfall: int
     vendor_fallback: VendorFallback | None = None
+    license_checked: bool = False
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -87,7 +91,7 @@ class SearchResult:
             customer_id=self.trace.get("customer_id"),
             engine=self.engine,
             query=self.query,
-            normalized=self.intent.normalized,
+            normalized=catalog_key(self.query) if self.intent.constraints.explicit else self.intent.normalized,
             intent=asdict(self.intent),
             shown_family_ids=list(shown),
             available_count=self.available_count,

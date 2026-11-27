@@ -6,7 +6,7 @@ from app.domain.product_tasks import product_task, query_task, task_fit
 from app.domain.purchase_purpose import PurchasePurpose, identify_purpose, purpose_results
 from app.domain.ranking import candidates
 from app.domain.search import Hit, Intent, PlannedResults, RankedFamily, ResultGroup, SearchCatalog
-from app.domain.supplier_selection import named_supplier, select_suppliers
+from app.domain.supplier_selection import named_supplier, ranked_group
 from app.domain.task_results import task_results
 
 
@@ -20,13 +20,10 @@ def _group(
     relevant = {r.id: r for r in ranked if r.verdict != "alternative"}
     ordered = sorted(relevant.values(), key=lambda r: (r.verdict != "exact", -r.score, r.id))
     available = [r for r in ordered if catalog.families[r.id].available_count]
-    priced = select_suppliers(available, catalog, vendor, prefer_three=label == "hardware")
-    fallback = [r for r in ordered if not catalog.families[r.id].available_count][:4]
-    return ResultGroup(
-        label=label,
-        category_id=category,
-        families=tuple(priced or fallback),
-        shortfall=4 - len(priced),
+    fallback = [r for r in ordered if not catalog.families[r.id].available_count]
+    return ranked_group(
+        available, catalog, vendor, label=label, category=category,
+        fallback=fallback, prefer_three=label == "hardware",
     )
 
 

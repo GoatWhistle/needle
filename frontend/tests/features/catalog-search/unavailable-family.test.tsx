@@ -18,6 +18,7 @@ function card(id: number, name: string, available: boolean): Product {
     position_id: id,
     position_name: name,
     attributes: {},
+    constraint_checks: [],
     price_kopecks: available ? 10000 : 0,
     old_price_kopecks: 0,
     url: "",

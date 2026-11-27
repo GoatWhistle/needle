@@ -3,6 +3,7 @@ import type { Product } from "@/entities/catalog"
 import { CatalogCover } from "@/entities/catalog/catalog-cover"
 import { useFormatters, useTranslation } from "@/shared/i18n"
 import { Card, Icon, SectionHeader, StatusBadge } from "@/shared/ui"
+import { LicenseChecks } from "./license-conditions"
 import styles from "./product-row.module.css"
 import { ProductVariants } from "./product-variants"
 import { useOfferFacts } from "./use-offer-facts"
@@ -35,7 +36,10 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
   const verdict =
     p.role === "complement" ? "search:complementRole" : verdicts[p.verdict as keyof typeof verdicts]
   const href = /^https?:\/\//i.test(p.url) ? p.url : undefined
-  const facts = useOfferFacts(p.attributes, matched)
+  const facts = useOfferFacts(p.attributes, matched).filter(
+    (fact) =>
+      fact.group !== "licence" || !p.constraint_checks?.some((check) => check.field === "purchase"),
+  )
   return (
     <Card as="article" className={styles.row} data-requested={p.role === "requested"}>
       <div className={styles.thumb}>
@@ -89,6 +93,7 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
             ))}
           </dl>
         )}
+        <LicenseChecks checks={p.constraint_checks} />
         <OfferPrice product={p} inStock={inStock} />
         {href ? (
           <a

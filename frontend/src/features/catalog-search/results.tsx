@@ -4,6 +4,7 @@ import { type ResultGroup, recordClick, type SearchResult } from "@/entities/cat
 import { useErrorText, useFormatters, useTranslation } from "@/shared/i18n"
 import { Button, EmptyState, ErrorState, SectionHeader } from "@/shared/ui"
 import { GroupAvailability } from "./group-availability"
+import { LicenseConditions } from "./license-conditions"
 import { ProductRow } from "./product-row"
 import { QueryCorrection } from "./query-correction"
 import styles from "./results.module.css"
@@ -13,6 +14,7 @@ const blockTitles = {
   promotion: "search:promotion",
   requested: "search:sought",
   complements: "search:complements",
+  unverified: "search:unverifiedOffers",
 } as const
 
 const groupKeys = {
@@ -72,6 +74,7 @@ export function Results({ result }: { result: SearchResult }) {
             }
           />
           {result.corrected_query && <QueryCorrection result={result} />}
+          <LicenseConditions constraints={result.intent.constraints} />
           {result.available_count > 0 && (
             <p>
               {matches.length
@@ -151,7 +154,15 @@ export function Results({ result }: { result: SearchResult }) {
         )
       })}
       {empty && (
-        <EmptyState icon="empty" title={t("search:empty")} description={t("search:emptyHint")} />
+        <EmptyState
+          icon="empty"
+          title={t(
+            result.intent.constraints?.purchase?.length
+              ? "search:noVerifiedOffers"
+              : "search:empty",
+          )}
+          description={t("search:emptyHint")}
+        />
       )}
       {result.blocks.map((b) => (
         <section className={styles.section} key={b.kind + b.reason + b.products[0]?.family_id}>

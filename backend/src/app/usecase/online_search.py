@@ -1,3 +1,4 @@
+import asyncio
 from collections.abc import Awaitable, Callable
 from dataclasses import asdict
 from itertools import islice
@@ -5,10 +6,11 @@ from time import perf_counter
 from typing import Protocol
 
 from app.domain.assembly import CandidateVerdict
+from app.domain.assembly import assemble as assemble_judged
 from app.domain.errors import ModelFailure
 from app.domain.grounding import grounded_intent, grounded_verdicts
 from app.domain.inference import Usage
-from app.domain.search import Hit, Intent, SearchCatalog, SearchFamily
+from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog, SearchFamily
 from app.usecase.interface.tasks import TaskAnswer, TaskProviders, Verdict
 from app.usecase.task_execution import CacheMiss, TaskTimeout
 
@@ -104,3 +106,35 @@ async def judge(
         return grounded_verdicts(query, candidates, ((v.family_id, v.verdict) for v in values))
 
     return await decide("candidate_judge", tasks.judge.judge(query, candidates), validate, trace)
+
+
+async def rank_online(
+    tasks: TaskProviders,
+    query: str,
+    intent: Intent,
+    hits: list[Hit],
+    catalog: SearchCatalog,
+    assemble: Callable[[Intent, list[Hit], SearchCatalog], PlannedResults],
+    retrieve: Callable[[Intent, str, Trace], Awaitable[list[Hit]]],
+    trace: Trace,
+) -> tuple[Intent, PlannedResults]:
+    if intent.confidence >= 0.85 or not 0 < len(query) <= 256:
+        return intent, await asyncio.to_thread(assemble, intent, hits, catalog)
+    cards = shortlist(hits, catalog)
+    if not cards:
+        return intent, await asyncio.to_thread(assemble, intent, hits, catalog)
+    if len(intent.normalized.split()) == 1:
+        plan = await asyncio.to_thread(assemble, intent, hits, catalog)
+        if plan.ambiguous:
+            return intent, plan
+    refined = await refine(tasks, query, intent, cards, trace)
+    if refined.normalized != intent.normalized:
+        hits = await retrieve(refined, query, trace)
+        cards = shortlist(hits, catalog)
+    if refined.family_id is None:
+        verdicts = await judge(tasks, query, refined, cards, trace)
+        if verdicts:
+            return refined, await asyncio.to_thread(
+                assemble_judged, refined, hits, catalog, verdicts
+            )
+    return refined, await asyncio.to_thread(assemble, refined, hits, catalog)

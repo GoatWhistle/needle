@@ -5,7 +5,7 @@ from dataclasses import replace
 from app.domain.catalog import available, representative, synthetic_signals
 from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
 from app.repository.memory.state import MemoryState
-from app.usecase.dto import Position, UpsellRule, VectorRecord
+from app.usecase.dto import LicenseOffer, Position, UpsellRule, VectorRecord
 from app.usecase.interface.storefront_offer import StorefrontOffer
 from app.usecase.interface.variant_inventory import VariantOffer
 
@@ -94,14 +94,27 @@ class MemoryView:
             for p in await self.positions([family_id])
         ]
 
-    async def positions(self, ids: Sequence[int]) -> list[Position]:
+    async def license_offers(self, ids: Sequence[int]) -> list[LicenseOffer]:
         wanted = set(ids)
+        return [
+            LicenseOffer(id=p.id, family_id=p.family_id, name=p.name, attributes=p.attributes)
+            for p in self.state.catalog.positions.values()
+            if p.family_id in wanted and available(p)
+        ]
+
+    async def positions(
+        self, ids: Sequence[int], *, position_ids: Sequence[int] | None = None
+    ) -> list[Position]:
+        wanted = set(ids)
+        wanted_positions = None if position_ids is None else set(position_ids)
         positions = []
         for p in self.state.catalog.positions.values():
-            if p.family_id in wanted:
+            if p.family_id in wanted and (wanted_positions is None or p.id in wanted_positions):
                 row = self.state.enrichments.get(p.family_id)
                 derived = row.offers.get(p.id, {}) if row else {}
-                positions.append(replace(p, attributes=p.attributes | derived))
+                positions.append(
+                    replace(p, attributes=p.attributes | derived, source_attributes=p.attributes)
+                )
         return sorted(
             positions,
             key=lambda p: (p.family_id, p.id),

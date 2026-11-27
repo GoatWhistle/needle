@@ -162,5 +162,33 @@
   "facetCount": "{{value}} ({{count, number}})",
   "moreVariants": "Показать ещё",
   "variantNumber": "Предложение {{id, number}}",
-  "lowestPriceFirst": "Сначала дешевле"
+  "lowestPriceFirst": "Сначала дешевле",
+  "licenseConditions": "Условия подбора лицензии",
+  "defaultPurchase": "Самостоятельная лицензия по умолчанию",
+  "purchaseModes": {
+    "new": "Новая лицензия",
+    "renewal": "Продление",
+    "migration": "Миграция",
+    "upgrade": "Обновление",
+    "addon": "Дополнение",
+    "support": "Техническая поддержка"
+  },
+  "capacity": {
+    "device_one": "От {{count}} устройства",
+    "device_few": "От {{count}} устройств",
+    "device_many": "От {{count}} устройств",
+    "device_other": "От {{count}} устройств",
+    "user_one": "От {{count}} пользователя",
+    "user_few": "От {{count}} пользователей",
+    "user_many": "От {{count}} пользователей",
+    "user_other": "От {{count}} пользователей"
+  },
+  "licenseFields": {
+    "purchase": "Тип лицензии",
+    "device": "Число устройств",
+    "user": "Число пользователей"
+  },
+  "licenseUnknown": "Требует подтверждения",
+  "noVerifiedOffers": "Лицензии с подтверждёнными условиями не найдены",
+  "unverifiedOffers": "Варианты, которые нужно уточнить"
 }

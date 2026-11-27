@@ -1,14 +1,15 @@
 import asyncio
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import UTC, datetime
 from time import perf_counter
 from typing import Literal
 from uuid import UUID, uuid4
 
-from app.domain.assembly import assemble as assemble_judged
 from app.domain.catalog_identity import catalog_key
 from app.domain.errors import ProfileNotFound
 from app.domain.inference import JsonSchema
+from app.domain.license_constraints import LicenseConstraints, parse_constraints
 from app.domain.normalization import layout, normalize
 from app.domain.retrieval import baseline_results, reciprocal_rank
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
@@ -20,8 +21,9 @@ from app.usecase.interface import Embeddings
 from app.usecase.interface.index import SuggestionIndex, TextIndex, VectorIndex
 from app.usecase.interface.storage import UnitOfWorkFactory
 from app.usecase.interface.tasks import TaskProviders
+from app.usecase.license_selection import license_groups
 from app.usecase.merchandising import Merchandising
-from app.usecase.online_search import Trace, judge, refine, shortlist
+from app.usecase.online_search import Trace, rank_online
 from app.usecase.search_results import Product, SearchResult
 
 
@@ -70,6 +72,7 @@ class Search:
         use_model: bool = True,
         literal: bool = False,
         preview_alias: SearchAlias | None = None,
+        benchmark_constraints: LicenseConstraints | None = None,
     ) -> SearchResult:
         if preview_alias is not None and log:
             raise ValueError("A synonym preview must be evaluated without journal writes")
@@ -98,14 +101,28 @@ class Search:
         smart = engine == "smart" and not literal
         model_enabled = use_model and self.tasks is not None and smart
         correction = None
+        constraints = LicenseConstraints()
         if not smart:
             intent = Intent(normalized=query)
             hits = await asyncio.to_thread(self.baseline.search, query, 24)
             planned = baseline_results(hits, self.catalog)
             trace("literal_bm25" if literal else "baseline_bm25", candidates=len(hits))
         else:
-            intent = await asyncio.to_thread(self.infer, query, self.catalog)
+            constraints = (
+                benchmark_constraints
+                if benchmark_constraints is not None
+                else parse_constraints(query)
+            )
+            model_enabled = model_enabled and not constraints.explicit
+            retrieval_query = constraints.retrieval_query(query) if constraints.explicit else query
+            intent = await asyncio.to_thread(self.infer, retrieval_query or query, self.catalog)
             correction = intent.corrected_query
+            if correction is not None and constraints.explicit:
+                correction = (
+                    None
+                    if normalize(retrieval_query) == normalize(correction.text)
+                    else (await asyncio.to_thread(self.infer, query, self.catalog)).corrected_query
+                )
             key = catalog_key(query)
             async with self.uow() as tx:
                 alias_id = await tx.lexicon.accepted_family(key)
@@ -119,8 +136,17 @@ class Search:
                 alias_family=alias_id,
             )
             hits = await self._retrieve(intent, query, trace)
-            if model_enabled:
-                intent, planned = await self._rank(query, intent, hits, trace)
+            if model_enabled and self.tasks is not None:
+                intent, planned = await rank_online(
+                    self.tasks,
+                    query,
+                    intent,
+                    hits,
+                    self.catalog,
+                    self.assemble,
+                    self._retrieve,
+                    trace,
+                )
             else:
                 planned = await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
             trace("ranking", ambiguous=planned.ambiguous, groups=len(planned.groups))
@@ -128,8 +154,28 @@ class Search:
         search_id = uuid4()
         async with self.uow() as tx:
             if smart:
+                needs_license_check = any(
+                    self.catalog.families[family.id].product_type == "software"
+                    for group in planned.groups
+                    for family in (group.candidates or group.families)
+                ) or bool(constraints.purchase)
+                prepared = None
+                if needs_license_check:
+                    constraints = constraints.for_software()
+                    prepared = await license_groups(
+                        self.display,
+                        tx.view,
+                        planned.groups,
+                        constraints,
+                        intent.attributes,
+                        buyer,
+                        intent.family_id,
+                        trace,
+                        not log,
+                    )
+                intent = replace(intent, constraints=constraints, corrected_query=correction)
                 groups, blocks = await self.display.fill(
-                    tx.view, planned, intent.attributes, intent.family_id, buyer
+                    tx.view, planned, intent.attributes, intent.family_id, buyer, prepared=prepared
                 )
             else:
                 groups = await self.display.groups(tx.view, planned, intent.attributes)
@@ -176,30 +222,6 @@ class Search:
                 await tx.journal.append(result.record(datetime.now(UTC), synthetic=synthetic))
                 await tx.commit()
         return result
-
-    async def _rank(
-        self, query: str, intent: Intent, hits: list[Hit], trace: Trace
-    ) -> tuple[Intent, PlannedResults]:
-        if self.tasks is None or intent.confidence >= 0.85 or not 0 < len(query) <= 256:
-            return intent, await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
-        cards = shortlist(hits, self.catalog)
-        if not cards:
-            return intent, await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
-        if len(intent.normalized.split()) == 1:
-            plan = await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
-            if plan.ambiguous:
-                return intent, plan
-        refined = await refine(self.tasks, query, intent, cards, trace)
-        if refined.normalized != intent.normalized:
-            hits = await self._retrieve(refined, query, trace)
-            cards = shortlist(hits, self.catalog)
-        if refined.family_id is None:
-            verdicts = await judge(self.tasks, query, refined, cards, trace)
-            if verdicts:
-                return refined, await asyncio.to_thread(
-                    assemble_judged, refined, hits, self.catalog, verdicts
-                )
-        return refined, await asyncio.to_thread(self.assemble, refined, hits, self.catalog)
 
     async def _retrieve(self, intent: Intent, query: str, trace: Trace) -> list[Hit]:
         lexical, encoded = await asyncio.gather(

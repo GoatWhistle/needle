@@ -15,6 +15,7 @@ const offer = {
   position_id: 23,
   position_name: "Editor Pro",
   attributes: {},
+  constraint_checks: [],
   price_kopecks: 3500000,
   old_price_kopecks: 0,
   min_price_kopecks: 2000000,
