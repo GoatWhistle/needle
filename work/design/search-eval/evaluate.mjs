@@ -96,13 +96,19 @@ function evaluate(queries) {
   }
 }
 
+const noiseWords = {ru:["удобный", "проверенный", "современный", "быстрый", "популярный", "стабильный"], en:["reliable", "fast", "simple", "popular", "modern", "stable"]}
+sets.noise = ["dev", "test", "hard", "stress"].flatMap(name => sets[name]).filter(({intent}) => !intent.none).map(({q, intent}, i) => {
+  const pool = /[а-яё]/i.test(q) ? noiseWords.ru : noiseWords.en
+  const word = pool[i % pool.length]
+  return {q:i % 2 ? q + " " + word : word + " " + q, intent}
+})
 const chosen = split === "all" ? Object.keys(sets) : [split]
 const minimum = Number(process.env.MIN_EXACT_ACCURACY || 0)
 let belowMinimum = false
 const lines = []
 for (const name of chosen) {
   const r = evaluate(sets[name])
-  if (!["fresh", "blind", "holdout"].includes(name) && r.exactSetAccuracy < minimum) belowMinimum = true
+  if (!["fresh", "blind", "holdout", "noise"].includes(name) && r.exactSetAccuracy < minimum) belowMinimum = true
   lines.push(`## ${name} (n=${r.n})`, "",
     "| Metric | Value |", "|---|---|",
     `| Exact-set accuracy | ${pct(r.exactSetAccuracy)} |`,
