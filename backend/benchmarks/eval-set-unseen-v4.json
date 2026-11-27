@@ -893,6 +893,7 @@
         -476180,
         -489135,
         -495888,
+        -496397,
         -496936,
         -501525,
         -501526,
@@ -949,7 +950,7 @@
       "alternatives": [],
       "credible_four": true,
       "review_evidence": [
-        "Pinned backend/data/feed/catalog.xml.gz: Laptop-category devices checked against titles and models; business lines are preferred at rank one. Exclude gaming configurations and the ASUS tablet.",
+        "Pinned backend/data/feed/catalog.xml.gz: laptop-category devices checked against titles and models. The general-purpose ASUS VivoBook 16 SKU 496397 is allowed at rank one under the frozen non-gaming expectation: https://store.softline.ru/asus/90nb10n3-m02kz0-496397/. Exclude gaming configurations and the ASUS tablet.",
         "27 reviewed top-four candidates have a potentially matching, active positive-price feed position. Explicit no-stock and renewal-only references remain outside slot counts."
       ]
     },
