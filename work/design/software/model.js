@@ -5,25 +5,37 @@ let theme = param.get("theme") === "dark" ? "dark" : "light"
 const t = key => catalog[locale][key]
 const products = catalog.products
 const blank = () => ({category:"", audience:"", platform:"", budget:null, floor:null, known:false, cheap:false, text:""})
-const platformList = value => value ? value.split(", ") : []
+const anyPlatformSeparator = " / "
+const platformList = value => value ? value.split(/, | \/ /) : []
+const missingPlatforms = (p, value) => {
+  const wanted = platformList(value)
+  const missing = wanted.filter(platform => !p.platforms.includes(platform))
+  return value.includes(anyPlatformSeparator) && missing.length < wanted.length ? [] : missing
+}
 const $ = selector => document.querySelector(selector)
 const normalize = value => String(value).normalize("NFKC").toLowerCase().replaceAll("ё","е")
 const tokensOf = value => normalize(value).match(/[\p{L}\d]+/gu) || []
 const words = key => [...catalog.ru.words[key], ...catalog.en.words[key]].map(normalize)
 const platforms = [...new Set(products.flatMap(p => p.platforms))]
-const platformNames = new Map(platforms.flatMap(platform => [
+const knownPlatforms = [...new Set([...platforms, ...Object.keys(catalog.ru.words.platformAliases), ...Object.keys(catalog.en.words.platformAliases)])]
+const platformNames = new Map(knownPlatforms.flatMap(platform => [
   platform, ...(catalog.ru.words.platformAliases[platform] || []), ...(catalog.en.words.platformAliases[platform] || [])
 ].map(alias => [normalize(alias), platform])))
 const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 const numberTerm = String.raw`(\d+(?:[ .,]\d{3})*(?:[.,]\d{1,2})?)`
 const multiplierTerm = "(?:" + words("thousands").join("|") + ")"
+const periodGuard = "(?![ .,]?\\d)(?!\\s*(?:" + words("periods").map(escapePattern).join("|") + "))"
+const numberWords = new Map(["ru","en"].flatMap(language => Object.entries(catalog[language].words.numbers).flatMap(([digits, forms]) => forms.map(form => [normalize(form), digits]))))
+const numberWordPattern = new RegExp("(?<![\\p{L}])(?:" + [...numberWords.keys()].sort((a,b) => b.length - a.length).join("|") + ")(?![\\p{L}])", "gu")
 const budgetPattern = new RegExp(
   "(?:^|\\s)(?:" + words("limits").sort((a,b) => b.length - a.length).map(escapePattern).join("|") + ")\\s*₽?\\s*" + numberTerm +
-  "(?:\\s*(" + multiplierTerm + ")\\.?(?![\\p{L}]))?", "u")
+  "(?:\\s*(" + multiplierTerm + ")\\.?(?![\\p{L}]))?" + periodGuard, "u")
 const floorPattern = new RegExp(
   "(?:^|\\s)(?:" + words("floors").sort((a,b) => b.length - a.length).map(escapePattern).join("|") + ")\\s*₽?\\s*" + numberTerm +
-  "(?:\\s*(" + multiplierTerm + ")\\.?(?![\\p{L}]))?", "u")
-const rangePattern = new RegExp("(?:^|\\s)(?:" + words("between").map(escapePattern).join("|") + ")\\s*₽?\\s*" + numberTerm + "\\s*(?:-|–|" + words("rangeJoin").map(escapePattern).join("|") + ")\\s*₽?\\s*" + numberTerm, "u")
+  "(?:\\s*(" + multiplierTerm + ")\\.?(?![\\p{L}]))?" + periodGuard, "u")
+const rangeTail = "\\s*₽?\\s*" + numberTerm + "(?:\\s*(" + multiplierTerm + ")\\.?(?![\\p{L}]))?" + periodGuard
+const rangePattern = new RegExp("(?:^|\\s)(?:" + words("between").map(escapePattern).join("|") + ")\\s*₽?\\s*" + numberTerm + "\\s*(?:-|–|" + words("rangeJoin").map(escapePattern).join("|") + ")" + rangeTail, "u")
+const dashPattern = new RegExp("(?:^|\\s)" + numberTerm + "\\s*(?:-|–)" + rangeTail, "u")
 const freePattern = new RegExp("(?:^|\\s)(?:" + words("free").map(escapePattern).join("|") + ")(?![\\p{L}])", "u")
 const publicPricePhrases = words("publicPrice").sort((a,b) => b.length - a.length)
 let query = t("defaultQuery")
@@ -57,14 +69,19 @@ function parseQuery(raw) {
   const exact = products.find(p => [p.name.ru,p.name.en].some(name => normalize(name) === normalize(raw.trim())))
   if(exact) { parsed.text = raw.trim(); return parsed }
   let text = normalize(raw).replace(/up\s+to/g,"upto")
-  text = text.replace(/\u00a0|\u202f/g," ")
-  const range = text.match(rangePattern)
-  if(range) {
-    parsed.floor = amountOf(range[1])
-    parsed.budget = amountOf(range[2])
+  text = text.replace(/\u00a0|\u202f/g," ").replace(/[$€£]/g," usd ")
+  text = text.replace(numberWordPattern, word => numberWords.get(word))
+  for (const pattern of [rangePattern, dashPattern]) {
+    const range = text.match(pattern)
+    if(!range || parsed.budget !== null) continue
+    const [low, high] = [amountOf(range[1]), amountOf(range[2])]
+    if(pattern === dashPattern && !range[3] && high < 100 || low > high * (range[3] ? 1000 : 1)) continue
+    parsed.floor = range[3] && low <= high ? low * 1000 : low
+    parsed.budget = amountOf(range[2], range[3])
     text = text.replace(range[0]," ")
   }
   for (const [pattern, key] of [[budgetPattern,"budget"],[floorPattern,"floor"]]) {
+    if(parsed[key] !== null) continue
     const price = text.match(pattern)
     if(!price) continue
     const amount = amountOf(price[1], price[2])
@@ -87,9 +104,7 @@ function amountOf(number, multiplier) {
 }
 function descriptions(p, criteria = conditions) {
   const reasons = []
-  for (const platform of platformList(criteria.platform)) {
-    if(!p.platforms.includes(platform)) reasons.push(t("unknownPlatform").replace("{value}",platform))
-  }
+  for (const platform of missingPlatforms(p, criteria.platform)) reasons.push(t("unknownPlatform").replace("{value}",platform))
   if(criteria.budget !== null || criteria.floor !== null) {
     if(p.priceFrom == null) reasons.push(t("noAmount"))
     else if(criteria.budget !== null && p.priceFrom > criteria.budget) reasons.push(t("overBudget"))
@@ -124,7 +139,7 @@ function describeQuery(value) {
   const parts = []
   if (value.category) parts.push(t("assist")[value.category+"Query"])
   if (value.audience) parts.push(phrasing[value.audience])
-  if (value.platform) parts.push(phrasing.platform.replace("{value}",value.platform))
+  if (value.platform) parts.push(phrasing.platform.replace("{value}",value.platform.replaceAll(anyPlatformSeparator," "+catalog[locale].words.or[0]+" ")))
   const amount = number => new Intl.NumberFormat(locale,{maximumFractionDigits:2}).format(number)
   if (value.budget === 0) parts.push(phrasing.free)
   else if (value.budget !== null) parts.push(phrasing.budget.replace("{value}",amount(value.budget)))

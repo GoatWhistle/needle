@@ -51,7 +51,7 @@ function recoveryMarkup() {
 function evidenceFor(product) {
   const c = conditions
   const price = product.priceFrom
-  const missing = platformList(c.platform).filter(platform => !product.platforms.includes(platform))
+  const missing = missingPlatforms(product, c.platform)
   const platformMet = !missing.length
   const textMet = textMatches(product, c.text)
   const status = (active,match) => active ? match ? "met" : "mismatch" : ""

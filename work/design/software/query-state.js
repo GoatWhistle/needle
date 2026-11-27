@@ -90,7 +90,7 @@ function restoreSearch(search) {
     if (["office","security"].includes(p.get("category"))) conditions.category=p.get("category")
     if (["business","home"].includes(p.get("audience"))) conditions.audience=p.get("audience")
     const requested = platformList(p.get("platform") || "")
-    if (requested.length && requested.every(platform => platforms.includes(platform))) conditions.platform=requested.join(", ")
+    if (requested.length && requested.every(platform => platforms.includes(platform))) conditions.platform=requested.join(p.get("platform").includes(anyPlatformSeparator) ? anyPlatformSeparator : ", ")
     const floor = Number(p.get("floor"))
     if (p.has("floor") && Number.isFinite(floor) && floor >= 0) conditions.floor=floor
     conditions.cheap = p.get("cheap") === "true"

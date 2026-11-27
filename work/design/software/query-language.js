@@ -39,7 +39,7 @@ function lexicon() {
 function conceptOf(token) {
   const {concepts, known} = lexicon()
   if (!known.has(token)) {
-    const hit = concepts.find(([, word]) => sameWord(token, word))
+    const hit = concepts.find(([, word]) => token === word) || concepts.find(([, word]) => sameWord(token, word))
     known.set(token, hit ? {kind:hit[0], value:hit[2]} : null)
   }
   return known.get(token)
@@ -80,6 +80,12 @@ function spanMatches(span, product, compound = false, mention = false) {
   const latin = transliterated(joined)
   return gramsOf(product).some(entry => (!compound || entry.single) && (!mention || !entry.generic) &&
     (gramMatches(joined, entry.gram, compound || entry.generic) || gramMatches(latin, entry.latin, compound || entry.generic)))
+}
+
+var priceTerms
+function isPriceWord(term) {
+  priceTerms ??= new Set(["limits", "floors", "between", "rangeJoin", "thousands", "free"].flatMap(key => words(key).flatMap(tokensOf)))
+  return priceTerms.has(term)
 }
 
 function isLink(term, key) {
@@ -130,8 +136,19 @@ function readTerms(text, parsed) {
   const named = []
   const found = []
   let categoryTerm = ""
+  let previous = null
+  let anyPlatform = false
   for (let i = 0; i < terms.length;) {
     const term = terms[i]
+    const linked = linkedConcept(terms, i + 1)
+    if (isLink(term, "not") && (linked.concept?.kind === "business" || linked.concept?.kind === "home" || linked.concept?.kind === "platform")) {
+      if (linked.concept.kind !== "platform") parsed.audience = linked.concept.kind === "home" ? "business" : "home"
+      i = linked.index + 1
+      previous = null
+      continue
+    }
+    if (isPriceWord(term) && !isLink(term, "or") && !isLink(term, "not") && !(i === terms.length - 1 && nameSpanAt(terms, i))) { i++; continue }
+    if (isLink(term, "or") && previous?.kind === "platform" && linked.concept?.kind === "platform") anyPlatform = true
     if (isLink(term, "or") || isLink(term, "not")) {
       const negative = isLink(term, "not")
       const size = nameSpanAt(terms, i + 1, negative)
@@ -141,12 +158,18 @@ function readTerms(text, parsed) {
     }
     const size = nameSpanAt(terms, i)
     if (size) {
-      named.push(...terms.slice(i, i + size))
+      const span = terms.slice(i, i + size)
+      const matching = products.filter(product => termsMatch(product, span))
+      if (previous?.kind === "name" && !matching.some(product => previous.products.includes(product))) named.push(catalog[locale].words.or[0])
+      named.push(...span)
       i += size
+      previous = {kind:"name", products:matching}
       continue
     }
     i++
     const concept = conceptOf(term)
+    if (/^(19|20)\d\d$/.test(term) && previous?.kind === "office" && !replacing && !named.length) named.push(term)
+    if (concept && concept.kind !== "stop") previous = concept
     if (concept?.kind === "platform") { if (!found.includes(concept.value)) found.push(concept.value) }
     else if (concept?.kind === "office" || concept?.kind === "security") {
       if (!parsed.category) { parsed.category = concept.kind; categoryTerm = term }
@@ -156,9 +179,15 @@ function readTerms(text, parsed) {
     else if (concept?.kind === "foreign") { if (!replacing) named.push(term) }
     else if (!concept && !/^\d+$/.test(term)) named.push(term)
   }
-  parsed.platform = found.join(", ")
+  parsed.platform = found.join(anyPlatform ? anyPlatformSeparator : ", ")
   parsed.text = named.join(" ")
   return categoryInName(narrowedByName(parsed, terms), categoryTerm)
+}
+
+function linkedConcept(terms, start) {
+  let index = start
+  while (index < terms.length && conceptOf(terms[index])?.kind === "stop") index++
+  return {index, concept:index < terms.length ? conceptOf(terms[index]) : null}
 }
 
 function narrowedByName(parsed, terms) {
