@@ -44,7 +44,7 @@ function filterFields(c, scope) {
   const radios = (key, values, caption, label) => `<fieldset><legend>${t(caption)}</legend>
     ${values.map(value=>`<label class="filter-row"><input type="radio" data-key="${key}" name="${scope}-${key}" value="${clean(value)}" ${value===c[key]?"checked":""}><span>${clean(value ? label(value) : t("any"))}</span>${key==="category" ? '<small>'+products.filter(p => !value || p.category === value).length+'</small>':""}</label>`).join("")}</fieldset>`
   return radios("category",["","office","security"],"category",t) + radios("audience",["","business","home"],"audience",t) +
-    `<fieldset><legend>${t("platform")}</legend><needle-select class="picker"><select data-key="platform" aria-label="${t("platform")}">${["",...platforms].map(os=>`<option value="${clean(os)}" ${os===c.platform?"selected":""}>${clean(os||t("any"))}</option>`).join("")}</select></needle-select></fieldset>
+    `<fieldset><legend>${t("platform")}</legend><needle-select class="picker"><select data-key="platform" aria-label="${t("platform")}">${["",...platforms,...(platformList(c.platform).length > 1 ? [c.platform] : [])].map(os=>`<option value="${clean(os)}" ${os===c.platform?"selected":""}>${clean(os||t("any"))}</option>`).join("")}</select></needle-select></fieldset>
     <fieldset><legend>${t("pricing")}</legend><label class="filter-row"><input data-key="known" type="checkbox" ${c.known?"checked":""}><span>${t("known")}</span></label>
     <label class="budget-field"><span>${t("limit")} ₽</span><input type="number" min="0" step="any" inputmode="decimal" data-key="budget" aria-label="${t("limit")} ₽" value="${c.budget??""}"></label></fieldset>`
 }

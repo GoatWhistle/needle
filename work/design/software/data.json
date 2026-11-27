@@ -16,7 +16,10 @@
     ],
     "priceFrom": null,
     "url": "https://store.softline.ru/ncloudtech/ncloudtech-moyofis-standartnyiy/",
-    "image": "/design/software/myoffice-standard.webp"
+    "image": "/design/software/myoffice-standard.webp",
+    "aliases": [
+      "Мой Офис"
+    ]
   },
   {
     "id": "r7-business",
@@ -37,7 +40,10 @@
     ],
     "priceFrom": null,
     "url": "https://store.softline.ru/novcommtech/ao-r7-dlya-biznesa/",
-    "image": "/design/software/r7-business.webp"
+    "image": "/design/software/r7-business.webp",
+    "aliases": [
+      "Р7 Офис"
+    ]
   },
   {
     "id": "alteroffice",
@@ -57,7 +63,10 @@
     ],
     "priceFrom": null,
     "url": "https://store.softline.ru/almi/alterofis/",
-    "image": "/design/software/alteroffice.webp"
+    "image": "/design/software/alteroffice.webp",
+    "aliases": [
+      "Альтер Офис"
+    ]
   },
   {
     "id": "r7-home",
@@ -78,7 +87,10 @@
     ],
     "priceFrom": null,
     "url": "https://store.softline.ru/novcommtech/ao-r7-dlya-doma/",
-    "image": "/design/software/r7-home.webp"
+    "image": "/design/software/r7-home.webp",
+    "aliases": [
+      "Р7 Офис"
+    ]
   },
   {
     "id": "kaspersky-small-office",
@@ -100,7 +112,8 @@
     "url": "https://store.softline.ru/kaspersky/kaspersky-small-office-security/",
     "image": "/design/software/kaspersky-small-office.webp",
     "aliases": [
-      "Касперский"
+      "Касперский",
+      "Касперский Смолл Офис Секьюрити"
     ]
   },
   {
@@ -120,7 +133,10 @@
     ],
     "priceFrom": 6566.5,
     "url": "https://store.softline.ru/drweb/drweb-desktop-security-suite/",
-    "image": "/design/software/drweb-desktop.webp"
+    "image": "/design/software/drweb-desktop.webp",
+    "aliases": [
+      "Доктор Веб Десктоп Секьюрити Сьют"
+    ]
   },
   {
     "id": "drweb-security-space",
@@ -141,6 +157,9 @@
     ],
     "priceFrom": 517.5,
     "url": "https://store.softline.ru/drweb/drweb-security-space/",
-    "image": "/design/software/drweb-security-space.webp"
+    "image": "/design/software/drweb-security-space.webp",
+    "aliases": [
+      "Доктор Веб Секьюрити Спейс"
+    ]
   }
 ]

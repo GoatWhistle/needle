@@ -27,6 +27,8 @@ decide exact versus alternative. The search code never reads the labels.
 | dev | 80 | before any code change, commit 5093e68 | tuning |
 | test | 74 | same commit, failures not inspected until the first full run | held-out |
 | fresh | 40 | after all tuning on dev and test, run once untouched | overfitting check |
+| hard | 56 | round 2, before its code changes | multi-OS, «или», «кроме», price ranges, free, cheapest-first ranking, long chatty queries |
+| blind | 50 | after all round 2 changes, run once untouched | round 2 overfitting check |
 
 ## Metrics
 
@@ -34,7 +36,9 @@ Primary: **exact-set accuracy**, the share of queries whose exact group equals t
 Secondary: full accuracy (exact and alternatives both equal), micro precision/recall/F1 of the exact
 group, zero-result rate on answerable queries, out-of-catalogue leak rate (any product shown for an
 intent `none` query), navigational MRR over exact-then-alternatives, nDCG with gain 2 for exact
-and 1 for alternative, p95 latency per query in Node.
+and 1 for alternative, Precision@1 on queries labelled with the product that should rank first
+under the default «по совпадению» sort, p95 latency per query in Node. `MIN_EXACT_ACCURACY=1` fails
+when dev, test or hard drop below the threshold; fresh and blind are control sets and are not gated.
 
 ## Results
 
@@ -60,6 +64,27 @@ misses, «дом» and «windows», were labelled out-of-catalogue by us but ret
 programs, both before and after the change. That is arguably the right answer; the labels were kept
 as frozen rather than edited after the fact.
 
+## Round 2
+
+| Metric | hard: original | hard: round 1 | hard: round 2 | blind: original | blind: round 1 | blind: round 2 first run | blind: after |
+|---|---|---|---|---|---|---|---|
+| Exact-set accuracy | 51.8% | 58.9% | 100% | 44.0% | 62.0% | 86.0% | 96.0% |
+| Zero-result rate, answerable | 60.5% | 41.9% | 0% | 77.1% | 40.0% | 11.4% | 0% |
+| Precision@1, cheapest-first | 0% | 33.3% | 100% | 0% | 66.7% | 100% | 100% |
+
+The clean round 2 number is **blind first run, 86.0%**. Five of its seven misses were then fixed by
+general rules (Cyrillic «в» versus Latin «w» in names, a Latin «p» standing for «р» next to a digit,
+stop words such as «desktop» that narrow a named product, two unknown chatty words), giving 96.0%,
+which is no longer a blind figure. Remaining misses, kept as limits:
+
+- «security for windows or mac»: platforms joined by «or» are still required together.
+- «офис 2021»: a version number is dropped, so office suites are shown although the user likely
+  means Microsoft Office 2021.
+- «дом», «windows»: contested labels from the fresh set, unchanged.
+
+Round trip: for all 600 query and locale pairs, `describeQuery` of the parsed conditions parses
+back to the same conditions, except 4 exact-name queries that differ only in letter case.
+
 ## What changed in the search
 
 See `docs/design-decisions.md`, section on query interpretation. Code: `software/query-language.js`,
@@ -67,7 +92,7 @@ See `docs/design-decisions.md`, section on query interpretation. Code: `software
 
 ## Limits
 
-Seven products, 194 queries written by one person who also wrote the code: these numbers measure
+Seven products, 300 queries written by one person who also wrote the code: these numbers measure
 coverage of phrasings we thought of, not live user queries. No real query log was available. The
 vocabulary is hand-curated; a new category or vendor needs new words. Layout, typo and budget
 handling are tested only on the phrasings above.

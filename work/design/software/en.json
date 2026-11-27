@@ -81,8 +81,6 @@
       "presentations",
       "word",
       "excel",
-      "microsoft",
-      "ms",
       "text",
       "editor",
       "editors"
@@ -165,12 +163,6 @@
       "runs",
       "small",
       "medium",
-      "alternative",
-      "replacement",
-      "analog",
-      "cheap",
-      "cheapest",
-      "affordable",
       "processor",
       "use",
       "my",
@@ -201,7 +193,16 @@
       "should",
       "can",
       "i",
-      "we"
+      "we",
+      "hi",
+      "hello",
+      "year",
+      "annual",
+      "yearly",
+      "month",
+      "cheaper",
+      "most",
+      "hey"
     ],
     "limits": [
       "under",
@@ -212,8 +213,10 @@
       "no more than",
       "at most",
       "within",
-      "budget",
-      "cheaper than"
+      "cheaper than",
+      "<=",
+      "≤",
+      "<"
     ],
     "thousands": [
       "thousand",
@@ -248,7 +251,60 @@
         "macbook",
         "apple"
       ]
-    }
+    },
+    "or": [
+      "or"
+    ],
+    "not": [
+      "except",
+      "not",
+      "without",
+      "excluding",
+      "but"
+    ],
+    "cheap": [
+      "cheap",
+      "cheapest",
+      "affordable",
+      "inexpensive",
+      "budget"
+    ],
+    "foreign": [
+      "microsoft",
+      "ms",
+      "google",
+      "libreoffice",
+      "openoffice",
+      "adobe",
+      "eset",
+      "nod32",
+      "avast",
+      "norton",
+      "mcafee"
+    ],
+    "replacement": [
+      "alternative",
+      "alternatives",
+      "replacement",
+      "analog",
+      "instead"
+    ],
+    "free": [
+      "free",
+      "freeware"
+    ],
+    "floors": [
+      "from",
+      "over",
+      "above",
+      "more than"
+    ],
+    "between": [
+      "between"
+    ],
+    "rangeJoin": [
+      "and"
+    ]
   },
   "inspection": "Licence check",
   "sampleSearches": "Example searches",
@@ -277,6 +333,12 @@
     "home": "for home",
     "platform": "on {value}",
     "budget": "under ₽{value}",
-    "known": "with a listed price"
-  }
+    "known": "with a listed price",
+    "free": "free",
+    "floor": "from ₽{value}",
+    "cheap": "cheap"
+  },
+  "free": "Free",
+  "cheapFirst": "Cheapest first",
+  "belowFloor": "Starting price is below the range"
 }
