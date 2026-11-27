@@ -1,0 +1,214 @@
+{
+  "cases": [
+    {
+      "id": "q01",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "organizer-01",
+      "typed_query": "astra linux",
+      "spoken_query": "астра линукс"
+    },
+    {
+      "id": "q02",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "organizer-02",
+      "typed_query": "Microsoft Office для дома и бизнеса",
+      "spoken_query": "майкрософт офис для дома и бизнеса"
+    },
+    {
+      "id": "q03",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "organizer-03",
+      "typed_query": "kaspersky small office security",
+      "spoken_query": "касперский смолл офис секьюрити"
+    },
+    {
+      "id": "q04",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "organizer-04",
+      "typed_query": "крипто про csp 5.0",
+      "spoken_query": "крипто про це эс пэ пять точка ноль"
+    },
+    {
+      "id": "q05",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "organizer-05",
+      "typed_query": "anydesk",
+      "spoken_query": "энидеск"
+    },
+    {
+      "id": "q06",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "organizer-06",
+      "typed_query": "кибер бэкап",
+      "spoken_query": "кибер бэкап"
+    },
+    {
+      "id": "q07",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "organizer-07",
+      "typed_query": "сканер-вс",
+      "spoken_query": "сканер вэ эс"
+    },
+    {
+      "id": "q08",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "organizer-08",
+      "typed_query": "мтс",
+      "spoken_query": "эм тэ эс"
+    },
+    {
+      "id": "q09",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "organizer-09",
+      "typed_query": "max patrol",
+      "spoken_query": "макс патрол"
+    },
+    {
+      "id": "q10",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "organizer-10",
+      "typed_query": "365",
+      "spoken_query": "триста шестьдесят пять"
+    },
+    {
+      "id": "q11",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "variant-07",
+      "typed_query": "майкрософт офис 2024 дом бизнес",
+      "spoken_query": "майкрософт офис две тысячи двадцать четыре дом бизнес"
+    },
+    {
+      "id": "q12",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "variant-11",
+      "typed_query": "майкрософт 365 семейный",
+      "spoken_query": "майкрософт триста шестьдесят пять семейный"
+    },
+    {
+      "id": "q13",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "variant-19",
+      "typed_query": "криптопро цсп 5",
+      "spoken_query": "криптопро цэ эс пэ пять"
+    },
+    {
+      "id": "q14",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "variant-31",
+      "typed_query": "резервное копирование от киберпротекта",
+      "spoken_query": "резервное копирование от киберпротекта"
+    },
+    {
+      "id": "q15",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "variant-39",
+      "typed_query": "мтс линк для видеовстреч",
+      "spoken_query": "эм тэ эс линк для видеовстреч"
+    },
+    {
+      "id": "q16",
+      "source": "backend/benchmarks/eval-set-v1.json",
+      "source_id": "variant-44",
+      "typed_query": "макс патрол епп",
+      "spoken_query": "макс патрол е пэ пэ"
+    },
+    {
+      "id": "q17",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-02",
+      "typed_query": "замена autocad",
+      "spoken_query": "замена автокад"
+    },
+    {
+      "id": "q18",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-03",
+      "typed_query": "аналог microsoft office",
+      "spoken_query": "аналог майкрософт офис"
+    },
+    {
+      "id": "q19",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-05",
+      "typed_query": "чем заменить фотошоп",
+      "spoken_query": "чем заменить фотошоп"
+    },
+    {
+      "id": "q20",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-06",
+      "typed_query": "российский аналог anydesk",
+      "spoken_query": "российский аналог энидеск"
+    },
+    {
+      "id": "q21",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-07",
+      "typed_query": "антивирус для офиса на 10 компьютеров",
+      "spoken_query": "антивирус для офиса на десять компьютеров"
+    },
+    {
+      "id": "q22",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-08",
+      "typed_query": "защита рабочих станций",
+      "spoken_query": "защита рабочих станций"
+    },
+    {
+      "id": "q23",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-09",
+      "typed_query": "резервное копирование серверов",
+      "spoken_query": "резервное копирование серверов"
+    },
+    {
+      "id": "q24",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-10",
+      "typed_query": "видеоконференции для компании",
+      "spoken_query": "видеоконференции для компании"
+    },
+    {
+      "id": "q25",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-11",
+      "typed_query": "удалённый доступ к компьютеру",
+      "spoken_query": "удалённый доступ к компьютеру"
+    },
+    {
+      "id": "q26",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-12",
+      "typed_query": "сканер уязвимостей",
+      "spoken_query": "сканер уязвимостей"
+    },
+    {
+      "id": "q27",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-13",
+      "typed_query": "электронная подпись",
+      "spoken_query": "электронная подпись"
+    },
+    {
+      "id": "q28",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-14",
+      "typed_query": "касперский для бизнеса",
+      "spoken_query": "касперский для бизнеса"
+    },
+    {
+      "id": "q29",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-16",
+      "typed_query": "1с бухгалтерия",
+      "spoken_query": "один эс бухгалтерия"
+    },
+    {
+      "id": "q30",
+      "source": "backend/benchmarks/eval-set-tasks-v1.json",
+      "source_id": "tasks-20",
+      "typed_query": "сервер для малого офиса",
+      "spoken_query": "сервер для малого офиса"
+    }
+  ]
+}
