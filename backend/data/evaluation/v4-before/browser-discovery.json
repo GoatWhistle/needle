@@ -1,0 +1,845 @@
+{
+  "date": "2026-11-27T23:53:55.224Z",
+  "sample_sha256": "af0ebfa56f22fba14777cd348028cae9cbada5fc8aad999289e50524ba101ebb",
+  "browser": "Chrome 158.0.8127.37",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "language": "ru",
+  "theme": "light",
+  "profile": "anonymous",
+  "model": "off",
+  "median_ms": 213.05,
+  "p95_ms": 394.3,
+  "samples": [
+    {
+      "id": "P42",
+      "pass": 0,
+      "first_render_ms": 178.8,
+      "first_view": "empty"
+    },
+    {
+      "id": "P03",
+      "pass": 0,
+      "first_render_ms": 230.9,
+      "first_view": "empty"
+    },
+    {
+      "id": "P27",
+      "pass": 0,
+      "first_render_ms": 210.4,
+      "first_view": "product"
+    },
+    {
+      "id": "P33",
+      "pass": 0,
+      "first_render_ms": 245.4,
+      "first_view": "product"
+    },
+    {
+      "id": "P30",
+      "pass": 0,
+      "first_render_ms": 197.3,
+      "first_view": "product"
+    },
+    {
+      "id": "P11",
+      "pass": 0,
+      "first_render_ms": 198.3,
+      "first_view": "empty"
+    },
+    {
+      "id": "P04",
+      "pass": 0,
+      "first_render_ms": 193.3,
+      "first_view": "empty"
+    },
+    {
+      "id": "P12",
+      "pass": 0,
+      "first_render_ms": 213.4,
+      "first_view": "product"
+    },
+    {
+      "id": "P19",
+      "pass": 0,
+      "first_render_ms": 244.8,
+      "first_view": "product"
+    },
+    {
+      "id": "P34",
+      "pass": 0,
+      "first_render_ms": 197.6,
+      "first_view": "empty"
+    },
+    {
+      "id": "P24",
+      "pass": 0,
+      "first_render_ms": 213,
+      "first_view": "product"
+    },
+    {
+      "id": "P38",
+      "pass": 0,
+      "first_render_ms": 216.3,
+      "first_view": "empty"
+    },
+    {
+      "id": "P14",
+      "pass": 0,
+      "first_render_ms": 779.3,
+      "first_view": "empty"
+    },
+    {
+      "id": "P10",
+      "pass": 0,
+      "first_render_ms": 460.1,
+      "first_view": "empty"
+    },
+    {
+      "id": "P32",
+      "pass": 0,
+      "first_render_ms": 281,
+      "first_view": "empty"
+    },
+    {
+      "id": "P01",
+      "pass": 0,
+      "first_render_ms": 509.1,
+      "first_view": "product"
+    },
+    {
+      "id": "P20",
+      "pass": 0,
+      "first_render_ms": 213.7,
+      "first_view": "empty"
+    },
+    {
+      "id": "P15",
+      "pass": 0,
+      "first_render_ms": 215.1,
+      "first_view": "product"
+    },
+    {
+      "id": "P39",
+      "pass": 0,
+      "first_render_ms": 280.9,
+      "first_view": "product"
+    },
+    {
+      "id": "P13",
+      "pass": 0,
+      "first_render_ms": 181.9,
+      "first_view": "empty"
+    },
+    {
+      "id": "P28",
+      "pass": 0,
+      "first_render_ms": 197.9,
+      "first_view": "product"
+    },
+    {
+      "id": "P36",
+      "pass": 0,
+      "first_render_ms": 213.9,
+      "first_view": "empty"
+    },
+    {
+      "id": "P22",
+      "pass": 0,
+      "first_render_ms": 248.1,
+      "first_view": "empty"
+    },
+    {
+      "id": "P23",
+      "pass": 0,
+      "first_render_ms": 230.2,
+      "first_view": "product"
+    },
+    {
+      "id": "P37",
+      "pass": 0,
+      "first_render_ms": 212.7,
+      "first_view": "product"
+    },
+    {
+      "id": "P46",
+      "pass": 0,
+      "first_render_ms": 5381.9,
+      "first_view": "product"
+    },
+    {
+      "id": "P26",
+      "pass": 0,
+      "first_render_ms": 512.8,
+      "first_view": "product"
+    },
+    {
+      "id": "P18",
+      "pass": 0,
+      "first_render_ms": 231.4,
+      "first_view": "empty"
+    },
+    {
+      "id": "P08",
+      "pass": 0,
+      "first_render_ms": 247.2,
+      "first_view": "empty"
+    },
+    {
+      "id": "P44",
+      "pass": 0,
+      "first_render_ms": 213.2,
+      "first_view": "product"
+    },
+    {
+      "id": "P02",
+      "pass": 0,
+      "first_render_ms": 230.8,
+      "first_view": "product"
+    },
+    {
+      "id": "P43",
+      "pass": 0,
+      "first_render_ms": 246.2,
+      "first_view": "product"
+    },
+    {
+      "id": "P31",
+      "pass": 0,
+      "first_render_ms": 364.6,
+      "first_view": "product"
+    },
+    {
+      "id": "P21",
+      "pass": 0,
+      "first_render_ms": 197.1,
+      "first_view": "empty"
+    },
+    {
+      "id": "P29",
+      "pass": 0,
+      "first_render_ms": 414.8,
+      "first_view": "product"
+    },
+    {
+      "id": "P16",
+      "pass": 0,
+      "first_render_ms": 197,
+      "first_view": "empty"
+    },
+    {
+      "id": "P09",
+      "pass": 0,
+      "first_render_ms": 197,
+      "first_view": "product"
+    },
+    {
+      "id": "P07",
+      "pass": 0,
+      "first_render_ms": 197.5,
+      "first_view": "product"
+    },
+    {
+      "id": "P05",
+      "pass": 0,
+      "first_render_ms": 196.8,
+      "first_view": "empty"
+    },
+    {
+      "id": "P45",
+      "pass": 0,
+      "first_render_ms": 197.7,
+      "first_view": "product"
+    },
+    {
+      "id": "P25",
+      "pass": 0,
+      "first_render_ms": 213.6,
+      "first_view": "empty"
+    },
+    {
+      "id": "P35",
+      "pass": 0,
+      "first_render_ms": 330.2,
+      "first_view": "empty"
+    },
+    {
+      "id": "P17",
+      "pass": 0,
+      "first_render_ms": 213.2,
+      "first_view": "empty"
+    },
+    {
+      "id": "P40",
+      "pass": 0,
+      "first_render_ms": 230.2,
+      "first_view": "empty"
+    },
+    {
+      "id": "P41",
+      "pass": 0,
+      "first_render_ms": 213.3,
+      "first_view": "product"
+    },
+    {
+      "id": "P06",
+      "pass": 0,
+      "first_render_ms": 197.7,
+      "first_view": "empty"
+    },
+    {
+      "id": "P42",
+      "pass": 1,
+      "first_render_ms": 195.8,
+      "first_view": "empty"
+    },
+    {
+      "id": "P03",
+      "pass": 1,
+      "first_render_ms": 226.9,
+      "first_view": "empty"
+    },
+    {
+      "id": "P27",
+      "pass": 1,
+      "first_render_ms": 180.9,
+      "first_view": "product"
+    },
+    {
+      "id": "P33",
+      "pass": 1,
+      "first_render_ms": 263.8,
+      "first_view": "product"
+    },
+    {
+      "id": "P30",
+      "pass": 1,
+      "first_render_ms": 212.1,
+      "first_view": "product"
+    },
+    {
+      "id": "P11",
+      "pass": 1,
+      "first_render_ms": 178.5,
+      "first_view": "empty"
+    },
+    {
+      "id": "P04",
+      "pass": 1,
+      "first_render_ms": 181.5,
+      "first_view": "empty"
+    },
+    {
+      "id": "P12",
+      "pass": 1,
+      "first_render_ms": 197.5,
+      "first_view": "product"
+    },
+    {
+      "id": "P19",
+      "pass": 1,
+      "first_render_ms": 263.6,
+      "first_view": "product"
+    },
+    {
+      "id": "P34",
+      "pass": 1,
+      "first_render_ms": 212.6,
+      "first_view": "empty"
+    },
+    {
+      "id": "P24",
+      "pass": 1,
+      "first_render_ms": 247.8,
+      "first_view": "product"
+    },
+    {
+      "id": "P38",
+      "pass": 1,
+      "first_render_ms": 195.4,
+      "first_view": "empty"
+    },
+    {
+      "id": "P14",
+      "pass": 1,
+      "first_render_ms": 181,
+      "first_view": "empty"
+    },
+    {
+      "id": "P10",
+      "pass": 1,
+      "first_render_ms": 181,
+      "first_view": "empty"
+    },
+    {
+      "id": "P32",
+      "pass": 1,
+      "first_render_ms": 197.7,
+      "first_view": "empty"
+    },
+    {
+      "id": "P01",
+      "pass": 1,
+      "first_render_ms": 380.9,
+      "first_view": "product"
+    },
+    {
+      "id": "P20",
+      "pass": 1,
+      "first_render_ms": 196.4,
+      "first_view": "empty"
+    },
+    {
+      "id": "P15",
+      "pass": 1,
+      "first_render_ms": 176.3,
+      "first_view": "product"
+    },
+    {
+      "id": "P39",
+      "pass": 1,
+      "first_render_ms": 230.8,
+      "first_view": "product"
+    },
+    {
+      "id": "P13",
+      "pass": 1,
+      "first_render_ms": 194.6,
+      "first_view": "empty"
+    },
+    {
+      "id": "P28",
+      "pass": 1,
+      "first_render_ms": 193.8,
+      "first_view": "product"
+    },
+    {
+      "id": "P36",
+      "pass": 1,
+      "first_render_ms": 194.8,
+      "first_view": "empty"
+    },
+    {
+      "id": "P22",
+      "pass": 1,
+      "first_render_ms": 231.4,
+      "first_view": "empty"
+    },
+    {
+      "id": "P23",
+      "pass": 1,
+      "first_render_ms": 227.5,
+      "first_view": "product"
+    },
+    {
+      "id": "P37",
+      "pass": 1,
+      "first_render_ms": 196.9,
+      "first_view": "product"
+    },
+    {
+      "id": "P46",
+      "pass": 1,
+      "first_render_ms": 260.8,
+      "first_view": "product"
+    },
+    {
+      "id": "P26",
+      "pass": 1,
+      "first_render_ms": 213.6,
+      "first_view": "product"
+    },
+    {
+      "id": "P18",
+      "pass": 1,
+      "first_render_ms": 178.6,
+      "first_view": "empty"
+    },
+    {
+      "id": "P08",
+      "pass": 1,
+      "first_render_ms": 193.7,
+      "first_view": "empty"
+    },
+    {
+      "id": "P44",
+      "pass": 1,
+      "first_render_ms": 211.4,
+      "first_view": "product"
+    },
+    {
+      "id": "P02",
+      "pass": 1,
+      "first_render_ms": 231.2,
+      "first_view": "product"
+    },
+    {
+      "id": "P43",
+      "pass": 1,
+      "first_render_ms": 245.9,
+      "first_view": "product"
+    },
+    {
+      "id": "P31",
+      "pass": 1,
+      "first_render_ms": 296.3,
+      "first_view": "product"
+    },
+    {
+      "id": "P21",
+      "pass": 1,
+      "first_render_ms": 182.1,
+      "first_view": "empty"
+    },
+    {
+      "id": "P29",
+      "pass": 1,
+      "first_render_ms": 360.5,
+      "first_view": "product"
+    },
+    {
+      "id": "P16",
+      "pass": 1,
+      "first_render_ms": 197.6,
+      "first_view": "empty"
+    },
+    {
+      "id": "P09",
+      "pass": 1,
+      "first_render_ms": 177.9,
+      "first_view": "product"
+    },
+    {
+      "id": "P07",
+      "pass": 1,
+      "first_render_ms": 181.2,
+      "first_view": "product"
+    },
+    {
+      "id": "P05",
+      "pass": 1,
+      "first_render_ms": 164.4,
+      "first_view": "empty"
+    },
+    {
+      "id": "P45",
+      "pass": 1,
+      "first_render_ms": 177.5,
+      "first_view": "product"
+    },
+    {
+      "id": "P25",
+      "pass": 1,
+      "first_render_ms": 198.7,
+      "first_view": "empty"
+    },
+    {
+      "id": "P35",
+      "pass": 1,
+      "first_render_ms": 228.8,
+      "first_view": "empty"
+    },
+    {
+      "id": "P17",
+      "pass": 1,
+      "first_render_ms": 231.2,
+      "first_view": "empty"
+    },
+    {
+      "id": "P40",
+      "pass": 1,
+      "first_render_ms": 229.4,
+      "first_view": "empty"
+    },
+    {
+      "id": "P41",
+      "pass": 1,
+      "first_render_ms": 213.1,
+      "first_view": "product"
+    },
+    {
+      "id": "P06",
+      "pass": 1,
+      "first_render_ms": 197.8,
+      "first_view": "empty"
+    },
+    {
+      "id": "P42",
+      "pass": 2,
+      "first_render_ms": 214.3,
+      "first_view": "empty"
+    },
+    {
+      "id": "P03",
+      "pass": 2,
+      "first_render_ms": 246.1,
+      "first_view": "empty"
+    },
+    {
+      "id": "P27",
+      "pass": 2,
+      "first_render_ms": 194.5,
+      "first_view": "product"
+    },
+    {
+      "id": "P33",
+      "pass": 2,
+      "first_render_ms": 227.3,
+      "first_view": "product"
+    },
+    {
+      "id": "P30",
+      "pass": 2,
+      "first_render_ms": 214,
+      "first_view": "product"
+    },
+    {
+      "id": "P11",
+      "pass": 2,
+      "first_render_ms": 198,
+      "first_view": "empty"
+    },
+    {
+      "id": "P04",
+      "pass": 2,
+      "first_render_ms": 231.6,
+      "first_view": "empty"
+    },
+    {
+      "id": "P12",
+      "pass": 2,
+      "first_render_ms": 214.3,
+      "first_view": "product"
+    },
+    {
+      "id": "P19",
+      "pass": 2,
+      "first_render_ms": 239.7,
+      "first_view": "product"
+    },
+    {
+      "id": "P34",
+      "pass": 2,
+      "first_render_ms": 230.6,
+      "first_view": "empty"
+    },
+    {
+      "id": "P24",
+      "pass": 2,
+      "first_render_ms": 210.3,
+      "first_view": "product"
+    },
+    {
+      "id": "P38",
+      "pass": 2,
+      "first_render_ms": 197.3,
+      "first_view": "empty"
+    },
+    {
+      "id": "P14",
+      "pass": 2,
+      "first_render_ms": 177.9,
+      "first_view": "empty"
+    },
+    {
+      "id": "P10",
+      "pass": 2,
+      "first_render_ms": 195.3,
+      "first_view": "empty"
+    },
+    {
+      "id": "P32",
+      "pass": 2,
+      "first_render_ms": 262.7,
+      "first_view": "empty"
+    },
+    {
+      "id": "P01",
+      "pass": 2,
+      "first_render_ms": 394.3,
+      "first_view": "product"
+    },
+    {
+      "id": "P20",
+      "pass": 2,
+      "first_render_ms": 195.4,
+      "first_view": "empty"
+    },
+    {
+      "id": "P15",
+      "pass": 2,
+      "first_render_ms": 175.6,
+      "first_view": "product"
+    },
+    {
+      "id": "P39",
+      "pass": 2,
+      "first_render_ms": 193.7,
+      "first_view": "product"
+    },
+    {
+      "id": "P13",
+      "pass": 2,
+      "first_render_ms": 180.9,
+      "first_view": "empty"
+    },
+    {
+      "id": "P28",
+      "pass": 2,
+      "first_render_ms": 195.7,
+      "first_view": "product"
+    },
+    {
+      "id": "P36",
+      "pass": 2,
+      "first_render_ms": 195.6,
+      "first_view": "empty"
+    },
+    {
+      "id": "P22",
+      "pass": 2,
+      "first_render_ms": 196.1,
+      "first_view": "empty"
+    },
+    {
+      "id": "P23",
+      "pass": 2,
+      "first_render_ms": 231.6,
+      "first_view": "product"
+    },
+    {
+      "id": "P37",
+      "pass": 2,
+      "first_render_ms": 211.1,
+      "first_view": "product"
+    },
+    {
+      "id": "P46",
+      "pass": 2,
+      "first_render_ms": 311.6,
+      "first_view": "product"
+    },
+    {
+      "id": "P26",
+      "pass": 2,
+      "first_render_ms": 281.2,
+      "first_view": "product"
+    },
+    {
+      "id": "P18",
+      "pass": 2,
+      "first_render_ms": 198,
+      "first_view": "empty"
+    },
+    {
+      "id": "P08",
+      "pass": 2,
+      "first_render_ms": 194.4,
+      "first_view": "empty"
+    },
+    {
+      "id": "P44",
+      "pass": 2,
+      "first_render_ms": 211.8,
+      "first_view": "product"
+    },
+    {
+      "id": "P02",
+      "pass": 2,
+      "first_render_ms": 231.3,
+      "first_view": "product"
+    },
+    {
+      "id": "P43",
+      "pass": 2,
+      "first_render_ms": 247.7,
+      "first_view": "product"
+    },
+    {
+      "id": "P31",
+      "pass": 2,
+      "first_render_ms": 314.7,
+      "first_view": "product"
+    },
+    {
+      "id": "P21",
+      "pass": 2,
+      "first_render_ms": 246.4,
+      "first_view": "empty"
+    },
+    {
+      "id": "P29",
+      "pass": 2,
+      "first_render_ms": 364.1,
+      "first_view": "product"
+    },
+    {
+      "id": "P16",
+      "pass": 2,
+      "first_render_ms": 180.6,
+      "first_view": "empty"
+    },
+    {
+      "id": "P09",
+      "pass": 2,
+      "first_render_ms": 231.2,
+      "first_view": "product"
+    },
+    {
+      "id": "P07",
+      "pass": 2,
+      "first_render_ms": 247.3,
+      "first_view": "product"
+    },
+    {
+      "id": "P05",
+      "pass": 2,
+      "first_render_ms": 214.3,
+      "first_view": "empty"
+    },
+    {
+      "id": "P45",
+      "pass": 2,
+      "first_render_ms": 197.8,
+      "first_view": "product"
+    },
+    {
+      "id": "P25",
+      "pass": 2,
+      "first_render_ms": 177.4,
+      "first_view": "empty"
+    },
+    {
+      "id": "P35",
+      "pass": 2,
+      "first_render_ms": 181.2,
+      "first_view": "empty"
+    },
+    {
+      "id": "P17",
+      "pass": 2,
+      "first_render_ms": 178.9,
+      "first_view": "empty"
+    },
+    {
+      "id": "P40",
+      "pass": 2,
+      "first_render_ms": 229.1,
+      "first_view": "empty"
+    },
+    {
+      "id": "P41",
+      "pass": 2,
+      "first_render_ms": 197.1,
+      "first_view": "product"
+    },
+    {
+      "id": "P06",
+      "pass": 2,
+      "first_render_ms": 181.2,
+      "first_view": "empty"
+    }
+  ]
+}
