@@ -1,8 +1,9 @@
 # Research brief v4: unseen queries and the recommendation graph
 
 A thinking task, not an implementation task. The agent investigates two weak areas of the search,
-measures them on the running stand, and writes a design memo with options and a recommendation.
-No product code changes. The memo becomes the input for `plan-v4.md`.
+measures them on the running stand, decides how to fix them, and writes two documents: a research
+memo with the evidence and the reasoning, and `work/plan-v4.md`, a complete implementation plan
+with a goal prompt for a future agent who will do the work. This agent changes no product code.
 
 ## Why these two
 
@@ -119,38 +120,77 @@ No product code changes. The memo becomes the input for `plan-v4.md`.
 - The four-product requirement and honest labels win over a cleaner-looking list.
 - Prefer one general mechanism over a list of special cases per query.
 
-## Deliverable
+## Deliverables
 
-`work/research/search-v4.md`, in English, with these sections:
+### 1. Research memo: `work/research/search-v4.md`
 
-1. Summary: the three to five changes recommended, in order, one line each with expected effect.
+English. Sections:
+
+1. Summary: the changes recommended, in order, one line each with expected effect.
 2. Probe set and baseline results (table: query, expected, got, failing stage).
-3. Topic 1: answers to questions 1–6, each with options, trade-offs, recommendation.
+3. Topic 1: answers to questions 1–6, each with options, trade-offs, the choice and why.
 4. Topic 2: answers to questions 7–10, same format, plus the edge sample and its error rate.
-5. Contracts: new or changed domain types, ports, tables, and which modules own them.
-6. Measurement plan for the implementation: metrics, sets, thresholds, fixed before any run.
-7. Risks and open questions.
+5. Risks and open questions.
 
-Add a row for `research/search-v4.md` to `work/README.md` if the `research/` row does not cover it.
-Commit only the memo and that row, one `docs` commit by repository rules. Do not touch `backend/`,
-`frontend/`, migrations, seeds or benchmark sets.
+### 2. Implementation plan: `work/plan-v4.md`
+
+The plan a future agent executes without this conversation and without re-doing the research.
+Same shape as [plan v3](plan-v3.md):
+
+- **Title and goal**: what changes for the buyer and the jury, in two or three lines.
+- **Findings this plan closes**: numbered, each pointing to its section in the memo.
+- **Execution rules**: branch `feat/smart-search`; rules of [plan v1](plan-v1.md) «Execution rules»
+  apply; Clean Architecture layers; model behind the `LanguageModel` port with a deterministic
+  fallback; every fix lands with a unit test that reproduces the finding first; numbers only in
+  `docs/evidence.md` with method, sample and date, bad results published; earlier eval sets and runs
+  never changed; at most two subagents at a time on Sol 6.2 or Astra 6.2, each in its own worktree,
+  removed right after merge; the main agent owns `main.py`, `settings.py`, `usecase/interface/`,
+  migrations and `docs/api.md`; no video, cost sheet, form texts, public deployment or push.
+- **Steps, in order** (G0, G1, ...). G0 freezes the evaluation set and the method in
+  `docs/validation-plan.md` and runs the "before" measurement; the last step reruns it as "after"
+  and updates docs. Each step states:
+  - the problem, with a link to the memo;
+  - the exact change: modules and functions to add or modify (`file:function`), new domain types and
+    their fields, port changes, migration and seed changes, API and frontend changes if any;
+  - the rule or algorithm in prose precise enough to implement (thresholds, order of checks,
+    fallback when the model is off or times out);
+  - tests to write first (unit cases with input and expected output, integration if storage changes);
+  - how to verify on the stand (queries and what must appear);
+  - done criteria with numbers where they exist.
+- **Graph filling**: where each `relation` kind comes from, the source file format in the repo, the
+  import path through existing use cases, the manual review step, and the expected edge counts.
+- **Measurement**: sets (the frozen unseen set, `eval-set-v1`, `eval-set-tasks-v1`, the SKU
+  contract), metrics, thresholds, and which regressions block the merge.
+- **Done**: the checklist for the whole plan, including frontend `npm run verify` and backend
+  ruff, mypy, unit and integration tests.
+- **Agent prompt**: a ready goal prompt in a fenced block at the end, in the style of plan v3.
+
+Add rows for both files to `work/README.md`. Commit only these documents, one `docs` commit by
+repository rules. Do not touch `backend/`, `frontend/`, migrations, seeds or benchmark sets.
 
 ## Agent prompt
 
 ```text
-Read work/research-v4.md and do the research it describes. This is a thinking task: investigate
-how Needle handles unseen queries and how a recommendation graph should work, measure on the running
-stand at http://127.0.0.1:8080 through the read-only API, and write the design memo
-work/research/search-v4.md with the sections listed under "Deliverable".
+Read work/research-v4.md and do what it describes. This is a thinking and planning task, not an
+implementation task. Investigate how Needle handles unseen queries and how a recommendation graph
+should work, measure on the running stand at http://127.0.0.1:8080 through the read-only API,
+decide how to fix both, and write two documents:
+1. work/research/search-v4.md: the research memo with evidence and reasoning.
+2. work/plan-v4.md: the full implementation plan in the shape of work/plan-v3.md, with a goal
+   prompt at the end for a future agent who will implement it without this conversation.
 
 Rules:
-- Do not change product code, migrations, seeds or benchmark sets. Only the memo and its work/README.md row.
+- Do not change product code, migrations, seeds or benchmark sets. Only the two documents and their
+  work/README.md rows.
 - Write your probe queries before running them; never reuse queries from the evaluation sets.
 - Every claim has evidence: query and trace, file:line, or a count with sample size and date.
+- Every plan step names the files and functions to change, the rule in prose, tests to write first,
+  stand checks and done criteria. The implementing agent must not need to redo the research.
 - Baseline with the model off. Live calls through my local Codex login are authorised for a small
   probe of the quality gate; log each call in the memo.
 - At most two subagents at a time, on Sol 6.2 or Astra 6.2.
 - One docs commit by repository rules (Conventional Commits, English, lowercase subject, subject only).
 
-Finish with the memo's summary in chat: the recommended changes in order and the measured baseline.
+Finish in chat with: the measured baseline, the plan steps in order, and the goal prompt from
+work/plan-v4.md.
 ```
