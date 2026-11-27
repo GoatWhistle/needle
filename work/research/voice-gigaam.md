@@ -24,6 +24,12 @@
 - Use one repeated 4.000-second clip from `q28` («касперский для бизнеса»), with silence appended. Exclude audio decoding from runtime timing. Run five warm-ups and 30 measured inferences per model and runtime at two intra-op threads, one inter-op thread, and use median and nearest-rank p95. Upstream batch calls decode both heads through the same encoder pass, so these timings apply to both returned heads. Measure the processing from decoded samples through both texts. Record peak process RSS and cold weights-ready time from a fresh process with local weights. Run candidates sequentially on the stand machine.
 - Advance a candidate only when its decode p95 is below 1.5 seconds, then use its lower-WER head. The documented ONNX runtime shares the torch dependency, so image size does not give it priority.
 
+## Storefront placement discrepancy
+
+V3 and its acceptance checklist assume two search boxes. Storefront commit `715de48` consolidated them. From the voice base `84c7410`, `SearchPage` constructs one `SearchForm` and portals it into the slot in `AppHeader`. The catalog and results reuse that portal. The design document specifies one header search field at every width. [Search page](../../frontend/src/pages/search/search-page.tsx#L67-L81) · [Header slot](../../frontend/src/app/app-header/app-header.tsx#L47) · [Storefront design](../../frontend/DESIGN.md#L67)
+
+Proposed V3 change for approval: put the microphone in the shared form and verify it on the landing page, catalog, and results at both widths. The `endSlot` pattern and both speech APIs retain their planned contracts. If two visible boxes are required, the storefront needs a second page-level form and a design update. V3 placement is on hold pending the choice.
+
 ## Results
 
 CPU measurements in progress.
