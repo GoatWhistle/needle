@@ -76,6 +76,8 @@ Do E5 in work/plan-v1.md (commit 29bc0ee) in order: cleanup, search quality with
 
 ## Current state
 
+- 28.11: ran the 18-case SKU comparison with the Codex SDK pinned to `gpt-6.2-sol` at low effort. All 18 parses matched the labels, no fallbacks, identical SKU order to rules, pipeline p95 11.11 s. Implementation commit `21f4abd` pushed to `origin/feat/sku-license-verification`. [Evidence](../docs/evidence.md#подбор-лицензии-на-уровне-sku).
+
 - 28.11: implemented SKU V1 on `feat/sku-license-verification`, based on `e474a50`. The frozen feed gives 8→9/12 reference SKUs at rank one, 1→0/6 false exact matches, and p95 541→486 ms. In the legacy suite 72→66/82 family hits reflect six incompatible former leading SKUs. Local Qwen accepted 1/18 parses and fell back on 17. Frontend verify (342), backend unit (277), PostgreSQL integrations (7) and Chromium (8) passed. On macOS integration required OMP_NUM_THREADS=1 after a libomp stall with two threads. The next retrieval question is the missed AtlasSoft family. [Results](../docs/evidence.md#подбор-лицензии-на-уровне-sku).
 
 - 27.11: reviewed `feat/smart-search` at `e474a50`. The published 10-PC antivirus case places a migration licence first. Isolated checks confirmed that a renewal can supply the advertised minimum and that the OpenAI-compatible cache misses when the provider returns a different model ID. Priorities are truthful offer selection, an independent evaluation set and access controls for staff API. Frontend verify, 271 backend unit tests, Ruff lint and mypy passed. Ruff format reported two files. Docker was stopped, so the live stand and integration tests were outside this review.
