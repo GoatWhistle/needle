@@ -25,10 +25,13 @@ function oracle(intent) {
   if (intent.none) return {exact:[], alternatives:[]}
   const candidates = products.filter(p =>
     (!intent.ids || intent.ids.includes(p.id)) &&
+    !(intent.exclude || []).includes(p.id) &&
     (!intent.category || p.category === intent.category) &&
     (!intent.audience || p.audience === intent.audience))
   const satisfied = p =>
     (!intent.platform || p.platforms.includes(intent.platform)) &&
+    (intent.platforms || []).every(platform => p.platforms.includes(platform)) &&
+    (intent.minPrice == null || (p.priceFrom != null && p.priceFrom >= intent.minPrice)) &&
     (intent.budget == null || (p.priceFrom != null && p.priceFrom <= intent.budget)) &&
     (!intent.known || p.priceFrom != null)
   return {exact:candidates.filter(satisfied).map(p => p.id), alternatives:candidates.filter(p => !satisfied(p)).map(p => p.id)}
@@ -45,10 +48,10 @@ function dcg(list, gains) {
 function evaluate(queries) {
   let exactHits = 0, fullHits = 0, tp = 0, fp = 0, fn = 0
   let answerable = 0, zero = 0, outOfScope = 0, outOfScopeLeak = 0
-  let navigational = 0, reciprocal = 0, ndcg = 0
+  let navigational = 0, reciprocal = 0, ndcg = 0, ranked1 = 0, topHits = 0
   const failures = []
   const timings = []
-  for (const {q, intent} of queries) {
+  for (const {q, intent, top} of queries) {
     const expected = oracle(intent)
     const started = performance.now()
     const got = search(q)
@@ -71,7 +74,8 @@ function evaluate(queries) {
     const gains = new Map([...expected.exact.map(id => [id, 2]), ...expected.alternatives.map(id => [id, 1])])
     const ideal = [...expected.exact, ...expected.alternatives]
     ndcg += ideal.length ? dcg(ranked, gains) / dcg(ideal, gains) : ranked.length ? 0 : 1
-    if (!fullOk) failures.push({q, expected, got})
+    if (top) { ranked1++; if (got.exact[0] === top) topHits++ }
+    if (!fullOk || (top && got.exact[0] !== top)) failures.push({q, expected, got})
   }
   timings.sort((a, b) => a - b)
   const precision = ratio(tp, tp + fp), recall = ratio(tp, tp + fn)
@@ -85,6 +89,7 @@ function evaluate(queries) {
     outOfScopeLeakRate:ratio(outOfScopeLeak, outOfScope),
     navigationalMrr:ratio(reciprocal, navigational),
     ndcg:ndcg / queries.length,
+    topPrecision:ratio(topHits, ranked1),
     p95ms:timings[Math.floor(0.95 * (timings.length - 1))],
     failures
   }
@@ -108,6 +113,7 @@ for (const name of chosen) {
     `| Out-of-catalogue leak rate | ${pct(r.outOfScopeLeakRate)} |`,
     `| Navigational MRR | ${r.navigationalMrr?.toFixed(3) ?? "n/a"} |`,
     `| nDCG (exact=2, alternative=1) | ${r.ndcg.toFixed(3)} |`,
+    `| Precision@1, ranking queries | ${pct(r.topPrecision)} |`,
     `| p95 latency, ms | ${r.p95ms.toFixed(2)} |`, "")
   if (process.env.SHOW_FAILURES) for (const f of r.failures) lines.push(`- \`${f.q}\` expected ${JSON.stringify(f.expected)} got ${JSON.stringify(f.got)}`)
   lines.push("")
