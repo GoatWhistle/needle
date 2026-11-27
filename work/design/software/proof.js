@@ -51,20 +51,20 @@ function recoveryMarkup() {
 function evidenceFor(product) {
   const c = conditions
   const price = product.priceFrom
-  const platformMet = product.platforms.includes(c.platform)
-  const searchable = productText(product)
-  const textMet = tokensOf(c.text).every(term => searchable.some(word => word.startsWith(term)))
+  const missing = missingPlatforms(product, c.platform)
+  const platformMet = !missing.length
+  const textMet = textMatches(product, c.text)
   const status = (active,match) => active ? match ? "met" : "mismatch" : ""
   const facts = [
     {key:"category", label:t("category"), value:t(product.category), tag:status(c.category,c.category===product.category)},
     {key:"audience", label:proofText("use"), value:t(product.audience), tag:status(c.audience,c.audience===product.audience)},
     {key:"platform", label:proofText("platforms"), value:product.platforms.join(", ") || proofText("unlisted"),
-      tag:c.platform ? platformMet ? "met" : "confirm" : "", note:c.platform && !platformMet ? proofText("unconfirmed",{value:c.platform}) : ""},
+      tag:c.platform ? platformMet ? "met" : "confirm" : "", note:c.platform && !platformMet ? proofText("unconfirmed",{value:missing.join(", ")}) : ""},
     {key:"price", label:proofText("fromPrice"), value:formatPrice(product)}
   ]
   const pricing = facts[3]
-  if (c.budget !== null || c.known) {
-    pricing.tag = price == null ? "confirm" : c.budget !== null && price > c.budget ? "mismatch" : "met"
+  if (c.budget !== null || c.floor !== null || c.known) {
+    pricing.tag = price == null ? "confirm" : c.budget !== null && price > c.budget || c.floor !== null && price < c.floor ? "mismatch" : "met"
     if (price != null && c.budget !== null) pricing.note = price <= c.budget ? proofText("within") : proofText("above",{value:money(price-c.budget)})
   }
   if (c.text) facts.push({key:"text",label:proofText("words"),value:c.text,tag:status(true,textMet),note:proofText(textMet ? "textMatch" : "textMiss")})

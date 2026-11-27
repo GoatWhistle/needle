@@ -71,7 +71,19 @@
   "words": {
     "office": [
       "office",
-      "productivity"
+      "productivity",
+      "suite",
+      "documents",
+      "document",
+      "spreadsheet",
+      "spreadsheets",
+      "presentation",
+      "presentations",
+      "word",
+      "excel",
+      "text",
+      "editor",
+      "editors"
     ],
     "security": [
       "antivirus",
@@ -79,7 +91,10 @@
       "virus",
       "security",
       "protection",
-      "endpoint"
+      "endpoint",
+      "malware",
+      "viruses",
+      "av"
     ],
     "business": [
       "business",
@@ -87,13 +102,64 @@
       "enterprise",
       "organisation",
       "organization",
-      "commercial"
+      "commercial",
+      "companies",
+      "corporate",
+      "enterprises",
+      "businesses",
+      "organisations",
+      "organizations",
+      "smb",
+      "school",
+      "schools",
+      "employees",
+      "employee",
+      "staff",
+      "team",
+      "teams",
+      "firm",
+      "firms",
+      "shop",
+      "store",
+      "clinic",
+      "agency",
+      "studio",
+      "startup",
+      "startups",
+      "llc",
+      "ltd",
+      "nonprofit"
     ],
     "home": [
       "home",
       "personal",
       "household",
-      "family"
+      "family",
+      "homes",
+      "families",
+      "myself",
+      "private",
+      "individual",
+      "mom",
+      "mum",
+      "mother",
+      "dad",
+      "father",
+      "parents",
+      "kid",
+      "kids",
+      "child",
+      "children",
+      "student",
+      "students",
+      "son",
+      "daughter",
+      "wife",
+      "husband",
+      "grandma",
+      "grandmother",
+      "grandpa",
+      "grandparents"
     ],
     "stop": [
       "for",
@@ -133,13 +199,113 @@
       "some",
       "running",
       "that",
-      "runs"
+      "runs",
+      "small",
+      "medium",
+      "processor",
+      "use",
+      "my",
+      "in",
+      "is",
+      "it",
+      "computer",
+      "computers",
+      "pc",
+      "laptop",
+      "os",
+      "version",
+      "tool",
+      "tools",
+      "program",
+      "programs",
+      "apps",
+      "app",
+      "suites",
+      "what",
+      "which",
+      "best",
+      "good",
+      "recommend",
+      "install",
+      "download",
+      "choose",
+      "should",
+      "can",
+      "i",
+      "we",
+      "hi",
+      "hello",
+      "year",
+      "annual",
+      "yearly",
+      "month",
+      "cheaper",
+      "most",
+      "hey",
+      "all",
+      "any",
+      "list",
+      "every",
+      "something",
+      "compatible",
+      "catalog",
+      "catalogue",
+      "options",
+      "option",
+      "available",
+      "there",
+      "are",
+      "do",
+      "you",
+      "have",
+      "get",
+      "buy",
+      "purchase",
+      "new",
+      "latest",
+      "official",
+      "s",
+      "just",
+      "really",
+      "users",
+      "user",
+      "seats",
+      "seat",
+      "devices",
+      "device",
+      "pcs",
+      "machines",
+      "machine",
+      "people",
+      "years",
+      "per",
+      "works",
+      "work",
+      "also",
+      "too",
+      "would",
+      "like",
+      "could",
+      "about",
+      "vs",
+      "versus",
+      "compare",
+      "comparison",
+      "against"
     ],
     "limits": [
       "under",
       "below",
       "upto",
-      "max"
+      "max",
+      "less than",
+      "no more than",
+      "at most",
+      "within",
+      "cheaper than",
+      "<=",
+      "≤",
+      "<"
     ],
     "thousands": [
       "thousand",
@@ -155,18 +321,182 @@
     ],
     "platformAliases": {
       "Linux": [
-        "linux"
+        "linux",
+        "ubuntu",
+        "debian",
+        "astra",
+        "mint"
       ],
       "Windows": [
         "windows",
-        "win"
+        "win",
+        "win10",
+        "win11"
       ],
       "macOS": [
         "mac",
         "macos",
-        "osx"
+        "osx",
+        "macbook",
+        "apple"
       ]
-    }
+    },
+    "or": [
+      "or"
+    ],
+    "not": [
+      "except",
+      "not",
+      "without",
+      "excluding",
+      "but"
+    ],
+    "cheap": [
+      "cheap",
+      "cheapest",
+      "affordable",
+      "inexpensive",
+      "budget"
+    ],
+    "foreign": [
+      "microsoft",
+      "ms",
+      "google",
+      "libreoffice",
+      "openoffice",
+      "adobe",
+      "eset",
+      "nod32",
+      "avast",
+      "norton",
+      "mcafee",
+      "accounting",
+      "server",
+      "servers",
+      "android",
+      "iphone",
+      "ios",
+      "ipad",
+      "photo",
+      "photos",
+      "image",
+      "images",
+      "graphics",
+      "graphic",
+      "video",
+      "videos",
+      "camera",
+      "cameras",
+      "cctv",
+      "chair",
+      "chairs",
+      "desk",
+      "furniture",
+      "phone",
+      "phones",
+      "smartphone",
+      "mobile",
+      "tablet",
+      "libre",
+      "game",
+      "games",
+      "usd",
+      "eur",
+      "dollar",
+      "dollars",
+      "euro",
+      "euros",
+      "gbp"
+    ],
+    "replacement": [
+      "alternative",
+      "alternatives",
+      "replacement",
+      "analog",
+      "instead",
+      "replace",
+      "replacing",
+      "substitute",
+      "switch",
+      "migrate",
+      "alternative to"
+    ],
+    "free": [
+      "free",
+      "freeware"
+    ],
+    "floors": [
+      "from",
+      "over",
+      "above",
+      "more than"
+    ],
+    "between": [
+      "between",
+      "from"
+    ],
+    "rangeJoin": [
+      "and",
+      "to"
+    ],
+    "numbers": {
+      "1": [
+        "one"
+      ],
+      "2": [
+        "two"
+      ],
+      "3": [
+        "three"
+      ],
+      "4": [
+        "four"
+      ],
+      "5": [
+        "five"
+      ],
+      "6": [
+        "six"
+      ],
+      "7": [
+        "seven"
+      ],
+      "8": [
+        "eight"
+      ],
+      "9": [
+        "nine"
+      ],
+      "10": [
+        "ten"
+      ],
+      "15": [
+        "fifteen"
+      ],
+      "20": [
+        "twenty"
+      ],
+      "30": [
+        "thirty"
+      ],
+      "50": [
+        "fifty"
+      ],
+      "100": [
+        "hundred"
+      ]
+    },
+    "periods": [
+      "year",
+      "month",
+      "pc",
+      "device",
+      "computer",
+      "user",
+      "seat",
+      "licen",
+      "machine"
+    ]
   },
   "inspection": "Licence check",
   "sampleSearches": "Example searches",
@@ -195,6 +525,12 @@
     "home": "for home",
     "platform": "on {value}",
     "budget": "under ₽{value}",
-    "known": "with a listed price"
-  }
+    "known": "with a listed price",
+    "free": "free",
+    "floor": "from ₽{value}",
+    "cheap": "cheap"
+  },
+  "free": "Free",
+  "cheapFirst": "Cheapest first",
+  "belowFloor": "Starting price is below the range"
 }

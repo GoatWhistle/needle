@@ -10,7 +10,7 @@ const scope = createContext({
   document:{querySelector:selector => selector === "#data" ? {textContent:data} : null}
 })
 const run = code => runInContext(code, scope)
-run(["model.js","search-matching.js","templates.js","suggestions.js"].map(source).join("\n"))
+run(["query-language.js","model.js","search-matching.js","templates.js","suggestions.js"].map(source).join("\n"))
 const interpret = (query, allow = true) => run("interpretQuery(" + JSON.stringify(query) + "," + allow + ")")
 
 for (const [raw, field, expected] of [
