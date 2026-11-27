@@ -40,6 +40,15 @@ class Position:
     available: bool
     picture_url: str | None
     attributes: dict[str, list[str]]
+    source_attributes: dict[str, list[str]] | None = None
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class LicenseOffer:
+    id: int
+    family_id: int
+    name: str
+    attributes: dict[str, list[str]]
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

@@ -210,5 +210,29 @@
       "action": "Find a licence",
       "query": "Astra Linux Voronezh"
     }
-  }
+  },
+  "licenseConditions": "Licence requirements",
+  "defaultPurchase": "New standalone licence by default",
+  "purchaseModes": {
+    "new": "New licence",
+    "renewal": "Renewal",
+    "migration": "Migration",
+    "upgrade": "Upgrade",
+    "addon": "Add-on",
+    "support": "Technical support"
+  },
+  "capacity": {
+    "device_one": "At least {{count}} device",
+    "device_other": "At least {{count}} devices",
+    "user_one": "At least {{count}} user",
+    "user_other": "At least {{count}} users"
+  },
+  "licenseFields": {
+    "purchase": "Licence type",
+    "device": "Device count",
+    "user": "User count"
+  },
+  "licenseUnknown": "Needs confirmation",
+  "noVerifiedOffers": "No verified licences found",
+  "unverifiedOffers": "Offers that need confirmation"
 }

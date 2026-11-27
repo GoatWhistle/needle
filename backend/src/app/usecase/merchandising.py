@@ -9,6 +9,7 @@ from app.domain.upsell import compatibility_attributes, complementary, coverage
 from app.usecase.buyer_context import BuyerContext
 from app.usecase.dto import Position, UpsellRule
 from app.usecase.interface.catalog_view import CatalogView
+from app.usecase.position_price import minimum_price
 from app.usecase.search_results import Block, CompatibilityProof, Group, Product
 
 
@@ -65,10 +66,7 @@ class Merchandising:
             attributes=p.attributes,
             price_kopecks=p.price,
             old_price_kopecks=p.old_price,
-            min_price_kopecks=min(
-                (offer.price for offer in positions if available(offer) and offer.price < p.price),
-                default=None,
-            ),
+            min_price_kopecks=minimum_price(p, positions, f.product_type == "software"),
             available=available(p),
             in_stock=p.available,
             url=p.url,
@@ -110,15 +108,19 @@ class Merchandising:
         attrs: Sequence[str],
         primary_id: int | None,
         buyer: BuyerContext | None = None,
+        *,
+        prepared: tuple[list[Group], list[Block]] | None = None,
     ) -> tuple[list[Group], list[Block]]:
-        groups = await self.groups(view, planned, attrs, buyer, primary_id)
+        groups, extra = prepared or (await self.groups(view, planned, attrs, buyer, primary_id), [])
         primary = next((p for g in groups for p in g.products if p.family_id == primary_id), None)
-        if primary_id is not None and primary is None:
+        if primary_id is not None and primary is None and (
+            prepared is None or primary_id == planned.requested_family_id
+        ):
             primary = (await self.products(view, [primary_id], attrs, buyer=buyer)).get(primary_id)
         sources: list[Product | None] = []
         for group in groups:
             lead = group.products[0] if group.products else None
-            sources.append(primary or lead)
+            sources.append(lead if group.license_checked else primary or lead)
         leads = [p for p in sources if p is not None]
         rules = await view.rules([p.category_id for p in leads]) if leads else []
         filled: list[Group] = []
@@ -129,7 +131,7 @@ class Merchandising:
                 if p.available and p.verdict in {"exact", "substitute"}
             ][:4]
             shortfall = 4 - len(priced)
-            allow_supplements = not (planned.explicit_replacement or planned.purpose_scoped)
+            allow_supplements = not (group.license_checked or planned.explicit_replacement or planned.purpose_scoped)
             if source and shortfall and allow_supplements:
                 priced.extend(await self.supplements(view, source, rules, priced, shortfall, attrs))
             fallback = [
@@ -141,6 +143,7 @@ class Merchandising:
         if any(p.available for g in filled for p in g.products):
             filled = [replace(g, products=[p for p in g.products if p.available]) for g in filled]
         shown = {p.family_id for g in filled for p in g.products}
+        shown.update(p.family_id for block in extra for p in block.products)
         blocks = (
             []
             if planned.explicit_replacement
@@ -152,7 +155,7 @@ class Merchandising:
                 blocks.append(Block(kind="requested", reason="", products=[requested]))
             elif not primary.available and filled:
                 filled[0] = replace(filled[0], products=[requested, *filled[0].products])
-        return filled, blocks
+        return filled, extra + blocks
 
     async def supplements(
         self,
@@ -212,13 +215,6 @@ class Merchandising:
                     if len(result) == limit:
                         return result
         return result
-
-    async def blocks(self, view: CatalogView, groups: Sequence[Group]) -> list[Block]:
-        leads = [g.products[0] for g in groups if g.products]
-        rules = await view.rules([p.category_id for p in leads]) if leads else []
-        return await self.recommendations(
-            view, leads, {p.family_id for g in groups for p in g.products}, rules
-        )
 
     async def recommendations(
         self,

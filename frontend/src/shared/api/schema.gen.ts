@@ -352,6 +352,16 @@ export interface components {
             /** Items */
             items: components["schemas"]["CatalogCardSchema"][];
         };
+        /** CapacityConstraintSchema */
+        CapacityConstraintSchema: {
+            /** Minimum */
+            minimum: number;
+            unit: components["schemas"]["CapacityUnit"];
+            /** Source */
+            source: string;
+        };
+        /** @enum {string} */
+        CapacityUnit: "device" | "user";
         /** CatalogCardSchema */
         CatalogCardSchema: {
             /** Family Id */
@@ -371,6 +381,8 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** @enum {string} */
+        CheckState: "verified" | "unknown" | "mismatch";
         /** CompatibilitySchema */
         CompatibilitySchema: {
             /** Source Family Id */
@@ -387,6 +399,20 @@ export interface components {
             matched: {
                 [key: string]: string[];
             };
+        };
+        /** ConstraintCheckSchema */
+        ConstraintCheckSchema: {
+            /**
+             * Field
+             * @enum {string}
+             */
+            field: "purchase" | "device" | "user";
+            state: components["schemas"]["CheckState"];
+            /** Evidence */
+            evidence?: string | null;
+            /** Source */
+            source?: ("feed" | "title") | null;
+            purchase?: components["schemas"]["PurchaseMode"] | null;
         };
         /** CorrectedQuerySchema */
         CorrectedQuerySchema: {
@@ -510,6 +536,7 @@ export interface components {
             attributes: string[];
             /** Confidence */
             confidence: number;
+            constraints?: components["schemas"]["LicenseConstraintsSchema"];
         };
         /** InteractionInput */
         InteractionInput: {
@@ -523,6 +550,19 @@ export interface components {
         };
         JsonSchema: {
             [key: string]: unknown;
+        };
+        /** LicenseConstraintsSchema */
+        LicenseConstraintsSchema: {
+            /**
+             * Purchase
+             * @default []
+             */
+            purchase: components["schemas"]["PurchaseConstraintSchema"][];
+            /**
+             * Capacity
+             * @default []
+             */
+            capacity: components["schemas"]["CapacityConstraintSchema"][];
         };
         /** MeasuredShare */
         MeasuredShare: {
@@ -621,6 +661,11 @@ export interface components {
             /** Role */
             role?: ("exact" | "replacement" | "complement" | "unpriced" | "requested") | null;
             compatibility?: components["schemas"]["CompatibilitySchema"] | null;
+            /**
+             * Constraint Checks
+             * @default []
+             */
+            constraint_checks: components["schemas"]["ConstraintCheckSchema"][];
         };
         /** ProfileSchema */
         ProfileSchema: {
@@ -672,6 +717,14 @@ export interface components {
             gap_description: string | null;
             evidence: components["schemas"]["ProposalEvidence"];
         };
+        /** PurchaseConstraintSchema */
+        PurchaseConstraintSchema: {
+            mode: components["schemas"]["PurchaseMode"];
+            /** Source */
+            source: string | null;
+        };
+        /** @enum {string} */
+        PurchaseMode: "new" | "renewal" | "migration" | "upgrade" | "addon" | "support";
         /** QueryCountSchema */
         QueryCountSchema: {
             /** Query */

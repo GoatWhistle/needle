@@ -95,7 +95,7 @@ def test_actual_search_preview_no_journal_or_models_and_all_frozen_cases() -> No
         old_price=0,
         available=True,
         picture_url=None,
-        attributes={},
+        attributes={"Тип лицензии": ["Полная версия"]},
     )
     store.state.catalog.positions[p.id] = p
     index = Mock()

@@ -8,12 +8,11 @@ from app.domain.normalization import normalize
 from app.domain.search import (
     PlannedResults,
     RankedFamily,
-    ResultGroup,
     SearchCatalog,
     SearchFamily,
     VendorFallback,
 )
-from app.domain.supplier_selection import select_suppliers
+from app.domain.supplier_selection import ranked_group
 
 
 @dataclass(frozen=True, slots=True)
@@ -147,12 +146,8 @@ def purpose_results(purpose: PurchasePurpose, catalog: SearchCatalog) -> Planned
             RankedFamily(id=f.id, verdict="substitute" if fallback else "exact", score=fit)
         )
     ordered.sort(key=lambda r: -r.score)
-    top = select_suppliers(ordered, catalog, purpose.vendor, prefer_three=purpose.kind == "server")
-    return PlannedResults(
-        purpose_scoped=True,
-        groups=(
-            ResultGroup(
-                label="results", families=top, shortfall=4 - len(top), vendor_fallback=fallback
-            ),
-        ),
+    group = ranked_group(
+        ordered, catalog, purpose.vendor,
+        vendor_fallback=fallback, prefer_three=purpose.kind == "server",
     )
+    return PlannedResults(purpose_scoped=True, groups=(group,))

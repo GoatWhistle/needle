@@ -5,6 +5,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.domain.inference import JsonSchema
+from app.domain.license_constraints import CapacityUnit, CheckState, PurchaseMode
 
 
 class SearchInput(BaseModel):
@@ -43,6 +44,14 @@ class CompatibilitySchema(ResultSchema):
     matched: dict[str, list[str]]
 
 
+class ConstraintCheckSchema(ResultSchema):
+    field: Literal["purchase", "device", "user"]
+    state: CheckState
+    evidence: str | None = None
+    source: Literal["feed", "title"] | None = None
+    purchase: PurchaseMode | None = None
+
+
 class ProductSchema(ResultSchema):
     family_id: int
     name: str
@@ -65,6 +74,7 @@ class ProductSchema(ResultSchema):
     in_stock: bool | None = None
     role: Literal["exact", "replacement", "complement", "unpriced", "requested"] | None = None
     compatibility: CompatibilitySchema | None = None
+    constraint_checks: tuple[ConstraintCheckSchema, ...] = ()
 
 
 class VendorFallbackSchema(ResultSchema):
@@ -86,6 +96,22 @@ class BlockSchema(ResultSchema):
     products: list[ProductSchema]
 
 
+class PurchaseConstraintSchema(ResultSchema):
+    mode: PurchaseMode
+    source: str | None
+
+
+class CapacityConstraintSchema(ResultSchema):
+    minimum: int
+    unit: CapacityUnit
+    source: str
+
+
+class LicenseConstraintsSchema(ResultSchema):
+    purchase: tuple[PurchaseConstraintSchema, ...] = ()
+    capacity: tuple[CapacityConstraintSchema, ...] = ()
+
+
 class IntentSchema(ResultSchema):
     normalized: str
     vendor: str | None
@@ -93,6 +119,7 @@ class IntentSchema(ResultSchema):
     category_id: int | None
     attributes: tuple[str, ...]
     confidence: float
+    constraints: LicenseConstraintsSchema = Field(default_factory=LicenseConstraintsSchema)
 
 
 class CorrectedQuerySchema(ResultSchema):
