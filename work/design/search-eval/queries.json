@@ -2238,5 +2238,847 @@
     "audience": "home"
    }
   }
+ ],
+ "stress": [
+  {
+   "q": "антивирус для windows или mac",
+   "intent": {
+    "category": "security",
+    "anyPlatforms": [
+     "Windows",
+     "macOS"
+    ]
+   }
+  },
+  {
+   "q": "офис для linux или mac",
+   "intent": {
+    "category": "office",
+    "anyPlatforms": [
+     "Linux",
+     "macOS"
+    ]
+   }
+  },
+  {
+   "q": "antivirus for linux or macos",
+   "intent": {
+    "category": "security",
+    "anyPlatforms": [
+     "Linux",
+     "macOS"
+    ]
+   }
+  },
+  {
+   "q": "антивирус до пяти тысяч",
+   "intent": {
+    "category": "security",
+    "budget": 5000
+   }
+  },
+  {
+   "q": "антивирус дешевле трех тысяч",
+   "intent": {
+    "category": "security",
+    "budget": 3000
+   }
+  },
+  {
+   "q": "антивирус до 5 тыс. руб.",
+   "intent": {
+    "category": "security",
+    "budget": 5000
+   }
+  },
+  {
+   "q": "антивирус до 4 000 руб",
+   "intent": {
+    "category": "security",
+    "budget": 4000
+   }
+  },
+  {
+   "q": "антивирус не дороже 1 тыс",
+   "intent": {
+    "category": "security",
+    "budget": 1000
+   }
+  },
+  {
+   "q": "antivirus under five thousand rubles",
+   "intent": {
+    "category": "security",
+    "budget": 5000
+   }
+  },
+  {
+   "q": "антивирус не для дома",
+   "intent": {
+    "category": "security",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "офис не для бизнеса",
+   "intent": {
+    "category": "office",
+    "audience": "home"
+   }
+  },
+  {
+   "q": "office not for home",
+   "intent": {
+    "category": "office",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "kaspersky 2024",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office"
+    ]
+   }
+  },
+  {
+   "q": "dr.web 12",
+   "intent": {
+    "ids": [
+     "drweb-desktop",
+     "drweb-security-space"
+    ]
+   }
+  },
+  {
+   "q": "офис 2021",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "word 2019",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "аналог word 2019",
+   "intent": {
+    "category": "office"
+   }
+  },
+  {
+   "q": "fynbdbhec lkz ljvf",
+   "intent": {
+    "category": "security",
+    "audience": "home"
+   }
+  },
+  {
+   "q": "антивирус для ип",
+   "intent": {
+    "category": "security",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "офис для бухгалтерии",
+   "intent": {
+    "category": "office",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "антивирус для школы",
+   "intent": {
+    "category": "security",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "офис для студента",
+   "intent": {
+    "category": "office",
+    "audience": "home"
+   }
+  },
+  {
+   "q": "антивирус для семьи на 3 устройства",
+   "intent": {
+    "category": "security",
+    "audience": "home"
+   }
+  },
+  {
+   "q": "антивирус на 5 пк",
+   "intent": {
+    "category": "security"
+   }
+  },
+  {
+   "q": "касперкий",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office"
+    ]
+   }
+  },
+  {
+   "q": "др веб",
+   "intent": {
+    "ids": [
+     "drweb-desktop",
+     "drweb-security-space"
+    ]
+   }
+  },
+  {
+   "q": "доктор вэб",
+   "intent": {
+    "ids": [
+     "drweb-desktop",
+     "drweb-security-space"
+    ]
+   }
+  },
+  {
+   "q": "альтер офис для линукса",
+   "intent": {
+    "ids": [
+     "alteroffice"
+    ],
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "р7 офис для дома",
+   "intent": {
+    "ids": [
+     "r7-business",
+     "r7-home"
+    ],
+    "audience": "home"
+   }
+  },
+  {
+   "q": "myoffice for mac",
+   "intent": {
+    "ids": [
+     "myoffice-standard"
+    ],
+    "platform": "macOS"
+   }
+  },
+  {
+   "q": "МОЙОФИС",
+   "intent": {
+    "ids": [
+     "myoffice-standard"
+    ]
+   }
+  },
+  {
+   "q": "антивирус!!!",
+   "intent": {
+    "category": "security"
+   }
+  },
+  {
+   "q": "антивирус, linux",
+   "intent": {
+    "category": "security",
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "что-нибудь для защиты компьютера от вирусов",
+   "intent": {
+    "category": "security"
+   }
+  },
+  {
+   "q": "чем заменить microsoft office в компании",
+   "intent": {
+    "category": "office",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "самый дешевый офис",
+   "intent": {
+    "category": "office"
+   }
+  },
+  {
+   "q": "самый дешевый антивирус для бизнеса",
+   "intent": {
+    "category": "security",
+    "audience": "business"
+   },
+   "top": "kaspersky-small-office"
+  },
+  {
+   "q": "cheapest antivirus for windows",
+   "intent": {
+    "category": "security",
+    "platform": "Windows"
+   },
+   "top": "drweb-security-space"
+  },
+  {
+   "q": "бесплатный офис",
+   "intent": {
+    "category": "office",
+    "budget": 0
+   }
+  },
+  {
+   "q": "антивирус 500-1000 рублей",
+   "intent": {
+    "category": "security",
+    "minPrice": 500,
+    "budget": 1000
+   }
+  },
+  {
+   "q": "антивирус от 500 до 1000",
+   "intent": {
+    "category": "security",
+    "minPrice": 500,
+    "budget": 1000
+   }
+  },
+  {
+   "q": "antivirus 3000-7000",
+   "intent": {
+    "category": "security",
+    "minPrice": 3000,
+    "budget": 7000
+   }
+  },
+  {
+   "q": "антивирус за 3500",
+   "intent": {
+    "category": "security",
+    "budget": 3500
+   }
+  },
+  {
+   "q": "kaspersky или dr.web для linux",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office",
+     "drweb-desktop",
+     "drweb-security-space"
+    ],
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "все антивирусы",
+   "intent": {
+    "category": "security"
+   }
+  },
+  {
+   "q": "покажи все офисные пакеты",
+   "intent": {
+    "category": "office"
+   }
+  },
+  {
+   "q": "list of antivirus programs",
+   "intent": {
+    "category": "security"
+   }
+  },
+  {
+   "q": "office suite for linux and macos",
+   "intent": {
+    "category": "office",
+    "platforms": [
+     "Linux",
+     "macOS"
+    ]
+   }
+  },
+  {
+   "q": "Р7",
+   "intent": {
+    "ids": [
+     "r7-business",
+     "r7-home"
+    ]
+   }
+  },
+  {
+   "q": "r7 office",
+   "intent": {
+    "ids": [
+     "r7-business",
+     "r7-home"
+    ]
+   }
+  },
+  {
+   "q": "р7 бизнес",
+   "intent": {
+    "ids": [
+     "r7-business",
+     "r7-home"
+    ],
+    "audience": "business"
+   }
+  },
+  {
+   "q": "антивирус для macbook",
+   "intent": {
+    "category": "security",
+    "platform": "macOS"
+   }
+  },
+  {
+   "q": "офис для астра линукс",
+   "intent": {
+    "category": "office",
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "офис под ред ос",
+   "intent": {
+    "category": "office",
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "антивирус для винды 11",
+   "intent": {
+    "category": "security",
+    "platform": "Windows"
+   }
+  },
+  {
+   "q": "офисный пакет совместимый с word",
+   "intent": {
+    "category": "office"
+   }
+  },
+  {
+   "q": "редактор таблиц для линукс",
+   "intent": {
+    "category": "office",
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "защита серверов",
+   "intent": {
+    "category": "security",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "antivirus for my mom's laptop",
+   "intent": {
+    "category": "security",
+    "audience": "home"
+   }
+  },
+  {
+   "q": "антивирус для мамы",
+   "intent": {
+    "category": "security",
+    "audience": "home"
+   }
+  },
+  {
+   "q": "офис для сотрудников на windows",
+   "intent": {
+    "category": "office",
+    "audience": "business",
+    "platform": "Windows"
+   }
+  }
+ ],
+ "holdout": [
+  {
+   "q": "защита для mac или linux",
+   "intent": {
+    "category": "security",
+    "anyPlatforms": [
+     "macOS",
+     "Linux"
+    ]
+   }
+  },
+  {
+   "q": "офисный пакет для windows либо linux",
+   "intent": {
+    "category": "office",
+    "anyPlatforms": [
+     "Windows",
+     "Linux"
+    ]
+   }
+  },
+  {
+   "q": "office for mac or linux",
+   "intent": {
+    "category": "office",
+    "anyPlatforms": [
+     "macOS",
+     "Linux"
+    ]
+   }
+  },
+  {
+   "q": "антивирус до десяти тысяч",
+   "intent": {
+    "category": "security",
+    "budget": 10000
+   }
+  },
+  {
+   "q": "антивирус не дороже двух тысяч",
+   "intent": {
+    "category": "security",
+    "budget": 2000
+   }
+  },
+  {
+   "q": "security under 4k",
+   "intent": {
+    "category": "security",
+    "budget": 4000
+   }
+  },
+  {
+   "q": "антивирус в пределах 3 тыс. рублей",
+   "intent": {
+    "category": "security",
+    "budget": 3000
+   }
+  },
+  {
+   "q": "офис не для дома",
+   "intent": {
+    "category": "office",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "antivirus not for business",
+   "intent": {
+    "category": "security",
+    "audience": "home"
+   }
+  },
+  {
+   "q": "excel 2016",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "касперский 2025",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office"
+    ]
+   }
+  },
+  {
+   "q": "drweb 11 для бизнеса",
+   "intent": {
+    "ids": [
+     "drweb-desktop",
+     "drweb-security-space"
+    ],
+    "audience": "business"
+   }
+  },
+  {
+   "q": "jabc lkz kbyerc",
+   "intent": {
+    "category": "office",
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "антивирус для ооо",
+   "intent": {
+    "category": "security",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "офис для школы",
+   "intent": {
+    "category": "office",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "антивирус для ребенка",
+   "intent": {
+    "category": "security",
+    "audience": "home"
+   }
+  },
+  {
+   "q": "антивирус для 10 компьютеров в офисе",
+   "intent": {
+    "category": "security",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "каспер",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office"
+    ]
+   }
+  },
+  {
+   "q": "доктор web",
+   "intent": {
+    "ids": [
+     "drweb-desktop",
+     "drweb-security-space"
+    ]
+   }
+  },
+  {
+   "q": "алтер офис",
+   "intent": {
+    "ids": [
+     "alteroffice"
+    ]
+   }
+  },
+  {
+   "q": "мой офис стандарт",
+   "intent": {
+    "ids": [
+     "myoffice-standard"
+    ]
+   }
+  },
+  {
+   "q": "r7 home",
+   "intent": {
+    "ids": [
+     "r7-home"
+    ]
+   }
+  },
+  {
+   "q": "антивирус от 1 до 5 тысяч",
+   "intent": {
+    "category": "security",
+    "minPrice": 1000,
+    "budget": 5000
+   }
+  },
+  {
+   "q": "антивирус 3-7 тыс",
+   "intent": {
+    "category": "security",
+    "minPrice": 3000,
+    "budget": 7000
+   }
+  },
+  {
+   "q": "самый недорогой антивирус",
+   "intent": {
+    "category": "security"
+   },
+   "top": "drweb-security-space"
+  },
+  {
+   "q": "cheap office for home",
+   "intent": {
+    "category": "office",
+    "audience": "home"
+   }
+  },
+  {
+   "q": "бесплатный антивирус для linux",
+   "intent": {
+    "category": "security",
+    "budget": 0,
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "Антивирус Касперского для Mac",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office"
+    ],
+    "platform": "macOS"
+   }
+  },
+  {
+   "q": "dr web или kaspersky кроме desktop",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office",
+     "drweb-desktop",
+     "drweb-security-space"
+    ],
+    "exclude": [
+     "drweb-desktop"
+    ]
+   }
+  },
+  {
+   "q": "офис, но не мойофис",
+   "intent": {
+    "category": "office",
+    "exclude": [
+     "myoffice-standard"
+    ]
+   }
+  },
+  {
+   "q": "антивирус для компании на маке",
+   "intent": {
+    "category": "security",
+    "audience": "business",
+    "platform": "macOS"
+   }
+  },
+  {
+   "q": "текстовый редактор для mac",
+   "intent": {
+    "category": "office",
+    "platform": "macOS"
+   }
+  },
+  {
+   "q": "программа для презентаций на линуксе",
+   "intent": {
+    "category": "office",
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "нужна защита от вирусов для ноутбука на windows 10",
+   "intent": {
+    "category": "security",
+    "platform": "Windows"
+   }
+  },
+  {
+   "q": "anti-virus for windows",
+   "intent": {
+    "category": "security",
+    "platform": "Windows"
+   }
+  },
+  {
+   "q": "office software for a small business",
+   "intent": {
+    "category": "office",
+    "audience": "business"
+   }
+  },
+  {
+   "q": "alternatives to microsoft word",
+   "intent": {
+    "category": "office"
+   }
+  },
+  {
+   "q": "замена ms office для linux",
+   "intent": {
+    "category": "office",
+    "platform": "Linux"
+   }
+  },
+  {
+   "q": "google docs",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "фотошоп",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "1с бухгалтерия",
+   "intent": {
+    "none": true
+   }
+  },
+  {
+   "q": "антивирус kaspersky",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office"
+    ]
+   }
+  },
+  {
+   "q": "kasperski",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office"
+    ]
+   }
+  },
+  {
+   "q": "антивирусы для бизнеса дешевле 5000",
+   "intent": {
+    "category": "security",
+    "audience": "business",
+    "budget": 5000
+   }
+  },
+  {
+   "q": "офис для мака и линукса для дома",
+   "intent": {
+    "category": "office",
+    "audience": "home",
+    "platforms": [
+     "macOS",
+     "Linux"
+    ]
+   }
+  },
+  {
+   "q": "kaspersky vs dr.web",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office",
+     "drweb-desktop",
+     "drweb-security-space"
+    ]
+   }
+  },
+  {
+   "q": "сравнить касперский и доктор веб",
+   "intent": {
+    "ids": [
+     "kaspersky-small-office",
+     "drweb-desktop",
+     "drweb-security-space"
+    ]
+   }
+  },
+  {
+   "q": "антивирус для андроида",
+   "intent": {
+    "category": "security",
+    "platform": "Android"
+   }
+  }
  ]
 }

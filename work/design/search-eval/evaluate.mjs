@@ -31,6 +31,7 @@ function oracle(intent) {
   const satisfied = p =>
     (!intent.platform || p.platforms.includes(intent.platform)) &&
     (intent.platforms || []).every(platform => p.platforms.includes(platform)) &&
+    (!intent.anyPlatforms || intent.anyPlatforms.some(platform => p.platforms.includes(platform))) &&
     (intent.minPrice == null || (p.priceFrom != null && p.priceFrom >= intent.minPrice)) &&
     (intent.budget == null || (p.priceFrom != null && p.priceFrom <= intent.budget)) &&
     (!intent.known || p.priceFrom != null)
@@ -101,7 +102,7 @@ let belowMinimum = false
 const lines = []
 for (const name of chosen) {
   const r = evaluate(sets[name])
-  if (!["fresh", "blind"].includes(name) && r.exactSetAccuracy < minimum) belowMinimum = true
+  if (!["fresh", "blind", "holdout"].includes(name) && r.exactSetAccuracy < minimum) belowMinimum = true
   lines.push(`## ${name} (n=${r.n})`, "",
     "| Metric | Value |", "|---|---|",
     `| Exact-set accuracy | ${pct(r.exactSetAccuracy)} |`,
