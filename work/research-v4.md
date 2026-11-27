@@ -51,12 +51,38 @@ with a goal prompt for a future agent who will do the work. This agent changes n
 - The renewal-only MaxPatrol SKU is demoted, which cost five legacy cases (72→66/82). The proposal
   on the table is a label instead of demotion.
 
+## Decisions already taken (2026-11-28, do not reopen)
+
+- **Goal.** The product must win all six equal jury criteria, not only search quality. This brief
+  is the search and recommendations track; other criteria get their own briefs.
+- **Both kinds of unseen query.** Vendor-anchored paraphrases around the ten customer queries (what
+  the brief says the jury will type) and vendorless category or task phrasing (what a real buyer
+  types). Measure and report the two strata separately.
+- **Full recommendation graph, three edge tiers, labelled by origin:**
+  - *vendor*: a vendor or registry URL and quote; shown to the buyer as backed by the vendor;
+  - *catalog*: derived by rules from the feed (category, task, vendor, edition);
+  - *model*: proposed offline by a model, passed rule validation and a hand-checked sample.
+
+  Today `source_url` is `NOT NULL`. The plan must change the schema so the tier is stored
+  (for example an `origin` column) and `source_url` is required only for the vendor tier. The buyer
+  sees what each recommendation rests on.
+- **Model on hard queries is allowed, progressively.** Rules answer immediately; when the quality
+  gate fires, the model result replaces it with a visible label. The plan reports the share of
+  queries that reach the model and the latency they see. The brief says speed matters less for the
+  prototype.
+- **The quality gate is a multi-step agent.** Detect a bad result set, rewrite the query, retrieve
+  again, check category and licence fit, give a verdict. Each step is written to the search trace
+  and is visible in the staff area. This serves the «агентность» criterion as well as search.
+- **Workflow.** This agent researches and writes the plan; the orchestrator reviews the plan; a
+  separate agent implements it.
+
 ## Questions the memo must answer
 
 ### Topic 1
 
-1. **Failure taxonomy.** Probe the stand with at least 40 unseen queries you write yourself (see
-   Method). Classify each failure by the first stage that went wrong: normalization or correction,
+1. **Failure taxonomy.** Probe the stand with unseen queries you write yourself (see Method): at
+   least 25 vendor-anchored paraphrases around the ten customer queries and at least 20 vendorless
+   category or task queries, reported separately. Classify each failure by the first stage that went wrong: normalization or correction,
    intent (family / category / vendor / purpose), retrieval (relevant family not in top 60 of
    either index), fusion or ranking, assembly or display filters. Give counts per stage.
 2. **Gate on result quality.** Which observable signals predict a bad result set: empty, fewer than
@@ -74,19 +100,22 @@ with a goal prompt for a future agent who will do the work. This agent changes n
    guard does not break them.
 5. **Dense retrieval.** Explain with evidence why BGE-M3 does or does not surface the right
    families for the failed queries: not in the dense top 60, lost in fusion, or removed later.
-6. **Latency budget.** For each proposal, how many queries would reach the model and what that does
-   to p95. Consider progressive results: rules answer first, the model result replaces it.
+6. **Agent loop and latency.** Design the gate as the multi-step agent above: its tools (existing
+   use cases and domain functions it may call), the order of steps, stop conditions, the trace
+   record per step, and the fallback when the model is off or times out. For the probe set, how
+   many queries would reach the model and what latency they see under progressive delivery.
 
 ### Topic 2
 
 7. **What the graph is for.** Which user-visible blocks would read `relation`: alternatives to fill
    up to four, «дополнит решение», richer edition, import substitution. Which of today's hand rules
    it replaces and which it keeps.
-8. **How to fill it honestly.** `source_url` is mandatory. Compare sources: feed categories and
-   vendors; a curated import substitution map (MS Office → МойОфис / Р7, Windows → Astra Linux /
-   РЕД ОС, and so on) with vendor or registry links; an offline model pass over families with rule
-   validation; anything else. Estimate coverage per kind on the real feed, and the error rate on a
-   hand-checked sample of at least 30 proposed edges.
+8. **How to fill each tier.** For vendor, catalog and model tiers: concrete sources (vendor
+   compatibility pages, the Russian software registry, a curated import substitution map such as
+   MS Office → МойОфис / Р7 and Windows → Astra Linux / РЕД ОС, feed categories and attributes, an
+   offline model pass with rule validation), the schema change, how each tier is labelled to the
+   buyer. Estimate coverage per kind and tier on the real feed, and the error rate on a
+   hand-checked sample of at least 30 proposed edges per non-vendor tier.
 9. **Four products versus verification.** Propose how to keep four products visible when SKU
    verification leaves fewer: verified first, then nearest unverified with a label, then graph
    analogs. Decide MaxPatrol: label or demote.
