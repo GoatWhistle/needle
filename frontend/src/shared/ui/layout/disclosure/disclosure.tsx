@@ -4,22 +4,30 @@ import { Button } from "../../primitives/button/button"
 import styles from "./disclosure.module.css"
 
 export interface DisclosureProps {
-  readonly label: string
-  readonly closeLabel?: string
+  readonly label: ReactNode
+  readonly appearance?: "button" | "row"
+  readonly lazy?: boolean
+  readonly closeLabel?: ReactNode
   readonly children: ReactNode
 }
 
-export function Disclosure({ label, closeLabel = label, children }: DisclosureProps) {
+export function Disclosure({
+  label,
+  closeLabel = label,
+  appearance = "button",
+  lazy = false,
+  children,
+}: DisclosureProps) {
   const id = useId()
   const [open, setOpen] = useState(false)
   const input = useInputModality()
   const instant = useReducedMotion() || input.instant
   const presence = usePresence(open, "--dur-fast-exit", instant)
   return (
-    <div className={styles.disclosure}>
+    <div className={styles.disclosure} data-appearance={appearance}>
       <Button
-        variant="secondary"
-        icon="info"
+        variant={appearance === "row" ? "ghost" : "secondary"}
+        icon={appearance === "row" ? "arrow-down-right" : "info"}
         aria-controls={id}
         aria-expanded={open}
         onKeyDown={input.onKeyDown}
@@ -39,7 +47,7 @@ export function Disclosure({ label, closeLabel = label, children }: DisclosurePr
           if (event.propertyName === "clip-path") presence.onTransitionEnd(event)
         }}
       >
-        {children}
+        {(!lazy || presence.mounted) && children}
       </div>
     </div>
   )

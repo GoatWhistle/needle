@@ -1,5 +1,5 @@
 variable "COMPOSE_PROJECT_NAME" {
-  default = "app"
+  default = "needle"
 }
 
 variable "TAG" {
@@ -7,7 +7,7 @@ variable "TAG" {
 }
 
 variable "LLM" {
-  default = "false"
+  default = "true"
 }
 
 variable "SITE_URL" {

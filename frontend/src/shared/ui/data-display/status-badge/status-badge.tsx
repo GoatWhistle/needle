@@ -8,7 +8,7 @@ export type StatusTone = "neutral" | "success" | "warning" | "danger"
 export interface StatusBadgeProps {
   readonly tone?: StatusTone
   readonly children: ReactNode
-  readonly className?: string
+  readonly className?: string | undefined
 }
 
 export const STATUS_ICONS: Readonly<Record<StatusTone, IconName>> = {

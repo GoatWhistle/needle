@@ -1,10 +1,13 @@
+import { Link } from "react-router"
 import { useTranslation } from "@/shared/i18n"
-import { SectionHeader } from "@/shared/ui"
+import { Icon, SectionHeader } from "@/shared/ui"
 import { useTokenValues } from "../token-values"
 import styles from "./timing-specimen.module.css"
 
 const ACTIONS = [
   ["press", "--dur-press"],
+  ["suggestions", "--dur-fast"],
+  ["suggestionsExit", "--dur-fast-exit"],
   ["disclosure", "--dur-fast"],
   ["dialog", "--dur-base"],
   ["exit", "--dur-exit"],
@@ -43,6 +46,13 @@ export function TimingSpecimen() {
           )
         })}
       </dl>
+      <Link
+        className={styles.example}
+        to={`/search?compare=${encodeURIComponent(t("search:lab.queries.layout", { lng: "ru" }))}`}
+        viewTransition
+      >
+        {t("design:timing.storeExample")} <Icon name="arrow-right" size="sm" />
+      </Link>
     </div>
   )
 }

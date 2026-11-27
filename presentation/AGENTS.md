@@ -216,7 +216,7 @@ Run in `presentation/`:
 | `npm run dev` | Serves `src/` on `http://localhost:4173`, reloads on change, shows build errors |
 | `npm run build` | Checks and writes `dist/deck.html`, prints the speech status |
 | `npm run build:final` | Same plus strict checks and a fully written, synced speech; must pass before the defense |
-| `npm run readme` | Renders the README banner from the canonical light and dark Needle lockups in `docs/brand/mascot/` into `docs/brand/readme/` |
+| `npm run readme` | Renders themed README graphics from the Needle lockups and `readme/readme.json` into `docs/readme/` and updates the marked rows in the root README |
 | `npm run readme:preview` | The README header as GitHub shows it, light and dark, in `shots/` |
 | `npm run final` | Strict build, strict speech check, then `dist/deck.html`, `dist/deck.pdf`, `dist/speech.md`, `dist/speech.pdf`: the set that goes to the jury and the speakers |
 | `npm run library` | Builds the slide library into `dist/library.html` and contact sheets `shots/library-1.png` to `library-5.png` |

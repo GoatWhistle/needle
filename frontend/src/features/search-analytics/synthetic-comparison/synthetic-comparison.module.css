@@ -1,0 +1,12 @@
+.comparison {
+  composes: comparison from "../evaluation-comparison/evaluation-comparison.module.css";
+}
+
+.viewport {
+  composes: viewport from "../evaluation-comparison/evaluation-comparison.module.css";
+}
+
+.table {
+  composes: table from "../evaluation-comparison/evaluation-comparison.module.css";
+  min-inline-size: var(--field-max-width);
+}

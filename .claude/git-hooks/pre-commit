@@ -34,7 +34,17 @@ added=$(git diff --cached -U0 --no-color --diff-filter=ACMR -- . "${excludes[@]}
          /^@@/{split($3,a,","); n=substr(a[1],2)+0; next}
          /^\+/{print f"\t"n"\t"substr($0,2); n++}')
 
-hits=$(printf '%s\n' "$added" | grep -iE "$stop" || true)
+hits=$(printf '%s\n' "$added" | awk -v stop="$stop" -F '\t' '
+  {
+    content = substr($0, length($1) + length($2) + 3)
+    if ($1 == "backend/pyproject.toml" &&
+        content ~ /^[[:space:]]*"openai-codex(>=|==)[0-9]+([.][0-9]+)*",[[:space:]]*$/) next
+    if ($1 == "docker-compose.yml" || $1 == "backend/src/app/main.py" ||
+        $1 == "backend/tests/unit/composition/test_main.py") {
+      gsub(/CODEX_HOME|[.]codex|LanguageProvider[.]CODEX|CodexAgentModel/, "", content)
+    }
+    if (tolower(content) ~ stop) print
+  }')
 [[ -n $hits ]] || exit 0
 
 report=

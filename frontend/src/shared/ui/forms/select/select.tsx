@@ -10,6 +10,7 @@ interface SelectOption {
 }
 
 interface SelectProps {
+  readonly hideLabel?: boolean
   readonly label: string
   readonly options: readonly SelectOption[]
   readonly value: string
@@ -17,14 +18,14 @@ interface SelectProps {
   readonly disabled?: boolean
 }
 
-export function Select({ label, options, value, onChange, disabled }: SelectProps) {
+export function Select({ label, hideLabel, options, value, onChange, disabled }: SelectProps) {
   const id = useId()
   const host = useRef<(HTMLElement & { refresh?: () => void }) | null>(null)
   useLayoutEffect(() => {
     if (host.current?.querySelector("select")?.value === value) host.current.refresh?.()
   }, [value])
   return (
-    <Field label={label} id={`${id}-trigger`}>
+    <Field label={label} hideLabel={hideLabel} id={`${id}-trigger`}>
       {() =>
         createElement(
           "needle-select",

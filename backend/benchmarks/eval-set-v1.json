@@ -1,0 +1,940 @@
+{
+  "version": 1,
+  "sources": {
+    "organizer": {
+      "path": "brief/sources/Выборка поисковых запросов.xlsx",
+      "sha256": "18ccd58c1fc2911a5b635b96591f94bd4cf02cd99dc532d9eb686c89eb80c394",
+      "worksheet": "xl/worksheets/sheet1.xml",
+      "range": "A2:B11"
+    },
+    "feed": {
+      "path": "data/feed/catalog.xml.gz",
+      "sha256": "8c51712d109c7fa09777bd343eca00a85fccaf01ec6eaff695eb2275d336bef0",
+      "published_local": "2026-11-25 14:12"
+    },
+    "mapping": "Original spreadsheet URLs were mapped manually against the feed family and vendor labels. Families use feed group_id for software and negative canonical position ID for hardware. Categories use feed IDs, vendor slugs use the first feed URL path component.",
+    "relevance": "Reference identifies the required first result. Acceptable families are eligible for precision credit and have an available offer with a positive price. Candidate families contain the acceptable set and selected plausible in-scope or known confusable families, including unavailable alternatives. Ambiguous queries require clarification and may accept families within the listed clarification groups after selection."
+  },
+  "cases": [
+    {
+      "id": "organizer-01",
+      "query": "astra linux",
+      "stratum": "organizer",
+      "reference": {
+        "kind": "family",
+        "family_ids": [121231],
+        "category_id": null,
+        "vendor_slug": "astralinux"
+      },
+      "acceptable_family_ids": [121231],
+      "candidate_family_ids": [46421, 121231, 287015, 393657],
+      "source_url": "https://store.softline.ru/astralinux/astra-linux-special-edition/"
+    },
+    {
+      "id": "organizer-02",
+      "query": "Microsoft Office для дома и бизнеса",
+      "stratum": "organizer",
+      "reference": {
+        "kind": "family",
+        "family_ids": [391338],
+        "category_id": null,
+        "vendor_slug": "microsoft"
+      },
+      "acceptable_family_ids": [391338],
+      "candidate_family_ids": [165034, 284105, 391335, 391338],
+      "source_url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-biznesa-2024/"
+    },
+    {
+      "id": "organizer-03",
+      "query": "kaspersky small office security",
+      "stratum": "organizer",
+      "reference": {
+        "kind": "family",
+        "family_ids": [3761],
+        "category_id": null,
+        "vendor_slug": "kaspersky"
+      },
+      "acceptable_family_ids": [3761],
+      "candidate_family_ids": [3761, 3953, 4052, 379232],
+      "source_url": "https://store.softline.ru/kaspersky/kaspersky-small-office-security/"
+    },
+    {
+      "id": "organizer-04",
+      "query": "крипто про csp 5.0",
+      "stratum": "organizer",
+      "reference": {
+        "kind": "family",
+        "family_ids": [22268],
+        "category_id": null,
+        "vendor_slug": "kripto-pro"
+      },
+      "acceptable_family_ids": [22268],
+      "candidate_family_ids": [22211, 22268, 385279, 385280],
+      "source_url": "https://store.softline.ru/kripto-pro/cryptopro-csp/"
+    },
+    {
+      "id": "organizer-05",
+      "query": "anydesk",
+      "stratum": "organizer",
+      "reference": {
+        "kind": "family",
+        "family_ids": [306539],
+        "category_id": null,
+        "vendor_slug": "anydesk"
+      },
+      "acceptable_family_ids": [306539],
+      "candidate_family_ids": [299975, 306539, 401458],
+      "source_url": "https://store.softline.ru/anydesk/anydesk/"
+    },
+    {
+      "id": "organizer-06",
+      "query": "кибер бэкап",
+      "stratum": "organizer",
+      "reference": {
+        "kind": "category",
+        "family_ids": [173614, 173615, 442025, 444870],
+        "category_id": 1033,
+        "vendor_slug": "cyberprotect"
+      },
+      "acceptable_family_ids": [173614, 173615, 442025, 444870],
+      "candidate_family_ids": [173614, 173615, 394620, 406074, 412674, 442025, 444870],
+      "source_url": "https://store.softline.ru/cyberprotect/?filter%5Bcategory%5D%5B%5D=1033"
+    },
+    {
+      "id": "organizer-07",
+      "query": "сканер-вс",
+      "stratum": "organizer",
+      "reference": {
+        "kind": "family",
+        "family_ids": [46421],
+        "category_id": null,
+        "vendor_slug": "npo-echelon"
+      },
+      "acceptable_family_ids": [46421],
+      "candidate_family_ids": [28574, 46421, 46451, 121231],
+      "source_url": "https://store.softline.ru/npo-echelon/eshelon-skaner-vs/"
+    },
+    {
+      "id": "organizer-08",
+      "query": "мтс",
+      "stratum": "organizer",
+      "reference": {
+        "kind": "vendor",
+        "family_ids": [414326, 447242, 447243],
+        "category_id": null,
+        "vendor_slug": "webinar"
+      },
+      "acceptable_family_ids": [414326, 447242, 447243],
+      "candidate_family_ids": [414326, 447242, 447243],
+      "source_url": "https://store.softline.ru/webinar/"
+    },
+    {
+      "id": "organizer-09",
+      "query": "max patrol",
+      "stratum": "organizer",
+      "reference": {
+        "kind": "family",
+        "family_ids": [437421],
+        "category_id": null,
+        "vendor_slug": "positive-technologies"
+      },
+      "acceptable_family_ids": [437421],
+      "candidate_family_ids": [3953, 28574, 428013, 437421],
+      "source_url": "https://store.softline.ru/positive-technologies/maxpatrol-endpoint-protection-platform/"
+    },
+    {
+      "id": "organizer-10",
+      "query": "365",
+      "stratum": "organizer",
+      "reference": {
+        "kind": "family",
+        "family_ids": [165034],
+        "category_id": null,
+        "vendor_slug": "microsoft"
+      },
+      "acceptable_family_ids": [165034, 283494],
+      "candidate_family_ids": [65743, 65824, 165034, 283494, 391338],
+      "source_url": "https://store.softline.ru/microsoft/microsoft-365-for-family/"
+    },
+    {
+      "id": "variant-01",
+      "query": "астра линукс",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [121231],
+        "category_id": null,
+        "vendor_slug": "astralinux"
+      },
+      "acceptable_family_ids": [121231],
+      "candidate_family_ids": [46421, 121231, 287015, 393657],
+      "phenomenon": "russian"
+    },
+    {
+      "id": "variant-02",
+      "query": "для астры линукс специальная редакция",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [121231],
+        "category_id": null,
+        "vendor_slug": "astralinux"
+      },
+      "acceptable_family_ids": [121231],
+      "candidate_family_ids": [46421, 121231, 287015, 393657],
+      "phenomenon": "inflection"
+    },
+    {
+      "id": "variant-03",
+      "query": "astra linxu",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [121231],
+        "category_id": null,
+        "vendor_slug": "astralinux"
+      },
+      "acceptable_family_ids": [121231],
+      "candidate_family_ids": [46421, 121231, 287015, 393657],
+      "phenomenon": "typo"
+    },
+    {
+      "id": "variant-04",
+      "query": "фыекф дштгч",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [121231],
+        "category_id": null,
+        "vendor_slug": "astralinux"
+      },
+      "acceptable_family_ids": [121231],
+      "candidate_family_ids": [46421, 121231, 287015, 393657],
+      "phenomenon": "keyboard_layout"
+    },
+    {
+      "id": "variant-05",
+      "query": "astra linux special edition",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [121231],
+        "category_id": null,
+        "vendor_slug": "astralinux"
+      },
+      "acceptable_family_ids": [121231],
+      "candidate_family_ids": [46421, 121231, 287015, 393657],
+      "phenomenon": "edition"
+    },
+    {
+      "id": "variant-06",
+      "query": "альд про",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [287015],
+        "category_id": null,
+        "vendor_slug": "astralinux"
+      },
+      "acceptable_family_ids": [287015],
+      "candidate_family_ids": [121231, 287015, 377090],
+      "phenomenon": "related_product"
+    },
+    {
+      "id": "variant-07",
+      "query": "майкрософт офис 2024 дом бизнес",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [391338],
+        "category_id": null,
+        "vendor_slug": "microsoft"
+      },
+      "acceptable_family_ids": [391338],
+      "candidate_family_ids": [165034, 284105, 391335, 391338],
+      "phenomenon": "russian"
+    },
+    {
+      "id": "variant-08",
+      "query": "microsoft office home and business 2024",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [391338],
+        "category_id": null,
+        "vendor_slug": "microsoft"
+      },
+      "acceptable_family_ids": [391338],
+      "candidate_family_ids": [165034, 284105, 391335, 391338],
+      "phenomenon": "edition"
+    },
+    {
+      "id": "variant-09",
+      "query": "микрософт оффис для домашнего бизнеса 2024",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [391338],
+        "category_id": null,
+        "vendor_slug": "microsoft"
+      },
+      "acceptable_family_ids": [391338],
+      "candidate_family_ids": [165034, 284105, 391335, 391338],
+      "phenomenon": "typo"
+    },
+    {
+      "id": "variant-10",
+      "query": "офис 2024 для дома и учебы",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [391335],
+        "category_id": null,
+        "vendor_slug": "microsoft"
+      },
+      "acceptable_family_ids": [391335],
+      "candidate_family_ids": [165034, 391335, 391338],
+      "phenomenon": "edition"
+    },
+    {
+      "id": "variant-11",
+      "query": "майкрософт 365 семейный",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [165034],
+        "category_id": null,
+        "vendor_slug": "microsoft"
+      },
+      "acceptable_family_ids": [165034],
+      "candidate_family_ids": [65743, 65824, 165034, 283494],
+      "phenomenon": "inflection"
+    },
+    {
+      "id": "variant-12",
+      "query": "microsoft 365 personal",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [283494],
+        "category_id": null,
+        "vendor_slug": "microsoft"
+      },
+      "acceptable_family_ids": [283494],
+      "candidate_family_ids": [165034, 283494, 391335],
+      "phenomenon": "edition"
+    },
+    {
+      "id": "variant-13",
+      "query": "vbrhjcjan 365 lkz ctvmb",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [165034],
+        "category_id": null,
+        "vendor_slug": "microsoft"
+      },
+      "acceptable_family_ids": [165034],
+      "candidate_family_ids": [65743, 65824, 165034, 283494],
+      "phenomenon": "keyboard_layout"
+    },
+    {
+      "id": "variant-14",
+      "query": "ксос касперского",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [3761],
+        "category_id": null,
+        "vendor_slug": "kaspersky"
+      },
+      "acceptable_family_ids": [3761],
+      "candidate_family_ids": [3761, 3953, 4052, 379232],
+      "phenomenon": "jargon"
+    },
+    {
+      "id": "variant-15",
+      "query": "kasperski smal office securty",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [3761],
+        "category_id": null,
+        "vendor_slug": "kaspersky"
+      },
+      "acceptable_family_ids": [3761],
+      "candidate_family_ids": [3761, 3953, 4052, 379232],
+      "phenomenon": "typo"
+    },
+    {
+      "id": "variant-16",
+      "query": "касперский смолл офис секьюрити",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [3761],
+        "category_id": null,
+        "vendor_slug": "kaspersky"
+      },
+      "acceptable_family_ids": [3761],
+      "candidate_family_ids": [3761, 3953, 4052, 379232],
+      "phenomenon": "russian"
+    },
+    {
+      "id": "variant-17",
+      "query": "rfcgthcrbq cvjkk jabc ctrm.hbnb",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [3761],
+        "category_id": null,
+        "vendor_slug": "kaspersky"
+      },
+      "acceptable_family_ids": [3761],
+      "candidate_family_ids": [3761, 3953, 4052, 379232],
+      "phenomenon": "keyboard_layout"
+    },
+    {
+      "id": "variant-18",
+      "query": "kaspersky endpoint security cloud",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [4052],
+        "category_id": null,
+        "vendor_slug": "kaspersky"
+      },
+      "acceptable_family_ids": [4052],
+      "candidate_family_ids": [3761, 3953, 4052],
+      "phenomenon": "related_product"
+    },
+    {
+      "id": "variant-19",
+      "query": "криптопро цсп 5",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [22268],
+        "category_id": null,
+        "vendor_slug": "kripto-pro"
+      },
+      "acceptable_family_ids": [22268],
+      "candidate_family_ids": [22211, 22268, 385279, 385280],
+      "phenomenon": "version"
+    },
+    {
+      "id": "variant-20",
+      "query": "крипто про сп 5.0",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [22268],
+        "category_id": null,
+        "vendor_slug": "kripto-pro"
+      },
+      "acceptable_family_ids": [22268],
+      "candidate_family_ids": [22211, 22268, 385279, 385280],
+      "phenomenon": "typo"
+    },
+    {
+      "id": "variant-21",
+      "query": "rhbgnj ghj csp 5.0",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [22268],
+        "category_id": null,
+        "vendor_slug": "kripto-pro"
+      },
+      "acceptable_family_ids": [22268],
+      "candidate_family_ids": [22211, 22268, 385279, 385280],
+      "phenomenon": "keyboard_layout"
+    },
+    {
+      "id": "variant-22",
+      "query": "cryptopro csp 5.0",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [22268],
+        "category_id": null,
+        "vendor_slug": "kripto-pro"
+      },
+      "acceptable_family_ids": [22268],
+      "candidate_family_ids": [22211, 22268, 385279, 385280],
+      "phenomenon": "transliteration"
+    },
+    {
+      "id": "variant-23",
+      "query": "криптопро jcp 2.0",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [22211],
+        "category_id": null,
+        "vendor_slug": "kripto-pro"
+      },
+      "acceptable_family_ids": [22211],
+      "candidate_family_ids": [22211, 22268, 385279],
+      "phenomenon": "related_product"
+    },
+    {
+      "id": "variant-24",
+      "query": "криптопро csp tls",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [385280],
+        "category_id": null,
+        "vendor_slug": "kripto-pro"
+      },
+      "acceptable_family_ids": [385280],
+      "candidate_family_ids": [22211, 22268, 385280],
+      "phenomenon": "related_product"
+    },
+    {
+      "id": "variant-25",
+      "query": "энидеск",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [306539],
+        "category_id": null,
+        "vendor_slug": "anydesk"
+      },
+      "acceptable_family_ids": [306539],
+      "candidate_family_ids": [299975, 306539, 401458],
+      "phenomenon": "russian"
+    },
+    {
+      "id": "variant-26",
+      "query": "anydsek",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [306539],
+        "category_id": null,
+        "vendor_slug": "anydesk"
+      },
+      "acceptable_family_ids": [306539],
+      "candidate_family_ids": [299975, 306539, 401458],
+      "phenomenon": "typo"
+    },
+    {
+      "id": "variant-27",
+      "query": "any desk",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [306539],
+        "category_id": null,
+        "vendor_slug": "anydesk"
+      },
+      "acceptable_family_ids": [306539],
+      "candidate_family_ids": [299975, 306539, 401458],
+      "phenomenon": "tokenization"
+    },
+    {
+      "id": "variant-28",
+      "query": "фтнвуыл",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [306539],
+        "category_id": null,
+        "vendor_slug": "anydesk"
+      },
+      "acceptable_family_ids": [306539],
+      "candidate_family_ids": [299975, 306539, 401458],
+      "phenomenon": "keyboard_layout"
+    },
+    {
+      "id": "variant-29",
+      "query": "кибербэкап",
+      "stratum": "variant",
+      "reference": {
+        "kind": "category",
+        "family_ids": [173614, 173615, 442025, 444870],
+        "category_id": 1033,
+        "vendor_slug": "cyberprotect"
+      },
+      "acceptable_family_ids": [173614, 173615, 442025, 444870],
+      "candidate_family_ids": [173614, 173615, 394620, 406074, 412674, 442025, 444870],
+      "phenomenon": "tokenization"
+    },
+    {
+      "id": "variant-30",
+      "query": "кибер бекап",
+      "stratum": "variant",
+      "reference": {
+        "kind": "category",
+        "family_ids": [173614, 173615, 442025, 444870],
+        "category_id": 1033,
+        "vendor_slug": "cyberprotect"
+      },
+      "acceptable_family_ids": [173614, 173615, 442025, 444870],
+      "candidate_family_ids": [173614, 173615, 394620, 406074, 412674, 442025, 444870],
+      "phenomenon": "typo"
+    },
+    {
+      "id": "variant-31",
+      "query": "резервное копирование от киберпротекта",
+      "stratum": "variant",
+      "reference": {
+        "kind": "category",
+        "family_ids": [173614, 173615, 442025, 444870],
+        "category_id": 1033,
+        "vendor_slug": "cyberprotect"
+      },
+      "acceptable_family_ids": [173614, 173615, 442025, 444870],
+      "candidate_family_ids": [173614, 173615, 394620, 406074, 412674, 442025, 444870],
+      "phenomenon": "inflection"
+    },
+    {
+      "id": "variant-32",
+      "query": "кибер бэкап облачный",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [442025],
+        "category_id": null,
+        "vendor_slug": "cyberprotect"
+      },
+      "acceptable_family_ids": [442025],
+      "candidate_family_ids": [173614, 173615, 442025, 444870],
+      "phenomenon": "edition"
+    },
+    {
+      "id": "variant-33",
+      "query": "кибер бэкап расширенка",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [173615],
+        "category_id": null,
+        "vendor_slug": "cyberprotect"
+      },
+      "acceptable_family_ids": [173615],
+      "candidate_family_ids": [173614, 173615, 442025, 444870],
+      "phenomenon": "jargon"
+    },
+    {
+      "id": "variant-34",
+      "query": "сканера вс от эшелона",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [46421],
+        "category_id": null,
+        "vendor_slug": "npo-echelon"
+      },
+      "acceptable_family_ids": [46421],
+      "candidate_family_ids": [28574, 46421, 46451, 121231],
+      "phenomenon": "inflection"
+    },
+    {
+      "id": "variant-35",
+      "query": "skaner-vs",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [46421],
+        "category_id": null,
+        "vendor_slug": "npo-echelon"
+      },
+      "acceptable_family_ids": [46421],
+      "candidate_family_ids": [28574, 46421, 46451, 121231],
+      "phenomenon": "transliteration"
+    },
+    {
+      "id": "variant-36",
+      "query": "сканер вc",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [46421],
+        "category_id": null,
+        "vendor_slug": "npo-echelon"
+      },
+      "acceptable_family_ids": [46421],
+      "candidate_family_ids": [28574, 46421, 46451, 121231],
+      "phenomenon": "mixed_script"
+    },
+    {
+      "id": "variant-37",
+      "query": "crfyth-dc",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [46421],
+        "category_id": null,
+        "vendor_slug": "npo-echelon"
+      },
+      "acceptable_family_ids": [46421],
+      "candidate_family_ids": [28574, 46421, 46451, 121231],
+      "phenomenon": "keyboard_layout"
+    },
+    {
+      "id": "variant-38",
+      "query": "эшелон рубикон",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [46451],
+        "category_id": null,
+        "vendor_slug": "npo-echelon"
+      },
+      "acceptable_family_ids": [46451],
+      "candidate_family_ids": [46421, 46451, 411254],
+      "phenomenon": "related_product"
+    },
+    {
+      "id": "variant-39",
+      "query": "мтс линк для видеовстреч",
+      "stratum": "variant",
+      "reference": {
+        "kind": "vendor",
+        "family_ids": [414326, 447242, 447243],
+        "category_id": null,
+        "vendor_slug": "webinar"
+      },
+      "acceptable_family_ids": [414326, 447242, 447243],
+      "candidate_family_ids": [414326, 447242, 447243],
+      "phenomenon": "semantic"
+    },
+    {
+      "id": "variant-40",
+      "query": "vnc kbyr",
+      "stratum": "variant",
+      "reference": {
+        "kind": "vendor",
+        "family_ids": [414326, 447242, 447243],
+        "category_id": null,
+        "vendor_slug": "webinar"
+      },
+      "acceptable_family_ids": [414326, 447242, 447243],
+      "candidate_family_ids": [414326, 447242, 447243],
+      "phenomenon": "keyboard_layout"
+    },
+    {
+      "id": "variant-41",
+      "query": "эмтээс линк",
+      "stratum": "variant",
+      "reference": {
+        "kind": "vendor",
+        "family_ids": [414326, 447242, 447243],
+        "category_id": null,
+        "vendor_slug": "webinar"
+      },
+      "acceptable_family_ids": [414326, 447242, 447243],
+      "candidate_family_ids": [414326, 447242, 447243],
+      "phenomenon": "russian"
+    },
+    {
+      "id": "variant-42",
+      "query": "мтс линк оптимум 30",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [414326],
+        "category_id": null,
+        "vendor_slug": "webinar"
+      },
+      "acceptable_family_ids": [414326],
+      "candidate_family_ids": [414326, 447242, 447243],
+      "phenomenon": "edition"
+    },
+    {
+      "id": "variant-43",
+      "query": "мтс линк про",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [447243],
+        "category_id": null,
+        "vendor_slug": "webinar"
+      },
+      "acceptable_family_ids": [447243],
+      "candidate_family_ids": [414326, 447242, 447243],
+      "phenomenon": "edition"
+    },
+    {
+      "id": "variant-44",
+      "query": "макс патрол епп",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [437421],
+        "category_id": null,
+        "vendor_slug": "positive-technologies"
+      },
+      "acceptable_family_ids": [437421],
+      "candidate_family_ids": [3953, 28574, 428013, 437421],
+      "phenomenon": "russian"
+    },
+    {
+      "id": "variant-45",
+      "query": "maxpatroll endpoint protection",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [437421],
+        "category_id": null,
+        "vendor_slug": "positive-technologies"
+      },
+      "acceptable_family_ids": [437421],
+      "candidate_family_ids": [3953, 28574, 428013, 437421],
+      "phenomenon": "typo"
+    },
+    {
+      "id": "variant-46",
+      "query": "ьфчзфекщд узз",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [437421],
+        "category_id": null,
+        "vendor_slug": "positive-technologies"
+      },
+      "acceptable_family_ids": [437421],
+      "candidate_family_ids": [3953, 28574, 428013, 437421],
+      "phenomenon": "keyboard_layout"
+    },
+    {
+      "id": "variant-47",
+      "query": "maxpatrol endpoint protection platform",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [437421],
+        "category_id": null,
+        "vendor_slug": "positive-technologies"
+      },
+      "acceptable_family_ids": [437421],
+      "candidate_family_ids": [3953, 28574, 428013, 437421],
+      "phenomenon": "edition"
+    },
+    {
+      "id": "variant-48",
+      "query": "позитив xspider про",
+      "stratum": "variant",
+      "reference": {
+        "kind": "family",
+        "family_ids": [428013],
+        "category_id": null,
+        "vendor_slug": "positive-technologies"
+      },
+      "acceptable_family_ids": [428013],
+      "candidate_family_ids": [28574, 428013, 437421],
+      "phenomenon": "related_product"
+    },
+    {
+      "id": "edge-01",
+      "query": "Adobe Photoshop Лунная серия 2099",
+      "stratum": "edge",
+      "reference": {
+        "kind": "missing",
+        "family_ids": [],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [],
+      "candidate_family_ids": [],
+      "phenomenon": "invented_edition"
+    },
+    {
+      "id": "edge-02",
+      "query": "Astra Linux Special Edition 99.99",
+      "stratum": "edge",
+      "reference": {
+        "kind": "missing",
+        "family_ids": [],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [],
+      "candidate_family_ids": [],
+      "phenomenon": "absent_version"
+    },
+    {
+      "id": "edge-03",
+      "query": "Kaspersky HyperOffice Lunar 729Q",
+      "stratum": "edge",
+      "reference": {
+        "kind": "missing",
+        "family_ids": [],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [],
+      "candidate_family_ids": [],
+      "phenomenon": "invented_product"
+    },
+    {
+      "id": "edge-04",
+      "query": "МТС Линк Платиновый Квантовый 741",
+      "stratum": "edge",
+      "reference": {
+        "kind": "missing",
+        "family_ids": [],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [],
+      "candidate_family_ids": [],
+      "phenomenon": "invented_edition"
+    },
+    {
+      "id": "edge-05",
+      "query": "сервер",
+      "stratum": "edge",
+      "reference": {
+        "kind": "ambiguous",
+        "family_ids": [],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [],
+      "candidate_family_ids": [-542032, -542031, -542030, -542029, -542028, -542027, -542026, 121231, 161664],
+      "phenomenon": "hardware_or_software",
+      "clarification_groups": [
+        {
+          "category_id": 86563,
+          "acceptable_family_ids": [-542032, -542031, -542030, -542029, -542028, -542027, -542026]
+        },
+        {
+          "category_id": 222320,
+          "acceptable_family_ids": [121231]
+        }
+      ]
+    },
+    {
+      "id": "edge-06",
+      "query": "облако",
+      "stratum": "edge",
+      "reference": {
+        "kind": "ambiguous",
+        "family_ids": [],
+        "category_id": null,
+        "vendor_slug": null
+      },
+      "acceptable_family_ids": [],
+      "candidate_family_ids": [4052, 393657, 442025],
+      "phenomenon": "infrastructure_or_backup_or_security",
+      "clarification_groups": [
+        {
+          "category_id": 222321,
+          "acceptable_family_ids": [393657]
+        },
+        {
+          "category_id": 1033,
+          "acceptable_family_ids": [442025]
+        },
+        {
+          "category_id": 650,
+          "acceptable_family_ids": [4052]
+        }
+      ]
+    }
+  ]
+}

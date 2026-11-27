@@ -75,6 +75,24 @@
   }
 }
 
+@keyframes kf-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(82%);
+  }
+}
+
+@keyframes kf-letter-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-82%);
+  }
+}
+
 @keyframes kf-spin {
   to {
     transform: rotate(360deg);

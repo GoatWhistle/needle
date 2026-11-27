@@ -1,9 +1,93 @@
-name: ${COMPOSE_PROJECT_NAME:-app}
+name: ${COMPOSE_PROJECT_NAME:-needle}
 
 services:
-  backend:
-    image: ${COMPOSE_PROJECT_NAME:-app}-backend:${TAG:-latest}
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: needle
+      POSTGRES_USER: needle
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-needle_local}
+    volumes:
+      - catalog:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U needle -d needle"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    image: ghcr.io/amacneil/dbmate:2.36.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: &database-url postgres://needle:${POSTGRES_PASSWORD:-needle_local}@postgres:5432/needle?sslmode=disable
+      DBMATE_MIGRATIONS_DIR: /db/migrations
+      DBMATE_NO_DUMP_SCHEMA: "true"
+      DBMATE_STRICT: "true"
+      DBMATE_WAIT: "true"
+      DBMATE_MIGRATION_LOCK: "true"
+    volumes:
+      - ./backend/migrations/postgres:/db/migrations:ro
+    command: ["up"]
+
+  encoder:
     pull_policy: never
+    image: ${COMPOSE_PROJECT_NAME:-needle}-backend:${TAG:-latest}
+    environment:
+      HF_HUB_CACHE: /var/cache/needle/models
+    volumes:
+      - "${BGE_CACHE:-model-cache}:/var/cache/needle/models"
+    command: ["python", "-m", "app.prepare_encoder"]
+
+  seed:
+    image: ${COMPOSE_PROJECT_NAME:-needle}-backend:${TAG:-latest}
+    pull_policy: never
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: *database-url
+    command: ["python", "-m", "app.seed"]
+
+  backend:
+    build:
+      context: backend
+      args:
+        LLM: ${LLM:-true}
+    image: ${COMPOSE_PROJECT_NAME:-needle}-backend:${TAG:-latest}
+    user: root
+    entrypoint: ["/usr/local/bin/start-backend"]
+    command: ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+    tmpfs:
+      - /run/model-session:uid=1000,gid=1000,mode=0700
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      encoder:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: *database-url
+      HF_HUB_CACHE: /var/cache/needle/models
+      HF_HUB_OFFLINE: "1"
+      CODEX_HOME: /run/model-session
+      LANGUAGE_MODEL: ${LANGUAGE_MODEL:-auto}
+      LANGUAGE_MODEL_CACHE_NAMESPACE: ${LANGUAGE_MODEL_CACHE_NAMESPACE:-}
+      SEED_SYNTHETIC_TRAFFIC: "true"
+      LANGUAGE_MODEL_CACHE_ONLY: "${LANGUAGE_MODEL_CACHE_ONLY:-false}"
+      LANGUAGE_MODEL_TIMEOUT_S: ${LANGUAGE_MODEL_TIMEOUT_S:-40}
+      OMP_NUM_THREADS: ${SEARCH_THREADS:-2}
+      OPENBLAS_NUM_THREADS: ${SEARCH_THREADS:-2}
+    volumes:
+      - "${BGE_CACHE:-model-cache}:/var/cache/needle/models:ro"
+      - type: bind
+        source: ${NEEDLE_LOGIN_DIR:-${CODEX_HOME:-${HOME}/.codex}}
+        target: /run/host-login/provider
+        read_only: true
     env_file:
       - path: .env
         required: false
@@ -15,14 +99,18 @@ services:
         - python
         - -c
         - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=2)"
+      start_period: 90s
       interval: 10s
       timeout: 3s
       retries: 5
     restart: unless-stopped
 
   frontend:
-    image: ${COMPOSE_PROJECT_NAME:-app}-frontend:${TAG:-latest}
-    pull_policy: never
+    build:
+      context: frontend
+      args:
+        SITE_URL: ${SITE_URL:-}
+    image: ${COMPOSE_PROJECT_NAME:-needle}-frontend:${TAG:-latest}
     env_file:
       - path: .env
         required: false
@@ -34,3 +122,7 @@ services:
       timeout: 3s
       retries: 5
     restart: unless-stopped
+
+volumes:
+  catalog:
+  model-cache:

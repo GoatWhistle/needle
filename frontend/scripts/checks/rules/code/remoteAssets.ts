@@ -16,9 +16,21 @@ function violations(file: SourceFile, messages: readonly string[]): Violation[] 
   return messages.map((message) => ({ file: file.path, message }))
 }
 
+function navigationTarget(node: AstNode): AstNode | undefined {
+  if (node.type !== "JSXOpeningElement" || (node.name as AstNode).name !== "a") return
+  const href = (node.attributes as readonly AstNode[]).find(
+    (attr) => (attr.name as AstNode | undefined)?.name === "href",
+  )
+  return href?.value as AstNode | undefined
+}
+
 function scriptRemoteProblems(file: SourceFile): string[] {
   const found: string[] = []
+  const navigation = new Set<AstNode>()
   walkAst(parseScript(file.path, file.text).program, (node: AstNode) => {
+    const destination = navigationTarget(node)
+    if (destination) navigation.add(destination)
+    if (navigation.has(node)) return
     if (node.type !== "Literal" && node.type !== "TemplateLiteral") return
     for (const text of literalStrings(node)) {
       const remote = REMOTE_STRING.test(text.trim()) || REMOTE_REFERENCE.test(text)

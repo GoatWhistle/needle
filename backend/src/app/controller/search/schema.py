@@ -1,0 +1,195 @@
+from datetime import datetime
+from typing import Literal
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from app.domain.inference import JsonSchema
+from app.domain.license_constraints import CapacityUnit, CheckState, PurchaseMode
+
+
+class SearchInput(BaseModel):
+    query: str = Field(min_length=1, max_length=256)
+    use_model: bool = True
+    literal: bool = False
+    session_id: UUID | None = None
+    customer_id: int | None = Field(default=None, gt=0, strict=True)
+    engine: Literal["smart", "baseline"] = "smart"
+
+    @field_validator("query")
+    @classmethod
+    def require_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Enter search terms")
+        return value
+
+
+class ResultSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ProfileSchema(ResultSchema):
+    id: int
+    name: str
+    segment: Literal["smb", "corporate", "government", "individual"]
+    synthetic: bool
+
+
+class CompatibilitySchema(ResultSchema):
+    source_family_id: int
+    source_position_id: int
+    target_family_id: int
+    target_position_id: int
+    rule_reason: str
+    matched: dict[str, list[str]]
+
+
+class ConstraintCheckSchema(ResultSchema):
+    field: Literal["purchase", "device", "user"]
+    state: CheckState
+    evidence: str | None = None
+    source: Literal["feed", "title"] | None = None
+    purchase: PurchaseMode | None = None
+
+
+class ProductSchema(ResultSchema):
+    family_id: int
+    name: str
+    vendor: str
+    vendor_slug: str
+    category_id: int
+    category: str
+    product_type: str
+    position_id: int
+    position_name: str
+    attributes: dict[str, list[str]]
+    price_kopecks: int
+    old_price_kopecks: int
+    available: bool
+    url: str
+    picture_url: str | None
+    variant_count: int
+    verdict: str
+    min_price_kopecks: int | None = None
+    in_stock: bool | None = None
+    role: Literal["exact", "replacement", "complement", "unpriced", "requested"] | None = None
+    compatibility: CompatibilitySchema | None = None
+    constraint_checks: tuple[ConstraintCheckSchema, ...] = ()
+
+
+class VendorFallbackSchema(ResultSchema):
+    name: str
+    scope: Literal["vendor", "ecosystem"]
+
+
+class GroupSchema(ResultSchema):
+    vendor_fallback: VendorFallbackSchema | None = None
+    label: str
+    category_id: int | None
+    products: list[ProductSchema]
+    shortfall: int
+
+
+class BlockSchema(ResultSchema):
+    kind: str
+    reason: str
+    products: list[ProductSchema]
+
+
+class PurchaseConstraintSchema(ResultSchema):
+    mode: PurchaseMode
+    source: str | None
+
+
+class CapacityConstraintSchema(ResultSchema):
+    minimum: int
+    unit: CapacityUnit
+    source: str
+
+
+class LicenseConstraintsSchema(ResultSchema):
+    purchase: tuple[PurchaseConstraintSchema, ...] = ()
+    capacity: tuple[CapacityConstraintSchema, ...] = ()
+
+
+class IntentSchema(ResultSchema):
+    normalized: str
+    vendor: str | None
+    family_id: int | None
+    category_id: int | None
+    attributes: tuple[str, ...]
+    confidence: float
+    constraints: LicenseConstraintsSchema = Field(default_factory=LicenseConstraintsSchema)
+
+
+class CorrectedQuerySchema(ResultSchema):
+    text: str
+    kind: Literal["layout", "transliteration", "spelling"]
+
+
+class SearchResponse(ResultSchema):
+    corrected_query: CorrectedQuerySchema | None
+    search_id: UUID
+    session_id: UUID
+    query: str
+    engine: str
+    intent: IntentSchema
+    ambiguous: bool
+    first_category: int | None
+    category_vendor: str | None
+    groups: list[GroupSchema]
+    blocks: list[BlockSchema]
+    available_count: int
+    trace: JsonSchema
+
+
+class InteractionInput(BaseModel):
+    family_id: int
+    action: Literal["click", "order"]
+
+
+class FailureSchema(ResultSchema):
+    search_id: UUID
+    query: str
+    available_count: int
+    clicked: bool
+    created_at: datetime
+
+
+class QueryCountSchema(ResultSchema):
+    query: str
+    count: int
+
+
+class FailureClusterSchema(ResultSchema):
+    key: str
+    query: str
+    count: int
+    absent: bool
+
+
+class ActivityMeasurementsSchema(ResultSchema):
+    p50_ms: float | None
+    p95_ms: float | None
+    latency_measured: int
+    model_searches: int
+    model_measured: int
+    cost_per_thousand_rub: float | None
+    cost_measured: int
+    absent_searches: int
+    clusters: list[FailureClusterSchema]
+
+
+class MetricsResponse(ResultSchema):
+    measurements: ActivityMeasurementsSchema
+    searches: int
+    empty: int
+    shortfalls: int
+    shortfalls_measured: int
+    failures_measured: int
+    failed: int
+    reformulations: int
+    abandoned_failures: int
+    orders: int
+    top_queries: list[QueryCountSchema]
+    failures: list[FailureSchema]

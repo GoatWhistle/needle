@@ -29,6 +29,14 @@ describe("hover-gate", () => {
 })
 
 describe("remote-assets", () => {
+  it("permits navigation to a supplier while checking embedded media inside the link", () => {
+    const component = file(
+      "src/pages/shop.tsx",
+      '<a href="https://store.example/"><img src="https://cdn.example/photo.png" alt="" /></a>',
+    )
+    expect(remoteAssets.run([component])).toHaveLength(1)
+    expect(remoteAssets.run([component])[0]?.message).toContain("cdn.example")
+  })
   it("passes local fonts, assets and SVG namespaces", () => {
     const css = '@font-face { src: url("/fonts/Inter-Regular.woff2"); }'
     const tsx = file(

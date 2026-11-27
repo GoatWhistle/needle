@@ -1,30 +1,39 @@
 import fs from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
+import { ROOT, REPO } from "./assemble.mjs"
 import { launch } from "./browser.mjs"
 
-const repo = path.resolve(import.meta.dirname, "..", "..")
-const readme = fs.readFileSync(path.join(repo, "README.md"), "utf8")
-const head = readme.match(/<p align="center">[\s\S]*?<\/p>/)?.[0]
-if (!head) throw new Error("README.md is missing its brand banner")
-const out = path.join(repo, "presentation", "shots")
-fs.mkdirSync(out, { recursive: true })
-const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-body{margin:0;font:16px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
-main{max-width:700px;margin:0 auto;padding:32px}
-p{margin:0}img{max-width:100%;height:auto}
-@media (prefers-color-scheme: dark){body{background:#0d1117;color:#e6edf3}}
-@media (prefers-color-scheme: light){body{background:#ffffff;color:#1f2328}}
+const markdown = fs.readFileSync(path.join(REPO, "README.md"), "utf8")
+const boundary = markdown.search(/^>\s+\*\*/m)
+if (boundary < 0) throw new Error("README.md is missing its main rule")
+const head = markdown.slice(0, boundary)
+const output = path.join(ROOT, "shots")
+fs.mkdirSync(output, { recursive: true })
+const base = pathToFileURL(REPO + path.sep).href
+const html = `<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><base href="${base}">
+<style>
+body {margin:0; font:16px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif}
+main {max-width:700px; margin:0 auto; padding:32px}
+p {margin:0 0 16px}
+img {max-width:100%; height:auto; vertical-align:middle}
+sub {font-size:85%}
+@media (prefers-color-scheme:dark) {body{background:#0d1117; color:#e6edf3} a{color:#4493f8}}
+@media (prefers-color-scheme:light) {body{background:white; color:#1f2328} a{color:#0969da}}
 </style></head><body><main>${head}</main></body></html>`
-fs.writeFileSync(path.join(repo, "preview.html"), html)
+
 const browser = await launch()
-for (const scheme of ["light", "dark"]) {
-  const page = await browser.newPage({ viewport: { width: 764, height: 900 }, colorScheme: scheme })
-  await page.goto(pathToFileURL(path.join(repo, "preview.html")).href)
-  await page.locator("picture img").evaluate((image) => image.decode())
-  await page.screenshot({ path: path.join(out, `readme-${scheme}.png`), fullPage: true })
-  await page.close()
+try {
+  for (const colorScheme of ["light", "dark"]) {
+    const page = await browser.newPage({ viewport: { width: 764, height: 800 }, colorScheme })
+    await page.goto(pathToFileURL(path.join(ROOT, "readme", "assets.html")).href)
+    await page.setContent(html)
+    await page.evaluate(() => Promise.all(Array.from(document.images, (image) => image.decode())))
+    await page.screenshot({ path: path.join(output, `readme-${colorScheme}.png`), fullPage: true })
+    await page.close()
+  }
+} finally {
+  await browser.close()
 }
-await browser.close()
-fs.rmSync(path.join(repo, "preview.html"))
-console.log("shots/readme-light.png, shots/readme-dark.png: the README header as GitHub shows it")
+console.log("Rendered the README header in shots/readme-light.png and shots/readme-dark.png")

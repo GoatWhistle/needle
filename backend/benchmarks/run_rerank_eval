@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+import json
+from argparse import ArgumentParser
+from dataclasses import asdict
+from datetime import UTC, datetime
+from importlib.metadata import version
+from os import environ
+from pathlib import Path
+
+import httpx
+import psycopg
+from observations import read_inputs
+from rerank_onnx import GRAPH_SHA256, REVISION, TOKENIZER_SHA256, Reranker
+from rerank_pair import summary
+from rerank_run import evaluate
+
+BENCHMARKS = Path(__file__).resolve().parent
+
+
+def main() -> None:
+    parser = ArgumentParser(description="Compare frozen search orders on a keyless enriched stand.")
+    parser.add_argument("--api", required=True)
+    parser.add_argument("--database-url", default=environ.get("DATABASE_URL"))
+    parser.add_argument("--model-path", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    if not args.database_url or args.output.exists():
+        parser.error("Supply DATABASE_URL or --database-url and an unused output path")
+    inputs = read_inputs(
+        BENCHMARKS / "eval-set-v1.json", BENCHMARKS / "store-baseline-2026-11-26.json"
+    )
+    model = Reranker(args.model_path)
+    started = datetime.now(UTC).isoformat()
+    with (
+        httpx.Client(timeout=90) as client,
+        psycopg.connect(args.database_url, autocommit=True) as db,
+    ):
+        db.read_only = True
+        rows = [evaluate(case, args.api, client, db, model) for case in inputs.cases]
+    metrics = summary(rows)
+    report = {
+        "schema_version": 1,
+        "started_at": started,
+        "completed_at": datetime.now(UTC).isoformat(),
+        "eval_set_sha256": inputs.eval_hash,
+        "model_revision": REVISION,
+        "graph_sha256": GRAPH_SHA256,
+        "tokenizer_sha256": TOKENIZER_SHA256,
+        "onnxruntime_version": version("onnxruntime"),
+        "transformers_version": version("transformers"),
+        "max_pair_tokens": 128,
+        "provider": "CPUExecutionProvider",
+        "intra_threads": 2,
+        "inter_threads": 1,
+        "metrics": metrics,
+        "cases": [asdict(row) for row in rows],
+    }
+    with args.output.open("x", encoding="utf-8") as stream:
+        json.dump(report, stream, ensure_ascii=False, indent=2, allow_nan=False)
+        stream.write("\n")
+    print(json.dumps(metrics, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,448 @@
+{
+  "date": "2026-11-26",
+  "eval_set_sha256": "cfd939de9002e668a48592516183a674b410090bde266815c06f047c01a083cb",
+  "source": "PostgreSQL, frozen feed and offer-specific enrichment",
+  "metrics": {
+    "filled": {
+      "numerator": 37,
+      "denominator": 64,
+      "eligible": 64,
+      "value": 0.578125
+    },
+    "empty": {
+      "numerator": 11,
+      "denominator": 64,
+      "eligible": 64,
+      "value": 0.171875
+    },
+    "failed": {
+      "numerator": 11,
+      "denominator": 64,
+      "eligible": 64,
+      "value": 0.171875
+    },
+    "priced_shortfall": {
+      "numerator": 36,
+      "denominator": 64,
+      "eligible": 64,
+      "value": 0.5625
+    },
+    "errors": {
+      "numerator": 0,
+      "denominator": 64,
+      "eligible": 64,
+      "value": 0.0
+    },
+    "acceptable": {
+      "numerator": 47,
+      "denominator": 58,
+      "eligible": 58,
+      "value": 0.8103448275862069
+    },
+    "compatibility": {
+      "numerator": 24,
+      "denominator": 24,
+      "eligible": 24,
+      "value": 1.0
+    },
+    "slots_by_role": {
+      "exact": 67,
+      "replacement": 88,
+      "complement": 24,
+      "unpriced": 0,
+      "unknown": 0
+    },
+    "violations": {
+      "numerator": 0,
+      "denominator": 64,
+      "eligible": 64,
+      "value": 0.0
+    }
+  },
+  "complement_pairs": [
+    {
+      "case_id": "organizer-05",
+      "query": "anydesk",
+      "group": "results",
+      "slot": 2,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 4062,
+      "target_position_id": 5314,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "organizer-05",
+      "query": "anydesk",
+      "group": "results",
+      "slot": 3,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 43606,
+      "target_position_id": 528070,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "organizer-05",
+      "query": "anydesk",
+      "group": "results",
+      "slot": 4,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 53821,
+      "target_position_id": 482646,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-10",
+      "query": "офис 2024 для дома и учебы",
+      "group": "results",
+      "slot": 3,
+      "source_family_id": 391335,
+      "source_position_id": 473568,
+      "target_family_id": 4062,
+      "target_position_id": 5314,
+      "rule_reason": "Для защиты рабочих мест с офисными приложениями.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-10",
+      "query": "офис 2024 для дома и учебы",
+      "group": "results",
+      "slot": 4,
+      "source_family_id": 391335,
+      "source_position_id": 473568,
+      "target_family_id": 43606,
+      "target_position_id": 528070,
+      "rule_reason": "Для защиты рабочих мест с офисными приложениями.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-20",
+      "query": "крипто про сп 5.0",
+      "group": "results",
+      "slot": 3,
+      "source_family_id": 22268,
+      "source_position_id": 25266,
+      "target_family_id": 434134,
+      "target_position_id": 527421,
+      "rule_reason": "Для резервного копирования защищённых документов.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-20",
+      "query": "крипто про сп 5.0",
+      "group": "results",
+      "slot": 4,
+      "source_family_id": 22268,
+      "source_position_id": 25266,
+      "target_family_id": 239661,
+      "target_position_id": 469686,
+      "rule_reason": "Для резервного копирования защищённых документов.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-21",
+      "query": "rhbgnj ghj csp 5.0",
+      "group": "results",
+      "slot": 2,
+      "source_family_id": 22268,
+      "source_position_id": 25266,
+      "target_family_id": 434134,
+      "target_position_id": 527421,
+      "rule_reason": "Для резервного копирования защищённых документов.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-21",
+      "query": "rhbgnj ghj csp 5.0",
+      "group": "results",
+      "slot": 3,
+      "source_family_id": 22268,
+      "source_position_id": 25266,
+      "target_family_id": 239661,
+      "target_position_id": 469686,
+      "rule_reason": "Для резервного копирования защищённых документов.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-21",
+      "query": "rhbgnj ghj csp 5.0",
+      "group": "results",
+      "slot": 4,
+      "source_family_id": 22268,
+      "source_position_id": 25266,
+      "target_family_id": 277036,
+      "target_position_id": 339669,
+      "rule_reason": "Для резервного копирования защищённых документов.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-23",
+      "query": "криптопро jcp 2.0",
+      "group": "results",
+      "slot": 3,
+      "source_family_id": 22211,
+      "source_position_id": 198099,
+      "target_family_id": 434134,
+      "target_position_id": 527421,
+      "rule_reason": "Для резервного копирования защищённых документов.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-23",
+      "query": "криптопро jcp 2.0",
+      "group": "results",
+      "slot": 4,
+      "source_family_id": 22211,
+      "source_position_id": 198099,
+      "target_family_id": 239661,
+      "target_position_id": 469686,
+      "rule_reason": "Для резервного копирования защищённых документов.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-25",
+      "query": "энидеск",
+      "group": "results",
+      "slot": 2,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 4062,
+      "target_position_id": 5314,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-25",
+      "query": "энидеск",
+      "group": "results",
+      "slot": 3,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 43606,
+      "target_position_id": 528070,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-25",
+      "query": "энидеск",
+      "group": "results",
+      "slot": 4,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 53821,
+      "target_position_id": 482646,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-26",
+      "query": "anydsek",
+      "group": "results",
+      "slot": 2,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 4062,
+      "target_position_id": 5314,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-26",
+      "query": "anydsek",
+      "group": "results",
+      "slot": 3,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 43606,
+      "target_position_id": 528070,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-26",
+      "query": "anydsek",
+      "group": "results",
+      "slot": 4,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 53821,
+      "target_position_id": 482646,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-27",
+      "query": "any desk",
+      "group": "results",
+      "slot": 2,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 4062,
+      "target_position_id": 5314,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-27",
+      "query": "any desk",
+      "group": "results",
+      "slot": 3,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 43606,
+      "target_position_id": 528070,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-27",
+      "query": "any desk",
+      "group": "results",
+      "slot": 4,
+      "source_family_id": 306539,
+      "source_position_id": 402265,
+      "target_family_id": 53821,
+      "target_position_id": 482646,
+      "rule_reason": "Для защиты рабочих станций с удалённым доступом.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-38",
+      "query": "эшелон рубикон",
+      "group": "results",
+      "slot": 2,
+      "source_family_id": 46451,
+      "source_position_id": 519563,
+      "target_family_id": 434134,
+      "target_position_id": 527421,
+      "rule_reason": "Для резервного копирования защищённых документов.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-38",
+      "query": "эшелон рубикон",
+      "group": "results",
+      "slot": 3,
+      "source_family_id": 46451,
+      "source_position_id": 519563,
+      "target_family_id": 239661,
+      "target_position_id": 469686,
+      "rule_reason": "Для резервного копирования защищённых документов.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    },
+    {
+      "case_id": "variant-38",
+      "query": "эшелон рубикон",
+      "group": "results",
+      "slot": 4,
+      "source_family_id": 46451,
+      "source_position_id": 519563,
+      "target_family_id": 277036,
+      "target_position_id": 339669,
+      "rule_reason": "Для резервного копирования защищённых документов.",
+      "matched": {
+        "os": [
+          "Windows"
+        ]
+      }
+    }
+  ]
+}

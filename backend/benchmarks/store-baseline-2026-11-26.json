@@ -1,0 +1,2810 @@
+{
+  "eval_set_sha256": "cfd939de9002e668a48592516183a674b410090bde266815c06f047c01a083cb",
+  "eval_set_git_commit": "3e32280e24b4c17f6b333e9189b8da2c3e0e65a7",
+  "store_url": "https://store.softline.ru/",
+  "capture_date": "2026-11-26",
+  "region": "Санкт-Петербург",
+  "source": "Public Softline Store search in Chromium via Playwright. The first query was submitted with the search form to verify the search URL. Three page-load timeouts were retried, with one query captured through the search form after direct navigation timed out. Product results are the first four visible ranked cards in the default Products view; suggestions, category and vendor tabs are excluded. Timestamps are UTC.",
+  "mapping": "Product links are preserved as shown, including query parameters. Family IDs use exact feed SKU URL paths when present; otherwise a matching software data-family_id and vendor is used. Unmatched IDs are null. Feed availability requires an available offer with a positive price. Visible store price is captured as separate evidence.",
+  "status_counts": {
+    "captured": 64
+  },
+  "cases": [
+    {
+      "id": "organizer-01",
+      "query": "astra linux",
+      "search_url": "https://store.softline.ru/search/?query=astra%20linux",
+      "captured_at": "2026-11-26T11:27:08.337Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «astra linux» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Программа КриптоПро CSP 5.0",
+          "url": "https://store.softline.ru/kripto-pro/cryptopro-csp/?search_request=astra+linux&position=1",
+          "store_family_id": 22268,
+          "price_text": "От 1 476 ₽",
+          "family_id": 22268,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Astra Linux Special Edition",
+          "url": "https://store.softline.ru/astralinux/astra-linux-special-edition/?search_request=astra+linux&position=2",
+          "store_family_id": 121231,
+          "price_text": "От 294 ₽",
+          "family_id": 121231,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "ГИС Панорама Мини",
+          "url": "https://store.softline.ru/kb-panorama/gis-panorama-2011-mini/?search_request=astra+linux&position=3",
+          "store_family_id": 5758,
+          "price_text": "От 840 ₽",
+          "family_id": 5758,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Профессиональная ГИС «Панорама»",
+          "url": "https://store.softline.ru/kb-panorama/panorama-professionalnaya-gis-karta/?search_request=astra+linux&position=4",
+          "store_family_id": 5673,
+          "price_text": "От 600 ₽",
+          "family_id": 5673,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "organizer-02",
+      "query": "Microsoft Office для дома и бизнеса",
+      "search_url": "https://store.softline.ru/search/?query=Microsoft%20Office%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%BE%D0%BC%D0%B0%20%D0%B8%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0",
+      "captured_at": "2026-11-26T11:35:24.901Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «Microsoft Office для дома и бизнеса» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Microsoft Office 2024 для дома и бизнеса",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-biznesa-2024/?search_request=Microsoft+Office+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0+%D0%B8+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0&position=1",
+          "store_family_id": 391338,
+          "price_text": "36 657 ₽",
+          "family_id": 391338,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Microsoft Office 2024 для дома и учёбы",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-ucheby-2024/?search_request=Microsoft+Office+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0+%D0%B8+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0&position=2",
+          "store_family_id": 391335,
+          "price_text": "16 580 ₽",
+          "family_id": 391335,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Microsoft Office для дома и бизнеса 2021",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-biznesa-2021/?search_request=Microsoft+Office+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0+%D0%B8+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0&position=3",
+          "store_family_id": 283490,
+          "price_text": null,
+          "family_id": null,
+          "feed_available": null,
+          "store_price_visible": null
+        },
+        {
+          "rank": 4,
+          "title": "Kaspersky Security для почтовых серверов",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-security-dlya-pochtovyih-serverov/?search_request=Microsoft+Office+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0+%D0%B8+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0&position=4",
+          "store_family_id": 3707,
+          "price_text": "От 6 242,40 ₽",
+          "family_id": 3707,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "organizer-03",
+      "query": "kaspersky small office security",
+      "search_url": "https://store.softline.ru/search/?query=kaspersky%20small%20office%20security",
+      "captured_at": "2026-11-26T11:27:20.496Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «kaspersky small office security» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Kaspersky Small Office Security",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-small-office-security/?search_request=kaspersky+small+office+security&position=1",
+          "store_family_id": 3761,
+          "price_text": "От 3 368,70 ₽",
+          "family_id": 3761,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Kaspersky Small Office Security по подписке",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-small-office-security-podpiska/?search_request=kaspersky+small+office+security&position=2",
+          "store_family_id": 379232,
+          "price_text": null,
+          "family_id": 379232,
+          "feed_available": false,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "organizer-04",
+      "query": "крипто про csp 5.0",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%20csp%205.0",
+      "captured_at": "2026-11-26T11:27:26.576Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «крипто про csp 5.0» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Программа КриптоПро TSP",
+          "url": "https://store.softline.ru/kripto-pro/kripto-pro-tsp/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE+csp+5.0&position=1",
+          "store_family_id": 22181,
+          "price_text": "От 450 ₽",
+          "family_id": 22181,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "КриптоПро CSP TLS",
+          "url": "https://store.softline.ru/kripto-pro/kriptopro-csp-tls/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE+csp+5.0&position=2",
+          "store_family_id": 385280,
+          "price_text": "От 20 337 ₽",
+          "family_id": 385280,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Программа КриптоПро CSP 5.0",
+          "url": "https://store.softline.ru/kripto-pro/cryptopro-csp/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE+csp+5.0&position=3",
+          "store_family_id": 22268,
+          "price_text": "От 1 476 ₽",
+          "family_id": 22268,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "КриптоАРМ ГОСТ",
+          "url": "https://store.softline.ru/digt/digt-kriptoarm-gost/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE+csp+5.0&position=4",
+          "store_family_id": 235886,
+          "price_text": "От 1 450 ₽",
+          "family_id": 235886,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "organizer-05",
+      "query": "anydesk",
+      "search_url": "https://store.softline.ru/search/?query=anydesk",
+      "captured_at": "2026-11-26T11:27:29.096Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «anydesk» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "AnyDesk",
+          "url": "https://store.softline.ru/anydesk/anydesk/?search_request=anydesk&position=1",
+          "store_family_id": 306539,
+          "price_text": "От 24 575 ₽",
+          "family_id": 306539,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Joint SOHO",
+          "url": "https://store.softline.ru/joint/joint-soho/?search_request=anydesk&position=2",
+          "store_family_id": 445243,
+          "price_text": "13 000 ₽",
+          "family_id": 445243,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "organizer-06",
+      "query": "кибер бэкап",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%20%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF",
+      "captured_at": "2026-11-26T11:27:32.153Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «кибер бэкап» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Кибер Бэкап Стандартная редакция",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF&position=1",
+          "store_family_id": 173614,
+          "price_text": "От 284 ₽",
+          "family_id": 173614,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Кибер Бэкап Расширенная редакция",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap-rasshirennaya/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF&position=2",
+          "store_family_id": 173615,
+          "price_text": "От 155 ₽",
+          "family_id": 173615,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Кибер Бэкап Старт",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap-start/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF&position=3",
+          "store_family_id": 444870,
+          "price_text": "От 1 370 ₽",
+          "family_id": 444870,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Кибер Бэкап Облачный",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap-oblacnyi/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF&position=4",
+          "store_family_id": 442025,
+          "price_text": "От 4 ₽",
+          "family_id": 442025,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "organizer-07",
+      "query": "сканер-вс",
+      "search_url": "https://store.softline.ru/search/?query=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D0%B2%D1%81",
+      "captured_at": "2026-11-26T11:27:39.824Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «сканер-вс» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Эшелон «СКАНЕР-ВС»",
+          "url": "https://store.softline.ru/npo-echelon/eshelon-skaner-vs/?search_request=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D0%B2%D1%81&position=1",
+          "store_family_id": 46421,
+          "price_text": "От 1 440 ₽",
+          "family_id": 46421,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Сканер-кольцо MERTECH X21 BLE Dongle P2D SR USB (комплект)",
+          "url": "https://store.softline.ru/mertech/m-er4879-466871/?search_request=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D0%B2%D1%81&position=2",
+          "store_family_id": null,
+          "price_text": "13 500 ₽",
+          "family_id": -466870,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Сканер штрихкодов Datalogic Magellan 9550i",
+          "url": "https://store.softline.ru/datalogic/9500321311-000331-520684/?search_request=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D0%B2%D1%81&position=3",
+          "store_family_id": null,
+          "price_text": "135 817 ₽",
+          "family_id": -520682,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Сканер-кольцо MERTECH X21 BLE Dongle P2D MR USB (комплект)",
+          "url": "https://store.softline.ru/mertech/m-er4881-466870/?search_request=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D0%B2%D1%81&position=4",
+          "store_family_id": null,
+          "price_text": "16 052 ₽",
+          "family_id": -466870,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "organizer-08",
+      "query": "мтс",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BC%D1%82%D1%81",
+      "captured_at": "2026-11-26T11:27:42.654Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «мтс» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "МТС Линк Стандарт",
+          "url": "https://store.softline.ru/webinar/mts-link-standart/?search_request=%D0%BC%D1%82%D1%81&position=1",
+          "store_family_id": 447242,
+          "price_text": "3 600 ₽",
+          "family_id": 447242,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "МТС Линк Optimum 30",
+          "url": "https://store.softline.ru/webinar/mts-link-optimum-30/?search_request=%D0%BC%D1%82%D1%81&position=2",
+          "store_family_id": 414326,
+          "price_text": "6 620 ₽",
+          "family_id": 414326,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "МТС Линк Про",
+          "url": "https://store.softline.ru/webinar/mts-link-pro/?search_request=%D0%BC%D1%82%D1%81&position=3",
+          "store_family_id": 447243,
+          "price_text": "4 500 ₽",
+          "family_id": 447243,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "МТС Линк Pro 150",
+          "url": "https://store.softline.ru/webinar/mts-link-pro-150/?search_request=%D0%BC%D1%82%D1%81&position=4",
+          "store_family_id": 414343,
+          "price_text": null,
+          "family_id": null,
+          "feed_available": null,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "organizer-09",
+      "query": "max patrol",
+      "search_url": "https://store.softline.ru/search/?query=max%20patrol",
+      "captured_at": "2026-11-26T11:27:45.574Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «max patrol» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Max Patrol VM",
+          "url": "https://store.softline.ru/positive-technologies/max-patrol-vm/?search_request=max+patrol&position=1",
+          "store_family_id": 312503,
+          "price_text": null,
+          "family_id": null,
+          "feed_available": null,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "organizer-10",
+      "query": "365",
+      "search_url": "https://store.softline.ru/search/?query=365",
+      "captured_at": "2026-11-26T11:27:48.914Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «365» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "CorelDRAW Graphics Suite. Подписка 365-Day",
+          "url": "https://store.softline.ru/corel/coreldraw-graphics-suite-2021/?search_request=365&position=1",
+          "store_family_id": 265116,
+          "price_text": "66 497 ₽",
+          "family_id": 265116,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Microsoft 365 корпоративный (Enterprise)",
+          "url": "https://store.softline.ru/microsoft/office-365-business/?search_request=365&position=2",
+          "store_family_id": 65824,
+          "price_text": null,
+          "family_id": 65824,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 3,
+          "title": "Microsoft 365 Family (для семьи)",
+          "url": "https://store.softline.ru/microsoft/microsoft-365-for-family/?search_request=365&position=3",
+          "store_family_id": 165034,
+          "price_text": "11 272 ₽",
+          "family_id": 165034,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Microsoft 365 Personal (Персональный)",
+          "url": "https://store.softline.ru/microsoft/microsoft-365-personal/?search_request=365&position=4",
+          "store_family_id": 283494,
+          "price_text": "9 123 ₽",
+          "family_id": 283494,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-01",
+      "query": "астра линукс",
+      "search_url": "https://store.softline.ru/search/?query=%D0%B0%D1%81%D1%82%D1%80%D0%B0%20%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81",
+      "captured_at": "2026-11-26T11:27:53.083Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «астра линукс» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "ALD Pro",
+          "url": "https://store.softline.ru/astralinux/ald-pro/?search_request=%D0%B0%D1%81%D1%82%D1%80%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81&position=1",
+          "store_family_id": 287015,
+          "price_text": "От 49 ₽",
+          "family_id": 287015,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "RuBackup OneClick",
+          "url": "https://store.softline.ru/astralinux/rubackup-oneclick/?search_request=%D0%B0%D1%81%D1%82%D1%80%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81&position=2",
+          "store_family_id": 406074,
+          "price_text": "От 761 000 ₽",
+          "family_id": 406074,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Astra Linux Special Edition",
+          "url": "https://store.softline.ru/astralinux/astra-linux-special-edition/?search_request=%D0%B0%D1%81%D1%82%D1%80%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81&position=3",
+          "store_family_id": 121231,
+          "price_text": "От 294 ₽",
+          "family_id": 121231,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Программа КриптоПро CSP 5.0",
+          "url": "https://store.softline.ru/kripto-pro/cryptopro-csp/?search_request=%D0%B0%D1%81%D1%82%D1%80%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81&position=4",
+          "store_family_id": 22268,
+          "price_text": "От 1 476 ₽",
+          "family_id": 22268,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-02",
+      "query": "для астры линукс специальная редакция",
+      "search_url": "https://store.softline.ru/search/?query=%D0%B4%D0%BB%D1%8F%20%D0%B0%D1%81%D1%82%D1%80%D1%8B%20%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81%20%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%86%D0%B8%D1%8F",
+      "captured_at": "2026-11-26T11:27:56.108Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «для астры линукс специальная редакция» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Astra Linux Special Edition",
+          "url": "https://store.softline.ru/astralinux/astra-linux-special-edition/?search_request=%D0%B4%D0%BB%D1%8F+%D0%B0%D1%81%D1%82%D1%80%D1%8B+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81+%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%86%D0%B8%D1%8F&position=1",
+          "store_family_id": 121231,
+          "price_text": "От 294 ₽",
+          "family_id": 121231,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-03",
+      "query": "astra linxu",
+      "search_url": "https://store.softline.ru/search/?query=astra%20linxu",
+      "captured_at": "2026-11-26T11:28:03.025Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «astra linxu» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "ALD Pro",
+          "url": "https://store.softline.ru/astralinux/ald-pro/?search_request=astra+linxu&ai_search=1&position=1",
+          "store_family_id": 287015,
+          "price_text": "От 49 ₽",
+          "family_id": 287015,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "RuPost",
+          "url": "https://store.softline.ru/astralinux/rupost/?search_request=astra+linxu&ai_search=1&position=2",
+          "store_family_id": 325560,
+          "price_text": null,
+          "family_id": null,
+          "feed_available": null,
+          "store_price_visible": null
+        },
+        {
+          "rank": 3,
+          "title": "Workspad",
+          "url": "https://store.softline.ru/astralinux/workspad/?search_request=astra+linxu&ai_search=1&position=3",
+          "store_family_id": 300796,
+          "price_text": "От 5 000 ₽",
+          "family_id": 300796,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Astra Configuration Manager",
+          "url": "https://store.softline.ru/astralinux/astra-configuration-manager/?search_request=astra+linxu&ai_search=1&position=4",
+          "store_family_id": 377090,
+          "price_text": "От 340 ₽",
+          "family_id": 377090,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-04",
+      "query": "фыекф дштгч",
+      "search_url": "https://store.softline.ru/search/?query=%D1%84%D1%8B%D0%B5%D0%BA%D1%84%20%D0%B4%D1%88%D1%82%D0%B3%D1%87",
+      "captured_at": "2026-11-26T11:28:06.731Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «astra linux» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Программа КриптоПро CSP 5.0",
+          "url": "https://store.softline.ru/kripto-pro/cryptopro-csp/?search_request=astra+linux&position=1",
+          "store_family_id": 22268,
+          "price_text": "От 1 476 ₽",
+          "family_id": 22268,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Astra Linux Special Edition",
+          "url": "https://store.softline.ru/astralinux/astra-linux-special-edition/?search_request=astra+linux&position=2",
+          "store_family_id": 121231,
+          "price_text": "От 294 ₽",
+          "family_id": 121231,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "ГИС Панорама Мини",
+          "url": "https://store.softline.ru/kb-panorama/gis-panorama-2011-mini/?search_request=astra+linux&position=3",
+          "store_family_id": 5758,
+          "price_text": "От 840 ₽",
+          "family_id": 5758,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Профессиональная ГИС «Панорама»",
+          "url": "https://store.softline.ru/kb-panorama/panorama-professionalnaya-gis-karta/?search_request=astra+linux&position=4",
+          "store_family_id": 5673,
+          "price_text": "От 600 ₽",
+          "family_id": 5673,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-05",
+      "query": "astra linux special edition",
+      "search_url": "https://store.softline.ru/search/?query=astra%20linux%20special%20edition",
+      "captured_at": "2026-11-26T11:28:10.338Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «astra linux special edition» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Программа КриптоПро CSP 5.0",
+          "url": "https://store.softline.ru/kripto-pro/cryptopro-csp/?search_request=astra+linux+special+edition&position=1",
+          "store_family_id": 22268,
+          "price_text": "От 1 476 ₽",
+          "family_id": 22268,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Astra Linux Special Edition",
+          "url": "https://store.softline.ru/astralinux/astra-linux-special-edition/?search_request=astra+linux+special+edition&position=2",
+          "store_family_id": 121231,
+          "price_text": "От 294 ₽",
+          "family_id": 121231,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "ГИС Панорама Мини",
+          "url": "https://store.softline.ru/kb-panorama/gis-panorama-2011-mini/?search_request=astra+linux+special+edition&position=3",
+          "store_family_id": 5758,
+          "price_text": "От 840 ₽",
+          "family_id": 5758,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Эшелон «СКАНЕР-ВС»",
+          "url": "https://store.softline.ru/npo-echelon/eshelon-skaner-vs/?search_request=astra+linux+special+edition&position=4",
+          "store_family_id": 46421,
+          "price_text": "От 1 440 ₽",
+          "family_id": 46421,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-06",
+      "query": "альд про",
+      "search_url": "https://store.softline.ru/search/?query=%D0%B0%D0%BB%D1%8C%D0%B4%20%D0%BF%D1%80%D0%BE",
+      "captured_at": "2026-11-26T11:28:14.678Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «альд про» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "ALD Pro",
+          "url": "https://store.softline.ru/astralinux/ald-pro/?search_request=%D0%B0%D0%BB%D1%8C%D0%B4+%D0%BF%D1%80%D0%BE&position=1",
+          "store_family_id": 287015,
+          "price_text": "От 49 ₽",
+          "family_id": 287015,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "PROMT Neural Translation Server",
+          "url": "https://store.softline.ru/promt/promt-neural-transiation-server/?search_request=%D0%B0%D0%BB%D1%8C%D0%B4+%D0%BF%D1%80%D0%BE&position=2",
+          "store_family_id": 286695,
+          "price_text": "От 10 000 ₽",
+          "family_id": 286695,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Granulex Recovery",
+          "url": "https://store.softline.ru/mdis/granulex-recovery/?search_request=%D0%B0%D0%BB%D1%8C%D0%B4+%D0%BF%D1%80%D0%BE&position=3",
+          "store_family_id": 413988,
+          "price_text": "От 300 ₽",
+          "family_id": 413988,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Granulex Insight",
+          "url": "https://store.softline.ru/mdis/granulex-insight/?search_request=%D0%B0%D0%BB%D1%8C%D0%B4+%D0%BF%D1%80%D0%BE&position=4",
+          "store_family_id": 414023,
+          "price_text": "От 59 850 ₽",
+          "family_id": 414023,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-07",
+      "query": "майкрософт офис 2024 дом бизнес",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BC%D0%B0%D0%B9%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82%20%D0%BE%D1%84%D0%B8%D1%81%202024%20%D0%B4%D0%BE%D0%BC%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81",
+      "captured_at": "2026-11-26T11:28:17.931Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «майкрософт офис 2024 дом бизнес» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Microsoft Office 2024 для дома и бизнеса",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-biznesa-2024/?search_request=%D0%BC%D0%B0%D0%B9%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+%D0%BE%D1%84%D0%B8%D1%81+2024+%D0%B4%D0%BE%D0%BC+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81&position=1",
+          "store_family_id": 391338,
+          "price_text": "36 657 ₽",
+          "family_id": 391338,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Microsoft Office 2024 для дома и учёбы",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-ucheby-2024/?search_request=%D0%BC%D0%B0%D0%B9%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+%D0%BE%D1%84%D0%B8%D1%81+2024+%D0%B4%D0%BE%D0%BC+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81&position=2",
+          "store_family_id": 391335,
+          "price_text": "16 580 ₽",
+          "family_id": 391335,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-08",
+      "query": "microsoft office home and business 2024",
+      "search_url": "https://store.softline.ru/search/?query=microsoft%20office%20home%20and%20business%202024",
+      "captured_at": "2026-11-26T11:28:21.036Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «microsoft office home and business 2024» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Microsoft Office 2024 для дома и бизнеса",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-biznesa-2024/?search_request=microsoft+office+home+and+business+2024&position=1",
+          "store_family_id": 391338,
+          "price_text": "36 657 ₽",
+          "family_id": 391338,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-09",
+      "query": "микрософт оффис для домашнего бизнеса 2024",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82%20%D0%BE%D1%84%D1%84%D0%B8%D1%81%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0%202024",
+      "captured_at": "2026-11-26T11:28:28.042Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «микрософт оффис для домашнего бизнеса 2024» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Microsoft Office 2024 для дома и бизнеса",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-biznesa-2024/?search_request=%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+%D0%BE%D1%84%D1%84%D0%B8%D1%81+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B3%D0%BE+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0+2024&ai_search=1&position=1",
+          "store_family_id": 391338,
+          "price_text": "36 657 ₽",
+          "family_id": 391338,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Microsoft Office 2024 для дома и учёбы",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-ucheby-2024/?search_request=%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+%D0%BE%D1%84%D1%84%D0%B8%D1%81+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B3%D0%BE+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0+2024&ai_search=1&position=2",
+          "store_family_id": 391335,
+          "price_text": "16 580 ₽",
+          "family_id": 391335,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "OfficeSuite для дома и бизнеса",
+          "url": "https://store.softline.ru/mobilesystems/officesuite-dlya-doma-i-biznesa/?search_request=%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+%D0%BE%D1%84%D1%84%D0%B8%D1%81+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B3%D0%BE+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0+2024&ai_search=1&position=3",
+          "store_family_id": 326068,
+          "price_text": null,
+          "family_id": 326068,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 4,
+          "title": "Microsoft Project Professional 2024",
+          "url": "https://store.softline.ru/microsoft/microsoft-project-professional-2024/?search_request=%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+%D0%BE%D1%84%D1%84%D0%B8%D1%81+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B3%D0%BE+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0+2024&ai_search=1&position=4",
+          "store_family_id": 391341,
+          "price_text": "176 992 ₽",
+          "family_id": 391341,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-10",
+      "query": "офис 2024 для дома и учебы",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BE%D1%84%D0%B8%D1%81+2024+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0+%D0%B8+%D1%83%D1%87%D0%B5%D0%B1%D1%8B",
+      "captured_at": "2026-11-26T11:33:43.817Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «офис 2024 для дома и учебы» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Microsoft Office 2024 для дома и учёбы",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-ucheby-2024/?search_request=%D0%BE%D1%84%D0%B8%D1%81+2024+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0+%D0%B8+%D1%83%D1%87%D0%B5%D0%B1%D1%8B&position=1",
+          "store_family_id": 391335,
+          "price_text": "16 580 ₽",
+          "family_id": 391335,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Microsoft 365 Family (для семьи)",
+          "url": "https://store.softline.ru/microsoft/microsoft-365-for-family/?search_request=%D0%BE%D1%84%D0%B8%D1%81+2024+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0+%D0%B8+%D1%83%D1%87%D0%B5%D0%B1%D1%8B&position=2",
+          "store_family_id": 165034,
+          "price_text": "11 272 ₽",
+          "family_id": 165034,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-11",
+      "query": "майкрософт 365 семейный",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BC%D0%B0%D0%B9%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82%20365%20%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D0%BD%D1%8B%D0%B9",
+      "captured_at": "2026-11-26T11:28:41.144Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «майкрософт 365 семейный» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Microsoft 365 Family (для семьи)",
+          "url": "https://store.softline.ru/microsoft/microsoft-365-for-family/?search_request=%D0%BC%D0%B0%D0%B9%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+365+%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D0%BD%D1%8B%D0%B9&ai_search=1&position=1",
+          "store_family_id": 165034,
+          "price_text": "11 272 ₽",
+          "family_id": 165034,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Microsoft 365 Personal (Персональный)",
+          "url": "https://store.softline.ru/microsoft/microsoft-365-personal/?search_request=%D0%BC%D0%B0%D0%B9%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+365+%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D0%BD%D1%8B%D0%B9&ai_search=1&position=2",
+          "store_family_id": 283494,
+          "price_text": "9 123 ₽",
+          "family_id": 283494,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Microsoft 365 бизнес стандарт",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-365-business-premium-po-podpiske/?search_request=%D0%BC%D0%B0%D0%B9%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+365+%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D0%BD%D1%8B%D0%B9&ai_search=1&position=3",
+          "store_family_id": 169704,
+          "price_text": null,
+          "family_id": 169704,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 4,
+          "title": "Microsoft 365 корпоративный (Enterprise)",
+          "url": "https://store.softline.ru/microsoft/office-365-business/?search_request=%D0%BC%D0%B0%D0%B9%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+365+%D1%81%D0%B5%D0%BC%D0%B5%D0%B9%D0%BD%D1%8B%D0%B9&ai_search=1&position=4",
+          "store_family_id": 65824,
+          "price_text": null,
+          "family_id": 65824,
+          "feed_available": false,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "variant-12",
+      "query": "microsoft 365 personal",
+      "search_url": "https://store.softline.ru/search/?query=microsoft%20365%20personal",
+      "captured_at": "2026-11-26T11:28:44.115Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «microsoft 365 personal» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Microsoft 365 Personal (Персональный)",
+          "url": "https://store.softline.ru/microsoft/microsoft-365-personal/?search_request=microsoft+365+personal&position=1",
+          "store_family_id": 283494,
+          "price_text": "9 123 ₽",
+          "family_id": 283494,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Microsoft 365 Family (для семьи)",
+          "url": "https://store.softline.ru/microsoft/microsoft-365-for-family/?search_request=microsoft+365+personal&position=2",
+          "store_family_id": 165034,
+          "price_text": "11 272 ₽",
+          "family_id": 165034,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-13",
+      "query": "vbrhjcjan 365 lkz ctvmb",
+      "search_url": "https://store.softline.ru/search/?query=vbrhjcjan%20365%20lkz%20ctvmb",
+      "captured_at": "2026-11-26T11:28:47.467Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «микрософт 365 для семьи» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Microsoft 365 Family (для семьи)",
+          "url": "https://store.softline.ru/microsoft/microsoft-365-for-family/?search_request=%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+365+%D0%B4%D0%BB%D1%8F+%D1%81%D0%B5%D0%BC%D1%8C%D0%B8&position=1",
+          "store_family_id": 165034,
+          "price_text": "11 272 ₽",
+          "family_id": 165034,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Microsoft 365 Personal (Персональный)",
+          "url": "https://store.softline.ru/microsoft/microsoft-365-personal/?search_request=%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+365+%D0%B4%D0%BB%D1%8F+%D1%81%D0%B5%D0%BC%D1%8C%D0%B8&position=2",
+          "store_family_id": 283494,
+          "price_text": "9 123 ₽",
+          "family_id": 283494,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Microsoft Office 2024 для дома и бизнеса",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-biznesa-2024/?search_request=%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+365+%D0%B4%D0%BB%D1%8F+%D1%81%D0%B5%D0%BC%D1%8C%D0%B8&position=3",
+          "store_family_id": 391338,
+          "price_text": "36 657 ₽",
+          "family_id": 391338,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Microsoft Office 2024 для дома и учёбы",
+          "url": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-ucheby-2024/?search_request=%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BE%D1%84%D1%82+365+%D0%B4%D0%BB%D1%8F+%D1%81%D0%B5%D0%BC%D1%8C%D0%B8&position=4",
+          "store_family_id": 391335,
+          "price_text": "16 580 ₽",
+          "family_id": 391335,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-14",
+      "query": "ксос касперского",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D1%81%D0%BE%D1%81%20%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE",
+      "captured_at": "2026-11-26T11:28:51.346Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «ксос касперского» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Пылесос Kitfort КТ-5241",
+          "url": "https://store.softline.ru/kitfort/5241-541932/?search_request=%D0%BA%D1%81%D0%BE%D1%81+%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE&ai_search=1&position=1",
+          "store_family_id": null,
+          "price_text": "8 140 ₽",
+          "family_id": -541932,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Kaspersky Security for xSP",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-security-for-xsp/?search_request=%D0%BA%D1%81%D0%BE%D1%81+%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE&ai_search=1&position=2",
+          "store_family_id": 3655,
+          "price_text": "От 52 704 ₽",
+          "family_id": 3655,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Kaspersky Anti-Virus for xSP",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-anti-virus-for-xsp/?search_request=%D0%BA%D1%81%D0%BE%D1%81+%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE&ai_search=1&position=3",
+          "store_family_id": 3667,
+          "price_text": "От 28 035 ₽",
+          "family_id": 3667,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Кронштейн Kromax CASPER Casper-204",
+          "url": "https://store.softline.ru/kromax/20176-93153/?search_request=%D0%BA%D1%81%D0%BE%D1%81+%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE&ai_search=1&position=4",
+          "store_family_id": null,
+          "price_text": "1 738 ₽",
+          "family_id": -93153,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-15",
+      "query": "kasperski smal office securty",
+      "search_url": "https://store.softline.ru/search/?query=kasperski%20smal%20office%20securty",
+      "captured_at": "2026-11-26T11:28:57.926Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «kasperski smal office securty» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Kaspersky Small Office Security по подписке",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-small-office-security-podpiska/?search_request=kasperski+smal+office+securty&ai_search=1&position=1",
+          "store_family_id": 379232,
+          "price_text": null,
+          "family_id": 379232,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 2,
+          "title": "Kaspersky Security для виртуальных и облачных сред",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-security-for-virtualization/?search_request=kasperski+smal+office+securty&ai_search=1&position=2",
+          "store_family_id": 3872,
+          "price_text": "От 713,79 ₽",
+          "family_id": 3872,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Kaspersky Small Office Security",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-small-office-security/?search_request=kasperski+smal+office+securty&ai_search=1&position=3",
+          "store_family_id": 3761,
+          "price_text": "От 3 368,70 ₽",
+          "family_id": 3761,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Kaspersky Secure Mobility Management",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-secure-mobility-management/?search_request=kasperski+smal+office+securty&ai_search=1&position=4",
+          "store_family_id": 443394,
+          "price_text": "От 33 705 ₽",
+          "family_id": 443394,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-16",
+      "query": "касперский смолл офис секьюрити",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BC%D0%BE%D0%BB%D0%BB%20%D0%BE%D1%84%D0%B8%D1%81%20%D1%81%D0%B5%D0%BA%D1%8C%D1%8E%D1%80%D0%B8%D1%82%D0%B8",
+      "captured_at": "2026-11-26T11:29:04.735Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «касперский смолл офис секьюрити» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Kaspersky Secure Mobility Management",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-secure-mobility-management/?search_request=%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9+%D1%81%D0%BC%D0%BE%D0%BB%D0%BB+%D0%BE%D1%84%D0%B8%D1%81+%D1%81%D0%B5%D0%BA%D1%8C%D1%8E%D1%80%D0%B8%D1%82%D0%B8&ai_search=1&position=1",
+          "store_family_id": 443394,
+          "price_text": "От 33 705 ₽",
+          "family_id": 443394,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Kaspersky Security для виртуальных и облачных сред",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-security-for-virtualization/?search_request=%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9+%D1%81%D0%BC%D0%BE%D0%BB%D0%BB+%D0%BE%D1%84%D0%B8%D1%81+%D1%81%D0%B5%D0%BA%D1%8C%D1%8E%D1%80%D0%B8%D1%82%D0%B8&ai_search=1&position=2",
+          "store_family_id": 3872,
+          "price_text": "От 713,79 ₽",
+          "family_id": 3872,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Kaspersky Symphony MDR",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-symphony-mdr/?search_request=%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9+%D1%81%D0%BC%D0%BE%D0%BB%D0%BB+%D0%BE%D1%84%D0%B8%D1%81+%D1%81%D0%B5%D0%BA%D1%8C%D1%8E%D1%80%D0%B8%D1%82%D0%B8&ai_search=1&position=3",
+          "store_family_id": 305787,
+          "price_text": "От 2 592 675 ₽",
+          "family_id": 305787,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Microsoft SQL Server CAL",
+          "url": "https://store.softline.ru/microsoft/microsoft-sql-server-cal/?search_request=%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9+%D1%81%D0%BC%D0%BE%D0%BB%D0%BB+%D0%BE%D1%84%D0%B8%D1%81+%D1%81%D0%B5%D0%BA%D1%8C%D1%8E%D1%80%D0%B8%D1%82%D0%B8&ai_search=1&position=4",
+          "store_family_id": 1940,
+          "price_text": null,
+          "family_id": 1940,
+          "feed_available": false,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "variant-17",
+      "query": "rfcgthcrbq cvjkk jabc ctrm.hbnb",
+      "search_url": "https://store.softline.ru/search/?query=rfcgthcrbq%20cvjkk%20jabc%20ctrm.hbnb",
+      "captured_at": "2026-11-26T11:29:09.868Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «rfcgthcrbq cvjkk jabc ctrm.hbnb» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Контур.Толк",
+          "url": "https://store.softline.ru/kontur/konturtolk/?search_request=rfcgthcrbq+cvjkk+jabc+ctrm.hbnb&ai_search=1&position=1",
+          "store_family_id": 337262,
+          "price_text": "От 1 390 ₽",
+          "family_id": 337262,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "MikroTik Universal indoor case for RBM33G",
+          "url": "https://store.softline.ru/mikrotik/ca433u-521110/?search_request=rfcgthcrbq+cvjkk+jabc+ctrm.hbnb&ai_search=1&position=2",
+          "store_family_id": null,
+          "price_text": "2 083 ₽",
+          "family_id": -521110,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Радиатор процессора для сервера/ 1U STD CPU Heatsink for R660XS",
+          "url": "https://store.softline.ru/dell/412-bbfp-487319/?search_request=rfcgthcrbq+cvjkk+jabc+ctrm.hbnb&ai_search=1&position=3",
+          "store_family_id": null,
+          "price_text": "7 560 ₽",
+          "family_id": -487319,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Тонер-картридж/ CRG 070 BK (3000 стр)",
+          "url": "https://store.softline.ru/canon/5639c002-467160/?search_request=rfcgthcrbq+cvjkk+jabc+ctrm.hbnb&ai_search=1&position=4",
+          "store_family_id": null,
+          "price_text": "12 218 ₽",
+          "family_id": -467160,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-18",
+      "query": "kaspersky endpoint security cloud",
+      "search_url": "https://store.softline.ru/search/?query=kaspersky%20endpoint%20security%20cloud",
+      "captured_at": "2026-11-26T11:29:14.716Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «kaspersky endpoint security cloud» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Kaspersky Endpoint Security Cloud",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-endpoint-security-dlya-biznesa-cloud/?search_request=kaspersky+endpoint+security+cloud&position=1",
+          "store_family_id": 4052,
+          "price_text": "От 12 591 ₽",
+          "family_id": 4052,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Kaspersky Endpoint Security для бизнеса Стандартный",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-endpoint-security-dlya-biznesa-standartnyiy/?search_request=kaspersky+endpoint+security+cloud&position=2",
+          "store_family_id": 3953,
+          "price_text": "От 1 427,57 ₽",
+          "family_id": 3953,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Kaspersky Endpoint Security для бизнеса Расширенный",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-endpoint-security-dlya-biznesa-rasshirennyiy/?search_request=kaspersky+endpoint+security+cloud&position=3",
+          "store_family_id": 3935,
+          "price_text": "От 2 854,03 ₽",
+          "family_id": 3935,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Kaspersky Total Security для бизнеса",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-total-security-dlya-biznesa/?search_request=kaspersky+endpoint+security+cloud&position=4",
+          "store_family_id": 3971,
+          "price_text": "От 19 907,10 ₽",
+          "family_id": 3971,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-19",
+      "query": "криптопро цсп 5",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE%20%D1%86%D1%81%D0%BF%205",
+      "captured_at": "2026-11-26T11:29:19.018Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «криптопро цсп 5» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Программа КриптоПро CSP 5.0",
+          "url": "https://store.softline.ru/kripto-pro/cryptopro-csp/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE+%D1%86%D1%81%D0%BF+5&position=1",
+          "store_family_id": 22268,
+          "price_text": "От 1 476 ₽",
+          "family_id": 22268,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "КриптоПро CSP TLS",
+          "url": "https://store.softline.ru/kripto-pro/kriptopro-csp-tls/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE+%D1%86%D1%81%D0%BF+5&position=2",
+          "store_family_id": 385280,
+          "price_text": "От 20 337 ₽",
+          "family_id": 385280,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Программа КриптоПро TSP",
+          "url": "https://store.softline.ru/kripto-pro/kripto-pro-tsp/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE+%D1%86%D1%81%D0%BF+5&position=3",
+          "store_family_id": 22181,
+          "price_text": "От 450 ₽",
+          "family_id": 22181,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "КриптоАРМ ГОСТ",
+          "url": "https://store.softline.ru/digt/digt-kriptoarm-gost/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE+%D1%86%D1%81%D0%BF+5&position=4",
+          "store_family_id": 235886,
+          "price_text": "От 1 450 ₽",
+          "family_id": 235886,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-20",
+      "query": "крипто про сп 5.0",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%20%D1%81%D0%BF%205.0",
+      "captured_at": "2026-11-26T11:29:26.243Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «крипто про сп 5.0» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Программа КриптоПро CSP 5.0",
+          "url": "https://store.softline.ru/kripto-pro/cryptopro-csp/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE+%D1%81%D0%BF+5.0&position=1",
+          "store_family_id": 22268,
+          "price_text": "От 1 476 ₽",
+          "family_id": 22268,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "КриптоАРМ ГОСТ",
+          "url": "https://store.softline.ru/digt/digt-kriptoarm-gost/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE+%D1%81%D0%BF+5.0&position=2",
+          "store_family_id": 235886,
+          "price_text": "От 1 450 ₽",
+          "family_id": 235886,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Postgres Pro Enterprise для 1С",
+          "url": "https://store.softline.ru/postgrespro/postgres-pro-enterprise-dlia-1s/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE+%D1%81%D0%BF+5.0&position=3",
+          "store_family_id": 427450,
+          "price_text": "От 15 285 ₽",
+          "family_id": 427450,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "СКЗИ «Крипто-КОМ»",
+          "url": "https://store.softline.ru/signalcom/skzi-kripto-kom-32/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE+%D1%81%D0%BF+5.0&position=4",
+          "store_family_id": 235705,
+          "price_text": "От 3 500 ₽",
+          "family_id": 235705,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-21",
+      "query": "rhbgnj ghj csp 5.0",
+      "search_url": "https://store.softline.ru/search/?query=rhbgnj%20ghj%20csp%205.0",
+      "captured_at": "2026-11-26T11:29:34.668Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «rhbgnj ghj csp 5.0» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Программа КриптоПро CSP 5.0",
+          "url": "https://store.softline.ru/kripto-pro/cryptopro-csp/?search_request=rhbgnj+ghj+csp+5.0&position=1",
+          "store_family_id": 22268,
+          "price_text": "От 1 476 ₽",
+          "family_id": 22268,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-22",
+      "query": "cryptopro csp 5.0",
+      "search_url": "https://store.softline.ru/search/?query=cryptopro%20csp%205.0",
+      "captured_at": "2026-11-26T11:29:38.541Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «cryptopro csp 5.0» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Программа КриптоПро CSP 5.0",
+          "url": "https://store.softline.ru/kripto-pro/cryptopro-csp/?search_request=cryptopro+csp+5.0&position=1",
+          "store_family_id": 22268,
+          "price_text": "От 1 476 ₽",
+          "family_id": 22268,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-23",
+      "query": "криптопро jcp 2.0",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE%20jcp%202.0",
+      "captured_at": "2026-11-26T11:29:42.496Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «криптопро jcp 2.0» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "КриптоПро JCP 2.0",
+          "url": "https://store.softline.ru/kripto-pro/kripto-pro-jcp/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE+jcp+2.0&position=1",
+          "store_family_id": 22211,
+          "price_text": "От 525 ₽",
+          "family_id": 22211,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Signal-COM JCP",
+          "url": "https://store.softline.ru/signalcom/signal-com-jcp/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE+jcp+2.0&position=2",
+          "store_family_id": 354844,
+          "price_text": "От 40 000 ₽",
+          "family_id": 354844,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-24",
+      "query": "криптопро csp tls",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE%20csp%20tls",
+      "captured_at": "2026-11-26T11:29:46.920Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «криптопро csp tls» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "КриптоПро CSP TLS",
+          "url": "https://store.softline.ru/kripto-pro/kriptopro-csp-tls/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE+csp+tls&position=1",
+          "store_family_id": 385280,
+          "price_text": "От 20 337 ₽",
+          "family_id": 385280,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Программа КриптоПро CSP 5.0",
+          "url": "https://store.softline.ru/kripto-pro/cryptopro-csp/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE+csp+tls&position=2",
+          "store_family_id": 22268,
+          "price_text": "От 1 476 ₽",
+          "family_id": 22268,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Программа КриптоПро NGate",
+          "url": "https://store.softline.ru/kripto-pro/kriptopro-ngate/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE+csp+tls&position=3",
+          "store_family_id": 167189,
+          "price_text": "От 2 037 ₽",
+          "family_id": 167189,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "КриптоПро JavaCSP",
+          "url": "https://store.softline.ru/kripto-pro/kriptopro-javacsp/?search_request=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF%D1%80%D0%BE+csp+tls&position=4",
+          "store_family_id": 385279,
+          "price_text": "От 12 615 ₽",
+          "family_id": 385279,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-25",
+      "query": "энидеск",
+      "search_url": "https://store.softline.ru/search/?query=%D1%8D%D0%BD%D0%B8%D0%B4%D0%B5%D1%81%D0%BA",
+      "captured_at": "2026-11-26T11:29:49.036Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «энидеск» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "AnyDesk",
+          "url": "https://store.softline.ru/anydesk/anydesk/?search_request=%D1%8D%D0%BD%D0%B8%D0%B4%D0%B5%D1%81%D0%BA&position=1",
+          "store_family_id": 306539,
+          "price_text": "От 24 575 ₽",
+          "family_id": 306539,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-26",
+      "query": "anydsek",
+      "search_url": "https://store.softline.ru/search/?query=anydsek",
+      "captured_at": "2026-11-26T11:29:52.617Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «anydsek» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "AnyDesk",
+          "url": "https://store.softline.ru/anydesk/anydesk/?search_request=anydsek&ai_search=1&position=1",
+          "store_family_id": 306539,
+          "price_text": "От 24 575 ₽",
+          "family_id": 306539,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Symantec Endpoint Security Complete",
+          "url": "https://store.softline.ru/nortonlifelock/symantec-endpoint-security-complete/?search_request=anydsek&ai_search=1&position=2",
+          "store_family_id": 262416,
+          "price_text": null,
+          "family_id": 262416,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 3,
+          "title": "Symantec Endpoint Protection",
+          "url": "https://store.softline.ru/nortonlifelock/symantec-endpoint-protection/?search_request=anydsek&ai_search=1&position=3",
+          "store_family_id": 3620,
+          "price_text": null,
+          "family_id": 3620,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 4,
+          "title": "IMSI/Design Redway RedSDK",
+          "url": "https://store.softline.ru/imsi-design-llc/imsidesign-redway-redsdk/?search_request=anydsek&ai_search=1&position=4",
+          "store_family_id": 269668,
+          "price_text": null,
+          "family_id": 269668,
+          "feed_available": false,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "variant-27",
+      "query": "any desk",
+      "search_url": "https://store.softline.ru/search/?query=any%20desk",
+      "captured_at": "2026-11-26T11:29:57.868Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «any desk» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "MindLink",
+          "url": "https://store.softline.ru/mindlink/mindlink/?search_request=any+desk&position=1",
+          "store_family_id": 68173,
+          "price_text": null,
+          "family_id": 68173,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 2,
+          "title": "FabulaTech Sound over RDP",
+          "url": "https://store.softline.ru/fabulatech/fabulatech-sound-over-rdp/?search_request=any+desk&position=2",
+          "store_family_id": 53848,
+          "price_text": null,
+          "family_id": 53848,
+          "feed_available": false,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "variant-28",
+      "query": "фтнвуыл",
+      "search_url": "https://store.softline.ru/search/?query=%D1%84%D1%82%D0%BD%D0%B2%D1%83%D1%8B%D0%BB",
+      "captured_at": "2026-11-26T11:33:08.615Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «anydesk» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "AnyDesk",
+          "url": "https://store.softline.ru/anydesk/anydesk/?search_request=anydesk&position=1",
+          "store_family_id": 306539,
+          "price_text": "От 24 575 ₽",
+          "family_id": 306539,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Joint SOHO",
+          "url": "https://store.softline.ru/joint/joint-soho/?search_request=anydesk&position=2",
+          "store_family_id": 445243,
+          "price_text": "13 000 ₽",
+          "family_id": 445243,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-29",
+      "query": "кибербэкап",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF",
+      "captured_at": "2026-11-26T11:30:10.555Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «кибербэкап» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Кибер Бэкап Расширенная редакция",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap-rasshirennaya/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF&position=1",
+          "store_family_id": 173615,
+          "price_text": "От 155 ₽",
+          "family_id": 173615,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Резервное копирование",
+          "url": "https://store.softline.ru/softline/rezervnoe-kopirovanie/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF&position=2",
+          "store_family_id": 434126,
+          "price_text": "От 256 ₽",
+          "family_id": 434126,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Кибер Бэкап Стандартная редакция",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF&position=3",
+          "store_family_id": 173614,
+          "price_text": "От 284 ₽",
+          "family_id": 173614,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Облачное хранилище S3",
+          "url": "https://store.softline.ru/softline/oblacnoe-xranilishhe-s3/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF&position=4",
+          "store_family_id": 434134,
+          "price_text": "От 1 ₽",
+          "family_id": 434134,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-30",
+      "query": "кибер бекап",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%20%D0%B1%D0%B5%D0%BA%D0%B0%D0%BF",
+      "captured_at": "2026-11-26T11:30:15.259Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «кибер бекап» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Кибер Бэкап Расширенная редакция",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap-rasshirennaya/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D0%B5%D0%BA%D0%B0%D0%BF&position=1",
+          "store_family_id": 173615,
+          "price_text": "От 155 ₽",
+          "family_id": 173615,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Кибер Бэкап Стандартная редакция",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D0%B5%D0%BA%D0%B0%D0%BF&position=2",
+          "store_family_id": 173614,
+          "price_text": "От 284 ₽",
+          "family_id": 173614,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Кибер Бэкап Облачный",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap-oblacnyi/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D0%B5%D0%BA%D0%B0%D0%BF&position=3",
+          "store_family_id": 442025,
+          "price_text": "От 4 ₽",
+          "family_id": 442025,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Кибер Бэкап Старт",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap-start/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D0%B5%D0%BA%D0%B0%D0%BF&position=4",
+          "store_family_id": 444870,
+          "price_text": "От 1 370 ₽",
+          "family_id": 444870,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-31",
+      "query": "резервное копирование от киберпротекта",
+      "search_url": "https://store.softline.ru/search/?query=%D1%80%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5%20%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BE%D1%82%20%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%D0%BF%D1%80%D0%BE%D1%82%D0%B5%D0%BA%D1%82%D0%B0",
+      "captured_at": "2026-11-26T11:30:20.218Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «резервное копирование от киберпротекта» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Кибер Бэкап Облачный",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap-oblacnyi/?search_request=%D1%80%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5+%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%BE%D1%82+%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%D0%BF%D1%80%D0%BE%D1%82%D0%B5%D0%BA%D1%82%D0%B0&position=1",
+          "store_family_id": 442025,
+          "price_text": "От 4 ₽",
+          "family_id": 442025,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-32",
+      "query": "кибер бэкап облачный",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%20%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%87%D0%BD%D1%8B%D0%B9",
+      "captured_at": "2026-11-26T11:30:24.425Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «кибер бэкап облачный» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Кибер Бэкап Облачный",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap-oblacnyi/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF+%D0%BE%D0%B1%D0%BB%D0%B0%D1%87%D0%BD%D1%8B%D0%B9&position=1",
+          "store_family_id": 442025,
+          "price_text": "От 4 ₽",
+          "family_id": 442025,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Кибер Бэкап Старт",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap-start/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF+%D0%BE%D0%B1%D0%BB%D0%B0%D1%87%D0%BD%D1%8B%D0%B9&position=2",
+          "store_family_id": 444870,
+          "price_text": "От 1 370 ₽",
+          "family_id": 444870,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Резервное копирование",
+          "url": "https://store.softline.ru/softline/rezervnoe-kopirovanie/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF+%D0%BE%D0%B1%D0%BB%D0%B0%D1%87%D0%BD%D1%8B%D0%B9&position=3",
+          "store_family_id": 434126,
+          "price_text": "От 256 ₽",
+          "family_id": 434126,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-33",
+      "query": "кибер бэкап расширенка",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%20%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF%20%D1%80%D0%B0%D1%81%D1%88%D0%B8%D1%80%D0%B5%D0%BD%D0%BA%D0%B0",
+      "captured_at": "2026-11-26T11:30:33.897Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «кибер бэкап расширенка» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Кибер Бэкап Расширенная редакция",
+          "url": "https://store.softline.ru/cyberprotect/kiber-bekap-rasshirennaya/?search_request=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF+%D1%80%D0%B0%D1%81%D1%88%D0%B8%D1%80%D0%B5%D0%BD%D0%BA%D0%B0&ai_search=1&position=1",
+          "store_family_id": 173615,
+          "price_text": "От 155 ₽",
+          "family_id": 173615,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-34",
+      "query": "сканера вс от эшелона",
+      "search_url": "https://store.softline.ru/search/?query=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80%D0%B0%20%D0%B2%D1%81%20%D0%BE%D1%82%20%D1%8D%D1%88%D0%B5%D0%BB%D0%BE%D0%BD%D0%B0",
+      "captured_at": "2026-11-26T11:30:37.722Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «сканера вс от эшелона» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Эшелон «СКАНЕР-ВС»",
+          "url": "https://store.softline.ru/npo-echelon/eshelon-skaner-vs/?search_request=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80%D0%B0+%D0%B2%D1%81+%D0%BE%D1%82+%D1%8D%D1%88%D0%B5%D0%BB%D0%BE%D0%BD%D0%B0&ai_search=1&position=1",
+          "store_family_id": 46421,
+          "price_text": "От 1 440 ₽",
+          "family_id": 46421,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Сканер штрихкодов Honeywell Voyager 1472g",
+          "url": "https://store.softline.ru/honeywell/1472g2d-2usb-5-r-320795/?search_request=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80%D0%B0+%D0%B2%D1%81+%D0%BE%D1%82+%D1%8D%D1%88%D0%B5%D0%BB%D0%BE%D0%BD%D0%B0&ai_search=1&position=2",
+          "store_family_id": null,
+          "price_text": "19 920 ₽",
+          "family_id": -320795,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-35",
+      "query": "skaner-vs",
+      "search_url": "https://store.softline.ru/search/?query=skaner-vs",
+      "captured_at": "2026-11-26T11:30:40.696Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «skaner-vs» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Security Vision VS | VM",
+          "url": "https://store.softline.ru/security-vision/security-vision/?search_request=skaner-vs&position=1",
+          "store_family_id": 396366,
+          "price_text": null,
+          "family_id": null,
+          "feed_available": null,
+          "store_price_visible": null
+        },
+        {
+          "rank": 2,
+          "title": "Эшелон «Сканер-ВС-Инспектор»",
+          "url": "https://store.softline.ru/npo-echelon/eshelon-skaner-vs-inspektor/?search_request=skaner-vs&position=2",
+          "store_family_id": 196721,
+          "price_text": null,
+          "family_id": null,
+          "feed_available": null,
+          "store_price_visible": null
+        },
+        {
+          "rank": 3,
+          "title": "Эшелон «СКАНЕР-ВС»",
+          "url": "https://store.softline.ru/npo-echelon/eshelon-skaner-vs/?search_request=skaner-vs&position=3",
+          "store_family_id": 46421,
+          "price_text": "От 1 440 ₽",
+          "family_id": 46421,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "JaCarta",
+          "url": "https://store.softline.ru/aladdin/jacarta/?search_request=skaner-vs&position=4",
+          "store_family_id": 6394,
+          "price_text": null,
+          "family_id": 6394,
+          "feed_available": false,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "variant-36",
+      "query": "сканер вc",
+      "search_url": "https://store.softline.ru/search/?query=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80%20%D0%B2c",
+      "captured_at": "2026-11-26T11:30:47.032Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «сканер вc» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Сканер Colortrac SmartLF SC 25c",
+          "url": "https://store.softline.ru/colortrac/01-067-322042/?search_request=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80+%D0%B2c&ai_search=1&position=1",
+          "store_family_id": null,
+          "price_text": null,
+          "family_id": -322042,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 2,
+          "title": "triCerat Simplify Scanning",
+          "url": "https://store.softline.ru/tricerat/tricerat-simplify-scanning/?search_request=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80+%D0%B2c&ai_search=1&position=2",
+          "store_family_id": 217311,
+          "price_text": null,
+          "family_id": 217311,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 3,
+          "title": "Сканер Colortrac SmartLF SG 44c",
+          "url": "https://store.softline.ru/colortrac/01j002-322036/?search_request=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80+%D0%B2c&ai_search=1&position=3",
+          "store_family_id": null,
+          "price_text": null,
+          "family_id": -322036,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 4,
+          "title": "Эшелон «СКАНЕР-ВС»",
+          "url": "https://store.softline.ru/npo-echelon/eshelon-skaner-vs/?search_request=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80+%D0%B2c&ai_search=1&position=4",
+          "store_family_id": 46421,
+          "price_text": "От 1 440 ₽",
+          "family_id": 46421,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-37",
+      "query": "crfyth-dc",
+      "search_url": "https://store.softline.ru/search/?query=crfyth-dc",
+      "captured_at": "2026-11-26T11:30:50.924Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «crfyth-dc» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Монитор Dell Technologies U3425WE 34.1-inch серебристый",
+          "url": "https://store.softline.ru/dell/u3425we-473413/?search_request=crfyth-dc&position=1",
+          "store_family_id": null,
+          "price_text": "102 144 ₽",
+          "family_id": -473413,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-38",
+      "query": "эшелон рубикон",
+      "search_url": "https://store.softline.ru/search/?query=%D1%8D%D1%88%D0%B5%D0%BB%D0%BE%D0%BD%20%D1%80%D1%83%D0%B1%D0%B8%D0%BA%D0%BE%D0%BD",
+      "captured_at": "2026-11-26T11:30:54.636Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «эшелон рубикон» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Эшелон «Рубикон»",
+          "url": "https://store.softline.ru/npo-echelon/eshelon-rubikon/?search_request=%D1%8D%D1%88%D0%B5%D0%BB%D0%BE%D0%BD+%D1%80%D1%83%D0%B1%D0%B8%D0%BA%D0%BE%D0%BD&position=1",
+          "store_family_id": 46451,
+          "price_text": "903 961 ₽",
+          "family_id": 46451,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Эшелон «Рубикон-К»",
+          "url": "https://store.softline.ru/npo-echelon/eshelon-rubikon-k/?search_request=%D1%8D%D1%88%D0%B5%D0%BB%D0%BE%D0%BD+%D1%80%D1%83%D0%B1%D0%B8%D0%BA%D0%BE%D0%BD&position=2",
+          "store_family_id": 46467,
+          "price_text": null,
+          "family_id": null,
+          "feed_available": null,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "variant-39",
+      "query": "мтс линк для видеовстреч",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BC%D1%82%D1%81%20%D0%BB%D0%B8%D0%BD%D0%BA%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87",
+      "captured_at": "2026-11-26T11:31:01.673Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «мтс линк для видеовстреч» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "МТС Линк Стандарт",
+          "url": "https://store.softline.ru/webinar/mts-link-standart/?search_request=%D0%BC%D1%82%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA+%D0%B4%D0%BB%D1%8F+%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87&position=1",
+          "store_family_id": 447242,
+          "price_text": "3 600 ₽",
+          "family_id": 447242,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "МТС Линк Про",
+          "url": "https://store.softline.ru/webinar/mts-link-pro/?search_request=%D0%BC%D1%82%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA+%D0%B4%D0%BB%D1%8F+%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87&position=2",
+          "store_family_id": 447243,
+          "price_text": "4 500 ₽",
+          "family_id": 447243,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-40",
+      "query": "vnc kbyr",
+      "search_url": "https://store.softline.ru/search/?query=vnc%20kbyr",
+      "captured_at": "2026-11-26T11:31:04.274Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «мтс линк» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "МТС Линк Стандарт",
+          "url": "https://store.softline.ru/webinar/mts-link-standart/?search_request=%D0%BC%D1%82%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA&position=1",
+          "store_family_id": 447242,
+          "price_text": "3 600 ₽",
+          "family_id": 447242,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "МТС Линк Optimum 30",
+          "url": "https://store.softline.ru/webinar/mts-link-optimum-30/?search_request=%D0%BC%D1%82%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA&position=2",
+          "store_family_id": 414326,
+          "price_text": "6 620 ₽",
+          "family_id": 414326,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "МТС Линк Про",
+          "url": "https://store.softline.ru/webinar/mts-link-pro/?search_request=%D0%BC%D1%82%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA&position=3",
+          "store_family_id": 447243,
+          "price_text": "4 500 ₽",
+          "family_id": 447243,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "МТС Линк Pro 150",
+          "url": "https://store.softline.ru/webinar/mts-link-pro-150/?search_request=%D0%BC%D1%82%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA&position=4",
+          "store_family_id": 414343,
+          "price_text": null,
+          "family_id": null,
+          "feed_available": null,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "variant-41",
+      "query": "эмтээс линк",
+      "search_url": "https://store.softline.ru/search/?query=%D1%8D%D0%BC%D1%82%D1%8D%D1%8D%D1%81%20%D0%BB%D0%B8%D0%BD%D0%BA",
+      "captured_at": "2026-11-26T11:31:08.826Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «эмтээс линк» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "МТС Линк Optimum 30",
+          "url": "https://store.softline.ru/webinar/mts-link-optimum-30/?search_request=%D1%8D%D0%BC%D1%82%D1%8D%D1%8D%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA&ai_search=1&position=1",
+          "store_family_id": 414326,
+          "price_text": "6 620 ₽",
+          "family_id": 414326,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "МТС Линк Про",
+          "url": "https://store.softline.ru/webinar/mts-link-pro/?search_request=%D1%8D%D0%BC%D1%82%D1%8D%D1%8D%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA&ai_search=1&position=2",
+          "store_family_id": 447243,
+          "price_text": "4 500 ₽",
+          "family_id": 447243,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "МТС Линк Стандарт",
+          "url": "https://store.softline.ru/webinar/mts-link-standart/?search_request=%D1%8D%D0%BC%D1%82%D1%8D%D1%8D%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA&ai_search=1&position=3",
+          "store_family_id": 447242,
+          "price_text": "3 600 ₽",
+          "family_id": 447242,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "EMS Advanced Data Export .NET",
+          "url": "https://store.softline.ru/ems/ems-advanced-data-export-net/?search_request=%D1%8D%D0%BC%D1%82%D1%8D%D1%8D%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA&ai_search=1&position=4",
+          "store_family_id": 38509,
+          "price_text": "От 28 109 ₽",
+          "family_id": 38509,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-42",
+      "query": "мтс линк оптимум 30",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BC%D1%82%D1%81%20%D0%BB%D0%B8%D0%BD%D0%BA%20%D0%BE%D0%BF%D1%82%D0%B8%D0%BC%D1%83%D0%BC%2030",
+      "captured_at": "2026-11-26T11:31:10.853Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «мтс линк оптимум 30» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "МТС Линк Optimum 30",
+          "url": "https://store.softline.ru/webinar/mts-link-optimum-30/?search_request=%D0%BC%D1%82%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA+%D0%BE%D0%BF%D1%82%D0%B8%D0%BC%D1%83%D0%BC+30&position=1",
+          "store_family_id": 414326,
+          "price_text": "6 620 ₽",
+          "family_id": 414326,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-43",
+      "query": "мтс линк про",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BC%D1%82%D1%81%20%D0%BB%D0%B8%D0%BD%D0%BA%20%D0%BF%D1%80%D0%BE",
+      "captured_at": "2026-11-26T11:31:15.631Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «мтс линк про» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "МТС Линк Про",
+          "url": "https://store.softline.ru/webinar/mts-link-pro/?search_request=%D0%BC%D1%82%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA+%D0%BF%D1%80%D0%BE&position=1",
+          "store_family_id": 447243,
+          "price_text": "4 500 ₽",
+          "family_id": 447243,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "МТС Линк Стандарт",
+          "url": "https://store.softline.ru/webinar/mts-link-standart/?search_request=%D0%BC%D1%82%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA+%D0%BF%D1%80%D0%BE&position=2",
+          "store_family_id": 447242,
+          "price_text": "3 600 ₽",
+          "family_id": 447242,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "МТС Линк Optimum 30",
+          "url": "https://store.softline.ru/webinar/mts-link-optimum-30/?search_request=%D0%BC%D1%82%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA+%D0%BF%D1%80%D0%BE&position=3",
+          "store_family_id": 414326,
+          "price_text": "6 620 ₽",
+          "family_id": 414326,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "МТС Линк Pro 150",
+          "url": "https://store.softline.ru/webinar/mts-link-pro-150/?search_request=%D0%BC%D1%82%D1%81+%D0%BB%D0%B8%D0%BD%D0%BA+%D0%BF%D1%80%D0%BE&position=4",
+          "store_family_id": 414343,
+          "price_text": null,
+          "family_id": null,
+          "feed_available": null,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "variant-44",
+      "query": "макс патрол епп",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BC%D0%B0%D0%BA%D1%81%20%D0%BF%D0%B0%D1%82%D1%80%D0%BE%D0%BB%20%D0%B5%D0%BF%D0%BF",
+      "captured_at": "2026-11-26T11:31:20.877Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «макс патрол епп» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "MaxPatrol Endpoint Protection Platform",
+          "url": "https://store.softline.ru/positive-technologies/maxpatrol-endpoint-protection-platform/?search_request=%D0%BC%D0%B0%D0%BA%D1%81+%D0%BF%D0%B0%D1%82%D1%80%D0%BE%D0%BB+%D0%B5%D0%BF%D0%BF&ai_search=1&position=1",
+          "store_family_id": 437421,
+          "price_text": "От 2 000 ₽",
+          "family_id": 437421,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "McDSP Emerald Pack",
+          "url": "https://store.softline.ru/mcdsp/mcdsp-emerald-pack/?search_request=%D0%BC%D0%B0%D0%BA%D1%81+%D0%BF%D0%B0%D1%82%D1%80%D0%BE%D0%BB+%D0%B5%D0%BF%D0%BF&ai_search=1&position=2",
+          "store_family_id": 44732,
+          "price_text": null,
+          "family_id": 44732,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 3,
+          "title": "ACMMCXRPSMA коаксиальный кабель MMCX-RPSMA pigtail",
+          "url": "https://store.softline.ru/mikrotik/acmmcxrpsma-521096/?search_request=%D0%BC%D0%B0%D0%BA%D1%81+%D0%BF%D0%B0%D1%82%D1%80%D0%BE%D0%BB+%D0%B5%D0%BF%D0%BF&ai_search=1&position=3",
+          "store_family_id": null,
+          "price_text": "770 ₽",
+          "family_id": -521096,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Сменная батарея для ИБП Парус электро БМСИПБ2-3КА.10-11",
+          "url": "https://store.softline.ru/parus-elektro/2-3-10-11-521389/?search_request=%D0%BC%D0%B0%D0%BA%D1%81+%D0%BF%D0%B0%D1%82%D1%80%D0%BE%D0%BB+%D0%B5%D0%BF%D0%BF&ai_search=1&position=4",
+          "store_family_id": null,
+          "price_text": "49 489 ₽",
+          "family_id": -521389,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-45",
+      "query": "maxpatroll endpoint protection",
+      "search_url": "https://store.softline.ru/search/?query=maxpatroll%20endpoint%20protection",
+      "captured_at": "2026-11-26T11:31:27.541Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «maxpatroll endpoint protection» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "MaxPatrol Endpoint Protection Platform",
+          "url": "https://store.softline.ru/positive-technologies/maxpatrol-endpoint-protection-platform/?search_request=maxpatroll+endpoint+protection&position=1",
+          "store_family_id": 437421,
+          "price_text": "От 2 000 ₽",
+          "family_id": 437421,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-46",
+      "query": "ьфчзфекщд узз",
+      "search_url": "https://store.softline.ru/search/?query=%D1%8C%D1%84%D1%87%D0%B7%D1%84%D0%B5%D0%BA%D1%89%D0%B4%20%D1%83%D0%B7%D0%B7",
+      "captured_at": "2026-11-26T11:31:30.555Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «maxpatrol epp» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "MaxPatrol Endpoint Security",
+          "url": "https://store.softline.ru/positive-technologies/maxpatrol-endpoint-security/?search_request=maxpatrol+epp&position=1",
+          "store_family_id": 428016,
+          "price_text": null,
+          "family_id": null,
+          "feed_available": null,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "variant-47",
+      "query": "maxpatrol endpoint protection platform",
+      "search_url": "https://store.softline.ru/search/?query=maxpatrol%20endpoint%20protection%20platform",
+      "captured_at": "2026-11-26T11:31:33.013Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «maxpatrol endpoint protection platform» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "MaxPatrol Endpoint Protection Platform",
+          "url": "https://store.softline.ru/positive-technologies/maxpatrol-endpoint-protection-platform/?search_request=maxpatrol+endpoint+protection+platform&position=1",
+          "store_family_id": 437421,
+          "price_text": "От 2 000 ₽",
+          "family_id": 437421,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "variant-48",
+      "query": "позитив xspider про",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%B8%D0%B2%20xspider%20%D0%BF%D1%80%D0%BE",
+      "captured_at": "2026-11-26T11:31:38.070Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «позитив xspider про» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Positive Technologies XSpider PRO",
+          "url": "https://store.softline.ru/positive-technologies/positive-technologies-xspider-pro/?search_request=%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%B8%D0%B2+xspider+%D0%BF%D1%80%D0%BE&position=1",
+          "store_family_id": 428013,
+          "price_text": "От 552 ₽",
+          "family_id": 428013,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Positive Technologies XSpider",
+          "url": "https://store.softline.ru/positive-technologies/positive-technologies-xspider/?search_request=%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%B8%D0%B2+xspider+%D0%BF%D1%80%D0%BE&position=2",
+          "store_family_id": 28574,
+          "price_text": "От 203 ₽",
+          "family_id": 28574,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "edge-01",
+      "query": "Adobe Photoshop Лунная серия 2099",
+      "search_url": "https://store.softline.ru/search/?query=Adobe%20Photoshop%20%D0%9B%D1%83%D0%BD%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B5%D1%80%D0%B8%D1%8F%202099",
+      "captured_at": "2026-11-26T11:31:41.785Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «Adobe Photoshop Лунная серия 2099» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Adobe Photoshop Elements",
+          "url": "https://store.softline.ru/adobe/adobe-photoshop-elements/?search_request=Adobe+Photoshop+%D0%9B%D1%83%D0%BD%D0%BD%D0%B0%D1%8F+%D1%81%D0%B5%D1%80%D0%B8%D1%8F+2099&ai_search=1&position=1",
+          "store_family_id": 402,
+          "price_text": null,
+          "family_id": 402,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 2,
+          "title": "Adobe Photoshop",
+          "url": "https://store.softline.ru/adobe/adobe-photoshop/?search_request=Adobe+Photoshop+%D0%9B%D1%83%D0%BD%D0%BD%D0%B0%D1%8F+%D1%81%D0%B5%D1%80%D0%B8%D1%8F+2099&ai_search=1&position=2",
+          "store_family_id": 569,
+          "price_text": null,
+          "family_id": 569,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 3,
+          "title": "Adobe Lightroom Pro",
+          "url": "https://store.softline.ru/adobe/adobe-lightroom-pro/?search_request=Adobe+Photoshop+%D0%9B%D1%83%D0%BD%D0%BD%D0%B0%D1%8F+%D1%81%D0%B5%D1%80%D0%B8%D1%8F+2099&ai_search=1&position=3",
+          "store_family_id": 274307,
+          "price_text": null,
+          "family_id": 274307,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 4,
+          "title": "Adobe Stock",
+          "url": "https://store.softline.ru/adobe/adobe-stock/?search_request=Adobe+Photoshop+%D0%9B%D1%83%D0%BD%D0%BD%D0%B0%D1%8F+%D1%81%D0%B5%D1%80%D0%B8%D1%8F+2099&ai_search=1&position=4",
+          "store_family_id": 621,
+          "price_text": null,
+          "family_id": 621,
+          "feed_available": false,
+          "store_price_visible": null
+        }
+      ]
+    },
+    {
+      "id": "edge-02",
+      "query": "Astra Linux Special Edition 99.99",
+      "search_url": "https://store.softline.ru/search/?query=Astra%20Linux%20Special%20Edition%2099.99",
+      "captured_at": "2026-11-26T11:31:45.854Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «Astra Linux Special Edition 99.99» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Astra Linux Special Edition",
+          "url": "https://store.softline.ru/astralinux/astra-linux-special-edition/?search_request=Astra+Linux+Special+Edition+99.99&ai_search=1&position=1",
+          "store_family_id": 121231,
+          "price_text": "От 294 ₽",
+          "family_id": 121231,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "ALD Pro",
+          "url": "https://store.softline.ru/astralinux/ald-pro/?search_request=Astra+Linux+Special+Edition+99.99&ai_search=1&position=2",
+          "store_family_id": 287015,
+          "price_text": "От 49 ₽",
+          "family_id": 287015,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "edge-03",
+      "query": "Kaspersky HyperOffice Lunar 729Q",
+      "search_url": "https://store.softline.ru/search/?query=Kaspersky%20HyperOffice%20Lunar%20729Q",
+      "captured_at": "2026-11-26T11:31:53.536Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «Kaspersky HyperOffice Lunar 729Q» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Kaspersky Security для виртуальных и облачных сред",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-security-for-virtualization/?search_request=Kaspersky+HyperOffice+Lunar+729Q&ai_search=1&position=1",
+          "store_family_id": 3872,
+          "price_text": "От 713,79 ₽",
+          "family_id": 3872,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "Kaspersky Small Office Security",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-small-office-security/?search_request=Kaspersky+HyperOffice+Lunar+729Q&ai_search=1&position=2",
+          "store_family_id": 3761,
+          "price_text": "От 3 368,70 ₽",
+          "family_id": 3761,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "HP Inc. OfficeJet Pro 9730",
+          "url": "https://store.softline.ru/hp/537p5c-488936/?search_request=Kaspersky+HyperOffice+Lunar+729Q&ai_search=1&position=3",
+          "store_family_id": null,
+          "price_text": "42 327 ₽",
+          "family_id": -488936,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Kaspersky Endpoint Security для бизнеса Стандартный",
+          "url": "https://store.softline.ru/kaspersky/kaspersky-endpoint-security-dlya-biznesa-standartnyiy/?search_request=Kaspersky+HyperOffice+Lunar+729Q&ai_search=1&position=4",
+          "store_family_id": 3953,
+          "price_text": "От 1 427,57 ₽",
+          "family_id": 3953,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "edge-04",
+      "query": "МТС Линк Платиновый Квантовый 741",
+      "search_url": "https://store.softline.ru/search/?query=%D0%9C%D0%A2%D0%A1%20%D0%9B%D0%B8%D0%BD%D0%BA%20%D0%9F%D0%BB%D0%B0%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%9A%D0%B2%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20741",
+      "captured_at": "2026-11-26T11:31:57.960Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «МТС Линк Платиновый Квантовый 741» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "МТС Линк Стандарт",
+          "url": "https://store.softline.ru/webinar/mts-link-standart/?search_request=%D0%9C%D0%A2%D0%A1+%D0%9B%D0%B8%D0%BD%D0%BA+%D0%9F%D0%BB%D0%B0%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9+%D0%9A%D0%B2%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%D1%8B%D0%B9+741&ai_search=1&position=1",
+          "store_family_id": 447242,
+          "price_text": "3 600 ₽",
+          "family_id": 447242,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "МТС Линк Про",
+          "url": "https://store.softline.ru/webinar/mts-link-pro/?search_request=%D0%9C%D0%A2%D0%A1+%D0%9B%D0%B8%D0%BD%D0%BA+%D0%9F%D0%BB%D0%B0%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9+%D0%9A%D0%B2%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%D1%8B%D0%B9+741&ai_search=1&position=2",
+          "store_family_id": 447243,
+          "price_text": "4 500 ₽",
+          "family_id": 447243,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "Ключи доступа для оборудования WISI",
+          "url": "https://store.softline.ru/satellite/klyuchi-dostupa-dlya-oborudovaniya-wisi/?search_request=%D0%9C%D0%A2%D0%A1+%D0%9B%D0%B8%D0%BD%D0%BA+%D0%9F%D0%BB%D0%B0%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9+%D0%9A%D0%B2%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%D1%8B%D0%B9+741&ai_search=1&position=3",
+          "store_family_id": 110907,
+          "price_text": null,
+          "family_id": 110907,
+          "feed_available": false,
+          "store_price_visible": null
+        },
+        {
+          "rank": 4,
+          "title": "Тонер-картридж/ Canon 071H",
+          "url": "https://store.softline.ru/canon/5646c002-501082/?search_request=%D0%9C%D0%A2%D0%A1+%D0%9B%D0%B8%D0%BD%D0%BA+%D0%9F%D0%BB%D0%B0%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9+%D0%9A%D0%B2%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%D1%8B%D0%B9+741&ai_search=1&position=4",
+          "store_family_id": null,
+          "price_text": "11 330 ₽",
+          "family_id": -501082,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "edge-05",
+      "query": "сервер",
+      "search_url": "https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+      "captured_at": "2026-11-26T11:32:03.922Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «сервер» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "Альт СП 10",
+          "url": "https://store.softline.ru/basealt/alt-sp-10/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=1",
+          "store_family_id": 388019,
+          "price_text": "От 2 880 ₽",
+          "family_id": 388019,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "РЕД Виртуализация",
+          "url": "https://store.softline.ru/redsoft/red-virtualizatsiya/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=2",
+          "store_family_id": 286855,
+          "price_text": "От 1 220 ₽",
+          "family_id": 286855,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "«Альт Домен»",
+          "url": "https://store.softline.ru/basealt/alt-domen/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=3",
+          "store_family_id": 387995,
+          "price_text": "От 1 200 ₽",
+          "family_id": 387995,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "Wondershare PDFelement",
+          "url": "https://store.softline.ru/wondershare/wondershare-pdfelement/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=4",
+          "store_family_id": 299526,
+          "price_text": "От 462 ₽",
+          "family_id": 299526,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    },
+    {
+      "id": "edge-06",
+      "query": "облако",
+      "search_url": "https://store.softline.ru/search/?query=%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE",
+      "captured_at": "2026-11-26T11:32:08.054Z",
+      "status": "captured",
+      "http_status": 200,
+      "page_title": "Поиск",
+      "evidence": [
+        "По запросу «облако» найдено"
+      ],
+      "results": [
+        {
+          "rank": 1,
+          "title": "VR CONCEPT",
+          "url": "https://store.softline.ru/vrconcept/vr-concept/?search_request=%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE&position=1",
+          "store_family_id": 252769,
+          "price_text": "От 15 000 ₽",
+          "family_id": 252769,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 2,
+          "title": "МоиОтчеты Облако",
+          "url": "https://store.softline.ru/fast-reports/moiotchety-oblako/?search_request=%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE&position=2",
+          "store_family_id": 381187,
+          "price_text": "От 2 000 ₽",
+          "family_id": 381187,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 3,
+          "title": "ИНСАЙДЕР Облако Lite Cloud",
+          "url": "https://store.softline.ru/insider/insayder-oblako-lite-cloud/?search_request=%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE&position=3",
+          "store_family_id": 370085,
+          "price_text": "От 6 200 ₽",
+          "family_id": 370085,
+          "feed_available": true,
+          "store_price_visible": true
+        },
+        {
+          "rank": 4,
+          "title": "ИНСАЙДЕР Облако Standard Cloud",
+          "url": "https://store.softline.ru/insider/insayder-oblako-standard-cloud/?search_request=%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE&position=4",
+          "store_family_id": 370090,
+          "price_text": "От 15 900 ₽",
+          "family_id": 370090,
+          "feed_available": true,
+          "store_price_visible": true
+        }
+      ]
+    }
+  ]
+}

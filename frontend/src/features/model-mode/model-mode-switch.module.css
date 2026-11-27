@@ -1,0 +1,22 @@
+.control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  font-size: var(--font-size-label);
+}
+
+.control > label {
+  min-block-size: var(--target-min);
+}
+
+.hint {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.label {
+  display: grid;
+  line-height: var(--line-height-heading);
+}

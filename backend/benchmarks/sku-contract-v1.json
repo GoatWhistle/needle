@@ -1,0 +1,205 @@
+{
+  "baseline": "e474a50",
+  "feed_sha256": "8c51712d109c7fa09777bd343eca00a85fccaf01ec6eaff695eb2275d336bef0",
+  "method": "Reference SKU facts inspected in raw offer names and licence type. Each label applies to its cited position, not every offer in the family.",
+  "cases": [
+    {
+      "id": "office-ten",
+      "split": "development",
+      "query": "антивирус для офиса на 10 компьютеров",
+      "family_id": 4069,
+      "position_id": 5317,
+      "purchase": "new",
+      "minimum": 10,
+      "unit": "device",
+      "expected": "verified"
+    },
+    {
+      "id": "office-migration",
+      "split": "development",
+      "query": "Kaspersky Small Office Security миграция",
+      "family_id": 3761,
+      "position_id": 503646,
+      "purchase": "migration",
+      "minimum": null,
+      "unit": null,
+      "expected": "verified"
+    },
+    {
+      "id": "office-new",
+      "split": "development",
+      "query": "Kaspersky Small Office Security новая лицензия на 5 ПК",
+      "family_id": 3761,
+      "position_id": 248970,
+      "purchase": "new",
+      "minimum": 5,
+      "unit": "device",
+      "expected": "verified"
+    },
+    {
+      "id": "office-renewal",
+      "split": "development",
+      "query": "Kaspersky Small Office Security продление на 5 ПК",
+      "family_id": 3761,
+      "position_id": 248971,
+      "purchase": "renewal",
+      "minimum": 5,
+      "unit": "device",
+      "expected": "verified"
+    },
+    {
+      "id": "editor-device",
+      "split": "development",
+      "query": "Icecream PDF Editor PRO на 1 ПК",
+      "family_id": 236064,
+      "position_id": 446519,
+      "purchase": "new",
+      "minimum": 1,
+      "unit": "device",
+      "expected": "verified"
+    },
+    {
+      "id": "editor-users",
+      "split": "development",
+      "query": "Icecream PDF Editor PRO на 1 пользователя",
+      "family_id": 236064,
+      "position_id": 446519,
+      "purchase": "new",
+      "minimum": 1,
+      "unit": "user",
+      "expected": "unknown"
+    },
+    {
+      "id": "editor-capacity",
+      "split": "development",
+      "query": "Icecream PDF Editor PRO на 2 ПК",
+      "family_id": 236064,
+      "position_id": 446519,
+      "purchase": "new",
+      "minimum": 2,
+      "unit": "device",
+      "expected": "mismatch"
+    },
+    {
+      "id": "inventory-capacity",
+      "split": "development",
+      "query": "10-Strike Инвентаризация Компьютеров на 50 ПК",
+      "family_id": 47995,
+      "position_id": 48960,
+      "purchase": "new",
+      "minimum": 50,
+      "unit": "device",
+      "expected": "mismatch"
+    },
+    {
+      "id": "desktop-new",
+      "split": "holdout",
+      "query": "Dr.Web Антивирус + Центр Управления новая лицензия на 17 ПК",
+      "family_id": 4115,
+      "position_id": 228712,
+      "purchase": "new",
+      "minimum": 17,
+      "unit": "device",
+      "expected": "verified"
+    },
+    {
+      "id": "desktop-renewal",
+      "split": "holdout",
+      "query": "Dr.Web Антивирус + Центр Управления продление на 19 компьютеров",
+      "family_id": 4115,
+      "position_id": 532641,
+      "purchase": "renewal",
+      "minimum": 19,
+      "unit": "device",
+      "expected": "verified"
+    },
+    {
+      "id": "remote-devices",
+      "split": "holdout",
+      "query": "10-Strike Удаленный Доступ лицензия на 25 ПК",
+      "family_id": 48080,
+      "position_id": 472459,
+      "purchase": "new",
+      "minimum": 25,
+      "unit": "device",
+      "expected": "verified"
+    },
+    {
+      "id": "remote-users",
+      "split": "holdout",
+      "query": "10-Strike Удаленный Доступ на 25 пользователей",
+      "family_id": 48080,
+      "position_id": 472459,
+      "purchase": "new",
+      "minimum": 25,
+      "unit": "user",
+      "expected": "unknown"
+    },
+    {
+      "id": "remote-capacity",
+      "split": "holdout",
+      "query": "10-Strike Удаленный Доступ на 26 ПК",
+      "family_id": 48080,
+      "position_id": 472459,
+      "purchase": "new",
+      "minimum": 26,
+      "unit": "device",
+      "expected": "mismatch"
+    },
+    {
+      "id": "softphone-users",
+      "split": "holdout",
+      "query": "Softphone.Pro на 1 пользователя",
+      "family_id": 327084,
+      "position_id": 402455,
+      "purchase": "new",
+      "minimum": 1,
+      "unit": "user",
+      "expected": "verified"
+    },
+    {
+      "id": "softphone-devices",
+      "split": "holdout",
+      "query": "Softphone.Pro на 1 компьютер",
+      "family_id": 327084,
+      "position_id": 402455,
+      "purchase": "new",
+      "minimum": 1,
+      "unit": "device",
+      "expected": "unknown"
+    },
+    {
+      "id": "archive-users",
+      "split": "holdout",
+      "query": "Файлотека нужна на 50 пользователей",
+      "family_id": 359950,
+      "position_id": 529597,
+      "purchase": "new",
+      "minimum": 50,
+      "unit": "user",
+      "expected": "verified"
+    },
+    {
+      "id": "entitlement-users",
+      "split": "holdout",
+      "query": "RX Etersoft для 5 пользователей",
+      "family_id": 47005,
+      "position_id": 423104,
+      "purchase": "new",
+      "minimum": 5,
+      "unit": "user",
+      "expected": "verified"
+    },
+    {
+      "id": "workflow-users",
+      "split": "holdout",
+      "query": "AtlasSoft ЭТЛАС на 1 пользователя",
+      "family_id": 68406,
+      "position_id": 341010,
+      "purchase": "new",
+      "minimum": 1,
+      "unit": "user",
+      "expected": "verified"
+    }
+  ]
+}

@@ -25,13 +25,15 @@
 }
 
 :root[data-route-transition="instant"]::view-transition-old(root),
-:root[data-route-transition="instant"]::view-transition-new(root) {
+:root[data-route-transition="instant"]::view-transition-new(root),
+:root[data-route-transition="instant"]::view-transition-group(root) {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root[data-route-transition]::view-transition-old(root),
-  :root[data-route-transition]::view-transition-new(root) {
+  :root[data-route-transition]::view-transition-new(root),
+  :root[data-route-transition]::view-transition-group(root) {
     animation: none;
   }
 }

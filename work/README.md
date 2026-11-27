@@ -6,6 +6,10 @@ that owns each one. Scrubbed at submission.
 
 | Path | Written by | What |
 |---|---|---|
+| `plan-v1.md` | design session | Implementation plan E0–E4 for the implementing agent; start here |
+| `plan-v2.md` | design session | Hypothesis: support-chat phrasing as evaluation set v2 and synonym source |
+| `plan-v3.md` | review session | Fixes from the jury-style review of the stand: search, suggestions, UI, analytics, analyst |
+| `solution.md`, `domain-model.md`, `schema.md` | design session | Solution, rules R1–R8, entities, tables |
 | `naming.md` | `naming` | Name candidates, scores, finalists, taglines, name origin |
 | `brand/` | `brand-identity` | Logo gallery and the chosen mark's rationale |
 | `design/` | `refero-style` | Style extraction, source-site screenshots, conflicts resolved |
@@ -15,6 +19,7 @@ that owns each one. Scrubbed at submission.
 | `audits/` | audit workflows | Dated findings and check results |
 | `research/` | `research` | Investigation notes |
 | `template-development.md` | template maintenance | History of work on this template; discard when starting a hackathon |
+| `design/search-eval/` | search quality | Storefront prototype eval sets (dev, test, holdout, noise) and query parsing notes; source for porting rules to the backend |
 | `submission/` | `submission` | Platform confirmations and screenshots with timestamps |
 
 A file here keeps its full working detail; its one-line conclusion goes to

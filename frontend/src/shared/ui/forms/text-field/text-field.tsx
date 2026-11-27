@@ -7,15 +7,25 @@ import styles from "./text-field.module.css"
 export interface TextFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix"> {
   readonly label: ReactNode
+  readonly hideLabel?: boolean
   readonly hint?: ReactNode
   readonly error?: ReactNode
   readonly prefix?: IconName
   readonly ref?: Ref<HTMLInputElement>
 }
 
-export function TextField({ label, hint, error, prefix, id, className, ...input }: TextFieldProps) {
+export function TextField({
+  label,
+  hideLabel,
+  hint,
+  error,
+  prefix,
+  id,
+  className,
+  ...input
+}: TextFieldProps) {
   return (
-    <Field label={label} hint={hint} error={error} {...(id ? { id } : {})}>
+    <Field label={label} hideLabel={hideLabel} hint={hint} error={error} {...(id ? { id } : {})}>
       {(control) => (
         <div
           className={clsx(styles.control, className)}

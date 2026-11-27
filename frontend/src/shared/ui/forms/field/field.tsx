@@ -10,6 +10,7 @@ export interface FieldControlProps {
 
 export interface FieldProps {
   readonly label: ReactNode
+  readonly hideLabel?: boolean | undefined
   readonly hint?: ReactNode
   readonly error?: ReactNode
   readonly id?: string
@@ -17,7 +18,7 @@ export interface FieldProps {
   readonly children: (control: FieldControlProps) => ReactNode
 }
 
-export function Field({ label, hint, error, id, className, children }: FieldProps) {
+export function Field({ label, hideLabel, hint, error, id, className, children }: FieldProps) {
   const generatedId = useId()
   const controlId = id ?? generatedId
   const hintId = hint ? `${controlId}-hint` : undefined
@@ -25,7 +26,7 @@ export function Field({ label, hint, error, id, className, children }: FieldProp
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined
   return (
     <div className={clsx(styles.field, className)}>
-      <label className={styles.label} htmlFor={controlId}>
+      <label className={hideLabel ? "visually-hidden" : styles.label} htmlFor={controlId}>
         {label}
       </label>
       {children({

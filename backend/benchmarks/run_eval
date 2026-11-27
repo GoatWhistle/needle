@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+from argparse import ArgumentParser
+from datetime import UTC, datetime
+from pathlib import Path
+
+import httpx
+from metrics import Evaluation, score
+from observations import Case, Engine, Observation, fetch, read_inputs, store_observation
+from report import publish
+from report_tables import ENGINES
+
+BENCHMARKS = Path(__file__).resolve().parent
+BACKEND = BENCHMARKS.parent
+
+
+def main() -> int:
+    parser = ArgumentParser(description="Measure the seeded search stand against the frozen set.")
+    parser.add_argument("--api", default="http://localhost:8000/api/v1")
+    parser.add_argument("--run", type=int, default=1)
+    parser.add_argument("--model", help="Model mode for the report, required for later runs.")
+    parser.add_argument("--eval-set", type=Path, default=BENCHMARKS / "eval-set-v1.json")
+    parser.add_argument(
+        "--store-baseline", type=Path, default=BENCHMARKS / "store-baseline-2026-11-26.json"
+    )
+    parser.add_argument("--output", type=Path, help="Summary JSON file (default: run-<N>.json).")
+    parser.add_argument("--evidence", type=Path, default=BACKEND.parent / "docs/evidence.md")
+    parser.add_argument("--timeout", type=float, default=60, help="HTTP timeout in seconds.")
+    args = parser.parse_args()
+    if args.run < 1 or args.timeout <= 0:
+        parser.error("--run and --timeout must be positive")
+    if args.run != 1 and not args.model:
+        parser.error("--model is required for runs after the first")
+    output = args.output or BACKEND / "data/evaluation" / f"run-{args.run}.json"
+    try:
+        inputs = read_inputs(args.eval_set, args.store_baseline)
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        parser.error(str(exc))
+    if output.resolve() in {
+        path.resolve() for path in (args.eval_set, args.store_baseline, args.evidence)
+    }:
+        parser.error("--output must differ from the inputs and the evidence file")
+    if args.evidence.resolve() in {args.eval_set.resolve(), args.store_baseline.resolve()}:
+        parser.error("--evidence must differ from the inputs")
+
+    evaluations = []
+    started = datetime.now(UTC)
+    with httpx.Client(timeout=args.timeout) as client:
+        for case in inputs.cases:
+            observations: dict[Engine, Observation] = {
+                "smart": fetch(client, args.api, case, "smart", args.run),
+                "baseline": fetch(client, args.api, case, "baseline", args.run),
+                "store": store_observation(inputs.store[case.id]),
+            }
+            evaluations.append(evaluate(case, observations))
+    publish(
+        evaluations,
+        inputs,
+        started,
+        args.run,
+        args.model or "правила и BGE-M3 (без LLM)",
+        output,
+        args.evidence,
+    )
+
+    for engine in ENGINES:
+        observed = sum(row.observations[engine].status == "ok" for row in evaluations)
+        print(f"{engine}: {observed}/{len(evaluations)} observed")
+    print(f"Run {args.run} written to {output} and {args.evidence}")
+    return int(
+        any(
+            row.observations[engine].status != "ok"
+            for row in evaluations
+            for engine in ("smart", "baseline")
+        )
+    )
+
+
+def evaluate(case: Case, observations: dict[Engine, Observation]) -> Evaluation:
+    return Evaluation(
+        case, observations, {engine: score(case, result) for engine, result in observations.items()}
+    )
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

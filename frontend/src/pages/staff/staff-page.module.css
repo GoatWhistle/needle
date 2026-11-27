@@ -1,0 +1,56 @@
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-20);
+  padding-block: var(--space-16) var(--space-48);
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-24);
+}
+
+.title {
+  font-size: var(--font-size-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+.banner p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-body-sm);
+  margin-block-start: var(--space-4);
+  max-inline-size: var(--prose-measure);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-20);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+
+.navItem {
+  composes: sectionLink from "../../shared/styles/compose.module.css";
+  padding-inline: 0;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+  border-block-end: var(--focus-ring-width) solid transparent;
+}
+
+.navItem[aria-current="page"] {
+  color: var(--text-primary);
+  border-color: var(--text-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navItem:hover {
+    color: var(--text-accent);
+  }
+}

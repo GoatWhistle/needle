@@ -1,0 +1,62 @@
+[
+  {
+    "category_id": 1145,
+    "needed_category_id": 650,
+    "reason": "Для защиты рабочих мест с офисными приложениями.",
+    "origin": "briefing"
+  },
+  {
+    "category_id": 2050,
+    "needed_category_id": 1033,
+    "reason": "Для восстановления системы и файлов после сбоя.",
+    "origin": "briefing"
+  },
+  {
+    "category_id": 5184,
+    "needed_category_id": 1033,
+    "reason": "Для восстановления системы и файлов после сбоя.",
+    "origin": "briefing"
+  },
+  {
+    "category_id": 222320,
+    "needed_category_id": 1033,
+    "reason": "Для резервной копии данных и конфигурации рабочих станций.",
+    "origin": "briefing"
+  },
+  {
+    "category_id": 7388,
+    "needed_category_id": 650,
+    "reason": "Для защиты устройств участников корпоративных встреч.",
+    "origin": "team"
+  },
+  {
+    "category_id": 650,
+    "needed_category_id": 1033,
+    "reason": "Для восстановления данных после заражения.",
+    "origin": "team"
+  },
+  {
+    "category_id": 1033,
+    "needed_category_id": 650,
+    "reason": "Для защиты рабочих мест, данные которых копируются.",
+    "origin": "team"
+  },
+  {
+    "category_id": 327030,
+    "needed_category_id": 650,
+    "reason": "Для защиты рабочих станций с удалённым доступом.",
+    "origin": "team"
+  },
+  {
+    "category_id": 687,
+    "needed_category_id": 1033,
+    "reason": "Для резервного копирования защищённых документов.",
+    "origin": "team"
+  },
+  {
+    "category_id": 3656,
+    "needed_category_id": 650,
+    "reason": "Для защиты конечных точек после проверки сети.",
+    "origin": "team"
+  }
+]

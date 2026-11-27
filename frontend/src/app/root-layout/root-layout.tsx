@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Outlet, ScrollRestoration, useMatch } from "react-router"
 import { hasDemoStorefront } from "@/features/commerce-preview"
 import { useTranslation } from "@/shared/i18n"
@@ -9,6 +10,7 @@ import { useRouteMotion } from "./use-route-motion"
 export function RootLayout() {
   const { t } = useTranslation()
   const storefront = useMatch("/demo")
+  const [searchHost, setSearchHost] = useState<HTMLDivElement | null>(null)
   useRouteFocus()
   useRouteMotion()
   return (
@@ -16,9 +18,9 @@ export function RootLayout() {
       <a className={styles.skip} href="#main">
         {t("common:shell.skip")}
       </a>
-      <AppHeader />
+      <AppHeader searchRef={setSearchHost} />
       <main id="main" data-preference-content tabIndex={-1} className={styles.main}>
-        <Outlet />
+        <Outlet context={searchHost} />
       </main>
       <ScrollRestoration />
     </div>

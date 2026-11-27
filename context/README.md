@@ -1,20 +1,12 @@
-# Project context
+# Умный поиск на сайте
 
-Project: {{PRODUCT}}
-Hackathon and track: {{HACKATHON}}, {{TRACK}}
-Deadline: {{date, time, timezone}}
-P0 scenario: {{user action and observable result}}
+GOAT · ИИкузница 2026 · трек «Аналитик данных» · заказчик Софтлайн.
 
-## Current facts
+| Статус на 26.11.2026 | Факт | Основание |
+|---|---|---|
+| Подтверждено заказчиком | Покупатель ищет по смыслу и получает минимум четыре товара и рекомендации. Бизнесу нужна аналитика неудачных запросов | [Требования](../brief/requirements.md) |
+| Уточнено на кик-оффе | При проверке будут похожие формулировки по тем же вендорам. Для допродаж достаточно логичных связей, внутренние продуктовые воронки не дают | [Бриф, 07:31–07:51, 10:43–12:28](../brief/sources/briefing-transcript.txt) |
+| Проверено по файлам | Опубликованы фид и десять запросов с целевым товаром или категорией | [Источники](../brief/sources/README.md) |
+| Проверено в кабинете | Форма указывает 28 ноября, 12:00 МСК. Положение указывает 10:00. Питч кейса запланирован на 2 декабря | [Сдача](../brief/PLATFORM.md) · [Календарь](../brief/event.md) |
 
-| Topic | Status | Current fact | Evidence |
-|---|---|---|---|
-| {{topic}} | {{approved / implemented / verified}} | {{current fact}} | {{path or command, date}} |
-
-## Pointers
-
-- [Session](SESSION.md)
-- [Open questions](open-questions.md)
-- [Organizer materials](../brief/README.md)
-- [Working artifacts](../work/README.md)
-- [Product documentation](../docs/README.md)
+[ТЗ](../brief/TASK.md) · [Ответы организаторов](../brief/QA.md) · [Сессия](SESSION.md) · [Открытые вопросы](open-questions.md)

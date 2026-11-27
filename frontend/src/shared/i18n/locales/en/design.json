@@ -269,6 +269,9 @@
   },
   "timing": {
     "title": "Interaction timing",
+    "suggestions": "Open suggestions",
+    "suggestionsExit": "Dismiss suggestions",
+    "storeExample": "See keyboard correction in the store",
     "press": "Button press",
     "disclosure": "Reveal an explanation",
     "dialog": "Open a dialog",

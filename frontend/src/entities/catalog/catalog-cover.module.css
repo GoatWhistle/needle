@@ -1,0 +1,23 @@
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  isolation: isolate;
+  background-color: var(--surface-photo);
+  color: var(--text-on-photo);
+}
+
+.cover img {
+  inline-size: 78%;
+  block-size: 78%;
+  object-fit: contain;
+}
+
+.initials {
+  font-size: var(--font-size-display);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-display);
+}

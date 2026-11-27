@@ -16,7 +16,7 @@ ALLOWED_LAYERS = {
     "controller": {"controller", "usecase", "domain"},
 }
 INNER_LAYERS = {"domain", "usecase"}
-PURE_LIBRARIES: frozenset[str] = frozenset()
+PURE_LIBRARIES = {"domain": {"rapidfuzz", "pymorphy3"}}
 OWNED_LIBRARIES = {"logging": "adapter.log"}
 
 
@@ -96,7 +96,7 @@ def layer_violations(root: Path, package: str) -> list[str]:
         elif (
             source_layer not in INNER_LAYERS
             or top in sys.stdlib_module_names
-            or top in PURE_LIBRARIES
+            or top in PURE_LIBRARIES.get(source_layer, set())
         ):
             continue
         else:

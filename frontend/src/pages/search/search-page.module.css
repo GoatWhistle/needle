@@ -1,0 +1,62 @@
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-16);
+  padding-block-end: var(--space-48);
+  color: var(--text-primary);
+}
+.panel {
+  min-inline-size: 0;
+}
+.pending {
+  display: grid;
+  gap: var(--space-20);
+}
+.pending > :first-child {
+  max-inline-size: var(--field-max-width);
+  overflow-wrap: anywhere;
+}
+.placeholder > div {
+  display: grid;
+  grid-template-columns: var(--space-64) minmax(0, var(--field-max-width));
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-12);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+.title {
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-heading-lg);
+  letter-spacing: var(--tracking-heading);
+}
+.scope {
+  margin-block: var(--space-4) 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-body-sm);
+}
+.searchBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+.back,
+.compare {
+  composes: sectionLink from "../../shared/styles/compose.module.css";
+  padding-inline: var(--space-4);
+}
+.back {
+  color: var(--text-secondary);
+}
+.compare {
+  color: var(--text-accent);
+}
+@media (max-width: 47.99rem) {
+  .title {
+    font-size: var(--font-size-heading-lg);
+  }
+  .scope,
+  .searchBar a {
+    font-size: var(--font-size-caption);
+  }
+}

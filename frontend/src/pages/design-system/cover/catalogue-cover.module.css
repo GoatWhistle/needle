@@ -87,3 +87,7 @@
     display: none;
   }
 }
+
+.intro .demo {
+  color: inherit;
+}

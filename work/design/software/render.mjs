@@ -22,7 +22,7 @@ export function renderSoftwarePage() {
     read("controls.css"), read("discovery.css"), read("suggestions.css"), read("proof.css"), read("result-motion.css"),
     selectSource("select.module.css"), read("pickers.css"), read("layer-motion.css"), read("action-motion.css"),
     sharedStyle("saved-motion.css")].join("\n")
-  const scripts = [selectSource("option-list.js"), selectSource("picker.js"), ...["model.js", "action-motion.js", "templates.js",
+  const scripts = [selectSource("option-list.js"), selectSource("picker.js"), ...["query-language.js", "model.js", "action-motion.js", "templates.js",
     "search-matching.js", "suggestions.js", "layer-motion.js", "proof.js", "inspection.js", "query-state.js",
     "result-motion.js", "interactions.js"].map(read)].join("\n")
   return read("index.html").replace("STYLES", () => styles)

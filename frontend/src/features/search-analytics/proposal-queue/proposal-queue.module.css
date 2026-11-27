@@ -1,0 +1,122 @@
+.queue,
+.cards {
+  display: grid;
+  gap: var(--space-16);
+  min-inline-size: 0;
+}
+
+.actions,
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.actions {
+  justify-content: flex-start;
+}
+
+.feedback {
+  color: var(--text-secondary);
+}
+
+.current,
+.diagnosisPanel {
+  display: grid;
+  gap: var(--space-8);
+  overflow-wrap: anywhere;
+}
+
+.current ul {
+  display: grid;
+  gap: var(--space-12);
+  list-style: none;
+  padding: 0;
+}
+
+.current li {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-12);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.source,
+.usage,
+.outcome {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-12);
+}
+
+.diagnosis {
+  display: grid;
+  gap: var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+  overflow-wrap: anywhere;
+}
+
+.usage {
+  font-variant-numeric: var(--font-numeric);
+}
+
+.usage:empty,
+.feedback:empty {
+  display: none;
+}
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.cards article {
+  grid-template-rows: auto;
+  align-content: start;
+}
+.observations {
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+}
+.diagnosisPanel {
+  composes: evidencePanel from "../../../shared/styles/compose.module.css";
+}
+.scores {
+  composes: table from "../report-content/report-content.module.css";
+}
+.scores :is(th, td) {
+  text-align: start;
+  padding: var(--space-4);
+  word-break: normal;
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+.scores caption {
+  text-align: start;
+  color: var(--text-secondary);
+}
+.scores [data-direction="1"] {
+  color: var(--text-success);
+}
+.scores [data-direction="-1"] {
+  color: var(--text-danger);
+}
+.preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin-block-start: var(--space-8);
+  overflow-wrap: anywhere;
+}
+.preview ol {
+  padding-inline-start: var(--space-16);
+}
+
+.scores thead th:first-child {
+  inline-size: 43%;
+}
+.cards h2 svg,
+.current strong svg {
+  display: inline-block;
+  vertical-align: middle;
+}

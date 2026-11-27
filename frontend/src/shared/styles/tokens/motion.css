@@ -49,10 +49,13 @@
   --motion-scale-in: kf-scale-in var(--dur-base) var(--ease-out) both;
   --motion-scale-out: kf-scale-out var(--dur-exit) var(--ease-out) both;
   --motion-rise-in: kf-rise-in var(--dur-slow) var(--ease-out) both;
+  --motion-response-in: kf-rise-in var(--dur-base) var(--ease-out) both;
   --motion-swap-in: kf-swap-in var(--dur-fast) var(--ease-out) both;
   --motion-swap-out: kf-swap-out var(--dur-fast-exit) var(--ease-out) both;
   --motion-count-up: kf-count-up var(--dur-fast) var(--ease-out) both;
   --motion-count-down: kf-count-down var(--dur-fast-exit) var(--ease-out) both;
+  --motion-letter-in: kf-letter-in var(--dur-base) var(--ease-out) both;
+  --motion-letter-out: kf-letter-out var(--dur-exit) var(--ease-out) both;
   --motion-spin: kf-spin var(--dur-spin) var(--ease-linear) infinite;
   --motion-progress: kf-progress var(--dur-draw) var(--ease-in-out) infinite alternate;
   --motion-shimmer: kf-shimmer var(--dur-breathe) var(--ease-in-out) infinite;

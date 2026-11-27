@@ -42,6 +42,7 @@ def test_blank_values_fall_back_to_defaults() -> None:
     [
         ({"DECISION_MODEL": "jev"}, "DECISION_MODEL='jev' is not supported; use one of: lexical"),
         ({"LANGUAGE_MODEL": "gpt"}, "LANGUAGE_MODEL='gpt' is not supported; use one of: none"),
+        ({"LANGUAGE_MODEL_TIMEOUT_S": "inf"}, "LANGUAGE_MODEL_TIMEOUT_S='inf' must be positive"),
         ({"DECISION_MODEL_TIMEOUT_S": "soon"}, "DECISION_MODEL_TIMEOUT_S='soon' is not a number"),
         ({"DECISION_MODEL_TIMEOUT_S": "0"}, "DECISION_MODEL_TIMEOUT_S='0' must be positive"),
     ],

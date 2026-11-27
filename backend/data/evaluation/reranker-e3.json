@@ -1,0 +1,3159 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-11-26T12:38:25.006916+00:00",
+  "completed_at": "2026-11-26T12:38:44.327344+00:00",
+  "eval_set_sha256": "cfd939de9002e668a48592516183a674b410090bde266815c06f047c01a083cb",
+  "model_revision": "6f5ff65298512715a1e669753bc754d2bc8f367b",
+  "graph_sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
+  "tokenizer_sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3",
+  "onnxruntime_version": "1.32.0",
+  "transformers_version": "5.24.1",
+  "max_pair_tokens": 128,
+  "provider": "CPUExecutionProvider",
+  "intra_threads": 2,
+  "inter_threads": 1,
+  "metrics": {
+    "reference_first_before": {
+      "numerator": 46,
+      "denominator": 58,
+      "eligible": 58,
+      "value": 0.7931034482758621
+    },
+    "reference_first_after": {
+      "numerator": 45,
+      "denominator": 58,
+      "eligible": 58,
+      "value": 0.7758620689655172
+    },
+    "organizer_before": {
+      "numerator": 10,
+      "denominator": 10,
+      "eligible": 10,
+      "value": 1.0
+    },
+    "organizer_after": {
+      "numerator": 10,
+      "denominator": 10,
+      "eligible": 10,
+      "value": 1.0
+    },
+    "organizer_original_hits": [
+      "organizer-01",
+      "organizer-02",
+      "organizer-03",
+      "organizer-04",
+      "organizer-05",
+      "organizer-06",
+      "organizer-07",
+      "organizer-08",
+      "organizer-09",
+      "organizer-10"
+    ],
+    "organizer_lost_hits": [],
+    "gains": [],
+    "regressions": [
+      "variant-13"
+    ],
+    "changed_first": [
+      "variant-13",
+      "variant-31",
+      "variant-33",
+      "variant-35",
+      "variant-37",
+      "edge-05"
+    ],
+    "e1b_violations": [],
+    "warm_scoring_ms_per_query": {
+      "median": 77.80197900137864,
+      "p95": 245.03441699198447,
+      "sample_size": 64
+    },
+    "keep": false
+  },
+  "cases": [
+    {
+      "id": "organizer-01",
+      "query": "astra linux",
+      "stratum": "organizer",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 121231,
+      "before": true,
+      "after": true,
+      "first_before": 121231,
+      "first_after": 121231,
+      "inference_ms": 165.24341600597836,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            482091,
+            450476,
+            447373,
+            278861
+          ],
+          "after": [
+            482091,
+            278861,
+            447373,
+            450476
+          ],
+          "families_before": [
+            121231,
+            372059,
+            165644,
+            232593
+          ],
+          "families_after": [
+            121231,
+            232593,
+            165644,
+            372059
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "450476": -6.394278526306152,
+            "447373": -5.86761999130249,
+            "278861": -5.614764213562012
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "organizer-02",
+      "query": "Microsoft Office для дома и бизнеса",
+      "stratum": "organizer",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 391338,
+      "before": true,
+      "after": true,
+      "first_before": 391338,
+      "first_after": 391338,
+      "inference_ms": 109.08824999933131,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            473582,
+            473568,
+            471393,
+            500696
+          ],
+          "after": [
+            473582,
+            473568,
+            471393,
+            500696
+          ],
+          "families_before": [
+            391338,
+            391335,
+            316177,
+            422094
+          ],
+          "families_after": [
+            391338,
+            391335,
+            316177,
+            422094
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "473568": 0.264116108417511,
+            "471393": -3.7092392444610596,
+            "500696": -3.8497002124786377
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "organizer-03",
+      "query": "kaspersky small office security",
+      "stratum": "organizer",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 3761,
+      "before": true,
+      "after": true,
+      "first_before": 3761,
+      "first_after": 3761,
+      "inference_ms": 132.08916698931716,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            248970,
+            130063,
+            5006,
+            5196
+          ],
+          "after": [
+            248970,
+            130063,
+            5006,
+            5196
+          ],
+          "families_before": [
+            3761,
+            124091,
+            3971,
+            4033
+          ],
+          "families_after": [
+            3761,
+            124091,
+            3971,
+            4033
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "130063": 0.34431514143943787,
+            "5006": -0.640438973903656,
+            "5196": -1.3479353189468384
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "organizer-04",
+      "query": "крипто про csp 5.0",
+      "stratum": "organizer",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 22268,
+      "before": true,
+      "after": true,
+      "first_before": 22268,
+      "first_after": 22268,
+      "inference_ms": 99.19962502317503,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            25266,
+            365837,
+            455757,
+            224215
+          ],
+          "after": [
+            25266,
+            365837,
+            224215,
+            455757
+          ],
+          "families_before": [
+            22268,
+            385280,
+            68266,
+            61032
+          ],
+          "families_after": [
+            22268,
+            385280,
+            61032,
+            68266
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "365837": 1.1217411756515503,
+            "455757": -5.247616291046143,
+            "224215": -3.287177562713623
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "organizer-05",
+      "query": "anydesk",
+      "stratum": "organizer",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 306539,
+      "before": true,
+      "after": true,
+      "first_before": 306539,
+      "first_after": 306539,
+      "inference_ms": 0.004375004209578037,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            402265,
+            5314,
+            528070,
+            482646
+          ],
+          "after": [
+            402265,
+            5314,
+            528070,
+            482646
+          ],
+          "families_before": [
+            306539,
+            4062,
+            43606,
+            53821
+          ],
+          "families_after": [
+            306539,
+            4062,
+            43606,
+            53821
+          ],
+          "roles": [
+            "exact",
+            "complement",
+            "complement",
+            "complement"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "organizer-06",
+      "query": "кибер бэкап",
+      "stratum": "organizer",
+      "first_category": 1033,
+      "category_vendor": "cyberprotect",
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 442025,
+      "first_after": 442025,
+      "inference_ms": 184.5990830042865,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": 1033,
+          "before": [
+            536456,
+            539763,
+            418697,
+            418698
+          ],
+          "after": [
+            536456,
+            418697,
+            539763,
+            418698
+          ],
+          "families_before": [
+            442025,
+            444870,
+            173614,
+            173615
+          ],
+          "families_after": [
+            442025,
+            173614,
+            444870,
+            173615
+          ],
+          "roles": [
+            "exact",
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "scores_by_position": {
+            "536456": 1.6211293935775757,
+            "539763": 0.9616888761520386,
+            "418697": 1.0069313049316406,
+            "418698": 0.2447488009929657
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "organizer-07",
+      "query": "сканер-вс",
+      "stratum": "organizer",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 46421,
+      "before": true,
+      "after": true,
+      "first_before": 46421,
+      "first_after": 46421,
+      "inference_ms": 0.002749991836026311,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            486957
+          ],
+          "after": [
+            486957
+          ],
+          "families_before": [
+            46421
+          ],
+          "families_after": [
+            46421
+          ],
+          "roles": [
+            "exact"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "organizer-08",
+      "query": "мтс",
+      "stratum": "organizer",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 447242,
+      "first_after": 447242,
+      "inference_ms": 66.6517079807818,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            541589,
+            541591,
+            535950
+          ],
+          "after": [
+            541589,
+            541591,
+            535950
+          ],
+          "families_before": [
+            447242,
+            447243,
+            414326
+          ],
+          "families_after": [
+            447242,
+            447243,
+            414326
+          ],
+          "roles": [
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "scores_by_position": {
+            "541589": 0.2657826244831085,
+            "541591": -0.04549236595630646,
+            "535950": -0.27803167700767517
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "organizer-09",
+      "query": "max patrol",
+      "stratum": "organizer",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 437421,
+      "before": true,
+      "after": true,
+      "first_before": 437421,
+      "first_after": 437421,
+      "inference_ms": 0.003167020622640848,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            531243
+          ],
+          "after": [
+            531243
+          ],
+          "families_before": [
+            437421
+          ],
+          "families_after": [
+            437421
+          ],
+          "roles": [
+            "exact"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "organizer-10",
+      "query": "365",
+      "stratum": "organizer",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 165034,
+      "before": true,
+      "after": true,
+      "first_before": 165034,
+      "first_after": 165034,
+      "inference_ms": 0.005332985892891884,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            195981
+          ],
+          "after": [
+            195981
+          ],
+          "families_before": [
+            165034
+          ],
+          "families_after": [
+            165034
+          ],
+          "roles": [
+            "exact"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-01",
+      "query": "астра линукс",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 121231,
+      "before": true,
+      "after": true,
+      "first_before": 121231,
+      "first_after": 121231,
+      "inference_ms": 163.089041976491,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            482091,
+            450476,
+            447373,
+            278861
+          ],
+          "after": [
+            482091,
+            278861,
+            447373,
+            450476
+          ],
+          "families_before": [
+            121231,
+            372059,
+            165644,
+            232593
+          ],
+          "families_after": [
+            121231,
+            232593,
+            165644,
+            372059
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "450476": -5.578998565673828,
+            "447373": -5.457327365875244,
+            "278861": -4.426424980163574
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-02",
+      "query": "для астры линукс специальная редакция",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 121231,
+      "first_after": 121231,
+      "inference_ms": 100.60545901069418,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            482091,
+            482319
+          ],
+          "after": [
+            482091,
+            482319
+          ],
+          "families_before": [
+            121231,
+            397818
+          ],
+          "families_after": [
+            121231,
+            397818
+          ],
+          "roles": [
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "482091": 4.855690002441406,
+            "482319": -2.966830015182495
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-03",
+      "query": "astra linxu",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": 384577,
+      "first_after": 384577,
+      "inference_ms": 154.05833299155347,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            539853,
+            482325,
+            482319,
+            456042
+          ],
+          "after": [
+            539853,
+            456042,
+            482325,
+            482319
+          ],
+          "families_before": [
+            384577,
+            397827,
+            397818,
+            377090
+          ],
+          "families_after": [
+            384577,
+            377090,
+            397827,
+            397818
+          ],
+          "roles": [
+            "replacement",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "539853": 1.2161153554916382,
+            "482325": 0.739630937576294,
+            "482319": 0.5353171825408936,
+            "456042": 0.9152769446372986
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-04",
+      "query": "фыекф дштгч",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": null,
+      "first_after": null,
+      "inference_ms": 0.002167013008147478,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [],
+          "after": [],
+          "families_before": [],
+          "families_after": [],
+          "roles": [],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-05",
+      "query": "astra linux special edition",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 121231,
+      "before": true,
+      "after": true,
+      "first_before": 121231,
+      "first_after": 121231,
+      "inference_ms": 144.52450000680983,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            482091,
+            450476,
+            447373,
+            278861
+          ],
+          "after": [
+            482091,
+            278861,
+            450476,
+            447373
+          ],
+          "families_before": [
+            121231,
+            372059,
+            165644,
+            232593
+          ],
+          "families_after": [
+            121231,
+            232593,
+            372059,
+            165644
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "450476": -5.695470333099365,
+            "447373": -5.988713264465332,
+            "278861": -4.849870681762695
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-06",
+      "query": "альд про",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": null,
+      "first_after": null,
+      "inference_ms": 0.0037919962778687477,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [],
+          "after": [],
+          "families_before": [],
+          "families_after": [],
+          "roles": [],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-07",
+      "query": "майкрософт офис 2024 дом бизнес",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 391338,
+      "before": true,
+      "after": true,
+      "first_before": 391338,
+      "first_after": 391338,
+      "inference_ms": 129.35262499377131,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            473582,
+            473568,
+            471393,
+            500693
+          ],
+          "after": [
+            473582,
+            473568,
+            471393,
+            500693
+          ],
+          "families_before": [
+            391338,
+            391335,
+            316177,
+            422170
+          ],
+          "families_after": [
+            391338,
+            391335,
+            316177,
+            422170
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "473568": -0.16876183450222015,
+            "471393": -5.547998905181885,
+            "500693": -5.764739036560059
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-08",
+      "query": "microsoft office home and business 2024",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 391338,
+      "first_after": 391338,
+      "inference_ms": 132.17445800546557,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            473582,
+            473568,
+            473584,
+            473585
+          ],
+          "after": [
+            473582,
+            473568,
+            473585,
+            473584
+          ],
+          "families_before": [
+            391338,
+            391335,
+            391344,
+            391347
+          ],
+          "families_after": [
+            391338,
+            391335,
+            391347,
+            391344
+          ],
+          "roles": [
+            "replacement",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "473582": 1.2353873252868652,
+            "473568": 0.226363405585289,
+            "473584": -1.4771146774291992,
+            "473585": -1.24225914478302
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-09",
+      "query": "микрософт оффис для домашнего бизнеса 2024",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 391338,
+      "first_after": 391338,
+      "inference_ms": 147.61229199939407,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            473582,
+            473568,
+            473585,
+            473584
+          ],
+          "after": [
+            473582,
+            473568,
+            473585,
+            473584
+          ],
+          "families_before": [
+            391338,
+            391335,
+            391347,
+            391344
+          ],
+          "families_after": [
+            391338,
+            391335,
+            391347,
+            391344
+          ],
+          "roles": [
+            "replacement",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "473582": 1.5338698625564575,
+            "473568": 0.3766690790653229,
+            "473585": -1.4402748346328735,
+            "473584": -1.4836926460266113
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-10",
+      "query": "офис 2024 для дома и учебы",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 391335,
+      "before": true,
+      "after": true,
+      "first_before": 391335,
+      "first_after": 391335,
+      "inference_ms": 35.15308297937736,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            473568,
+            473582,
+            5314,
+            528070
+          ],
+          "after": [
+            473568,
+            473582,
+            5314,
+            528070
+          ],
+          "families_before": [
+            391335,
+            391338,
+            4062,
+            43606
+          ],
+          "families_after": [
+            391335,
+            391338,
+            4062,
+            43606
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "complement",
+            "complement"
+          ],
+          "scores_by_position": {
+            "473582": 1.2012755870819092
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-11",
+      "query": "майкрософт 365 семейный",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 165034,
+      "first_after": 165034,
+      "inference_ms": 148.20625001448207,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            195981,
+            195982,
+            130063
+          ],
+          "after": [
+            195981,
+            195982,
+            130063
+          ],
+          "families_before": [
+            165034,
+            283494,
+            124091
+          ],
+          "families_after": [
+            165034,
+            283494,
+            124091
+          ],
+          "roles": [
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "195981": 2.1917660236358643,
+            "195982": -1.2049843072891235,
+            "130063": -5.300339698791504
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-12",
+      "query": "microsoft 365 personal",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 283494,
+      "before": true,
+      "after": true,
+      "first_before": 283494,
+      "first_after": 283494,
+      "inference_ms": 0.0022909953258931637,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            195982
+          ],
+          "after": [
+            195982
+          ],
+          "families_before": [
+            283494
+          ],
+          "families_after": [
+            283494
+          ],
+          "roles": [
+            "exact"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-13",
+      "query": "vbrhjcjan 365 lkz ctvmb",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": true,
+      "after": false,
+      "first_before": 165034,
+      "first_after": 124091,
+      "inference_ms": 156.7773330025375,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            195981,
+            195982,
+            130063
+          ],
+          "after": [
+            130063,
+            195982,
+            195981
+          ],
+          "families_before": [
+            165034,
+            283494,
+            124091
+          ],
+          "families_after": [
+            124091,
+            283494,
+            165034
+          ],
+          "roles": [
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "195981": -7.584819793701172,
+            "195982": -7.295219421386719,
+            "130063": -7.1371307373046875
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-14",
+      "query": "ксос касперского",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 3761,
+      "before": true,
+      "after": true,
+      "first_before": 3761,
+      "first_after": 3761,
+      "inference_ms": 135.68304100772366,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            248970,
+            130063,
+            5006,
+            5196
+          ],
+          "after": [
+            248970,
+            5196,
+            5006,
+            130063
+          ],
+          "families_before": [
+            3761,
+            124091,
+            3971,
+            4033
+          ],
+          "families_after": [
+            3761,
+            4033,
+            3971,
+            124091
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "130063": -2.8023288249969482,
+            "5006": -2.244821071624756,
+            "5196": -1.8446377515792847
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-15",
+      "query": "kasperski smal office securty",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 3761,
+      "before": true,
+      "after": true,
+      "first_before": 3761,
+      "first_after": 3761,
+      "inference_ms": 140.60245899599977,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            248970,
+            130063,
+            5006,
+            5196
+          ],
+          "after": [
+            248970,
+            130063,
+            5006,
+            5196
+          ],
+          "families_before": [
+            3761,
+            124091,
+            3971,
+            4033
+          ],
+          "families_after": [
+            3761,
+            124091,
+            3971,
+            4033
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "130063": -0.19593475759029388,
+            "5006": -1.6492863893508911,
+            "5196": -2.475980758666992
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-16",
+      "query": "касперский смолл офис секьюрити",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 3761,
+      "first_after": 3761,
+      "inference_ms": 245.03441699198447,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            248970,
+            130063,
+            373084,
+            5006
+          ],
+          "after": [
+            248970,
+            130063,
+            5006,
+            373084
+          ],
+          "families_before": [
+            3761,
+            124091,
+            305682,
+            3971
+          ],
+          "families_after": [
+            3761,
+            124091,
+            3971,
+            305682
+          ],
+          "roles": [
+            "replacement",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "248970": 0.5764012336730957,
+            "130063": -0.47719308733940125,
+            "373084": -2.913759708404541,
+            "5006": -2.510375499725342
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-17",
+      "query": "rfcgthcrbq cvjkk jabc ctrm.hbnb",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": null,
+      "first_after": null,
+      "inference_ms": 0.002416985807940364,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [],
+          "after": [],
+          "families_before": [],
+          "families_after": [],
+          "roles": [],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-18",
+      "query": "kaspersky endpoint security cloud",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 4052,
+      "before": true,
+      "after": true,
+      "first_before": 4052,
+      "first_after": 4052,
+      "inference_ms": 143.60129201668315,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            222172,
+            4845,
+            4926,
+            503504
+          ],
+          "after": [
+            222172,
+            4926,
+            503504,
+            4845
+          ],
+          "families_before": [
+            4052,
+            3935,
+            3953,
+            419620
+          ],
+          "families_after": [
+            4052,
+            3953,
+            419620,
+            3935
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "4845": 0.6558992862701416,
+            "4926": 1.2750523090362549,
+            "503504": 0.7337326407432556
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-19",
+      "query": "криптопро цсп 5",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 22268,
+      "before": true,
+      "after": true,
+      "first_before": 22268,
+      "first_after": 22268,
+      "inference_ms": 94.20629101805389,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            25266,
+            365837,
+            455757,
+            224215
+          ],
+          "after": [
+            25266,
+            365837,
+            224215,
+            455757
+          ],
+          "families_before": [
+            22268,
+            385280,
+            68266,
+            61032
+          ],
+          "families_after": [
+            22268,
+            385280,
+            61032,
+            68266
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "365837": 1.2592889070510864,
+            "455757": -4.667073726654053,
+            "224215": -2.651423454284668
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-20",
+      "query": "крипто про сп 5.0",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 22268,
+      "first_after": 22268,
+      "inference_ms": 66.38570901122876,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            25266,
+            198100,
+            527421,
+            469686
+          ],
+          "after": [
+            25266,
+            198100,
+            527421,
+            469686
+          ],
+          "families_before": [
+            22268,
+            22211,
+            434134,
+            239661
+          ],
+          "families_after": [
+            22268,
+            22211,
+            434134,
+            239661
+          ],
+          "roles": [
+            "replacement",
+            "replacement",
+            "complement",
+            "complement"
+          ],
+          "scores_by_position": {
+            "25266": 3.4690053462982178,
+            "198100": -2.137467861175537
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-21",
+      "query": "rhbgnj ghj csp 5.0",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 22268,
+      "first_after": 22268,
+      "inference_ms": 40.42825000942685,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            25266,
+            527421,
+            469686,
+            339669
+          ],
+          "after": [
+            25266,
+            527421,
+            469686,
+            339669
+          ],
+          "families_before": [
+            22268,
+            434134,
+            239661,
+            277036
+          ],
+          "families_after": [
+            22268,
+            434134,
+            239661,
+            277036
+          ],
+          "roles": [
+            "replacement",
+            "complement",
+            "complement",
+            "complement"
+          ],
+          "scores_by_position": {
+            "25266": -1.3212130069732666
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-22",
+      "query": "cryptopro csp 5.0",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 22268,
+      "before": true,
+      "after": true,
+      "first_before": 22268,
+      "first_after": 22268,
+      "inference_ms": 92.19750002375804,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            25266,
+            365837,
+            455757,
+            224215
+          ],
+          "after": [
+            25266,
+            365837,
+            224215,
+            455757
+          ],
+          "families_before": [
+            22268,
+            385280,
+            68266,
+            61032
+          ],
+          "families_after": [
+            22268,
+            385280,
+            61032,
+            68266
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "365837": 0.6973792314529419,
+            "455757": -4.96793270111084,
+            "224215": -2.7931182384490967
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-23",
+      "query": "криптопро jcp 2.0",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 22211,
+      "before": true,
+      "after": true,
+      "first_before": 22211,
+      "first_after": 22211,
+      "inference_ms": 37.07720898091793,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            198099,
+            455759,
+            527421,
+            469686
+          ],
+          "after": [
+            198099,
+            455759,
+            527421,
+            469686
+          ],
+          "families_before": [
+            22211,
+            354844,
+            434134,
+            239661
+          ],
+          "families_after": [
+            22211,
+            354844,
+            434134,
+            239661
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "complement",
+            "complement"
+          ],
+          "scores_by_position": {
+            "455759": -4.256302833557129
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-24",
+      "query": "криптопро csp tls",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 385280,
+      "before": true,
+      "after": true,
+      "first_before": 385280,
+      "first_after": 385280,
+      "inference_ms": 96.48479201132432,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            365837,
+            509628,
+            455757,
+            224215
+          ],
+          "after": [
+            365837,
+            509628,
+            224215,
+            455757
+          ],
+          "families_before": [
+            385280,
+            22268,
+            68266,
+            61032
+          ],
+          "families_after": [
+            385280,
+            22268,
+            61032,
+            68266
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "509628": 1.0519174337387085,
+            "455757": -4.750287055969238,
+            "224215": -4.119784832000732
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-25",
+      "query": "энидеск",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 306539,
+      "before": true,
+      "after": true,
+      "first_before": 306539,
+      "first_after": 306539,
+      "inference_ms": 0.006874994141981006,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            402265,
+            5314,
+            528070,
+            482646
+          ],
+          "after": [
+            402265,
+            5314,
+            528070,
+            482646
+          ],
+          "families_before": [
+            306539,
+            4062,
+            43606,
+            53821
+          ],
+          "families_after": [
+            306539,
+            4062,
+            43606,
+            53821
+          ],
+          "roles": [
+            "exact",
+            "complement",
+            "complement",
+            "complement"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-26",
+      "query": "anydsek",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 306539,
+      "before": true,
+      "after": true,
+      "first_before": 306539,
+      "first_after": 306539,
+      "inference_ms": 0.008000002708286047,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            402265,
+            5314,
+            528070,
+            482646
+          ],
+          "after": [
+            402265,
+            5314,
+            528070,
+            482646
+          ],
+          "families_before": [
+            306539,
+            4062,
+            43606,
+            53821
+          ],
+          "families_after": [
+            306539,
+            4062,
+            43606,
+            53821
+          ],
+          "roles": [
+            "exact",
+            "complement",
+            "complement",
+            "complement"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-27",
+      "query": "any desk",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 306539,
+      "before": true,
+      "after": true,
+      "first_before": 306539,
+      "first_after": 306539,
+      "inference_ms": 0.0024999899324029684,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            402265,
+            5314,
+            528070,
+            482646
+          ],
+          "after": [
+            402265,
+            5314,
+            528070,
+            482646
+          ],
+          "families_before": [
+            306539,
+            4062,
+            43606,
+            53821
+          ],
+          "families_after": [
+            306539,
+            4062,
+            43606,
+            53821
+          ],
+          "roles": [
+            "exact",
+            "complement",
+            "complement",
+            "complement"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-28",
+      "query": "фтнвуыл",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": null,
+      "first_after": null,
+      "inference_ms": 0.002374988980591297,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [],
+          "after": [],
+          "families_before": [],
+          "families_after": [],
+          "roles": [],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-29",
+      "query": "кибербэкап",
+      "stratum": "variant",
+      "first_category": 1033,
+      "category_vendor": "cyberprotect",
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 442025,
+      "first_after": 442025,
+      "inference_ms": 167.2556250123307,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": 1033,
+          "before": [
+            536456,
+            539763,
+            418697,
+            418698
+          ],
+          "after": [
+            536456,
+            539763,
+            418697,
+            418698
+          ],
+          "families_before": [
+            442025,
+            444870,
+            173614,
+            173615
+          ],
+          "families_after": [
+            442025,
+            444870,
+            173614,
+            173615
+          ],
+          "roles": [
+            "exact",
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "scores_by_position": {
+            "536456": 0.9988647103309631,
+            "539763": 0.8658835887908936,
+            "418697": 0.3802943825721741,
+            "418698": -0.049347229301929474
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-30",
+      "query": "кибер бекап",
+      "stratum": "variant",
+      "first_category": 1033,
+      "category_vendor": "cyberprotect",
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 442025,
+      "first_after": 442025,
+      "inference_ms": 159.19908400974236,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": 1033,
+          "before": [
+            536456,
+            539763,
+            418697,
+            418698
+          ],
+          "after": [
+            536456,
+            418697,
+            539763,
+            418698
+          ],
+          "families_before": [
+            442025,
+            444870,
+            173614,
+            173615
+          ],
+          "families_after": [
+            442025,
+            173614,
+            444870,
+            173615
+          ],
+          "roles": [
+            "exact",
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "scores_by_position": {
+            "536456": 1.5765750408172607,
+            "539763": 1.0727564096450806,
+            "418697": 1.3439275026321411,
+            "418698": 0.11977212876081467
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-31",
+      "query": "резервное копирование от киберпротекта",
+      "stratum": "variant",
+      "first_category": 1033,
+      "category_vendor": "cyberprotect",
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 442025,
+      "first_after": 444870,
+      "inference_ms": 170.11249999632128,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": 1033,
+          "before": [
+            536456,
+            539763,
+            418697,
+            418698
+          ],
+          "after": [
+            539763,
+            536456,
+            418698,
+            418697
+          ],
+          "families_before": [
+            442025,
+            444870,
+            173614,
+            173615
+          ],
+          "families_after": [
+            444870,
+            442025,
+            173615,
+            173614
+          ],
+          "roles": [
+            "exact",
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "scores_by_position": {
+            "536456": 2.8759543895721436,
+            "539763": 3.6174476146698,
+            "418697": 2.474501132965088,
+            "418698": 2.5854876041412354
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-32",
+      "query": "кибер бэкап облачный",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 442025,
+      "before": true,
+      "after": true,
+      "first_before": 442025,
+      "first_after": 442025,
+      "inference_ms": 124.54991601407528,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            536456,
+            539763,
+            418697,
+            418698
+          ],
+          "after": [
+            536456,
+            418697,
+            418698,
+            539763
+          ],
+          "families_before": [
+            442025,
+            444870,
+            173614,
+            173615
+          ],
+          "families_after": [
+            442025,
+            173614,
+            173615,
+            444870
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "539763": -1.6851779222488403,
+            "418697": -1.1770566701889038,
+            "418698": -1.4826585054397583
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-33",
+      "query": "кибер бэкап расширенка",
+      "stratum": "variant",
+      "first_category": 1033,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": 442025,
+      "first_after": 173615,
+      "inference_ms": 165.7119579904247,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": 1033,
+          "before": [
+            536456,
+            539763,
+            418697,
+            418698
+          ],
+          "after": [
+            418698,
+            418697,
+            536456,
+            539763
+          ],
+          "families_before": [
+            442025,
+            444870,
+            173614,
+            173615
+          ],
+          "families_after": [
+            173615,
+            173614,
+            442025,
+            444870
+          ],
+          "roles": [
+            "exact",
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "scores_by_position": {
+            "536456": -0.7247527241706848,
+            "539763": -1.079899549484253,
+            "418697": -0.517194390296936,
+            "418698": 2.3249030113220215
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-34",
+      "query": "сканера вс от эшелона",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 46421,
+      "before": true,
+      "after": true,
+      "first_before": 46421,
+      "first_after": 46421,
+      "inference_ms": 0.0024579931050539017,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            486957
+          ],
+          "after": [
+            486957
+          ],
+          "families_before": [
+            46421
+          ],
+          "families_after": [
+            46421
+          ],
+          "roles": [
+            "exact"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-35",
+      "query": "skaner-vs",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": -462428,
+      "first_after": -425353,
+      "inference_ms": 274.52770801028237,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            462428,
+            432933,
+            527854,
+            425353
+          ],
+          "after": [
+            425353,
+            527854,
+            432933,
+            462428
+          ],
+          "families_before": [
+            -462428,
+            -432933,
+            -527854,
+            -425353
+          ],
+          "families_after": [
+            -425353,
+            -527854,
+            -432933,
+            -462428
+          ],
+          "roles": [
+            "replacement",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "462428": -2.8164496421813965,
+            "432933": -2.802990436553955,
+            "527854": -2.779029130935669,
+            "425353": -2.713958740234375
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-36",
+      "query": "сканер вc",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 46421,
+      "before": true,
+      "after": true,
+      "first_before": 46421,
+      "first_after": 46421,
+      "inference_ms": 0.0024170149117708206,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            486957
+          ],
+          "after": [
+            486957
+          ],
+          "families_before": [
+            46421
+          ],
+          "families_after": [
+            46421
+          ],
+          "roles": [
+            "exact"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-37",
+      "query": "crfyth-dc",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": -462428,
+      "first_after": -404987,
+      "inference_ms": 88.95225002197549,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            462428,
+            404987,
+            194010,
+            389529
+          ],
+          "after": [
+            404987,
+            389529,
+            462428,
+            194010
+          ],
+          "families_before": [
+            -462428,
+            -404987,
+            -194010,
+            -389529
+          ],
+          "families_after": [
+            -404987,
+            -389529,
+            -462428,
+            -194010
+          ],
+          "roles": [
+            "replacement",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "462428": -10.97891616821289,
+            "404987": -10.61524486541748,
+            "194010": -11.002153396606445,
+            "389529": -10.756755828857422
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-38",
+      "query": "эшелон рубикон",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 46451,
+      "before": true,
+      "after": true,
+      "first_before": 46451,
+      "first_after": 46451,
+      "inference_ms": 0.00200001522898674,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            519563,
+            527421,
+            469686,
+            339669
+          ],
+          "after": [
+            519563,
+            527421,
+            469686,
+            339669
+          ],
+          "families_before": [
+            46451,
+            434134,
+            239661,
+            277036
+          ],
+          "families_after": [
+            46451,
+            434134,
+            239661,
+            277036
+          ],
+          "roles": [
+            "exact",
+            "complement",
+            "complement",
+            "complement"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-39",
+      "query": "мтс линк для видеовстреч",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 447242,
+      "first_after": 447242,
+      "inference_ms": 27.940665982896462,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            541589
+          ],
+          "after": [
+            541589
+          ],
+          "families_before": [
+            447242
+          ],
+          "families_after": [
+            447242
+          ],
+          "roles": [
+            "replacement"
+          ],
+          "scores_by_position": {
+            "541589": -1.1309422254562378
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-40",
+      "query": "vnc kbyr",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": null,
+      "first_after": null,
+      "inference_ms": 0.0028329959604889154,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [],
+          "after": [],
+          "families_before": [],
+          "families_after": [],
+          "roles": [],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-41",
+      "query": "эмтээс линк",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": null,
+      "first_after": null,
+      "inference_ms": 0.002707995008677244,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [],
+          "after": [],
+          "families_before": [],
+          "families_after": [],
+          "roles": [],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-42",
+      "query": "мтс линк оптимум 30",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 414326,
+      "before": true,
+      "after": true,
+      "first_before": 414326,
+      "first_after": 414326,
+      "inference_ms": 0.002249988028779626,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            535950
+          ],
+          "after": [
+            535950
+          ],
+          "families_before": [
+            414326
+          ],
+          "families_after": [
+            414326
+          ],
+          "roles": [
+            "exact"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-43",
+      "query": "мтс линк про",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 447243,
+      "before": true,
+      "after": true,
+      "first_before": 447243,
+      "first_after": 447243,
+      "inference_ms": 0.0027919886633753777,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            541591
+          ],
+          "after": [
+            541591
+          ],
+          "families_before": [
+            447243
+          ],
+          "families_after": [
+            447243
+          ],
+          "roles": [
+            "exact"
+          ],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-44",
+      "query": "макс патрол епп",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": true,
+      "after": true,
+      "first_before": 437421,
+      "first_after": 437421,
+      "inference_ms": 26.170500001171604,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            531243
+          ],
+          "after": [
+            531243
+          ],
+          "families_before": [
+            437421
+          ],
+          "families_after": [
+            437421
+          ],
+          "roles": [
+            "replacement"
+          ],
+          "scores_by_position": {
+            "531243": 3.768495559692383
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-45",
+      "query": "maxpatroll endpoint protection",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 437421,
+      "before": true,
+      "after": true,
+      "first_before": 437421,
+      "first_after": 437421,
+      "inference_ms": 202.96887500444427,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            531243,
+            398794,
+            398991,
+            222172
+          ],
+          "after": [
+            531243,
+            222172,
+            398794,
+            398991
+          ],
+          "families_before": [
+            437421,
+            325675,
+            329406,
+            4052
+          ],
+          "families_after": [
+            437421,
+            4052,
+            325675,
+            329406
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "398794": -3.8455440998077393,
+            "398991": -4.025384902954102,
+            "222172": -3.7670199871063232
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-46",
+      "query": "ьфчзфекщд узз",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": null,
+      "first_after": null,
+      "inference_ms": 0.0019579892978072166,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [],
+          "after": [],
+          "families_before": [],
+          "families_after": [],
+          "roles": [],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-47",
+      "query": "maxpatrol endpoint protection platform",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": 437421,
+      "before": true,
+      "after": true,
+      "first_before": 437421,
+      "first_after": 437421,
+      "inference_ms": 189.91708298563026,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            531243,
+            398794,
+            398991,
+            222172
+          ],
+          "after": [
+            531243,
+            398794,
+            222172,
+            398991
+          ],
+          "families_before": [
+            437421,
+            325675,
+            329406,
+            4052
+          ],
+          "families_after": [
+            437421,
+            325675,
+            4052,
+            329406
+          ],
+          "roles": [
+            "exact",
+            "replacement",
+            "replacement",
+            "replacement"
+          ],
+          "scores_by_position": {
+            "398794": -3.0060534477233887,
+            "398991": -3.663616418838501,
+            "222172": -3.653365135192871
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "variant-48",
+      "query": "позитив xspider про",
+      "stratum": "variant",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": false,
+      "after": false,
+      "first_before": null,
+      "first_after": null,
+      "inference_ms": 0.00204198295250535,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [],
+          "after": [],
+          "families_before": [],
+          "families_after": [],
+          "roles": [],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "edge-01",
+      "query": "Adobe Photoshop Лунная серия 2099",
+      "stratum": "edge",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": null,
+      "after": null,
+      "first_before": null,
+      "first_after": null,
+      "inference_ms": 0.0022919848561286926,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [],
+          "after": [],
+          "families_before": [],
+          "families_after": [],
+          "roles": [],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "edge-02",
+      "query": "Astra Linux Special Edition 99.99",
+      "stratum": "edge",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": null,
+      "after": null,
+      "first_before": 121231,
+      "first_after": 121231,
+      "inference_ms": 49.93645800277591,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [
+            482091
+          ],
+          "after": [
+            482091
+          ],
+          "families_before": [
+            121231
+          ],
+          "families_after": [
+            121231
+          ],
+          "roles": [
+            "replacement"
+          ],
+          "scores_by_position": {
+            "482091": 0.5124874114990234
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "edge-03",
+      "query": "Kaspersky HyperOffice Lunar 729Q",
+      "stratum": "edge",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": null,
+      "after": null,
+      "first_before": null,
+      "first_after": null,
+      "inference_ms": 0.002208020305261016,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [],
+          "after": [],
+          "families_before": [],
+          "families_after": [],
+          "roles": [],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "edge-04",
+      "query": "МТС Линк Платиновый Квантовый 741",
+      "stratum": "edge",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": null,
+      "after": null,
+      "first_before": null,
+      "first_after": null,
+      "inference_ms": 0.005250010872259736,
+      "groups": [
+        {
+          "label": "results",
+          "category_id": null,
+          "before": [],
+          "after": [],
+          "families_before": [],
+          "families_after": [],
+          "roles": [],
+          "scores_by_position": {}
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "edge-05",
+      "query": "сервер",
+      "stratum": "edge",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": null,
+      "after": null,
+      "first_before": -438239,
+      "first_after": -467607,
+      "inference_ms": 256.63683298625983,
+      "groups": [
+        {
+          "label": "hardware",
+          "category_id": null,
+          "before": [
+            438239,
+            467607,
+            528224,
+            528223
+          ],
+          "after": [
+            467607,
+            438239,
+            528223,
+            528224
+          ],
+          "families_before": [
+            -438239,
+            -467607,
+            -528224,
+            -528223
+          ],
+          "families_after": [
+            -467607,
+            -438239,
+            -528223,
+            -528224
+          ],
+          "roles": [
+            "exact",
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "scores_by_position": {
+            "438239": -0.31077951192855835,
+            "467607": -0.20646429061889648,
+            "528224": -0.6207903623580933,
+            "528223": -0.37759143114089966
+          }
+        },
+        {
+          "label": "software",
+          "category_id": null,
+          "before": [
+            46667,
+            479118,
+            217686,
+            488951
+          ],
+          "after": [
+            217686,
+            488951,
+            479118,
+            46667
+          ],
+          "families_before": [
+            45102,
+            396089,
+            182531,
+            403731
+          ],
+          "families_after": [
+            182531,
+            403731,
+            396089,
+            45102
+          ],
+          "roles": [
+            "exact",
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "scores_by_position": {
+            "46667": -2.8718929290771484,
+            "479118": -1.7497936487197876,
+            "217686": 0.07350268959999084,
+            "488951": -1.286434292793274
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    },
+    {
+      "id": "edge-06",
+      "query": "облако",
+      "stratum": "edge",
+      "first_category": null,
+      "category_vendor": null,
+      "primary": null,
+      "before": null,
+      "after": null,
+      "first_before": -535335,
+      "first_after": -535335,
+      "inference_ms": 338.31316701252945,
+      "groups": [
+        {
+          "label": "hardware",
+          "category_id": null,
+          "before": [
+            535335
+          ],
+          "after": [
+            535335
+          ],
+          "families_before": [
+            -535335
+          ],
+          "families_after": [
+            -535335
+          ],
+          "roles": [
+            "exact"
+          ],
+          "scores_by_position": {
+            "535335": -9.327614784240723
+          }
+        },
+        {
+          "label": "software",
+          "category_id": null,
+          "before": [
+            460622,
+            368293,
+            525111,
+            534194
+          ],
+          "after": [
+            460622,
+            525111,
+            368293,
+            534194
+          ],
+          "families_before": [
+            381187,
+            301361,
+            120302,
+            438603
+          ],
+          "families_after": [
+            381187,
+            120302,
+            301361,
+            438603
+          ],
+          "roles": [
+            "exact",
+            "exact",
+            "exact",
+            "exact"
+          ],
+          "scores_by_position": {
+            "460622": -1.8068363666534424,
+            "368293": -2.40419602394104,
+            "525111": -2.3378117084503174,
+            "534194": -3.4818663597106934
+          }
+        }
+      ],
+      "before_violations": [],
+      "after_violations": []
+    }
+  ]
+}

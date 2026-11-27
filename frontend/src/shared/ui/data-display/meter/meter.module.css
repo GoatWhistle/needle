@@ -1,0 +1,39 @@
+.meter {
+  display: block;
+  appearance: none;
+  inline-size: min(100%, 10rem);
+  block-size: var(--space-4);
+  margin-block: var(--space-4);
+  border: 0;
+  overflow: clip;
+  background: var(--border-subtle);
+}
+.meter::-webkit-meter-bar {
+  border: 0;
+  background: var(--border-subtle);
+}
+.meter::-webkit-meter-optimum-value {
+  background: var(--text-accent);
+}
+.meter::-moz-meter-bar {
+  background: var(--text-accent);
+}
+
+.meter[data-direction="better"]::-webkit-meter-optimum-value {
+  background: var(--status-success);
+}
+.meter[data-direction="better"]::-moz-meter-bar {
+  background: var(--status-success);
+}
+.meter[data-direction="worse"]::-webkit-meter-optimum-value {
+  background: var(--status-danger);
+}
+.meter[data-direction="worse"]::-moz-meter-bar {
+  background: var(--status-danger);
+}
+.meter[data-direction="neutral"]::-webkit-meter-optimum-value {
+  background: var(--status-neutral);
+}
+.meter[data-direction="neutral"]::-moz-meter-bar {
+  background: var(--status-neutral);
+}

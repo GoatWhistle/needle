@@ -1,0 +1,144 @@
+from collections import Counter, defaultdict
+from dataclasses import replace
+
+from app.domain.catalog import available
+from app.domain.license_constraints import (
+    CheckState,
+    ConstraintCheck,
+    LicenseConstraints,
+    check_license,
+)
+from app.domain.search import ResultGroup
+from app.domain.supplier_selection import select_suppliers
+from app.usecase.buyer_context import BuyerContext
+from app.usecase.dto import LicenseOffer, Position
+from app.usecase.interface.catalog_view import CatalogView
+from app.usecase.merchandising import Merchandising
+from app.usecase.online_search import Trace
+from app.usecase.search_results import Block, Group
+
+type CheckedOffer = tuple[LicenseOffer, tuple[ConstraintCheck, ...]]
+type Checks = dict[int, CheckedOffer]
+
+
+async def license_groups(
+    display: Merchandising,
+    view: CatalogView,
+    planned: tuple[ResultGroup, ...],
+    constraints: LicenseConstraints,
+    attrs: tuple[str, ...],
+    buyer: BuyerContext,
+    primary_id: int | None,
+    trace: Trace,
+    diagnostics: bool,
+) -> tuple[list[Group], list[Block]]:
+    catalog = display.catalog
+    pools = [group.candidates or group.families for group in planned]
+    ids = dict.fromkeys(candidate.id for pool in pools for candidate in pool)
+    software = [id_ for id_ in ids if catalog.families[id_].product_type == "software"]
+    verified, unknown, counts = await _check_positions(view, software, constraints)
+    selected = []
+    for group, pool in zip(planned, pools, strict=True):
+        checked = any(candidate.id in software for candidate in pool) or constraints.explicit
+        legacy = tuple(
+            candidate
+            for candidate in group.families
+            if not constraints.explicit and candidate.id not in software
+        )
+        ranked = tuple(
+            candidate for candidate in pool if candidate.id in verified or candidate in legacy
+        )
+        families = (
+            select_suppliers(ranked, catalog, group.named_vendor, prefer_three=group.prefer_three)
+            if checked
+            else legacy
+        )
+        selected.append((replace(group, families=families), checked))
+
+    main_ids = {candidate.id for group, _ in selected for candidate in group.families}
+    pending = [id_ for id_ in ids if id_ in unknown and id_ not in verified][:4]
+    detail_families = sorted(main_ids | set(pending))
+    sku_ids = [
+        sku for id_ in detail_families for sku in (verified.get(id_) or unknown.get(id_, {}))
+    ]
+    by_family: dict[int, list[Position]] = defaultdict(list)
+    if detail_families:
+        filter_ids = sku_ids if all(id_ in software for id_ in detail_families) else None
+        for position in await view.positions(detail_families, position_ids=filter_ids):
+            by_family[position.family_id].append(position)
+    groups = []
+    for group, checked in selected:
+        cards = []
+        for candidate in group.families:
+            proofs = verified.get(candidate.id)
+            offers = [
+                p
+                for p in by_family[candidate.id]
+                if proofs is None or (p.id in proofs and _still_matches(p, proofs[p.id][0]))
+            ]
+            if offers:
+                chosen = buyer.choose(offers, attrs)
+                card = display.product(chosen, candidate.verdict, offers)
+                cards.append(
+                    replace(card, constraint_checks=proofs[chosen.id][1]) if proofs else card
+                )
+        groups.append(
+            Group(
+                label=group.label,
+                category_id=group.category_id,
+                shortfall=4 - sum(card.available for card in cards),
+                products=buyer.order_group(group, cards, attrs, primary_id),
+                vendor_fallback=group.vendor_fallback,
+                license_checked=checked,
+            )
+        )
+    unverified = []
+    for id_ in pending:
+        offers = [
+            p
+            for p in by_family[id_]
+            if p.id in unknown[id_] and _still_matches(p, unknown[id_][p.id][0])
+        ]
+        if offers:
+            chosen = buyer.choose(offers, attrs)
+            card = display.product(chosen, "unverified")
+            unverified.append(replace(card, constraint_checks=unknown[id_][chosen.id][1]))
+    detail = (
+        {"candidate_family_ids": list(ids), "verified_family_ids": sorted(verified)}
+        if diagnostics
+        else {}
+    )
+    trace("license_verification", candidates=len(ids), **counts, **detail)
+    return groups, [Block(kind="unverified", reason="", products=unverified)] if unverified else []
+
+
+async def _check_positions(
+    view: CatalogView,
+    ids: list[int],
+    constraints: LicenseConstraints,
+) -> tuple[dict[int, Checks], dict[int, Checks], Counter[str]]:
+    verified: dict[int, Checks] = defaultdict(dict)
+    unknown: dict[int, Checks] = defaultdict(dict)
+    counts: Counter[str] = Counter()
+    requirements = constraints.for_software()
+    for offer in await view.license_offers(ids) if ids else ():
+        checks = check_license(requirements, offer.name, offer.attributes)
+        states = {check.state for check in checks}
+        state: CheckState = (
+            "mismatch" if "mismatch" in states else "unknown" if "unknown" in states else "verified"
+        )
+        counts[state] += 1
+        if state == "verified":
+            verified[offer.family_id][offer.id] = (offer, checks)
+        elif state == "unknown":
+            unknown[offer.family_id][offer.id] = (offer, checks)
+    return verified, unknown, counts
+
+
+def _still_matches(position: Position, checked: LicenseOffer) -> bool:
+    raw = position.source_attributes
+    return (
+        available(position)
+        and position.name == checked.name
+        and (position.attributes if raw is None else raw) == checked.attributes
+    )
