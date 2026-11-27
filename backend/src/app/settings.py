@@ -22,6 +22,11 @@ class LanguageProvider(StrEnum):
     OPENAI_COMPATIBLE = "openai_compatible"
 
 
+class SpeechProvider(StrEnum):
+    NONE = "none"
+    GIGAAM = "gigaam"
+
+
 class ConfigError(Exception):
     pass
 
@@ -44,6 +49,9 @@ class Settings:
     llm_json_mode: JsonMode | None = None
     llm_price_usd_per_mtok: tuple[float, float] | None = None
     llm_extra_body: dict[str, Any] = field(default_factory=dict)
+    speech_provider: SpeechProvider = SpeechProvider.NONE
+    speech_url: str = "http://speech:8000"
+    speech_timeout_s: float = 10.0
 
     @property
     def llm_configured(self) -> bool:
@@ -73,6 +81,9 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         llm_json_mode=_optional_choice(env, "LLM_JSON_MODE", JsonMode),
         llm_price_usd_per_mtok=_price(env, "LLM_PRICE_USD_PER_MTOK"),
         llm_extra_body=_object(env, "LLM_EXTRA_BODY"),
+        speech_provider=_choice(env, "SPEECH_RECOGNIZER", SpeechProvider, SpeechProvider.NONE),
+        speech_url=env.get("SPEECH_URL") or "http://speech:8000",
+        speech_timeout_s=_positive(env, "SPEECH_TIMEOUT_S", 10.0),
     )
 
 

@@ -50,3 +50,26 @@ def test_blank_values_fall_back_to_defaults() -> None:
 def test_invalid_value_names_the_variable(env: dict[str, str], message: str) -> None:
     with pytest.raises(ConfigError, match=message.replace("(", r"\(")):
         load_settings(env)
+
+
+def test_environment_selects_speech_provider_and_timeout() -> None:
+    settings = load_settings(
+        {
+            "SPEECH_RECOGNIZER": "gigaam",
+            "SPEECH_URL": "http://voice.dev:7000",
+            "SPEECH_TIMEOUT_S": "2.5",
+        }
+    )
+
+    assert settings.speech_provider == "gigaam"
+    assert settings.speech_url == "http://voice.dev:7000"
+    assert settings.speech_timeout_s == 2.5
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [("SPEECH_RECOGNIZER", "cloud"), ("SPEECH_TIMEOUT_S", "0"), ("SPEECH_TIMEOUT_S", "nan")],
+)
+def test_invalid_speech_settings_report_the_variable(name: str, value: str) -> None:
+    with pytest.raises(ConfigError, match=name):
+        load_settings({name: value})
