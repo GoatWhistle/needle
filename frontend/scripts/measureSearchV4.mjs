@@ -45,8 +45,14 @@ try {
     await page.locator("search button[type=submit]").click()
     const completed = await response
     if (!completed.ok()) throw new Error(`HTTP ${completed.status()} for a measured row`)
-    await page.locator("#search-query").waitFor({ state: "visible" })
-    return await page.evaluate(
+    const result = await completed.json()
+    const hasProducts = result.groups.some((group) => group.products.length > 0)
+    const results = page.locator("[data-reveal]:has(#search-query)")
+    const firstView = hasProducts
+      ? results.getByRole("article").first()
+      : results.locator(":scope > [data-motion=fade] p").first()
+    await firstView.waitFor({ state: "visible" })
+    const firstRenderMs = await page.evaluate(
       () =>
         new Promise((resolve) => {
           requestAnimationFrame(() =>
@@ -58,6 +64,7 @@ try {
           )
         }),
     )
+    return { first_render_ms: firstRenderMs, first_view: hasProducts ? "product" : "empty" }
   }
 
   await search(apiRun.warm_up)
@@ -65,7 +72,7 @@ try {
     for (const id of apiRun.pass_order) {
       const query = queries.get(id)
       if (!query) throw new Error(`Missing browser case: ${id}`)
-      samples.push({ id, pass, first_render_ms: await search(query) })
+      samples.push({ id, pass, ...(await search(query)) })
     }
   }
   const elapsed = samples.map((sample) => sample.first_render_ms).sort((a, b) => a - b)
