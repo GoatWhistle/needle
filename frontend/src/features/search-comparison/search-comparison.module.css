@@ -1,0 +1,160 @@
+.section {
+  min-inline-size: 0;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-block-size: var(--target-min);
+  gap: var(--space-4) var(--space-12);
+  margin-block-end: var(--space-8);
+}
+.heading h2 {
+  font-size: var(--font-size-body);
+  font-weight: var(--weight-semibold);
+}
+.heading fieldset {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.heading label {
+  padding-inline: var(--space-8);
+  font-size: var(--font-size-caption);
+  white-space: normal;
+  text-align: center;
+}
+.sheet {
+  display: grid;
+  gap: var(--space-8);
+}
+@media (min-width: 48rem) {
+  .sheet {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: var(--space-32);
+  }
+}
+.plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(var(--space-80), 30%);
+  min-block-size: 8.5rem;
+  overflow: clip;
+  background: var(--catalog-hero);
+  color: var(--text-on-selected);
+  border-radius: var(--radius-md);
+}
+.visual {
+  composes: photoStage from "../../shared/styles/compose.module.css";
+  position: relative;
+}
+.visual > span {
+  position: absolute;
+  inset: 0;
+  padding: var(--space-8);
+}
+.keyboard {
+  composes: imageFill from "../../shared/styles/compose.module.css";
+  object-position: 88% 70%;
+}
+.caption {
+  display: grid;
+  align-content: center;
+  padding: var(--space-16) var(--space-20);
+  overflow-wrap: anywhere;
+}
+.caption > span,
+.interpretation span {
+  display: block;
+  font-size: var(--font-size-caption);
+}
+.caption > strong {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-body);
+  font-weight: var(--weight-medium);
+}
+.interpretation {
+  margin-block-start: var(--space-8);
+}
+.interpretation strong {
+  font-size: var(--font-size-subheading);
+  line-height: var(--line-height-heading);
+  font-weight: var(--weight-semibold);
+}
+.readout {
+  display: grid;
+  min-inline-size: 0;
+}
+.readout .pair {
+  margin: 0;
+}
+.match {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.2fr);
+  gap: var(--space-12);
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding-block: var(--space-8);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+.match dt,
+.empty {
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
+}
+.match dd {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.product {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.thumb {
+  composes: photoMount from "../../shared/styles/compose.module.css";
+  flex: none;
+  inline-size: var(--space-32);
+  block-size: var(--space-32);
+}
+.product small,
+.product strong {
+  display: block;
+}
+.product small,
+.position,
+.groups {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+.product strong {
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--weight-medium);
+}
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-8);
+  list-style: none;
+}
+.position,
+.groups {
+  margin-block-start: var(--space-4);
+}
+.open.open {
+  justify-self: start;
+  padding-inline: var(--space-4);
+  color: var(--text-accent);
+}
+.open svg {
+  display: inline;
+  vertical-align: middle;
+  margin-inline-start: var(--space-8);
+}
+@media (max-width: 47.99rem) {
+  .heading {
+    margin-block-end: var(--space-12);
+  }
+  .caption {
+    padding: var(--space-12);
+  }
+}

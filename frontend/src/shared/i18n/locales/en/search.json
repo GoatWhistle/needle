@@ -1,8 +1,46 @@
 {
+  "start": {
+    "title": "Software and hardware",
+    "store": "Softline Store",
+    "catalogue": "Full catalogue",
+    "selection": "Products from the catalogue",
+    "catalogButton": "Catalogue",
+    "requestPrice": "Request a quote",
+    "business": "Business customers",
+    "contacts": "Contact Softline",
+    "delivery": "Payment and delivery",
+    "tryNeedle": "How search reads your query"
+  },
+  "lab": {
+    "title": "Query breakdown",
+    "example": "Select a query type",
+    "labels": {
+      "layout": "Keyboard layout",
+      "server": "Two meanings",
+      "edition": "Edition",
+      "custom": "My query"
+    },
+    "queries": {
+      "layout": "rfcgthcrbq",
+      "server": "server",
+      "edition": "Astra Linux Voronezh"
+    },
+    "baseline": "Keyword search (BM25)",
+    "smart": "Needle smart search",
+    "open": "Open full results",
+    "input": "Original query",
+    "recognized": "Corrected to",
+    "replay": "Replay keyboard correction",
+    "interpreted": "First result in",
+    "compareLink": "Compare with BM25"
+  },
   "title": "Catalogue search",
   "label": "What are you looking for?",
-  "placeholder": "Product or task",
+  "placeholder": "Search the catalogue",
   "submit": "Search",
+  "clear": "Clear search",
+  "searching": "Searching the catalogue for “{{query}}”",
+  "completed": "Available products for “{{query}}”: {{count, number}}",
   "suggestions": "Suggested products",
   "try": "Try a search",
   "exampleQuery": "Astra Linux Voronezh",
@@ -21,7 +59,7 @@
   "results": "Product matches",
   "hardware": "Hardware",
   "software": "Software",
-  "trace": "Search trace",
+  "trace": "How results were selected",
   "synthetic": "Popularity and margin are synthetic ranking inputs. Prices and availability come from the catalogue.",
   "clarify": "Narrow your results",
   "all": "All groups",
@@ -131,7 +169,7 @@
   "categoryLabels": {
     "os": "Operating systems",
     "antivirus": "Antivirus",
-    "office": "Office",
+    "office": "Office software",
     "backup": "Backup",
     "servers": "Servers",
     "laptops": "Laptops"
@@ -154,5 +192,23 @@
   "facetCount": "{{value}} ({{count, number}})",
   "moreVariants": "Show more",
   "variantNumber": "Offer {{id, number}}",
-  "lowestPriceFirst": "Lowest price first"
+  "lowestPriceFirst": "Lowest price first",
+  "offerColumns": {
+    "product": "Product",
+    "offer": "Catalogue offer",
+    "price": "Price"
+  },
+  "familyStart": "Variants from {{price}}",
+  "campaign": {
+    "office": {
+      "title": "Alternatives to Microsoft Office",
+      "action": "Find office software",
+      "query": "Alternatives to Microsoft Office"
+    },
+    "astra": {
+      "title": "Astra Linux Voronezh",
+      "action": "Find a licence",
+      "query": "Astra Linux Voronezh"
+    }
+  }
 }

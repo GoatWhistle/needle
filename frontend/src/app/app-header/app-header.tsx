@@ -1,4 +1,6 @@
-import { Link, NavLink, useLocation } from "react-router"
+import type { Ref } from "react"
+import { Link, useMatch, useSearchParams } from "react-router"
+import { buyerProfileId } from "@/features/catalog-search/buyer-profile"
 import { LocaleSwitch } from "@/features/locale-switch"
 import { ThemeSwitch } from "@/features/theme-switch"
 import { useTranslation } from "@/shared/i18n"
@@ -7,38 +9,61 @@ import { Icon } from "@/shared/ui"
 import styles from "./app-header.module.css"
 import { DemoMenu } from "./demo-menu"
 
-export function AppHeader() {
+export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElement> }) {
   const { t } = useTranslation()
   const { theme } = useTheme()
-  const { pathname } = useLocation()
-  const product = pathname === "/search" || pathname === "/staff"
+  const buyer = Boolean(useMatch("/search"))
+  const [params] = useSearchParams()
+  const profile = buyerProfileId(params)
+  const home = buyer && profile !== null ? `/search?profile=${profile}` : "/search"
+  const catalog =
+    profile === null ? "/search?view=catalog" : `/search?view=catalog&profile=${profile}`
   return (
-    <header className={styles.header} data-route-header data-product={product}>
-      <div className={styles.identity}>
-        <Link to="/" viewTransition className={styles.brand}>
+    <header className={styles.header} data-route-header data-buyer={buyer}>
+      <Link to={home} viewTransition className={styles.brand}>
+        <picture>
+          {buyer && (
+            <source
+              media="(max-width: 47.99rem)"
+              srcSet={`/brand/mascot-${theme}.svg`}
+              width={100}
+              height={100}
+            />
+          )}
           <img
             src={`/brand/lockup-${theme}.svg`}
             width={427}
             height={98}
             alt={t("common:app.name")}
           />
-        </Link>
-      </div>
-      <nav className={styles.navigation} aria-label={t("common:shell.navigation")}>
-        <NavLink className={() => styles.navItem} to="/search" viewTransition>
-          <Icon name="search" size="sm" />
-          {t("common:shell.search")}
-        </NavLink>
-        <NavLink className={() => styles.navItem} to="/staff" viewTransition>
-          <Icon name="activity-chart" size="sm" />
-          {t("common:shell.staff")}
-        </NavLink>
-      </nav>
-      {pathname === "/search" && <DemoMenu />}
-      <div className={styles.controls}>
-        <LocaleSwitch compact />
-        <ThemeSwitch compact />
-      </div>
+        </picture>
+      </Link>
+      {buyer ? (
+        <>
+          <Link to={catalog} className={styles.catalog} viewTransition>
+            <Icon name="menu" size="sm" />
+            {t("search:start.catalogButton")}
+          </Link>
+          <div ref={searchRef} className={styles.searchSlot} />
+          <a
+            href="https://store.softline.ru/writeorder/"
+            className={styles.quote}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t("search:start.requestPrice")} <Icon name="external-link" size="sm" />
+          </a>
+          <DemoMenu />
+        </>
+      ) : (
+        <div className={styles.controls}>
+          <Link to={home} className={styles.utility}>
+            <Icon name="search" size="sm" /> {t("common:shell.buyer")}
+          </Link>
+          <LocaleSwitch compact />
+          <ThemeSwitch compact />
+        </div>
+      )}
     </header>
   )
 }

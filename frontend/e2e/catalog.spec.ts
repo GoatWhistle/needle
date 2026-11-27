@@ -94,7 +94,9 @@ test.describe("live catalog", () => {
       .find((p) => p.verdict === "substitute")
     expect(substitute).toBeDefined()
     await expect(main.getByText(substitute?.name ?? "", { exact: true }).first()).toBeVisible()
-    await page.locator('header nav a[href="/staff"]').click()
+    const header = page.getByRole("banner")
+    await header.getByRole("button", { name: common.shell.demo }).click()
+    await header.getByRole("link", { name: common.shell.staff }).click()
     await page.getByRole("combobox", { name: staff.filters.source }).click()
     await page.getByRole("option", { name: staff.filters.live }).click()
     await expect(
@@ -129,7 +131,7 @@ test.describe("live catalog", () => {
 
   test("wrong keyboard layout offers a real product and returns Kaspersky", async ({ page }) => {
     await page.goto("/search")
-    const input = page.locator('main input[role="combobox"], main input[type="search"]')
+    const input = page.getByRole("banner").getByRole("search").getByRole("combobox")
     const query = "rfcgthcrbq"
     await input.fill(query)
     await expect(

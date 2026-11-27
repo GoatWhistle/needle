@@ -1,7 +1,7 @@
-import { useInfiniteQuery } from "@tanstack/react-query"
 import { type ReactNode, useState } from "react"
-import { browseCatalog, type CatalogOrder } from "@/entities/catalog"
+import type { CatalogOrder } from "@/entities/catalog"
 import { CatalogCover } from "@/entities/catalog/catalog-cover"
+import { useBrowseCatalog } from "@/entities/catalog/use-browse-catalog"
 import { useErrorText, useFormatters, useTranslation } from "@/shared/i18n"
 import { Button, EmptyState, ErrorState, SectionHeader, Select, Skeleton } from "@/shared/ui"
 import { CatalogCard } from "./catalog-card"
@@ -14,11 +14,11 @@ const orderLabels = {
 } as const
 
 export function CatalogLanding({
-  searchPanel,
+  heading,
   shortcuts,
   customerId,
 }: {
-  readonly searchPanel: ReactNode
+  readonly heading: ReactNode
   readonly shortcuts: ReactNode
   readonly customerId: number | null
 }) {
@@ -26,32 +26,23 @@ export function CatalogLanding({
   const format = useFormatters()
   const errors = useErrorText()
   const [order, setOrder] = useState<CatalogOrder>("catalog")
-  const catalog = useInfiniteQuery({
-    queryKey: ["catalog-browse", order, customerId],
-    initialPageParam: 0,
-    queryFn: ({ pageParam, signal }) => browseCatalog(pageParam, order, customerId, signal),
-    getNextPageParam: (last, _pages, offset) => {
-      const next = offset + last.items.length
-      return last.items.length > 0 && next < last.total ? next : undefined
-    },
-    staleTime: Infinity,
-  })
+  const catalog = useBrowseCatalog(order, customerId)
   const items = catalog.data?.pages.flatMap((page) => page.items) ?? []
   const total = catalog.data?.pages[0]?.total
   return (
-    <>
+    <div className={styles.catalog}>
       <section className={styles.hero}>
-        <div className={styles.scenery} aria-hidden="true">
-          {catalog.data?.pages[0]?.featured.map((item) => (
+        {heading}
+        <div className={styles.scenery} data-featured aria-hidden="true">
+          {catalog.data?.pages[0]?.featured.slice(0, 4).map((item) => (
             <div className={styles.jacket} key={item.family_id}>
               <CatalogCover url={item.picture_url} vendor={item.vendor} eager />
-              <span className={styles.caption} lang="ru">
+              <span className="visually-hidden" lang="ru">
                 {item.name}
               </span>
             </div>
           ))}
         </div>
-        <div className={styles.search}>{searchPanel}</div>
       </section>
       {shortcuts}
       <section className={styles.shelf} aria-labelledby="catalog-heading">
@@ -61,6 +52,7 @@ export function CatalogLanding({
             {total !== undefined && <span>{format.integer(total)}</span>}
           </div>
           <Select
+            hideLabel
             label={t("search:catalogOrder")}
             value={order}
             onChange={(value) => {
@@ -104,6 +96,6 @@ export function CatalogLanding({
           </Button>
         )}
       </section>
-    </>
+    </div>
   )
 }

@@ -4,11 +4,12 @@ import { Meter } from "@/shared/ui/data-display/meter/meter"
 import styles from "./measured-ratio.module.css"
 
 interface MeasuredRatioProps {
-  readonly tone?: "better" | "worse" | "neutral"
+  readonly tone?: "better" | "worse" | "neutral" | undefined
+  readonly digits?: number
   readonly share: MeasuredShare | undefined
 }
 
-export function MeasuredRatio({ share, tone }: MeasuredRatioProps) {
+export function MeasuredRatio({ share, tone, digits = 1 }: MeasuredRatioProps) {
   const { t } = useTranslation()
   const { integer, percent } = useFormatters()
 
@@ -18,7 +19,7 @@ export function MeasuredRatio({ share, tone }: MeasuredRatioProps) {
 
   return (
     <span className={styles.ratio}>
-      <strong>{percent(share.numerator / share.denominator, 1)}</strong>
+      <strong>{percent(share.numerator / share.denominator, digits)}</strong>
       <Meter
         data-direction={tone}
         aria-hidden="true"

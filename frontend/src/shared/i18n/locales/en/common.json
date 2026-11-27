@@ -9,10 +9,9 @@
   },
   "shell": {
     "skip": "Skip to content",
-    "navigation": "Main navigation",
-    "search": "Search",
-    "staff": "Analytics",
-    "demo": "Demo"
+    "staff": "Store workspace",
+    "demo": "Menu",
+    "buyer": "Back to store"
   },
   "action": {
     "retry": "Try again",

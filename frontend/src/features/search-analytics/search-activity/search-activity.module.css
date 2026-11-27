@@ -31,7 +31,11 @@
   gap: var(--space-16);
 }
 .sample {
+  display: grid;
   align-content: start;
+  padding: var(--space-16) var(--space-card);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+  font-size: var(--font-size-body-sm);
   gap: var(--space-8);
 }
 .sample h2 {

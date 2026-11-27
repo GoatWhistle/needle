@@ -1,8 +1,46 @@
 {
+  "start": {
+    "title": "Программы и оборудование",
+    "store": "Softline Store",
+    "catalogue": "Весь каталог",
+    "selection": "Товары каталога",
+    "catalogButton": "Каталог",
+    "requestPrice": "Запрос цены",
+    "business": "Для юрлиц",
+    "contacts": "Контакты",
+    "delivery": "Оплата и доставка",
+    "tryNeedle": "Как поиск понимает запрос"
+  },
+  "lab": {
+    "title": "Разбор запроса",
+    "example": "Выберите тип запроса",
+    "labels": {
+      "layout": "Раскладка",
+      "server": "Два смысла",
+      "edition": "Версия",
+      "custom": "Мой запрос"
+    },
+    "queries": {
+      "layout": "rfcgthcrbq",
+      "server": "сервер",
+      "edition": "астра линукс воронеж"
+    },
+    "baseline": "По словам (BM25)",
+    "smart": "Умный поиск Needle",
+    "open": "Открыть полную выдачу",
+    "input": "Исходный запрос",
+    "recognized": "Исправлено на",
+    "replay": "Повторить смену раскладки",
+    "interpreted": "Первый результат в разделе",
+    "compareLink": "Сравнить с BM25"
+  },
   "title": "Поиск по каталогу",
   "label": "Что вы ищете?",
-  "placeholder": "Товар или задача",
+  "placeholder": "Поиск по каталогу",
   "submit": "Найти",
+  "clear": "Очистить запрос",
+  "searching": "Ищем в каталоге «{{query}}»",
+  "completed": "Доступные товары по запросу «{{query}}»: {{count, number}}",
   "suggestions": "Подходящие товары",
   "try": "Например",
   "exampleQuery": "астра линукс воронеж",
@@ -21,7 +59,7 @@
   "results": "Найденные товары",
   "hardware": "Оборудование",
   "software": "Программное обеспечение",
-  "trace": "Трассировка поиска",
+  "trace": "Как получена выдача",
   "synthetic": "Популярность и маржа в ранжировании синтетические. Цены и наличие взяты из каталога.",
   "clarify": "Уточните, что вы ищете",
   "all": "Все группы",
@@ -137,9 +175,9 @@
   },
   "categoryShortcuts": "Категории каталога",
   "categoryLabels": {
-    "os": "ОС",
+    "os": "Операционные системы",
     "antivirus": "Антивирусы",
-    "office": "Офис",
+    "office": "Офисные программы",
     "backup": "Резервное копирование",
     "servers": "Серверы",
     "laptops": "Ноутбуки"
@@ -162,5 +200,23 @@
   "facetCount": "{{value}} ({{count, number}})",
   "moreVariants": "Показать ещё",
   "variantNumber": "Предложение {{id, number}}",
-  "lowestPriceFirst": "Сначала дешевле"
+  "lowestPriceFirst": "Сначала дешевле",
+  "offerColumns": {
+    "product": "Продукт",
+    "offer": "Позиция каталога",
+    "price": "Цена"
+  },
+  "familyStart": "Варианты от {{price}}",
+  "campaign": {
+    "office": {
+      "title": "Чем заменить Microsoft Office",
+      "action": "Найти замену",
+      "query": "замена microsoft office"
+    },
+    "astra": {
+      "title": "Astra Linux «Воронеж»",
+      "action": "Выбрать лицензию",
+      "query": "астра линукс воронеж"
+    }
+  }
 }

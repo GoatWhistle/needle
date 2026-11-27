@@ -30,6 +30,7 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
   const { t } = useTranslation()
   const format = useFormatters()
   const heading = useId()
+  const edition = p.position_name?.trim()
   const inStock = p.in_stock ?? p.available
   const exact = p.role === "exact" || (!p.role && p.verdict === "exact")
   const verdict =
@@ -37,11 +38,11 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
   const href = /^https?:\/\//i.test(p.url) ? p.url : undefined
   const facts = useOfferFacts(p.attributes, matched)
   return (
-    <Card as="article" className={styles.row} data-requested={p.role === "requested"}>
-      <div className={styles.thumb}>
-        <CatalogCover url={p.picture_url} vendor={p.vendor} />
-      </div>
-      <div className={styles.content}>
+    <Card as="article" className={styles.row} aria-labelledby={heading}>
+      <div className={styles.details}>
+        <div className={styles.thumb}>
+          <CatalogCover url={p.picture_url} vendor={p.vendor} />
+        </div>
         <div className={styles.identity}>
           <p className={styles.vendor} lang="ru">
             {p.vendor}
@@ -56,12 +57,23 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
             }
           />
           {!inStock ? (
-            <StatusBadge className={styles.unavailable ?? ""}>{t("search:outStock")}</StatusBadge>
+            <StatusBadge className={styles.verdict}>{t("search:outStock")}</StatusBadge>
           ) : (
             showVerdict &&
-            verdict && <StatusBadge tone={exact ? "success" : "neutral"}>{t(verdict)}</StatusBadge>
+            verdict && (
+              <StatusBadge className={styles.verdict} tone={exact ? "success" : "neutral"}>
+                {t(verdict)}
+              </StatusBadge>
+            )
           )}
         </div>
+      </div>
+      <div className={styles.specification}>
+        {edition && edition !== p.name && (
+          <p className={styles.edition} lang="ru">
+            {edition}
+          </p>
+        )}
         {facts.length > 0 && (
           <ul className={styles.facts}>
             {facts.map((fact) => (
@@ -75,7 +87,7 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
             ))}
           </ul>
         )}
-        {showVerdict && p.compatibility && (
+        {p.compatibility && Object.keys(p.compatibility.matched).length > 0 && (
           <dl className={styles.attributes}>
             {Object.entries(p.compatibility.matched).map(([key, values]) => (
               <div key={key}>
@@ -89,6 +101,9 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
             ))}
           </dl>
         )}
+        <ProductVariants product={p} onClick={onClick} />
+      </div>
+      <div className={styles.offer}>
         <OfferPrice product={p} inStock={inStock} />
         {href ? (
           <a
@@ -105,7 +120,6 @@ export function ProductRow({ product: p, onClick, matched = [], showVerdict }: P
           <span className={styles.noPurchase}>{t("search:noLink")}</span>
         )}
       </div>
-      <ProductVariants product={p} onClick={onClick} />
     </Card>
   )
 }
@@ -120,7 +134,7 @@ function OfferPrice({ product: p, inStock }: { product: Product; inStock: boolea
       </strong>
       {p.min_price_kopecks != null && p.min_price_kopecks < p.price_kopecks && (
         <span>
-          {t("search:fromPrice", { price: format.money(p.min_price_kopecks / 100, "RUB") })}
+          {t("search:familyStart", { price: format.money(p.min_price_kopecks / 100, "RUB") })}
         </span>
       )}
       {p.price_kopecks > 0 && p.old_price_kopecks > p.price_kopecks && (

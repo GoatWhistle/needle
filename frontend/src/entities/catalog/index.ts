@@ -60,6 +60,19 @@ export function recordClick(searchId: string, familyId: number) {
   )
 }
 
+export async function compareSearch(query: string, customerId: number | null, signal: AbortSignal) {
+  function evaluate(engine: "smart" | "baseline") {
+    return unwrap(
+      api.POST("/api/v1/evaluation/search", {
+        body: { query, customer_id: customerId, engine, use_model: false, literal: false },
+        signal,
+      }),
+    )
+  }
+  const [baseline, smart] = await Promise.all([evaluate("baseline"), evaluate("smart")])
+  return { baseline, smart }
+}
+
 export function familyPositions(
   familyId: number,
   attribute: string,

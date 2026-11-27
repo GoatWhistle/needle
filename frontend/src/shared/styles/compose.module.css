@@ -61,8 +61,8 @@
 }
 
 .brandPanel {
-  background: var(--catalog-hero);
-  color: var(--action-primary-text);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
   border-radius: var(--radius-xl);
 }
 .sectionLink {
@@ -79,4 +79,62 @@
   background: var(--surface-sunken);
   padding: var(--space-12);
   border-radius: var(--radius-sm);
+}
+
+.photoMount {
+  overflow: clip;
+  border: var(--hairline) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+.photoStage {
+  display: grid;
+  place-items: center;
+  background: var(--surface-photo);
+  color: var(--text-on-photo);
+}
+.imageFill {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.fieldFrame {
+  border: var(--hairline) solid var(--border-control);
+  border-radius: var(--radius-md);
+}
+.popupSurface {
+  background: var(--surface-overlay);
+  box-shadow: var(--shadow-float);
+}
+
+.anchoredPopup {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.anchoredPopup[data-state="closed"] {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--shift-anchor))) scale(var(--enter-scale));
+  transition-duration: var(--dur-fast-exit);
+}
+
+@starting-style {
+  .anchoredPopup[data-state="open"] {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--shift-anchor))) scale(var(--enter-scale));
+  }
+}
+
+.anchoredPopup[data-instant="true"] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anchoredPopup {
+    transition: none;
+  }
 }

@@ -29,8 +29,6 @@ export function ActivityReport({ metrics, comparison, filters }: Props) {
   }))
   return (
     <div className={styles.section}>
-      <TrafficMeasures metrics={metrics} baseline={comparable ? before.data : undefined} />
-      {comparison}
       <div className={styles.lists}>
         <FailureClusters key={JSON.stringify(filters)} metrics={metrics} filters={filters} />
         <Card as="div" className={styles.panel}>
@@ -51,6 +49,8 @@ export function ActivityReport({ metrics, comparison, filters }: Props) {
           )}
         </Card>
       </div>
+      <TrafficMeasures metrics={metrics} baseline={comparable ? before.data : undefined} />
+      {comparison}
     </div>
   )
 }

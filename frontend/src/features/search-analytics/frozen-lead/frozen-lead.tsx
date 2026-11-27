@@ -1,7 +1,8 @@
 import { Link } from "react-router"
 import { type EvaluationRun, useEvaluationRuns } from "@/entities/search-analytics"
 import { useFormatters, useTranslation } from "@/shared/i18n"
-import { Card, EmptyState, Icon, SectionHeader } from "@/shared/ui"
+import { EmptyState, Icon, SectionHeader } from "@/shared/ui"
+import { MeasuredRatio } from "../measured-ratio/measured-ratio"
 import { ReportContent } from "../report-content/report-content"
 import styles from "./frozen-lead.module.css"
 
@@ -12,12 +13,12 @@ export function FrozenLead() {
 
 export function FrozenResult({ runs }: { readonly runs: readonly EvaluationRun[] }) {
   const { t } = useTranslation()
-  const { integer, percent, date } = useFormatters()
+  const { date } = useFormatters()
   const latest = [...runs].sort((a, b) => b.run - a.run)[0]
   if (!latest) return <EmptyState icon="empty" title={t("staff:evaluation.noRuns")} />
   const byEngine = new Map(latest.engines.map((entry) => [entry.engine, entry]))
   return (
-    <Card as="section" className={styles.lead} aria-labelledby="benchmark-lead">
+    <section className={styles.lead} aria-labelledby="benchmark-lead">
       <div className={styles.heading}>
         <SectionHeader id="benchmark-lead" title={t("staff:evaluation.referenceFirst")} />
         <Link to="/staff#staff-benchmarks">
@@ -32,19 +33,11 @@ export function FrozenResult({ runs }: { readonly runs: readonly EvaluationRun[]
             <div key={engine} data-primary={engine === "smart"}>
               <dt>{t(`staff:engines.${engine}`)}</dt>
               <dd>
-                {rate && rate.denominator > 0 ? (
-                  <>
-                    <strong>{percent(rate.numerator / rate.denominator, 0)}</strong>
-                    <small>
-                      {t("staff:ratio", {
-                        numerator: integer(rate.numerator),
-                        denominator: integer(rate.denominator),
-                      })}
-                    </small>
-                  </>
-                ) : (
-                  t("staff:notMeasured")
-                )}
+                <MeasuredRatio
+                  share={rate}
+                  digits={0}
+                  tone={engine === "smart" ? undefined : "neutral"}
+                />
               </dd>
             </div>
           )
@@ -56,6 +49,6 @@ export function FrozenResult({ runs }: { readonly runs: readonly EvaluationRun[]
           count: byEngine.get("smart")?.observed ?? 0,
         })}
       </p>
-    </Card>
+    </section>
   )
 }

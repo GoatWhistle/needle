@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
-import { type ResultGroup, recordClick, type SearchResult } from "@/entities/catalog"
+import { type Product, type ResultGroup, recordClick, type SearchResult } from "@/entities/catalog"
 import { useErrorText, useFormatters, useTranslation } from "@/shared/i18n"
 import { Button, EmptyState, ErrorState, SectionHeader } from "@/shared/ui"
 import { GroupAvailability } from "./group-availability"
@@ -21,7 +21,7 @@ const groupKeys = {
   results: "search:results",
 } as const
 
-export function Results({ result }: { result: SearchResult }) {
+export function Results({ result, reveal = false }: { result: SearchResult; reveal?: boolean }) {
   const { t } = useTranslation()
   const errors = useErrorText()
   const format = useFormatters()
@@ -42,6 +42,9 @@ export function Results({ result }: { result: SearchResult }) {
   const client = useQueryClient()
   const empty = result.groups.every((group) => group.products.length === 0)
   const [selected, setSelected] = useState<number | null>(null)
+  const [enter] = useState(
+    () => reveal && document.documentElement.dataset.inputModality !== "keyboard",
+  )
   const click = useMutation({
     mutationFn: (id: number) => recordClick(result.search_id, id),
     onSuccess: () => {
@@ -60,7 +63,7 @@ export function Results({ result }: { result: SearchResult }) {
     return key ? t(key) : (group.products[0]?.category ?? group.label)
   }
   return (
-    <div className={styles.results}>
+    <div className={styles.results} data-reveal={enter}>
       <header className={styles.heading}>
         <div>
           <SectionHeader
@@ -88,7 +91,6 @@ export function Results({ result }: { result: SearchResult }) {
           <div className={styles.choices}>
             <Button
               variant={selected === null ? "primary" : "secondary"}
-              icon="layers"
               aria-pressed={selected === null}
               onClick={() => setSelected(null)}
             >
@@ -97,7 +99,6 @@ export function Results({ result }: { result: SearchResult }) {
             {result.groups.map((g, i) => (
               <Button
                 key={g.label + g.category_id}
-                icon="layers"
                 aria-pressed={selected === i}
                 variant={selected === i ? "primary" : "secondary"}
                 onClick={() => setSelected(i)}
@@ -129,24 +130,12 @@ export function Results({ result }: { result: SearchResult }) {
           <section className={styles.section} key={g.label + g.category_id}>
             {groupHeading && <SectionHeader id={`group-${i}`} title={title} />}
             <GroupAvailability group={g} />
-            {sought && (
-              <div className={styles.sought}>
-                <ProductRow product={sought} onClick={click.mutate} showVerdict />
-              </div>
-            )}
-            <div className={styles.grid}>
-              {g.products
-                .filter((p) => p !== sought)
-                .map((p) => (
-                  <ProductRow
-                    key={p.family_id}
-                    product={p}
-                    onClick={click.mutate}
-                    matched={result.intent.attributes}
-                    showVerdict
-                  />
-                ))}
-            </div>
+            <OfferList
+              products={sought ? [sought, ...g.products.filter((p) => p !== sought)] : g.products}
+              matched={result.intent.attributes}
+              onClick={click.mutate}
+              showVerdict
+            />
           </section>
         )
       })}
@@ -160,17 +149,41 @@ export function Results({ result }: { result: SearchResult }) {
             title={t(blockTitles[b.kind as keyof typeof blockTitles] ?? "search:complements")}
           />
           {b.reason && <p lang="ru">{b.reason}</p>}
-          <div className={styles.grid}>
-            {b.products.map((p) => (
-              <ProductRow
-                key={p.family_id}
-                product={p}
-                onClick={click.mutate}
-                showVerdict={false}
-              />
-            ))}
-          </div>
+          <OfferList products={b.products} onClick={click.mutate} showVerdict={false} />
         </section>
+      ))}
+    </div>
+  )
+}
+
+function OfferList({
+  products,
+  matched = [],
+  onClick,
+  showVerdict,
+}: {
+  readonly products: readonly Product[]
+  readonly matched?: readonly string[]
+  readonly onClick: (id: number) => void
+  readonly showVerdict: boolean
+}) {
+  const { t } = useTranslation()
+  if (!products.length) return null
+  return (
+    <div className={styles.list}>
+      <div className={styles.legend} aria-hidden="true">
+        <span>{t("search:offerColumns.product")}</span>
+        <span>{t("search:offerColumns.offer")}</span>
+        <span>{t("search:offerColumns.price")}</span>
+      </div>
+      {products.map((product) => (
+        <ProductRow
+          key={product.family_id}
+          product={product}
+          onClick={onClick}
+          matched={matched}
+          showVerdict={showVerdict}
+        />
       ))}
     </div>
   )

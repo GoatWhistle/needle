@@ -2,21 +2,71 @@
   position: relative;
 }
 .controls {
+  composes: fieldFrame from "../../../styles/compose.module.css";
+}
+.form .controls {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--space-8);
+  align-items: center;
+  background: var(--surface-raised);
+  border-color: var(--brand-accent);
+  border-radius: var(--radius-sm);
+}
+.controls:has(input:focus) {
+  border-color: var(--text-accent);
+  outline: var(--hairline) solid var(--text-accent);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+.inputBox.inputBox {
+  border: 0;
+  padding-inline: var(--space-16) var(--space-4);
+  background: transparent;
+  font-size: var(--font-size-body-sm);
+}
+.inputBox.inputBox:focus-within {
+  outline: none;
+}
+.controls:has(.clear) input {
+  padding-inline-end: var(--target-min);
+}
+.controls .clear {
+  position: absolute;
+  inset-inline-end: var(--target-min);
+  inline-size: var(--target-min);
+  min-block-size: var(--target-min);
+  padding: 0;
+  color: var(--text-secondary);
+}
+.controls .clear svg,
+.controls .submit svg {
+  display: block;
+}
+.submit.submit {
+  inline-size: var(--target-min);
+  padding-inline: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.form[data-instant="true"] .controls button:active {
+  scale: 1;
+}
+@media (forced-colors: active) {
+  .controls:has(input:focus) {
+    outline: var(--focus-ring-width) solid Highlight;
+  }
 }
 .options {
+  composes: fieldFrame popupSurface anchoredPopup from "../../../styles/compose.module.css";
   position: absolute;
   inset-inline: 0;
   inset-block-start: calc(100% + var(--space-4));
   z-index: var(--layer-popover);
-  padding: var(--space-8);
-  border-block: var(--hairline) solid var(--border-control);
-  background: var(--surface-overlay);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-float);
+  padding: var(--space-4);
+  max-block-size: min(60dvh, calc(100dvh - var(--header-height) - var(--space-16)));
+  overflow-block: auto;
+  overflow-inline: hidden;
+  overscroll-behavior-block: contain;
+  transform-origin: top left;
 }
 .options [role="option"] {
   display: grid;
@@ -25,6 +75,7 @@
   gap: var(--space-12);
   padding: var(--space-8);
   min-height: var(--target-min);
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 .identity {
@@ -38,8 +89,21 @@
 .options [role="option"][aria-selected="true"] {
   background: var(--surface-selected-soft);
 }
+@media (hover: hover) and (pointer: fine) {
+  .options [role="option"]:hover {
+    background: var(--surface-raised-hover);
+  }
+}
 .options strong {
   font-variant-numeric: var(--font-numeric);
   text-align: end;
   white-space: nowrap;
+}
+@media (max-width: 47.99rem) {
+  .form {
+    position: static;
+  }
+  .options {
+    transform-origin: top center;
+  }
 }

@@ -2,6 +2,60 @@ import { expect, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
 import common from "../src/shared/i18n/locales/en/common.json" with { type: "json" }
 import en from "../src/shared/i18n/locales/en/search.json" with { type: "json" }
+import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
+
+test("a wide storefront adds product columns and its campaigns search the buyer catalogue", async ({
+  page,
+}) => {
+  test.skip(!process.env.E2E_BASE_URL, "Requires the seeded catalogue")
+  await page.addInitScript(() => {
+    localStorage.setItem("app-locale", "en")
+    localStorage.setItem("needle.use-model", "false")
+  })
+  let comparisons = 0
+  page.on("request", (request) => {
+    if (request.url().endsWith("/evaluation/search")) comparisons++
+  })
+  await page.goto("/search?profile=2")
+  const shelf = page.getByRole("region", { name: en.start.selection })
+  await expect(shelf.getByRole("article").first()).toBeVisible()
+  const columns: number[] = []
+  for (const width of [375, 1440, 2560]) {
+    await page.setViewportSize({ width, height: 900 })
+    const bounds = await shelf.boundingBox()
+    expect(bounds?.width).toBeGreaterThan(width - 100)
+    const workspace = await page.locator("[data-search-home]").boundingBox()
+    expect(bounds?.width).toBe(workspace?.width)
+    expect(bounds?.x).toBe(workspace?.x)
+    if (width === 375) {
+      const banner = await page.locator("[data-campaign]").first().boundingBox()
+      expect(banner?.width).toBe(workspace?.width)
+      expect(banner?.x).toBe(width - (banner?.x ?? 0) - (banner?.width ?? 0))
+    }
+    columns.push(
+      await shelf
+        .getByRole("list")
+        .evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length),
+    )
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  }
+  expect(columns[0]).toBe(2)
+  expect(columns[1]).toBeGreaterThan(columns[0] ?? 0)
+  expect(columns[2]).toBeGreaterThan(columns[1] ?? 0)
+  expect(comparisons).toBe(0)
+  for (const key of ["office", "astra"] as const) {
+    const received = page.waitForResponse((r) => r.url().endsWith("/api/v1/search"))
+    await page.getByRole("button", { name: en.campaign[key].action }).click()
+    const response = await received
+    expect(response.ok()).toBe(true)
+    expect(response.request().postDataJSON()).toMatchObject({
+      customer_id: 2,
+      query: ru.campaign[key].query,
+    })
+    await expect(page.getByRole("article").first()).toBeVisible()
+    await page.goBack()
+  }
+})
 
 test("the storefront browses catalog prices and preserves the buyer profile for search", async ({
   page,
@@ -13,6 +67,7 @@ test("the storefront browses catalog prices and preserves the buyer profile for 
   })
   const first = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/v1/catalog")
   await page.goto("/search?profile=2")
+  await page.getByRole("link", { name: en.start.catalogue }).click()
   const catalog: components["schemas"]["BrowsePageSchema"] = await (await first).json()
   const cards = page.locator("main article")
   await expect(cards).toHaveCount(catalog.items.length)
@@ -42,7 +97,7 @@ test("the storefront browses catalog prices and preserves the buyer profile for 
   const prices = cheaper.items.map((item) => item.price_kopecks)
   expect(prices).toEqual([...prices].sort((a, b) => a - b))
   await page.getByRole("combobox", { name: en.label }).fill(sample.name)
-  await page.getByRole("button", { name: en.submit }).click()
+  await page.getByRole("button", { name: en.submit, exact: true }).click()
   await expect(page).toHaveURL(/profile=2.+q=/)
   await expect(page.locator("#search-query")).toHaveText(sample.name)
 })
@@ -53,6 +108,7 @@ test("changing the demo profile replaces the shelf and background on the same pa
   test.skip(!process.env.E2E_BASE_URL, "Requires demo profiles and offers")
   await page.addInitScript(() => localStorage.setItem("app-locale", "en"))
   await page.goto("/search")
+  await page.getByRole("link", { name: en.start.catalogue }).click()
   const cards = page.locator("main article h3")
   await expect(cards).toHaveCount(16)
   const original = await cards.allTextContents()
@@ -68,9 +124,7 @@ test("changing the demo profile replaces the shelf and background on the same pa
     await page.getByRole("option").nth(index).click()
     const data: components["schemas"]["BrowsePageSchema"] = await (await received).json()
     await expect(cards).toHaveText(data.items.map((c) => c.name))
-    await expect(page.locator('main section [aria-hidden="true"]').first()).toContainText(
-      data.featured[0]?.name ?? "",
-    )
+    await expect(page.locator("main [data-featured]")).toContainText(data.featured[0]?.name ?? "")
     return data.items.map((c) => c.name)
   }
   const first = await pick(1)

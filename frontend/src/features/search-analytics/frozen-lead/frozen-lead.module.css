@@ -1,7 +1,7 @@
 .lead {
   display: grid;
   align-content: start;
-  gap: var(--space-16);
+  gap: var(--space-12);
 }
 .heading {
   display: flex;
@@ -11,7 +11,7 @@
   align-items: baseline;
 }
 .heading h2 {
-  font-size: var(--font-size-heading);
+  font-size: var(--font-size-heading-lg);
   line-height: var(--line-height-heading);
 }
 .heading a {
@@ -19,6 +19,7 @@
   align-items: center;
   gap: var(--space-4);
   min-block-size: var(--target-min);
+  font-size: var(--font-size-label);
   color: var(--text-accent);
 }
 .engines {
@@ -27,7 +28,6 @@
   gap: var(--space-12);
 }
 .engines dt,
-.engines small,
 .lead p {
   color: var(--text-secondary);
   font-size: var(--font-size-label);
@@ -38,7 +38,8 @@
   font-variant-numeric: var(--font-numeric);
 }
 .engines strong {
-  font-size: var(--font-size-display);
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-heading);
   font-weight: var(--weight-semibold);
 }
 .engines [data-primary="true"] strong {

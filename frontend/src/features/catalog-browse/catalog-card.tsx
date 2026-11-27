@@ -1,25 +1,26 @@
+import { Link } from "react-router"
 import type { CatalogCard as CatalogItem } from "@/entities/catalog"
 import { CatalogCover } from "@/entities/catalog/catalog-cover"
 import { useFormatters, useTranslation } from "@/shared/i18n"
-import { Card, Icon, SectionHeader } from "@/shared/ui"
+import { Icon, SectionHeader, Skeleton } from "@/shared/ui"
 import styles from "./catalog-card.module.css"
 
-export function CatalogCard({ item }: { readonly item: CatalogItem }) {
+export function CatalogCard({
+  item,
+  searchTo,
+}: {
+  readonly item: CatalogItem
+  readonly searchTo?: string
+}) {
   const { t } = useTranslation()
   const format = useFormatters()
-  const url = /^https?:\/\//i.test(item.url) ? item.url : undefined
+  const supplier = /^https?:\/\//i.test(item.url) ? item.url : undefined
+  const destination = searchTo ?? supplier
+  const external = !searchTo && Boolean(supplier)
   return (
-    <Card as="article" className={styles.card}>
+    <article className={styles.card} aria-labelledby={`family-${item.family_id}`}>
       <div className={styles.art}>
         <CatalogCover vendor={item.vendor} url={item.picture_url} />
-      </div>
-      <div className={styles.offer}>
-        <strong>
-          {item.available
-            ? t("search:fromPrice", { price: format.money(item.price_kopecks / 100, "RUB") })
-            : t(item.price_kopecks ? "search:outStock" : "search:quote")}
-        </strong>
-        {url && <Icon name="external-link" size="sm" />}
       </div>
       <div className={styles.details}>
         <p className={styles.vendor} lang="ru">
@@ -29,19 +30,53 @@ export function CatalogCard({ item }: { readonly item: CatalogItem }) {
           as="h3"
           id={`family-${item.family_id}`}
           title={
-            url ? (
-              <a href={url} target="_blank" rel="noreferrer">
+            destination ? (
+              <Link
+                to={destination}
+                viewTransition={Boolean(searchTo)}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noreferrer" : undefined}
+                aria-describedby={`offer-${item.family_id}`}
+                lang="ru"
+              >
                 {item.name}
-              </a>
+              </Link>
             ) : (
-              item.name
+              <span lang="ru">{item.name}</span>
             )
           }
         />
-        <p className={styles.category} lang="ru">
-          {item.category}
-        </p>
+        {!searchTo && (
+          <p className={styles.category} lang="ru">
+            {item.category}
+          </p>
+        )}
       </div>
-    </Card>
+      <div className={styles.offer} id={`offer-${item.family_id}`}>
+        <strong>
+          {item.available
+            ? t("search:fromPrice", { price: format.money(item.price_kopecks / 100, "RUB") })
+            : t(item.price_kopecks ? "search:outStock" : "search:quote")}
+        </strong>
+        {searchTo && <Icon name="arrow-right" size="sm" className={styles.arrow} />}
+        {external && (
+          <span className={styles.supplier}>
+            {t("search:start.store")} <Icon name="external-link" size="sm" />
+          </span>
+        )}
+      </div>
+    </article>
+  )
+}
+
+export function CatalogCardPlaceholder() {
+  return (
+    <div className={styles.placeholder}>
+      <div className={styles.art}>
+        <Skeleton shape="block" className={styles.coverBone} />
+      </div>
+      <Skeleton lines={2} />
+      <Skeleton className={styles.priceBone} />
+    </div>
   )
 }

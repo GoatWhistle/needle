@@ -20,7 +20,8 @@ export function FamilyVariants({ familyId, familyName, count, onClick }: Props) 
   return (
     <>
       <Button
-        variant="secondary"
+        variant="ghost"
+        size="compact"
         icon="layers"
         aria-haspopup="dialog"
         aria-expanded={open}

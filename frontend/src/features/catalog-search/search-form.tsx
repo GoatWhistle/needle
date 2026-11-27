@@ -31,6 +31,7 @@ export function SearchForm({ value, onChange, onSearch, pending }: Props) {
         placeholder={t("search:placeholder")}
         listLabel={t("search:suggestions")}
         submitLabel={t("search:submit")}
+        clearLabel={t("search:clear")}
         maxLength={256}
         value={value}
         pending={pending}

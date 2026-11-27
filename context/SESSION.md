@@ -1,6 +1,6 @@
 # Session state
 
-Updated: 2026-11-26, Europe/Moscow
+Updated: 2026-11-27, Europe/Moscow
 
 ## Explicit user instructions
 
@@ -74,7 +74,47 @@ Do E5 in work/plan-v1.md (commit 29bc0ee) in order: cleanup, search quality with
 
 /Users/kaifarikman/hackathons/needle/work/plan-v3.md цель выполнить. Промт для агента лежит в конце файла, в разделе «Agent prompt».
 
+мне кажется щас интерфейс абсолютно не по дизайн системе
+
+какой то маркетплейс прям ебаный, не из ориг сайта компании, не оч понимаю где все остальное в чем кейс. какое то слопное говно
+
+ну это уже лучше но все равно говно как ui ux так и дизайн все не то нахуй улучшай ебануто можешь юзать агентов. каточки мне не нрав почти нихуя не нрав
+
+во первых я вот смотрю и все какое то анхуй огромное, типа для больших экранов как то хуево смотрится. также давай начнем с главной страницы. ее надо ебануто переделать.
+
+вот это выглядит плохо
+
+это убрать
+
+странно что сверху есть кнопки поиск и аналитика. это надо как то по другому реализовать и на самый вверх еануть поисковую строку понимаешь
+
+как то у нас странно все сделано бро
+
+нет. ограничение просто по центру типа все делать и чтобы были пустоты говно бро. это прям хуйня. также у нас дизайн оч отличается от сайта софтлайна это не правильно все меняй нахуй
+
+используй агентов, используй оч много всего скиллы и прочее
+
+бро. вобще нет анимаций. надо ебануто прокачивать аниамции и делать в одной стилистике. также ебануто качать ui ux
+
+тут лого нидла бро
+
+коммит и пушь в ветку вот коллеги крч
+
 ## Current state
+
+- 27.11, Windows. The requested destination for the storefront handoff is the active colleague branch `origin/feat/smart-search`, based on `e474a50`. Review the Needle header, smart search and motion at http://127.0.0.1:8080/search. Frontend verify passed 36 rules and 343 tests. The storefront run passed 37 Chromium scenarios with the live model and synonym-write cases skipped.
+
+- 27.11, Windows, `feat/smart-search` at `e474a50`. The buyer header now shows the transparent Needle lockup on desktop and the theme-specific hedgehog on phones. Open http://127.0.0.1:8080/search to review.
+
+- 27.11, Windows. Buyer motion and interaction pass on `feat/smart-search` at `e474a50`, local uncommitted changes. Open http://127.0.0.1:8080/search and /search?compare=rfcgthcrbq to try it. Buyer navigation follows the active screen, slow search has indeterminate progress and fresh shelf cards use a capped entrance. Menu and suggestions reverse on interruption, clear retains focus. The real layout correction has an optional replay and a reduced-motion state. Tested both themes and languages at phone/desktop widths. [Motion audit](../work/audits/frontend-8.md). Review the real interactions on the user's display. Both workers integrated and removed. No publish.
+
+- 27.11, Windows. The Softline buyer home is running locally on `feat/smart-search` at `e474a50` with uncommitted UI changes. Open http://127.0.0.1:8080/search. Partner wordmark, catalogue and first-row search, two campaigns that launch real catalogue queries, an on-demand Needle/BM25 comparison and a responsive supplier shelf. At 375/1440/1920/2560 px Chromium measured 2/6/7/10 product columns. Both themes, RU/EN, error recovery, extreme text, missing covers and mobile menu alignment checked. Frontend verify passed 36 rules and 343 tests. Chromium passed 35 scenarios; live model and synonym writes skipped. [Audit and screenshots](../work/audits/frontend-7.md). Both worker changes integrated and their worktrees removed. Review the home and example links with the partner on the intended display.
+
+- 27.11, Windows. Updated local UI on `feat/smart-search` at `e474a50` is running at http://127.0.0.1:8080/search. Result rows compare exact SKUs and prices; the browse shelf links illustrated families to Softline. Compare a buyer's query from results, or try a case on the start page. Activity lists precede the benchmark measurements. Inspect the result and supplier links with the buyer at the stand. Frontend verify passed (36 rules, 343 tests). Chromium passed 34 with the live provider and synonym-write checks skipped. Rendered the start and catalogue at five widths, in both themes and languages, with live, loading and error states. Evidence in `.local/offer-design/`. Both worker changes integrated and their worktrees removed. No publish.
+
+- 27.11, Windows. Local UI edits on `feat/smart-search` based on `e474a50` are running on port 8080. Start at `/search` for the real BM25 vs Needle keyboard-layout, ambiguity and licence examples; follow the analyst and benchmark links, or open `/search?view=catalog` for the full inventory. See [running](../docs/running.md). Frontend verify passed (36 rules, 343 tests). Chromium: 33 passed; live-provider and database-changing synonym tests skipped on this run. 20 rendered views at 375, 1440 and 1920 px had no horizontal overflow. Both secondary worktrees for this change were integrated and removed. Current logs/screenshots in `.local/visual-alignment/`. No publish.
+
+- 27.11, Windows. All three origin branches match their local tips. The running Compose stand uses `feat/smart-search` (`e474a50`) at http://127.0.0.1:8080/search and /staff. Chromium verified the Astra result, staff metrics and the rules/live/cache switch. The backend's Codex adapter returned a live structured reply. The ignored local `.env` sets `NEEDLE_LOGIN_DIR` for repeat launches with `docker compose up -d --wait`. It contains only the profile path. Opening an embedded browser tab was unavailable on this machine. A separate Vite process serves `feat/search-quality` (`b3db44b`) from the detached worktree `.local/stands/search-quality` at http://127.0.0.1:5179/demo and /design-system. Chromium verified the embedded catalogue and design system. The two feature branches remain independent.
 
 - 26.11: plan v3 closed by the implementing agent (`ab10c66`). The OpenAI-compatible adapter (`LANGUAGE_MODEL=openai_compatible` or `auto` with `LLM_BASE_URL` + `LLM_MODEL`) merged in `d6f780c`. All work is on `feat/smart-search`, pushed to private `origin` (GoatWhistle/needle); other local branches were merged and deleted, `main` is fully contained. Open after the re-review: «от X ₽» picks add-ons and cross-grades; the correction banner fires on alias normalisation; brand-only Kaspersky query not ordered by segment; synthetic overview not recomputed after fixes (model share and cost 0); stale analyst proposal «astra linxu»; task-set gain 1→19/24 measured on the set the rules were written for; `~/.codex` bind mount still breaks startup when the folder is missing.
 Plan v3 F0–F11 implemented on `feat/smart-search`, verified SHA `93856ca`. Local Compose healthy. [Run 6, 88 paired cases, regressions](../docs/search-run-6-comparison.md), [limits](../docs/limitations.md), [demo](../docs/for-jury.md). Rules/live reference first 53/58; four available 61/64 and 62/64. Task sample 19/24 first, 15/24 four, zero empty. Seven prefix checks passed. Frontend verify, backend ruff/mypy and 271 unit tests passed. PostgreSQL integration 7/7. Chromium 32 + live/cache 1 passed; destructive review skipped. Visual matrix 64/64 clean. Logs and screenshots in `.local/v3/`. Both worker trees removed. No push.

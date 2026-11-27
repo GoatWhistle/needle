@@ -32,7 +32,7 @@ for (const width of [375, 1440]) {
             })),
           }),
         )
-        await page.goto("/search")
+        await page.goto("/search?view=catalog")
         const field = page.getByRole("combobox", { name: copy.label })
         const shelf = page.getByRole("region", { name: copy.catalogHeading })
         await expect(shelf.getByText(copy.catalogEmpty)).toBeVisible()

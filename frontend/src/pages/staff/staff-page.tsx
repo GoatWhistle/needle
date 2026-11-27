@@ -49,24 +49,21 @@ export function StaffPage() {
           </h1>
           <p>{t(current.description)}</p>
         </div>
-        <Icon className={styles.emblem} name={current.icon} size="xl" />
-      </header>
-      <div className={styles.toolbar}>
-        <nav className={styles.links} aria-label={t("staff:sections")}>
-          {sections.map((section) => (
-            <Link
-              className={styles.navItem}
-              key={section.id}
-              to={`/staff${section.id}`}
-              aria-current={section === current ? "page" : undefined}
-            >
-              <Icon name={section.icon} size="sm" />
-              {t(section.key)}
-            </Link>
-          ))}
-        </nav>
         <ModelModeSwitch />
-      </div>
+      </header>
+      <nav className={styles.links} aria-label={t("staff:sections")}>
+        {sections.map((section) => (
+          <Link
+            className={styles.navItem}
+            key={section.id}
+            to={`/staff${section.id}`}
+            aria-current={section === current ? "page" : undefined}
+          >
+            <Icon name={section.icon} size="sm" />
+            {t(section.key)}
+          </Link>
+        ))}
+      </nav>
       <SearchActivity section={current.id} />
     </div>
   )

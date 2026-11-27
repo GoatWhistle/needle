@@ -6,15 +6,14 @@
   block-size: 100%;
   min-block-size: 0;
   isolation: isolate;
-  background-color: var(--cover-surface, var(--surface-material));
-  color: var(--text-on-material);
+  background-color: var(--surface-photo);
+  color: var(--text-on-photo);
 }
 
 .cover img {
   inline-size: 78%;
   block-size: 78%;
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 
 .initials {

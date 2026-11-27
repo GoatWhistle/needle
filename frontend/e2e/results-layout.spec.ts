@@ -28,15 +28,17 @@ for (const width of [390, 1440]) {
       }),
     )
     expect(cards).toHaveLength(4)
+    expect(new Set(cards.map((card) => card.x)).size).toBe(1)
+    expect(new Set(cards.map((card) => card.y)).size).toBe(4)
+    const cover = await first.locator("img").boundingBox()
+    const title = await first.getByRole("heading").boundingBox()
+    expect(cover?.width).toBeGreaterThan(40)
+    expect(cover && cover.x + cover.width).toBeLessThan(title?.x ?? 0)
     if (width === 1440) {
-      expect(new Set(cards.map((card) => card.y)).size).toBe(1)
-      expect(new Set(cards.map((card) => card.x)).size).toBe(4)
-    } else {
-      expect(new Set(cards.map((card) => card.x)).size).toBe(1)
-      const cover = await first.locator("img").boundingBox()
-      const title = await first.getByRole("heading").boundingBox()
-      expect(cover?.width).toBe(120)
-      expect(cover && cover.x + cover.width).toBeLessThan(title?.x ?? 0)
+      const priceColumns = await articles.evaluateAll((items) =>
+        items.slice(0, 4).map((item) => item.querySelector("strong")?.getBoundingClientRect().x),
+      )
+      expect(new Set(priceColumns).size).toBe(1)
     }
     await page.setViewportSize({ width, height: 480 })
     await page.evaluate(() => window.scrollTo(0, 450))
@@ -45,6 +47,9 @@ for (const width of [390, 1440]) {
     await field.focus()
     await expect(field).toBeFocused()
     await field.press("Tab")
+    const clear = page.getByRole("button", { name: ru.clear })
+    await expect(clear).toBeFocused()
+    await clear.press("Tab")
     await expect(page.getByRole("button", { name: ru.submit, exact: true })).toBeFocused()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
   })
@@ -64,6 +69,7 @@ test("an unavailable named product stays ahead of four visible alternatives", as
   const positions = await cards.evaluateAll((items) =>
     items.slice(1, 5).map((item) => item.getBoundingClientRect().y),
   )
-  expect(new Set(positions).size).toBe(1)
+  expect(new Set(positions).size).toBe(4)
+  expect(positions).toEqual([...positions].sort((left, right) => left - right))
   expect(positions[0]).toBeLessThan(700)
 })

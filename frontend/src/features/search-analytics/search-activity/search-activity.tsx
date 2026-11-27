@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { type MetricsFilters, useSearchMetrics } from "@/entities/search-analytics"
 import { useTranslation } from "@/shared/i18n"
-import { Card, SectionHeader, Select } from "@/shared/ui"
+import { SectionHeader, Select } from "@/shared/ui"
 import { EvaluationComparison } from "../evaluation-comparison/evaluation-comparison"
 import { FrozenLead } from "../frozen-lead/frozen-lead"
 import { ProposalQueue } from "../proposal-queue/proposal-queue"
@@ -21,34 +21,6 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
 
   return (
     <div className={styles.section}>
-      {section === "" && (
-        <div className={styles.cohorts}>
-          <FrozenLead />
-          <Card as="section" className={styles.sample} aria-labelledby="traffic-source">
-            <SectionHeader
-              id="traffic-source"
-              title={t(synthetic ? "staff:quality.syntheticSample" : "staff:quality.visitorSample")}
-            />
-            <p>{t(synthetic ? "staff:quality.syntheticMethod" : "staff:quality.visitorMethod")}</p>
-            <ReportContent result={metrics}>
-              {(data) => (
-                <p>
-                  {t("staff:quality.volume", {
-                    count: data.searches,
-                    days,
-                    engine: t(`staff:engines.${engine}`),
-                  })}
-                  {synthetic && (
-                    <strong>
-                      {t("staff:quality.demandCount", { count: data.measurements.absent_searches })}
-                    </strong>
-                  )}
-                </p>
-              )}
-            </ReportContent>
-          </Card>
-        </div>
-      )}
       <div hidden={section === "#staff-benchmarks"}>
         <div className={styles.heading}>
           <SectionHeader
@@ -98,6 +70,34 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
             />
           )}
         </ReportContent>
+      )}
+      {section === "" && (
+        <div className={styles.cohorts}>
+          <FrozenLead />
+          <aside className={styles.sample} aria-labelledby="traffic-source">
+            <SectionHeader
+              id="traffic-source"
+              title={t(synthetic ? "staff:quality.syntheticSample" : "staff:quality.visitorSample")}
+            />
+            <p>{t(synthetic ? "staff:quality.syntheticMethod" : "staff:quality.visitorMethod")}</p>
+            <ReportContent result={metrics}>
+              {(data) => (
+                <p>
+                  {t("staff:quality.volume", {
+                    count: data.searches,
+                    days,
+                    engine: t(`staff:engines.${engine}`),
+                  })}
+                  {synthetic && (
+                    <strong>
+                      {t("staff:quality.demandCount", { count: data.measurements.absent_searches })}
+                    </strong>
+                  )}
+                </p>
+              )}
+            </ReportContent>
+          </aside>
+        </div>
       )}
       <div hidden={section !== "#staff-analyst"}>
         <ProposalQueue key={`${synthetic}/${days}`} synthetic={synthetic} days={days} />

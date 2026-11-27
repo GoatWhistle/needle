@@ -1,6 +1,5 @@
 import type { SearchMetrics } from "@/entities/search-analytics"
 import { useFormatters, useTranslation } from "@/shared/i18n"
-import { Card } from "@/shared/ui"
 import styles from "./traffic-measures.module.css"
 
 function fraction(numerator: number, denominator: number) {
@@ -82,7 +81,7 @@ export function TrafficMeasures({ metrics: m, baseline: b }: Props) {
   return (
     <dl className={styles.grid}>
       {measures.map(([label, value, detail, comparison]) => (
-        <Card key={label} as="div" className={styles.metric}>
+        <div key={label} className={styles.metric}>
           <dt>{label}</dt>
           <dd>
             <strong>{value}</strong>
@@ -93,7 +92,7 @@ export function TrafficMeasures({ metrics: m, baseline: b }: Props) {
               </b>
             )}
           </dd>
-        </Card>
+        </div>
       ))}
     </dl>
   )
