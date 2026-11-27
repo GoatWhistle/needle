@@ -17,6 +17,7 @@ async function take(page, name, theme, clip) {
       const rect = img.getBoundingClientRect()
       return rect.width > 0 && rect.bottom > 0 && rect.top < innerHeight
     }).map((img) => img.decode()))
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
   })
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), page.viewportSize().width)
   const file = `${name}.${theme}.png`
@@ -43,6 +44,10 @@ async function capture(browser, theme) {
     const comparison = page.getByRole("region", { name: "Разбор запроса" })
     await comparison.getByText("Kaspersky Standard", { exact: true }).waitFor()
     await comparison.getByText("Товары не найдены", { exact: true }).waitFor()
+    const header = page.getByRole("combobox", { name: "Что вы ищете?" })
+    await header.fill("")
+    await header.blur()
+    await comparison.getByText("Kaspersky Standard", { exact: true }).waitFor()
     for (const [name, width, height] of [["compare", 1440, 820], ["compare-mobile", 375, 812]]) {
       await page.setViewportSize({ width, height })
       const panel = await comparison.boundingBox()

@@ -42,7 +42,7 @@
 
 <p align="center">
   <a href="docs/images/README.md#сравнение-с-bm25"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/compare-mobile.dark.png"><source media="(max-width: 600px)" srcset="docs/images/compare-mobile.light.png"><source media="(prefers-color-scheme: dark)" srcset="docs/images/compare.dark.png"><img src="docs/images/compare.light.png" width="880" alt="Один запрос rfcgthcrbq в двух поисковиках. У BM25 пусто, Needle исправил раскладку и нашёл Kaspersky Standard."></picture></a><br>
-  <sub>«Разбор запроса» на локальном стенде, 27 ноября 2026 года. Оба движка получили один текст и один каталог.</sub>
+  <sub>«Разбор запроса» на локальном стенде, 28 ноября 2026 года. Оба движка получили один текст и один каталог.</sub>
 </p>
 
 > **В каждой группе выдачи одно семейство занимает одно место.** Лицензии одного продукта собраны внутри карточки. Если точных совпадений и замен с ценой меньше четырёх, покупатель видит, сколько не хватает.
