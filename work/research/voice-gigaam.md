@@ -28,7 +28,7 @@
 
 V3 and its acceptance checklist assume two search boxes. Storefront commit `715de48` consolidated them. From the voice base `84c7410`, `SearchPage` constructs one `SearchForm` and portals it into the slot in `AppHeader`. The catalog and results reuse that portal. The design document specifies one header search field at every width. [Search page](../../frontend/src/pages/search/search-page.tsx#L67-L81) · [Header slot](../../frontend/src/app/app-header/app-header.tsx#L47) · [Storefront design](../../frontend/DESIGN.md#L67)
 
-Proposed V3 change for approval: put the microphone in the shared form and verify it on the landing page, catalog, and results at both widths. The `endSlot` pattern and both speech APIs retain their planned contracts. If two visible boxes are required, the storefront needs a second page-level form and a design update. V3 placement is on hold pending the choice.
+The owner approved the existing shared search box on 28 November 2026. V3 puts the microphone in the shared form using `endSlot`. Acceptance covers the landing page, catalog, and results at both widths.
 
 ## Results
 

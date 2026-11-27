@@ -18,7 +18,7 @@ the jury measures. Hence the isolation rules below.
 | D2 | The browser talks only to the backend. The backend reaches `speech` through the port `SpeechRecognizer` | One public API with OpenAPI types and one error envelope. The port lets another engine (a cloud ASR, a streaming GigaAM) be swapped in without touching use cases or UI |
 | D3 | The default is `SPEECH_RECOGNIZER=none`. The status endpoint then says "unavailable" and the UI hides the microphone | The stand starts without the module, as `AGENTS.md` requires for optional providers. There is no fake transcript: an absent engine is an honest absent state |
 | D4 | First version: short recordings sent whole (batch), up to 15 s. Streaming partial text is the optional step V6 | A search query lasts 2–5 s. Batch is the simplest contract to test. GigaAM-v4 supports streaming, so V6 stays open |
-| D5 | Model: GigaAM-v4, `v4_ctc` or `v4_rnnt`, and the `e2e` or `raw` head, chosen by measurement in V0 | The authors' table (`evaluation.md` in the GigaAM repository) gives Russian WER 6.33 % (CTC) and 5.99 % (RNN-T), against 9.5–9.7 % for v3. These are self-reported numbers. Latency on our CPU decides between the two |
+| D5 | Model: GigaAM-v4 `v4_ctc`, `raw` head, PyTorch CPU, chosen by measurement in V0 | Both raw heads tied on word error rate under the latency cap. CTC had lower character error rate. PyTorch CTC used less peak memory and a smaller weights file. [V0 measurements](research/voice-gigaam.md#results) |
 | D6 | Audio is never stored. Only the transcript is passed on as an ordinary query and journalled like a typed one | No personal voice data on the stand; one sentence in `docs/limitations.md` covers it |
 | D7 | Transcript cleanup is a pure domain function in the backend. The search pipeline is unchanged | Brand names spoken in Russian («касперский», «астра») are already handled by the existing aliases and transliteration. Voice must not get its own search branch |
 
@@ -50,7 +50,7 @@ orchestrator.
 
 ### Speech service (internal, `http://speech:8000`)
 
-- `GET /v1/health` → `200 {"status": "ready" | "loading", "model": "v4_ctc", "head": "e2e"}`.
+- `GET /v1/health` → `200 {"status": "ready" | "loading", "model": "v4_ctc", "head": "raw"}`.
   Compose healthcheck waits for `ready`.
 - `POST /v1/transcriptions`:
   - body is raw audio bytes;
@@ -239,7 +239,8 @@ returns the text. `docker compose up` without the profile does not start `speech
   - Space and Enter toggle;
   - visible focus;
   - reduced motion follows the motion rules.
-- Both search boxes, the header and the search page, get the button through `endSlot`.
+- The shared search form gets the button through `endSlot`. It is mounted in the header on the
+  landing, catalog, and results views. The owner confirmed this placement on 28.11.2026.
 - Tests:
   - Vitest for the recorder hook with a fake `MediaRecorder` in `tests/`;
   - the button states;
@@ -292,8 +293,8 @@ This needs its own contract review before work starts.
   - `/api/v1/speech/status` says unavailable;
   - no microphone is shown.
 - With `--profile voice` and `SPEECH_RECOGNIZER=gigaam`, a spoken «касперский для бизнеса» fills
-  the search box and gives the same result as the typed query, in both search boxes, at 375 and
-  1440 px.
+  the shared header search box and gives the same result as the typed query. Verify on the landing,
+  catalog, and results views at 375 and 1440 px.
 - All checks green:
   - `speech` unit tests;
   - backend ruff, mypy and unit tests;
@@ -351,8 +352,8 @@ additive and rebase before merging. Do not touch the search pipeline; a voice qu
 POST /api/v1/search from the frontend.
 
 Order: V2 with tests first (clean_transcript, TranscribeQuery, gigaam_http adapter, controller,
-status), then generate API types and build V3 (feature voice-input, endSlot on SearchCombobox, both
-search boxes), then V5 docs. The stand must start and behave exactly as before with
+status), then generate API types and build V3 (feature voice-input, endSlot on SearchCombobox, shared
+header search form), then V5 docs. The stand must start and behave exactly as before with
 SPEECH_RECOGNIZER=none: no microphone, status unavailable.
 
 Rules: tests before code; test doubles only in tests/; no canned transcripts in src/; all UI text in
