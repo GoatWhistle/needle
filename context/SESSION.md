@@ -1,6 +1,6 @@
 # Session state
 
-Updated: 2026-11-27, Europe/Moscow
+Updated: 2026-11-28, Europe/Moscow
 
 ## Explicit user instructions
 
@@ -100,13 +100,17 @@ Do E5 in work/plan-v1.md (commit 29bc0ee) in order: cleanup, search quality with
 
 коммит и пушь в ветку вот коллеги крч
 
+надо актуализировать скринштоны, сделать ридми по темплейту корректно, сделать короче все нормально, грамотно по хак темплейту
+
+коммити пушь
+
 ## Current state
 
-- 27.11, Windows. The requested destination for the storefront handoff is the active colleague branch `origin/feat/smart-search`, based on `e474a50`. Review the Needle header, smart search and motion at http://127.0.0.1:8080/search. Frontend verify passed 36 rules and 343 tests. The storefront run passed 37 Chromium scenarios with the live model and synonym-write cases skipped.
+- 28.11.2026. The README and screenshot handoff targets `origin/feat/smart-search` in one documentation commit on top of `715de48`.
 
-- 27.11, Windows, `feat/smart-search` at `e474a50`. The buyer header now shows the transparent Needle lockup on desktop and the theme-specific hedgehog on phones. Open http://127.0.0.1:8080/search to review.
+- 27.11, `feat/smart-search` at `715de48`. The storefront handoff is on origin. Current local changes refresh the [hackathon README](../README.md), [gallery](../docs/images/README.md) and [jury route](../docs/for-jury.md). Twelve screenshots cover both themes at desktop and phone widths. Capture with `node presentation/tools/catalogue-shots.mjs`, render with `npm --prefix presentation run readme`. The rules-only walkthrough worked on a new database using cached Docker images and encoder weights, an empty login directory and the default synthetic seed. The 64-case replay reproduced 53/58 first, 67/232 accepted slots, 61/64 four and 1/64 empty, with zero external calls. Frontend verify passed 343 tests. The existing pitch speech check reports ten stale slide hashes. Review the pitch before submission.
 
-- 27.11, Windows. Buyer motion and interaction pass on `feat/smart-search` at `e474a50`, local uncommitted changes. Open http://127.0.0.1:8080/search and /search?compare=rfcgthcrbq to try it. Buyer navigation follows the active screen, slow search has indeterminate progress and fresh shelf cards use a capped entrance. Menu and suggestions reverse on interruption, clear retains focus. The real layout correction has an optional replay and a reduced-motion state. Tested both themes and languages at phone/desktop widths. [Motion audit](../work/audits/frontend-8.md). Review the real interactions on the user's display. Both workers integrated and removed. No publish.
+- The main stand is http://127.0.0.1:8080/search. The Needle lockup, responsive shelf, layout correction replay and reduced-motion mode were checked at phone and desktop widths in both themes and languages. [Buyer motion audit](../work/audits/frontend-8.md).
 
 - 27.11, Windows. The Softline buyer home is running locally on `feat/smart-search` at `e474a50` with uncommitted UI changes. Open http://127.0.0.1:8080/search. Partner wordmark, catalogue and first-row search, two campaigns that launch real catalogue queries, an on-demand Needle/BM25 comparison and a responsive supplier shelf. At 375/1440/1920/2560 px Chromium measured 2/6/7/10 product columns. Both themes, RU/EN, error recovery, extreme text, missing covers and mobile menu alignment checked. Frontend verify passed 36 rules and 343 tests. Chromium passed 35 scenarios; live model and synonym writes skipped. [Audit and screenshots](../work/audits/frontend-7.md). Both worker changes integrated and their worktrees removed. Review the home and example links with the partner on the intended display.
 

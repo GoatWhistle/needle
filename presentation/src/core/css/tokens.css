@@ -59,6 +59,13 @@
 
 :root,
 [data-theme="light"] {
+  --catalog-mint: color-mix(in srgb, var(--sage) 28%, var(--paper));
+  --catalog-sand: color-mix(in srgb, var(--wheat) 32%, var(--paper));
+  --catalog-ice: color-mix(in srgb, var(--fog) 48%, var(--paper));
+  --catalog-blush: color-mix(in srgb, var(--rose) 27%, var(--paper));
+  --catalog-hero: color-mix(in srgb, var(--wine) 66%, var(--carbon));
+  --photo-muted: var(--pencil);
+  --cover-surface: var(--surface-material);
   color-scheme: light;
   --brand-accent: var(--burgundy);
   --brand-silver: var(--silver);
@@ -68,6 +75,7 @@
   --surface-raised: var(--paper);
   --surface-raised-hover: color-mix(in oklab, var(--paper), var(--ink) 4%);
   --surface-sunken: var(--chalk);
+  --surface-selected-soft: color-mix(in srgb, var(--text-accent) 8%, var(--surface-overlay));
   --surface-selected: var(--burgundy);
   --surface-overlay: var(--paper);
   --surface-inverse: var(--ink);
@@ -105,11 +113,19 @@
   --focus-ring: var(--ink);
   --shadow-color: #15151512;
   --scrim: #15151566;
-  --scrollbar-thumb: color-mix(in oklab, var(--ink) 30%, transparent);
-  --scrollbar-thumb-hover: color-mix(in oklab, var(--ink) 48%, transparent);
+  --scrollbar-track: var(--chalk);
+  --scrollbar-thumb: var(--steel);
+  --scrollbar-thumb-hover: var(--text-accent);
 }
 
 [data-theme="dark"] {
+  --catalog-mint: color-mix(in srgb, var(--sage) 42%, var(--paper));
+  --catalog-sand: color-mix(in srgb, var(--wheat) 44%, var(--paper));
+  --catalog-ice: color-mix(in srgb, var(--fog) 64%, var(--paper));
+  --catalog-blush: color-mix(in srgb, var(--rose) 43%, var(--paper));
+  --catalog-hero: color-mix(in srgb, var(--wine) 58%, var(--carbon));
+  --photo-muted: var(--pencil);
+  --cover-surface: var(--surface-material);
   color-scheme: dark;
   --brand-accent: var(--burgundy);
   --brand-silver: var(--silver);
@@ -119,6 +135,7 @@
   --surface-raised: var(--graphite);
   --surface-raised-hover: color-mix(in oklab, var(--graphite), var(--paper) 5%);
   --surface-sunken: var(--slate);
+  --surface-selected-soft: color-mix(in srgb, var(--text-accent) 8%, var(--surface-overlay));
   --surface-selected: var(--burgundy);
   --surface-overlay: var(--graphite);
   --surface-inverse: var(--paper);
@@ -156,11 +173,13 @@
   --focus-ring: var(--paper);
   --shadow-color: #00000040;
   --scrim: #111111cc;
-  --scrollbar-thumb: color-mix(in oklab, var(--paper) 30%, transparent);
-  --scrollbar-thumb-hover: color-mix(in oklab, var(--paper) 48%, transparent);
+  --scrollbar-track: var(--slate);
+  --scrollbar-thumb: var(--silver);
+  --scrollbar-thumb-hover: var(--text-accent);
 }
 
 :root {
+  --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
@@ -199,7 +218,7 @@
   --icon-stroke: 1.75;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
-  --scrollbar-size: 8px;
+  --scrollbar-size: var(--space-12);
   --scrollbar-gutter: 2px;
   --header-height: 52px;
   --state-min-height: 160px;
@@ -237,6 +256,7 @@
   --line-height-heading: 1.25;
   --font-size-heading-lg: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
   --line-height-heading-lg: 1.15;
+  --font-size-catalog-title: clamp(2.25rem, 4.6vw, 4.5rem);
   --font-size-poster: 44cqi;
   --font-size-display: clamp(1.75rem, 1.1rem + 1.8vw, 2.625rem);
   --line-height-display: 1;
@@ -257,6 +277,7 @@
   --layer-tooltip: 60;
   --layer-skip-link: 70;
 
+  --shadow-focus-inset: inset 0 0 0 var(--focus-ring-width) var(--text-accent);
   --shadow-ring: inset 0 0 0 var(--hairline) var(--border-strong);
   --shadow-raised: 0 1px 2px var(--shadow-color);
   --shadow-float: 0 4px 12px var(--shadow-color), 0 20px 56px var(--shadow-color);
@@ -317,9 +338,15 @@
   --motion-scale-in: kf-scale-in var(--dur-base) var(--ease-out) both;
   --motion-scale-out: kf-scale-out var(--dur-exit) var(--ease-out) both;
   --motion-rise-in: kf-rise-in var(--dur-slow) var(--ease-out) both;
+  --motion-response-in: kf-rise-in var(--dur-base) var(--ease-out) both;
   --motion-swap-in: kf-swap-in var(--dur-fast) var(--ease-out) both;
   --motion-swap-out: kf-swap-out var(--dur-fast-exit) var(--ease-out) both;
+  --motion-count-up: kf-count-up var(--dur-fast) var(--ease-out) both;
+  --motion-count-down: kf-count-down var(--dur-fast-exit) var(--ease-out) both;
+  --motion-letter-in: kf-letter-in var(--dur-base) var(--ease-out) both;
+  --motion-letter-out: kf-letter-out var(--dur-exit) var(--ease-out) both;
   --motion-spin: kf-spin var(--dur-spin) var(--ease-linear) infinite;
+  --motion-progress: kf-progress var(--dur-draw) var(--ease-in-out) infinite alternate;
   --motion-shimmer: kf-shimmer var(--dur-breathe) var(--ease-in-out) infinite;
   --motion-route-in: kf-route-in var(--dur-base) var(--ease-out) both;
   --motion-route-out: kf-route-out var(--dur-exit) var(--ease-out) both;
@@ -352,6 +379,7 @@
     --shift-anchor: 0px;
     --blur-soft: 0px;
     --motion-spin: none;
+    --motion-progress: none;
     --motion-shimmer: none;
   }
 
@@ -429,9 +457,51 @@
   }
 }
 
+@keyframes kf-count-up {
+  from {
+    transform: translateY(var(--shift-rise));
+    opacity: 0;
+  }
+}
+
+@keyframes kf-count-down {
+  from {
+    transform: translateY(calc(-1 * var(--shift-rise)));
+    opacity: 0;
+  }
+}
+
+@keyframes kf-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(82%);
+  }
+}
+
+@keyframes kf-letter-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-82%);
+  }
+}
+
 @keyframes kf-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes kf-progress {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(300%);
   }
 }
 

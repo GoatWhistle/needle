@@ -1,9 +1,10 @@
 # Запуск и проверки
 
-Для локального стенда нужны Docker и Compose v2. Из корня репозитория выполните
+Для локального стенда нужны Docker и Compose v2. Для демонстрации на правилах создайте пустую папку и укажите её в качестве каталога входа. Команды для Bash выполняются из корня репозитория. [Вариант для PowerShell](../README.md#запуск)
 
 ```bash
-docker compose up -d --build --wait
+mkdir -p .local/empty-login
+NEEDLE_LOGIN_DIR=./.local/empty-login LANGUAGE_MODEL=none docker compose up -d --build --wait
 ```
 
 PostgreSQL хранит каталог в именованном томе `catalog`. После проверки
