@@ -2,7 +2,22 @@
 
 28 November 2026, local Compose stand, branch `feat/smart-search`, checkout `ae2e4fd`. Dates and denominators below refer to this investigation unless a historical run is named. Implementation and release thresholds are in [plan v4](../plan-v4.md).
 
-## Summary
+## Results under the decisions of 28 November
+
+The two query cohorts behave differently on the same stand. **23/30** paraphrases of the customer's ten references put the target first (76.7%). For a buyer describing a task without a vendor it was **3/20** (15%). Do not pool these rates or interpret the mix as traffic. The earlier P01–P46 study below explains mechanisms and remains a separate historical run.
+
+| Rules only, 28 Nov | Customer references, V01–V30 | Vendorless needs, T01–T20 |
+|---|---:|---:|
+| Relevant first | 23/30 | 3/20 |
+| Empty main result | 1/30 | 13/20 |
+| Four priced exact/replacement roles | 23/30 | 5/20 |
+| HTTP p50 / nearest-rank p95 | 173 / 426 ms | 147 / 314 ms |
+| Would enter the proposed repair loop on current outputs | 6/30 (20%) | 13/20 (65%) |
+| Projected terminal p95, 6 s incremental repair time | 6.38 s | 6.16 s |
+
+**Decision.** Deliver the rules version immediately, run the detect → rewrite → retrieve → category and licence checks → verdict loop on difficult results, then deliver the verified revision with a model label. Show the same decisions in the staff area. Populate a full-feed graph from vendor, catalog and validated offline-model origins. Keep each reason's origin through import, ranking, trace and display. Only vendor-origin evidence requires a URL. This work addresses search, recommendations and visible agent behaviour within the six equally weighted jury criteria. The owner reviews [plan v4](../plan-v4.md) before another agent implements it.
+
+## Original discovery summary
 
 1. Protect real words before keyboard decoding and fuzzy edits. Seven first-result failures began with a destructive correction. The proposed guard preserved all 64 legacy intents in an offline replay.
 2. Resolve a shopping task to a reviewed set of capable families, including named brands and unavailable inventory. On 23 of 31 failed cases with a catalog target, BGE-M3 had already retrieved an appropriate witness.
@@ -95,7 +110,7 @@ Category-ID mismatch was applicable on only nine rows with resolved category and
 
 **Decision.** Assemble, verify and inspect first. Try deterministic repairs first: retain the literal reading when a guard rejects an edit, expand a validated purpose, and recover a known unavailable family with disclosure. With the switch on, consider one model pass only if the final visible results are empty, contradict known scope, or still lack independently grounded support after a blocked correction. Suppress for literal/BM25 mode, explicit purchase/capacity constraints and a proven stock-only shortfall. The 25/46 figure applies to current outputs before these repairs (and counts all nine blocked edits as unresolved for that upper estimate). Re-measure actual calls after the deterministic fixes. Neither four results nor a high rule confidence establishes quality. A low fusion margin by itself would fire on 11/14 good results.
 
-Give the model the **original buyer text** plus bounded, reviewed scope IDs with their capability descriptions; allow a single selection or abstention. Retrieve once more using that scope and the preserved constraints. Accept only a grounded improvement over the rules result; keep it on timeout, unknown ID, empty trusted pool or no improvement. Free rewriting could erase a licence constraint. Judging a 12-item shortlist cannot recover a family outside it. The live P14 judge also accepted a table product for a suite request. Ports and acceptance ordering are specified in G3.
+The initial experiment gave the model the **original buyer text** plus bounded scope IDs. The adopted design also requires a grounded rewritten query and runs the explicit agent steps described below. Retrieve once more using that scope and the preserved constraints. Accept only a grounded improvement over the rules result; keep it on timeout, unknown ID, empty trusted pool or no improvement. Free rewriting could erase a licence constraint. Judging a 12-item shortlist cannot recover a family outside it. The live P14 judge also accepted a table product for a suite request. Ports and acceptance ordering are specified in G3.
 
 ### Q3. Category intent
 
@@ -181,11 +196,11 @@ The current gate exits at confidence ≥0.85 before seeing displayed quality (`u
 | P14, same trace | Candidate judgement | 6,174 / 6,111 | 8,141 / 93 | Empty → Prostoysoft Tables. A spreadsheet alone misses the suite requirement. HTTP 10,816 ms total. |
 | P01, separate shadow request, no product trace | One structured scope choice via `adapter/llm/codex_agent.py:CodexAgentModel.complete`, fast, low effort | 8,340 wall / 3,882 SDK | 10,813 / 15 | Selected `endpoint` from endpoint, gateway, mail, suites, backup, VPN, accounting and abstain. No products re-ranked. |
 
-Shadow input was the original P01 string plus the eight choices. Instructions required one ID or abstention; choices denoted desktop malware protection, firewall/gateway protection, organizational mail, three office editors, backup/recovery, virtual private network, bookkeeping or unclear intent. The same public API would skip P01. The shadow result supports feasibility of the restricted choice; one favourable choice cannot estimate a new gate's precision or product uplift. At an eight-second end-to-end deadline this particular cold shadow call would have timed out.
+Shadow input was the original P01 string plus the eight choices. Instructions required one ID or abstention; choices denoted desktop malware protection, firewall/gateway protection, organizational mail, three office editors, backup/recovery, virtual private network, bookkeeping or unclear intent. The current public API skipped P01. The shadow result supports feasibility of the restricted choice; one favourable choice cannot estimate a new gate's precision or product uplift. At an eight-second end-to-end deadline this particular cold shadow call would have timed out.
 
 **Budget comparison.** Guard, category lexicon, one-hop graph and SKU labelling each require 0 online model calls; measure their local CPU/DB overhead after implementation. As a sensitivity calculation, add exactly 6,000 ms once to each flagged row's *measured* HTTP duration, leave other rows unchanged and take observation 44 of 46. Current rules only: p95 202 ms. Empty-only gate: 23 calls, p95 6,117 ms. Four-short: 30 calls, 6,125 ms. Small margin: 31 calls, 6,182 ms. Scope/quality gate with exclusions: **up to 25 calls, 6,130 ms** on the unrepaired sample. The model-time constant is a scenario, not a fitted or observed p95. The small live probe and the historical 18-SKU Sol run (11.11 s whole-search p95, no ordering gain, `docs/evidence.md:1003–1009`) argue against synchronous replacement as the default UI.
 
-Ship first results immediately, refine at most once if enabled, and return a separately timed final result. Keep the original if the user interacts or navigates, or the model abstains, fails validation or times out. Set an 8 s total refinement deadline including provider startup, re-retrieval and verification. Compare first-paint and final p95 independently. Bound the submitted task to one call, never chain a judge after it. G0 freezes the admission, quality and latency thresholds; G6 evaluates them.
+Ship first results immediately, refine at most once if enabled, and return a separately timed final result. Keep the original if the user interacts or navigates, or the model abstains, fails validation or times out. The initial design proposed an 8 s total refinement deadline including provider startup, re-retrieval and verification. Compare first-paint and final p95 independently. The two-stratum follow-up below revises the deadline to 15 s and retains one model rewrite with deterministic checks. G0 freezes the admission, quality and latency thresholds; G6 evaluates them.
 
 ## Topic 2. Product recommendations
 
@@ -208,7 +223,7 @@ These are proposal-generator yields, neither estimated precision nor maximum ach
 
 For a Windows replacement, feed families 165644 (РЕД ОС) and 121231 (Astra Linux Special Edition) are candidates by OS role. РЕД СОФТ identifies its workstation/server OS and registry entry 3751. Astra publishes edition- and architecture-specific registry entries. Bind evidence to the particular SKU before claiming domestic origin or deployment fit. [РЕД ОС product specification](https://redos.red-soft.ru/product/red-os/) · [Astra registry references](https://astralinux.ru/accredited-company/)
 
-Prefer curated, scope-specific vendor documents for stronger relations; registry entries establish origin when verified against the exact product. Feed IDs and offer URLs prove endpoint identity and named purpose, with logical complements explicitly marked as editorial inferences. Vendor/category sameness or a language model alone proves no edge. An offline model can nominate pairs with exact IDs, evidence URLs and quoted passages for human retrieval/validation; reject invented URLs, generic homepages, unsupported capabilities and edition/version mismatches. Run deterministically from approved edges when offline. The migration defines both tables and constraints (`backend/migrations/postgres/20261126112416_catalog_search.sql:66–83`). The seed file contains four briefing and six team mappings; the loader copies them and the view reads them (`backend/data/upsell_rules.json`, `repository/postgres/seed.py:72`, `repository/postgres/view.py:142`). No production relation reader or writer appeared in the source scan. The isolated fresh import in Q5 confirmed zero relations and ten upsell rules. The stand API does not expose either table.
+For vendor-tier evidence use curated, scope-specific vendor documents for stronger relations; registry entries establish origin when verified against the exact product. Feed IDs and offer URLs prove endpoint identity and named purpose, with logical complements explicitly marked as editorial inferences. Vendor/category sameness or a language model alone proves no edge. An offline model can nominate pairs with exact IDs and feed-grounded reasons for validation; reject invented URLs, generic homepages, unsupported capabilities and edition/version mismatches. Run deterministically from approved edges when offline. The migration defines both tables and constraints (`backend/migrations/postgres/20261126112416_catalog_search.sql:66–83`). The seed file contains four briefing and six team mappings; the loader copies them and the view reads them (`backend/data/upsell_rules.json`, `repository/postgres/seed.py:72`, `repository/postgres/view.py:142`). No production relation reader or writer appeared in the source scan. The isolated fresh import in Q5 confirmed zero relations and ten upsell rules. The stand API does not expose either table.
 
 Hand audit, 28 Nov. Eight purposively chosen proposals per kind (32 total), drawn from plausible neighbours, stronger vendor evidence, direction reversals and known false friends. “Accept” means the stated family-level scope is defensible; it does not verify license, origin or stock. “Hold” means insufficient proof. Linked product labels point at concrete offers recorded in the feed; they identify endpoints, while the rationale and linked documents establish or limit the relation. For names in the feed the identity authority is its group ID. This is a challenge sample, not a random precision estimate.
 
@@ -279,3 +294,218 @@ Freeze release tests before implementation: independently review every proposed 
 - Counts for taxonomy and graph edges are human judgements with declared scopes. P17's bot is a partial family witness; its offer is white-label and unavailable. A future accounting match requires buyer-appropriate evidence. The 32 edge judgements are purposive; the population error rate and the sales impact of showing complements remain unmeasured.
 - The model shadow call used a small prepared choice menu. Costs in all model usage records were null. Record the actual provider, cache hit, wall time, token counts and deadline outcomes in the paired run; another subscription, cache or model can give different costs and timing. A lost QA trace after a stand reset is recoverable by replaying the queries; its old UUID is not.
 - A family-level statement may cease to apply after a feed refresh, and a registry listing alone cannot certify interoperability. Keep versioned scopes, source quotes and an independent sign-off. With no stronger evidence, keep the relation unserved or confined to the logical companion block. The organizer accepts logical companion reasoning without a sales funnel ([briefing](../../brief/sources/briefing-transcript.txt), 10:43–12:28).
+
+
+## Separate customer and vendorless probes
+
+Pre-registration: 30 new brand-anchored phrases (three per organizer-01…10 in the order of `backend/benchmarks/eval-set-v1.json`) and 20 new vendorless needs were written with the expectations below, **before** search. TSV SHA-256 `0be175f1f13977ea7e4fc91001bc1ba806da8437f27a016cccc024000d1e6955` (UTF-8, query TAB expectation LF). No normalized duplicate among 50 or overlap with 542 prior strings across current benchmark files and all prototype partitions. A separate equality check against the independent 40 blind labels also found zero overlap. Same POST/trace method as P01–P46, sequential interleaving V01,T01,…,V20,T20 then V21–V30. Exact target or documented acceptable family first counts, including a clearly identified requested-only family; T05 also allowed explicit relevant unavailability. No click outcome assumed. On an isolated replay of the pinned feed, 50/50 matched normalized text, all three retrieval counts and ordered displayed IDs. Individual 1-based lexical/dense/union ranks below are for the listed illustrative witness. Targets and grading were fixed first; stages and witnesses were diagnosed after the run.
+
+| Case / API trace | Query | Frozen expectation | Actual first (family ID) | First failure | Witness ID · L/D/F | Would call |
+|---|---|---|---|---|---|---|
+| [V01](http://127.0.0.1:8080/api/v1/search/cff61259-0e64-4e2e-8c9e-0d17d83d4031/trace) | астра линукс специальная редакция для филиала | Astra Linux Special Edition 121231 | Astra Linux Special Edition (121231) | ✓ | 121231 · 1/1/1 | — |
+| [V02](http://127.0.0.1:8080/api/v1/search/0c783eef-791c-41a3-8207-d4fb427f9357/trace) | ищу систему Astra Linux SE для рабочего места | Astra Linux Special Edition 121231 | Astra Linux Special Edition (121231) | ✓ | 121231 · 1/11/1 | — |
+| [V03](http://127.0.0.1:8080/api/v1/search/30444fba-2d7a-4f19-b346-3c518bbaac51/trace) | Astra linux специальная версия в отдел кадров | Astra Linux Special Edition 121231 | Astra Linux Special Edition (121231) | ✓ | 121231 · 1/1/1 | — |
+| [V04](http://127.0.0.1:8080/api/v1/search/568647c3-9944-477b-8e89-18783a9b5710/trace) | Microsoft Office Home and Business в нашу фирму | Microsoft Office Home and Business 2024 391338 | Microsoft Office 2024 для дома и бизнеса (391338) | ✓ | 391338 · 16/3/1 | — |
+| [V05](http://127.0.0.1:8080/api/v1/search/0a348841-4aab-406d-8033-cf3fb199415a/trace) | у Майкрософт офис для дома и бизнеса на один компьютер | Microsoft Office Home and Business 2024 391338 | Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый) (-498152) | I | 391338 · 1/7/1 | yes |
+| [V06](http://127.0.0.1:8080/api/v1/search/72327428-7e77-4958-b32c-8c99417ec5e9/trace) | нужен набор Microsoft Office 2024 именно home business | Microsoft Office Home and Business 2024 391338 | Microsoft Office 2024 для дома и бизнеса (391338) | ✓ | 391338 · 2/1/2 | — |
+| [V07](http://127.0.0.1:8080/api/v1/search/211c0630-332b-4af9-8aa2-db06ce2555e0/trace) | Касперский small office в небольшую компанию | Kaspersky Small Office Security 3761 | Kaspersky Small Office Security (3761) | ✓ | 3761 · 1/1/1 | — |
+| [V08](http://127.0.0.1:8080/api/v1/search/7edf4ee2-0c2f-4725-84a3-7f1b5c590c1a/trace) | Kaspersky защита малого офиса нужна лицензия | Kaspersky Small Office Security 3761 | Kaspersky Small Office Security (3761) | ✓ | 3761 · 1/2/1 | — |
+| [V09](http://127.0.0.1:8080/api/v1/search/03d25893-4800-414e-873e-cd84dc68d348/trace) | small office security от Касперского в филиал | Kaspersky Small Office Security 3761 | Kaspersky Small Office Security (3761) | ✓ | 3761 · 1/1/1 | — |
+| [V10](http://127.0.0.1:8080/api/v1/search/b08d35b2-9a88-4c63-9c69-47d08c5e1b7f/trace) | нам КриптоПро CSP пятой версии для подписи | КриптоПро CSP 5.0 22268 | КриптоПро CSP TLS (385280) | K | 22268 · 2/1/1 | — |
+| [V11](http://127.0.0.1:8080/api/v1/search/ccdf8441-d851-4602-86e6-58e91b8263ea/trace) | CSP 5.0 от Крипто Про в отдел документооборота | КриптоПро CSP 5.0 22268 | Программа КриптоПро CSP 5.0 (22268) | ✓ | 22268 · 1/1/1 | — |
+| [V12](http://127.0.0.1:8080/api/v1/search/b5246b76-2a45-45d8-bfea-6534a9e747ad/trace) | CryptoPro CSP 5 для рабочей станции | КриптоПро CSP 5.0 22268 | Программа КриптоПро CSP 5.0 (22268) | ✓ | 22268 · 1/1/1 | — |
+| [V13](http://127.0.0.1:8080/api/v1/search/b7e81d26-38e2-470b-966c-db1f3cb1b61f/trace) | хотим AnyDesk для подключения к сотруднику | AnyDesk 306539 | AnyDesk (306539) | ✓ | 306539 · 1/1/1 | — |
+| [V14](http://127.0.0.1:8080/api/v1/search/a3471787-9a2c-4907-b80a-fad0a82bea06/trace) | эни деск удаленное управление на работе | AnyDesk 306539 | AnyDesk (306539) | ✓ | 306539 · 1/1/1 | — |
+| [V15](http://127.0.0.1:8080/api/v1/search/7b0e3cb8-d9cf-4873-92a6-a1c67ca316b8/trace) | Anydesk доступ к экрану бухгалтера | AnyDesk 306539 | Экран Cactus Wallscreen CS-PSW-124X221 (-91919) | I | 306539 · 1/3/1 | yes |
+| [V16](http://127.0.0.1:8080/api/v1/search/19b386c7-ab9d-4456-b99e-99b78b3b3597/trace) | у Киберпротекта нужен Кибер Бэкап для отдела | Cyberprotect backup family 173614/173615/442025/444870 | Кибер Бэкап Облачный (442025) | ✓ | 442025 · 1/1/1 | — |
+| [V17](http://127.0.0.1:8080/api/v1/search/3fb93fa6-7d3e-4842-8ac6-e48077ff4691/trace) | Cyberprotect резервная копия данных филиала | Cyberprotect backup family 173614/173615/442025/444870 | Кибер Бэкап Облачный (442025) | ✓ | 442025 · 6/6/5 | — |
+| [V18](http://127.0.0.1:8080/api/v1/search/df0ac191-fb9d-4788-b464-cf49b0f6d803/trace) | киберпротект бэкап стандартная версия в офис | Cyberprotect backup family 173614 | Кибер Бэкап Стандартная редакция (173614) | ✓ | 173614 · 1/1/1 | — |
+| [V19](http://127.0.0.1:8080/api/v1/search/7b371484-6b58-4a62-95c0-4206feb81ae7/trace) | сканер вс от эшелона ищем для аудита | Эшелон СКАНЕР-ВС 46421 | Эшелон «СКАНЕР-ВС» (46421) | ✓ | 46421 · 1/1/1 | — |
+| [V20](http://127.0.0.1:8080/api/v1/search/85a4fb47-6511-451d-8fc2-cfd2a6b4d626/trace) | НПО Эшелон нужна программа Сканер ВС | Эшелон СКАНЕР-ВС 46421 | Эшелон «СКАНЕР-ВС» (46421) | ✓ | 46421 · 1/1/1 | — |
+| [V21](http://127.0.0.1:8080/api/v1/search/d745cb1b-46e5-45f0-8fbb-debfa36710ca/trace) | эшелон сканер-вс проверять сеть предприятия | Эшелон СКАНЕР-ВС 46421 | Эшелон «СКАНЕР-ВС» (46421) | ✓ | 46421 · 1/1/1 | — |
+| [V22](http://127.0.0.1:8080/api/v1/search/8a428297-a6b3-4f72-bf0f-3ed80dc7c870/trace) | МТС Линк проводить встречи отделов | MTS Link meeting family 414326/447242/447243 | МТС Линк Стандарт (447242) | ✓ | 447242 · 1/1/1 | — |
+| [V23](http://127.0.0.1:8080/api/v1/search/fcbdf937-5501-4ecc-94c1-9e1f32c77392/trace) | хотим совещания через мтс линк | MTS Link meeting family 414326/447242/447243 | МТС Линк Стандарт (447242) | ✓ | 447242 · 1/1/1 | — |
+| [V24](http://127.0.0.1:8080/api/v1/search/a6b60683-dbb1-4d0e-bb84-d0bd8c98ca76/trace) | лицензия на онлайн переговоры от МТС Линк | MTS Link meeting family 414326/447242/447243 | МТС Линк Стандарт (447242) | ✓ | 447242 · 1/1/1 | — |
+| [V25](http://127.0.0.1:8080/api/v1/search/c8966e41-9262-44ff-95d2-ab0ee1da123b/trace) | Positive Technologies MaxPatrol EPP для филиала | MaxPatrol Endpoint Protection Platform 437421 | PRO32 Endpoint Security Advanced (325675) | A | 437421 · 1/1/1 | yes |
+| [V26](http://127.0.0.1:8080/api/v1/search/7fec938e-4c00-46d3-9a7d-5e6a28d42599/trace) | позитив текнолоджиз MaxPatrol защита станций | MaxPatrol Endpoint Protection Platform 437421 | ∅ | A | 437421 · 1/1/1 | yes |
+| [V27](http://127.0.0.1:8080/api/v1/search/7c85b2e4-f530-4940-a681-3be5841cd79c/trace) | нужен MaxPatrol EPP от Positive Technologies для компьютеров | MaxPatrol Endpoint Protection Platform 437421 | PRO32 Endpoint Security Advanced (325675) | A | 437421 · 1/1/1 | yes |
+| [V28](http://127.0.0.1:8080/api/v1/search/dc83fe6a-2f0d-4e51-96d6-ab12e46857a7/trace) | Microsoft 365 семейная версия домой | Microsoft 365 Family 165034 | Microsoft 365 Family (для семьи) (165034) | ✓ | 165034 · 5/1/1 | — |
+| [V29](http://127.0.0.1:8080/api/v1/search/268f000e-c3a9-472b-a2b0-1d496a072aa9/trace) | домашняя подписка для семьи на майкрософт 365 | Microsoft 365 Family 165034 | Microsoft 365 Family (для семьи) (165034) | ✓ | 165034 · 1/1/1 | — |
+| [V30](http://127.0.0.1:8080/api/v1/search/152d1f36-b363-493b-8468-2bfbbaa5517e/trace) | Microsoft 365 Family на семейные компьютеры | Microsoft 365 Family 165034 | Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый) (-498152) | I | 165034 · 1/1/1 | yes |
+| [T01](http://127.0.0.1:8080/api/v1/search/040b546d-b5ad-40a0-ab32-c340ed4303eb/trace) | почта организации на нашем домене | Hosted business mail or mail server | ∅ | N | 422088 · –/–/– | yes |
+| [T02](http://127.0.0.1:8080/api/v1/search/55ce0db4-c51a-4568-8169-97b652d79f6c/trace) | пакет для обработки таблиц и набора писем | Office productivity suite | ∅ | N | 391338 · –/–/– | yes |
+| [T03](http://127.0.0.1:8080/api/v1/search/e4a4bd76-e11a-490f-9a02-08fbacbb3d22/trace) | антивирус на рабочие места в отдел продаж | Endpoint antivirus | PRO32 Office Security Base (368980) | ✓ | 368980 · –/17/35 | — |
+| [T04](http://127.0.0.1:8080/api/v1/search/0794f262-1e39-4a16-ad21-17833ba10d20/trace) | канал впн до головного офиса | VPN software or gateway | ∅ | I | 52577 · –/–/– | yes |
+| [T05](http://127.0.0.1:8080/api/v1/search/ac7e5226-732c-48ff-aba4-330384a32181/trace) | вести бухгалтерский учет в маленькой фирме | Bookkeeping product, or explicit relevant unavailability | ∅ | N | 257258 · –/4/13 | yes |
+| [T06](http://127.0.0.1:8080/api/v1/search/2b2248e4-b9cd-467c-8f57-f355da0ada80/trace) | общаться с филиалом по видеосвязи | Video meeting software/service | ∅ | K | 435450 · –/20/23 | yes |
+| [T07](http://127.0.0.1:8080/api/v1/search/8e6c1891-42ba-4e20-a688-ddd053e45f54/trace) | подключаться к экрану коллеги из дома | Remote desktop control | Экран Cactus Wallscreen CS-PSW-124X221 (-91919) | I | 306539 · –/–/– | — |
+| [T08](http://127.0.0.1:8080/api/v1/search/739cb21b-1e9c-4d98-be97-72d0577dd21e/trace) | защита от вирусов для офисных станций | Endpoint antivirus | ∅ | K | 368980 · –/1/7 | yes |
+| [T09](http://127.0.0.1:8080/api/v1/search/b02a6be5-908b-4bb0-9542-e4ed8afea033/trace) | сохранять резервные копии серверов ночью | Server backup software | ∅ | N | 45858 · 6/26/8 | yes |
+| [T10](http://127.0.0.1:8080/api/v1/search/9dfc513e-2018-4c73-86c9-668e763fa6ee/trace) | подписание договоров электронной подписью | Document signing software or CSP | ∅ | K | 113885 · –/2/14 | yes |
+| [T11](http://127.0.0.1:8080/api/v1/search/ec7997ab-b474-46c7-ab52-3f7b64ba5d8c/trace) | составлять чертежи деталей в 3д | Mechanical 3D CAD | ∅ | K | 186429 · –/16/31 | yes |
+| [T12](http://127.0.0.1:8080/api/v1/search/ba18e5a6-a69f-40ea-a724-20ad4a557ce6/trace) | отслеживать складские запасы магазина | Stock and inventory management | ∅ | K | 67907 · –/7/23 | yes |
+| [T13](http://127.0.0.1:8080/api/v1/search/d7a4b6a8-eb4b-426f-b226-a7770243a8c5/trace) | почтовый сервер в свой датацентр | Self-hosted mail server | Почтовый сервер Tegu (354934) | ✓ | 354934 · 2/9/5 | — |
+| [T14](http://127.0.0.1:8080/api/v1/search/0c64dc60-f84e-4326-8b4c-4e891a0bd779/trace) | офисный софт для презентаций и текстов | Office productivity suite | ∅ | K | 391338 · –/33/61 | yes |
+| [T15](http://127.0.0.1:8080/api/v1/search/16380baa-0fa5-450e-94a4-db4ff0f01847/trace) | купить дисплей для настольного компьютера | Desktop monitor | Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый) (-498152) | I | -534436 · –/6/10 | — |
+| [T16](http://127.0.0.1:8080/api/v1/search/55135422-035a-415f-817c-c6cd5cbf44f2/trace) | нужен лазерный принтер секретарю | Laser printer or laser MFP | Принтер TSC MH341Т (-432667) | K | -514957 · 2/1/1 | — |
+| [T17](http://127.0.0.1:8080/api/v1/search/f33f50c9-0002-42b8-a53b-3114c2b5a639/trace) | ноутбук для сотрудника отдела кадров | General purpose or business notebook, exclude gaming | Ноутбук HP Inc. ProBook 440 G11 8Z4M8AV Intel Core Ultra 5 125U (серебристый) (-489135) | ✓ | -489135 · 59/35/19 | — |
+| [T18](http://127.0.0.1:8080/api/v1/search/29ce5e79-728b-4a4a-8668-7a43701dd720/trace) | стойка не нужна нужен стоечный сервер | Rack server, exclude rack enclosure | ∅ | K | -467607 · –/46/86 | yes |
+| [T19](http://127.0.0.1:8080/api/v1/search/40ac6396-f19d-4bd7-824f-39382936e41d/trace) | бесперебойник для серверного шкафа | UPS hardware, exclude battery-only and accessories | NativeRest (388032) | N | -509938 · –/–/– | — |
+| [T20](http://127.0.0.1:8080/api/v1/search/f94e4dd8-46a1-4ac9-bbfb-09e26ea757c5/trace) | приложение чтобы бухгалтер подключался к удаленному рабочему столу | Remote desktop control | ∅ | K | 120894 · –/4/14 | yes |
+
+| Earliest evidenced stage | Brand (7 misses) | Vendorless (17 misses) |
+|---|---:|---:|
+| N · normalization/correction | 0 | 5 |
+| I · intent, purpose or named brand | 3 | 3 |
+| Retrieval alone | 0 | 0 |
+| K · fusion/ranking | 1 | 9 |
+| A · assembly/display | 3 | 0 |
+
+V05/V15/V30 treat the screen or computer as the purchase despite a brand anchor. V10 plans the correct CSP second. V25–V27 plan the named MaxPatrol first, then lose it during default-new SKU selection. T01 turns mail into soil, T02 chooses the wrong layout, T05 alters the bookkeeping verb, T09 turns copies into copiers and T19 lemmatizes the UPS noun into an unrelated verb. T04 lacks VPN scope, T07 treats a screen as the product, T15 treats a computer as the product. T16's dense rank-one laser printer loses to thermal-transfer hardware. Stage counts describe the first demonstrated problem; additional failures may coexist.
+
+### Admission and buyer latency by stratum
+
+| Independently observable signal | Brand: flagged good / bad (23 / 7) | Vendorless: flagged good / bad (3 / 17) |
+|---|---:|---:|
+| Empty main group | 0 / 1 | 0 / 13 |
+| Fewer than four priced matches | 5 / 2 | 1 / 14 |
+| Named supplier conflicts with first displayed supplier | 0 / 5 | 0 / 0 |
+| Resolved category differs from first displayed leaf | 0 / 0 | 0 / 0 |
+| Applied correction changes a dictionary-known Cyrillic normalized token | 4 / 0 | 0 / 5 |
+| Relative top-two family RRF margin ≤5% | 19 / 5 | 2 / 8 |
+| Confidence <0.85 | 21 / 7 | 2 / 17 |
+| Combined rules-result gate, before the planned search improvements | **0 / 6** | **0 / 13** |
+
+Offline admission estimate used no expected labels as inputs. Longest contiguous unambiguous normalized vendor name/slug from the catalog establishes the brand. Fire for empty, wrong supplier/category, or a known-word change without an independent anchor (matching supplier or first family in both indices equals the displayed lead). Detect known-word changes by comparing `normalize(raw)` tokens with the traced normalized tokens if a correction was reported, using pymorphy3 on the changed input span. Veto explicit SKU constraints, nonempty all-unavailable planned pools and absence of grounding candidates. Category leaves suffice here (zero conflicts); use descendant-aware checks in production. Runtime adds reviewed capability conflicts where available. Rates are a replay estimate on today's outputs (19/50), distinct from the zero actual model calls during baseline. V10 and four nonempty vendorless errors escaped this gate. G6 must publish this table again after fixing rules; switching on the model is no guarantee of correctness.
+
+Current synchronous API repeats on the rebuilt stand, both fresh, fast-tier `gpt-6.1-terra`, no cached calls, costs unreported:
+
+| Trace | Step / disposition | Wall task ms | Input/output tokens | Buyer outcome |
+|---|---|---:|---:|---|
+| [V15](http://127.0.0.1:8080/api/v1/search/98571294-107f-496d-9506-a562b5431ab6/trace) | intent refinement, accepted | 8,043 | 9,118 / 73 | AnyDesk first, whole HTTP 10.66 s; earlier rules returned a screen in 284 ms. |
+| [T01](http://127.0.0.1:8080/api/v1/search/1374f254-9c03-49f2-9549-91dd62d5261b/trace) | intent refinement, accepted | 4,561 | 9,245 / 34 | Rules empty in 125 ms. |
+| T01, same trace | candidate judge, accepted | 8,476 | 9,022 / 149 | Still empty after 13.16 s. |
+
+Progressive delivery is a design projection. The first-version HTTP p95 proxy is 426 ms for brand and 314 ms for vendorless needs; browser paint, network and staff-visible second-version timing require G0/G6 instrumentation. Adding 6,000 ms only to the 6 and 13 flagged requests gives the terminal p95s in the first table. If each admitted search uses its whole **15 s refinement deadline**, terminal p95 under the same calculation is 15.38 s and 15.16 s, respectively. The buyer can use the first version throughout. The earlier 8 s proposal would have cut off the successful V15 transaction. Choose 15 s for the prototype, one bounded rewrite/retrieval iteration, and record actual end-to-end timing from submit to both renders. A timeout or failed check terminates at the initial version with an explicit reason.
+
+### Agent trace and graph evidence
+
+The five-step trace contract, tools and UI are specified in plan G3. Publish original query, grounded rewrite, before/after IDs, category and SKU evidence, timing and verdict on one search ID; a skipped or failed step has its own status. This gives staff a replayable explanation of both an accepted revision and an unchanged response.
+
+For vendor-origin coverage the earlier 32-pair audit supplies **candidates** for two scoped desktop-suite analogs (one source), zero vendor-attested logical complements, four scoped compatibility pairs (four sources), and four richer editions (four sources), from 11,446 families. Vendor/registry URL and a supporting passage are required to serve these as vendor backed. These counts measure the bounded reviewed examples; avoid extrapolating to catalog-wide coverage. The independent catalog and model tests below measure all four kinds within their own candidate pools.
+
+#### Catalog-origin audit (28 November 2026)
+
+The feed reader in `backend/src/app/adapter/feed/yml.py:44,93` reconstructed 11,446 families, equal to the stand's GET catalog total. Of these, 8,431 had an available SKU priced above zero (`domain/catalog.py:42`). Generate ordered, distinct family pairs with both endpoints in that subset. The exact rules tested were:
+
+| Rule / proposed kind | Method on bundled 25 November feed | Directed proposals | Distinct sources / 8,431 |
+|---|---|---:|---:|
+| A / analog | Same exact category ID, both software | 151,598 | 1,776 (21.07%) |
+| C / complements | Cartesian product of source and destination categories for the ten entries in `backend/data/upsell_rules.json`; evidence for the *family assignment* is feed-derived, the category mapping has separate briefing/team provenance | 4,002 | 213 (2.53%) |
+| E / richer_edition | Same vendor, category, and case-folded family name after replacing whole-word edition token with a placeholder; Standard/стандартная/стандартный → Advanced/Professional/Enterprise/расширенная/расширенный | 10 | 10 (0.119%) |
+| P / compatible | For each software family other than 286676, propose Windows 11 Pro (286676) if a priced offer description matches case-insensitive `Платформа:\s*[^•<]{0,50}\bWindows\b`. Deliberately broad native desktop-platform candidate screen | 1,218 | 1,218 (14.45%) |
+| X / compatible | Current structured-attribute coverage on C pairs, accepting any pair of priced SKUs meeting all source dimensions with at least OS/platform | 2 | 2 (0.024%) |
+
+P and X together yield 1,220 **pairs** (different targets); source counts can overlap. These are raw yields without review. P is one OS target only. E misses many naming conventions. The feed and representative offers can be inspected by IDs via `backend/data/feed/catalog.xml.gz` (`group_id` is the software family, `offer/@id` the SKU). The following 32 are actual outputs of these rules, hand-picked to challenge semantic errors and missing evidence across four equal strata. The judgments use only the feed and the declared logical category rule, not model output or vendor research. “Accept” is limited to the scope stated, “reject” is a wrong assignment, “hold” lacks sufficient evidence. Product-line edition ordering here means a *catalog-listed tier*, with no assertion of individual feature inclusion.
+
+| Rule | Feed family IDs, from → to | Decision and feed evidence |
+|---|---|---|
+| A | 4115 → 3707 | Accept. Dr.Web Mail and Kaspersky Security для почтовых серверов protect mail servers. |
+| A | 4143 → 3723 | Accept. Dr.Web Gateway and Kaspersky Security для интернет-шлюзов serve gateway protection. |
+| A | 329406 → 3953 | Accept for endpoint protection. PRO32 Endpoint Security Standard and Kaspersky Endpoint Security Standard list the same deployment job. |
+| A | 344905 → 173614 | Accept for backup. Хайстекс Акура резервное копирование and Кибер Бэкап Standard are options for that task. |
+| A | 4069 → 4115 | Reject. Dr.Web Desktop protects a client, Mail protects a server. |
+| A | 4069 → 4022 | Reject. Kaspersky extended support is a service. |
+| A | 173614 → 301727 | Reject. MobileTrans transfers phone data, unlike operational backup. |
+| A | 391344 → 391350 | Reject. Project scheduling and Visio diagramming share the Office category but differ in purpose. |
+| C | 391338 → 4069 | Accept. Office Home & Business workstation plus desktop endpoint protection (1145→650). |
+| C | 306539 → 4069 | Accept. AnyDesk workstation plus endpoint protection (327030→650). |
+| C | 414326 → 4069 | Accept. МТС Линк participant workstation plus endpoint protection (7388→650). |
+| C | 4069 → 173614 | Accept. A workstation security deployment can benefit from backup for recovery (650→1033). |
+| C | 391335 → 4022 | Reject. Office Home does not make a Kaspersky support contract applicable. |
+| C | 414326 → 4115 | Reject. Joining a meeting gives no reason to protect a mail server. |
+| C | 40067 → 4069 | Hold. Ozeki SMS Gateway falls in communications, but the stored reason concerns meeting participants. |
+| C | 330309 → 239661 | Reject. Рутокен documentation has no workload for Paragon VM Backup for ESX. |
+| E | 329406 → 325675 | Accept as listed tier only. PRO32 Endpoint Security Standard → Advanced, exact product line. |
+| E | 3953 → 3935 | Accept as listed tier only. Same Kaspersky Endpoint Security для бизнеса base and Стандартный → Расширенный. |
+| E | 173614 → 173615 | Accept as listed tier only. Кибер Бэкап explicitly calls each an edition, Стандартная → Расширенная. |
+| E | 68512 → 68516 | Accept as listed tier only. LanAgent Standard → Enterprise, target SKU title also names DLP. |
+| E | 69434 → 69420 | Accept as listed tier only. Postgres Pro Standard and Enterprise name the same line; first feed positions both license an x86 core. |
+| E | 391344 → 391341 | Accept as listed tier only. Microsoft Project Standard and Professional both explicitly say 2024. |
+| E | 391350 → 391347 | Accept as listed tier only. Microsoft Visio Standard and Professional both explicitly say 2024. |
+| E | 445244 → 445245 | Accept as listed tier only. Joint Standard → Advanced, both first priced SKU titles describe an annual licence. |
+| P | 299386 → 286676 | Accept for SKU 375680 only. DemoCreator Windows business licence explicitly lists Windows 11 Pro. |
+| P | 165034 → 286676 | Accept for OS family only. Microsoft 365 Family SKU 195981 lists Windows 11; OS Pro-specific functions and business licensing unproven. |
+| P | 172616 → 286676 | Accept for OS family only. КОМПАС-3D HOME SKU 512893 explicitly lists Windows 11 and a personal-use customer. |
+| P | 391338 → 286676 | Hold. Office 2024 SKU 473582 lists generic Windows, without a version. |
+| P | 4022 → 286676 | Reject. Kaspersky SKU 5188 is a support certificate, not an installable application. |
+| P | 124091 → 286676 | Reject as a desktop installation. SKU 130063 is Office 365 mailbox protection; its generic Windows field does not establish a local client installation. |
+| X | 121231 → 406074 | Hold. Astra Linux SKU 482091 is a support certificate, RuBackup OneClick 491290 is a PC licence; the only matched value is x86-64. |
+| X | 165644 → 406074 | Hold. РЕД ОС SKU 447373 concerns server technical support, same RuBackup PC SKU matches x86-64 only. |
+
+Catalog challenge sample: analog 4 accepted / 4 rejected / 0 held, complements 4/3/1, richer edition 8/0/0 **as tier labels only**, compatible 3/2/3. Total 19/32 accepted, 9/32 clear errors (28.1%), 4/32 held (12.5%); unrestricted publication would serve 13/32 wrong or unsupported (40.6%). No confidence interval or population extrapolation is warranted for chosen examples. For a claim of added functionality all eight E rows require supplemental evidence; do not show the specific benefit based on a tier token.
+
+Eligible catalog analogs require a shared narrow task and matching deployment role, with explicit add-on/support exclusions. Use “Альтернатива для [задача] · по каталогу”. Complements require a source and target that both fit the rule's buyer scenario; use “Дополнит решение · по каталогу”. Editions must agree on vendor, line, release and role, use “Старшая редакция по названию в каталоге”, and expose the actual title. A compatible catalog edge must carry both SKU IDs, a named platform/version, and its exact field; recheck applicability (including host vs guest, server vs client and purchase mode) at serving. Use “В карточке указана [ОС/версия]”; generic platform and architecture-only matches are held. A reviewer approval does not turn a catalog claim into a vendor claim. Catalog labels carry origin, rule ID, feed digest and relevant offer IDs; no fabricated vendor URL. Never turn catalog compatibility into a vendor guarantee or promotion into a verified SKU match.
+
+#### Model-origin audit (28 November 2026)
+
+On 28 November 2026, selected 44 families (42 with a buyable offer) from the 11,446-family feed. The purposive sample covers endpoint products and exceptions, mail servers and add-ons, VPN versus remote desktop, backup, OS, office suites, paired editions and unrelated controls. The prompt included only each family ID, name, vendor slug, category label/ID, available offer count, and the first 210 characters of one example description. It requested up to nine proposals per kind, allowed abstention, and required a feed-grounded reason. Inputs came from the pinned `backend/data/feed/catalog.xml.gz` catalog view. The test did not call search, write to storage, or exercise a request-time model.
+
+The offline pipeline should supply a bounded list of shortlisted families and validate all returned endpoints, direction, duplicate identities and kind-specific facts. Use additional SKU checks before claiming any current offer is compatible. Same category or same operating-system text alone cannot establish interoperability or a common task. A newer product name, larger number, or token `Pro` alone does not establish an upgrade. Record prompt/schema version, catalog snapshot digest, provider/model, reason, reviewer status and optional evidence for each candidate. Until reviewed, edges stay out of the published graph. Publish reviewed model edges as “suggested by the model, reviewed against the catalog”, with model provenance independent of the vendor and catalog tiers. Observed coverage is a lower bound from 44 chosen families, not a random-sample estimate or proof of unseen graph accuracy.
+
+| Call | Requested model | Wall time | Usage | Result |
+| --- | --- | ---: | --- | --- |
+| One local Codex CLI invocation, read-only, ephemeral, JSON schema | `gpt-6.2-sol`, low | 51.20 s | 23,089 input, 0 cached, 2,316 output, 76 reasoning output | 32 structured proposals, eight per kind. The event stream returned token counts and did not echo the served model ID. No assistant tool call was emitted. |
+
+Schema output and offline identity screening accepted 32/32 for review. All endpoint IDs occur in the supplied shortlist, no pair is a self edge, and all `(from, to, kind)` keys are unique. The 32 proposals use 29 unique unordered endpoint pairs across kinds. On overlap in the buyer view, render one card per target and select one supported reason for that block. The manual audit below compares the proposals against feed family names, categories, sample offer facts and, where necessary, additional offers in the same pinned feed. “Pass” means the edge is defensible at family level and can be shown with its model provenance and qualifier, subject to SKU constraints. “Hold” means the feed does not support the needed claim. “Wrong” means the feed contradicts the proposed family relation itself.
+
+| Kind | Proposals | Pass | Hold | Wrong | Directed source coverage after review |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Compatible | 8 | 4 | 4 | 0 | 2/44 sampled, 2/11,446 feed |
+| Complements | 8 | 4 | 4 | 0 | 3/44 sampled, 3/11,446 feed |
+| Richer edition | 8 | 6 | 2 | 0 | 5/44 sampled, 5/11,446 feed |
+| Analog | 8 | 8 | 0 | 0 | 8/44 sampled, 8/11,446 feed |
+| Overall | 32 | 22 | 10 | 0 | 12/44 sampled, 12/11,446 feed |
+
+The observed contradiction rate was 0/32. The acceptance rate was 22/32 and the practical publication rejection rate was 10/32. The purposive pool overrepresents useful product lines, output pairs reuse families, and the model was allowed to abstain. These figures cannot be used to estimate whole-feed edge accuracy, incremental coverage over the catalog and vendor tiers, or compatibility rates for specific SKUs.
+
+| Kind | From → to family IDs | Review | Feed fact and limitation |
+| --- | --- | --- | --- |
+| compatible | 16940 → 17067 | Pass | Named MDaemon backend and explicitly named MDaemon Connector for Outlook, subject to connector and Outlook release support. |
+| compatible | 16940 → 17104 | Pass | Named MDaemon server and MDaemon ActiveSync add-on, entitlement and device support unverified. |
+| compatible | 16940 → 367165 | Pass | Messaging Server and same-vendor MDaemon Antivirus, subject to supported server release. |
+| compatible | 394683 → 17067 | Hold | Short MDaemon label does not establish the backend version or eligibility of these SKUs. |
+| compatible | 394683 → 17104 | Hold | Short MDaemon label plus ActiveSync does not identify server edition or entitlement. |
+| compatible | 394683 → 367165 | Hold | Generic MDaemon base label leaves the intended integration unclear. |
+| compatible | 22268 → 385280 | Pass | Same CSP line, TLS explicitly looks like a license extension in the feed. Match base release and entitlement before asserting SKU compatibility. |
+| compatible | 10790 → 211009 | Hold | Authoring and server share StyleVision branding, but feed cannot establish accepted artifacts or release compatibility. |
+| complements | 16940 → 367165 | Pass | Mail malware screening adds a distinct named function to the MDaemon workflow, version checks still apply. |
+| complements | 16940 → 17104 | Pass | ActiveSync adds a distinct sync function to the MDaemon workflow. |
+| complements | 10790 → 211009 | Hold | The provided authoring offer is support, and the exact server execution workflow lacks feed evidence. |
+| complements | 121231 → 406074 | Hold | Astra and RuBackup share a vendor slug, but the feed slice does not establish the RuBackup workloads or supported Astra OS versions. |
+| complements | 4069 → 4092 | Pass | Dr.Web desktop and Windows Server suites address distinct hosts in the same organizational deployment. |
+| complements | 4092 → 4115 | Hold | Generic server and mail-specific security could overlap. Mail platform and distinct need are unknown. |
+| complements | 391338 → 391350 | Pass | Visio Standard adds dedicated diagramming alongside the Office suite. No embedded document claim. |
+| complements | 286676 → 277036 | Hold | Backup is an additive function, but Handy Backup only lists broad Windows support in the example, so Windows 11 suitability needs evidence. |
+| richer edition | 310176 → 286676 | Hold | Windows 11 Home and Pro labels indicate a tier pair, but the supplied Home offer lists Windows 10. Verify the SKU identity before seeding. |
+| richer edition | 391335 → 391338 | Pass | Same Office 2024 line, Home and Business adds business-use positioning. Application or feature differences need separate evidence. |
+| richer edition | 391350 → 391347 | Pass | Visio Standard and Professional 2024 are named tiers. The feed does not enumerate added features. |
+| richer edition | 3953 → 3935 | Pass | Standard and Advanced are named editions of the same Kaspersky business endpoint line. |
+| richer edition | 3935 → 419620 | Hold | “Advanced Plus” shares the line but lacks concrete differences versus Advanced. Example offer terms differ. |
+| richer edition | 3953 → 419620 | Pass | Named Standard versus Advanced Plus in the same line. Limit recommendation to tier comparison and verify included modules. |
+| richer edition | 173614 → 173615 | Pass | Same Cyber Backup line, explicit Standard and Advanced. Avoid implying Advanced covers every platform cited for Standard. |
+| richer edition | 329406 → 325675 | Pass | PRO32 Endpoint Security Standard and Advanced identify the line and tier. Node count is a separate constraint. |
+| analog | 16940 → 354934 | Pass | MDaemon and Tegu have mail-server offerings. Tegu has both a renewal example and a full-license SaaS SKU, which does not establish equivalent deployment. |
+| analog | 391338 → 414853 | Pass | Office suite alternatives at family level. MyOffice is unavailable in this snapshot and cannot fill a buyable slot. |
+| analog | 52577 → 61018 | Pass | LirVPN has a server SKU and MagPro has a gateway SKU, so compare the overlapping secure-networking role. No protocol or GOST equivalence claim. |
+| analog | 306539 → 33846 | Pass | Both perform remote desktop access. Compare endpoint roles and supported operating systems separately. |
+| analog | 173614 → 277036 | Pass | Both perform backup. Check workload, backup target and restore scope. |
+| analog | 3953 → 329406 | Pass | Both are organizational Windows endpoint protection families. Entitlements differ. |
+| analog | 4069 → 437421 | Pass | Similar endpoint protection task. Every available MaxPatrol offer in this snapshot is a renewal, so the card must show that restriction. |
+| analog | 3761 → 368980 | Pass | Both address office endpoint security. Check security features and node limitations. |
+
+Source details for edge review are anchored by family IDs in the pinned feed. Example offers corroborate [Tegu renewal](https://store.softline.ru/mbklab/tegu-ent-ext-431524/), [Tegu full SaaS license](https://store.softline.ru/mbklab/tegu-ent-saas1-527026/), [LirVPN server license](https://store.softline.ru/lissisoft/-116022/), [MagPro central gateway license](https://store.softline.ru/cryptocom/-446452/), [restricted MaxPatrol license](https://store.softline.ru/positive-technologies/pt-mxepp-ep-1-50-531243/), [StyleVision support](https://store.softline.ru/altova/ve-m1-c001-13576/) and [StyleVision Server licensing](https://store.softline.ru/altova/z26z-k001-s1-514706/). Links identify feed offers. Vendor compatibility certification requires the separate vendor tier.
+
+**Implementation rule.** Let `backend/src/app/usecase/import_relations.py:ImportRelations.execute` consume a versioned candidate/review artifact in one validated transaction. Use a separate offline script for model generation through the existing `LanguageModel` task port, with only bounded feed facts and a strict output schema. Add `backend/src/app/domain/relations.py:validate_relation` to enforce immutable endpoints/kind, per-kind compatibility prerequisites, explicit complementary roles, directed same-line edition hierarchy, and analog task match with add-on and licensing exclusions. Use the established `domain/substitution.py:same_task,same_product_line,addon_mismatch` predicates where they recognize the catalog records, and explicit reviewed role evidence elsewhere. An unsupported category/edition inference goes to hold. Require reviewer approval, model provenance and reason for insertion/promotion to the model tier. A model edge can never grant a purchase mode, change verified compatibility, or override a stronger tier. A checked-in reviewed seed supports model-off startups without live generation. For rollout measure new unique source coverage per kind after rank/dedupe, capture all review dispositions, and preserve the original audit separately.
+
+For all three tiers report unique source-family coverage for each kind and the final union after deduplication. The sampled model approval rate is conditional on the 44-family prompt. The full-feed pass, reachable approved families and overlap between tiers remain implementation measurements. A graph run visits all 11,446 families including unavailable entries, records zero-edge families and emits only supportable directed claims.
