@@ -2,6 +2,7 @@ const groupKeys = {
   hardware: "search:hardware",
   software: "search:software",
   results: "search:results",
+  named: "search:namedProducts",
   endpoint: "search:scopeNames.endpoint",
   office: "search:scopeNames.office",
   accounting: "search:scopeNames.accounting",

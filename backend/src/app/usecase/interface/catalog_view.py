@@ -2,7 +2,7 @@ from collections.abc import Sequence
 from typing import Protocol
 
 from app.domain.search import SearchCatalog
-from app.usecase.dto import LicenseOffer, Position, UpsellRule, VectorRecord
+from app.usecase.dto import LicenseOffer, Position, UpsellRule, VectorRecord, VendorRelation
 from app.usecase.interface.storefront_offer import StorefrontOffer
 from app.usecase.interface.variant_inventory import VariantOffer
 
@@ -18,4 +18,5 @@ class CatalogView(Protocol):
         self, ids: Sequence[int], *, position_ids: Sequence[int] | None = None
     ) -> list[Position]: ...
     async def rules(self, category_ids: Sequence[int]) -> list[UpsellRule]: ...
+    async def relations(self, family_ids: Sequence[int]) -> list[VendorRelation]: ...
     async def promotions(self, category_ids: Sequence[int]) -> list[int]: ...

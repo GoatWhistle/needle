@@ -12,6 +12,7 @@ from app.usecase.dto import Position, UpsellRule
 from app.usecase.interface.catalog_view import CatalogView
 from app.usecase.position_price import minimum_price
 from app.usecase.search_results import Block, CompatibilityProof, Group, Product
+from app.usecase.vendor_verified import vendor_verified
 
 
 class Merchandising:
@@ -234,7 +235,7 @@ class Merchandising:
         if not leads:
             return []
         categories = [p.category_id for p in leads]
-        blocks = []
+        blocks = await vendor_verified(self.products, view, leads, shown)
         for rule in rules:
             ids = complementary(
                 tuple(self.catalog.families.values()), rule.needed_category_id, shown, 3

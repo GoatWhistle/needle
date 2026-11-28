@@ -22,6 +22,7 @@ from app.usecase.interface.storage import UnitOfWorkFactory
 from app.usecase.interface.tasks import TaskProviders
 from app.usecase.license_selection import license_groups
 from app.usecase.merchandising import Merchandising
+from app.usecase.named_products import named_products
 from app.usecase.online_search import Trace, rank_online
 from app.usecase.search_results import SearchResult
 
@@ -211,6 +212,13 @@ class SearchRules:
             )
             products = {p.family_id: p for g in groups for p in g.products}
             count = sum(p.available for p in products.values())
+            if smart and not count:
+                named = await named_products(self.display, tx.view, query, intent.attributes, buyer)
+                if named is not None:
+                    groups = [*groups, named]
+                    products.update({p.family_id: p for p in named.products})
+                    count = sum(p.available for p in products.values())
+                    trace("named_products", families=[p.family_id for p in named.products])
             trace("assembly", available=count, blocks=len(blocks))
             history = {
                 "customer_id": customer_id,

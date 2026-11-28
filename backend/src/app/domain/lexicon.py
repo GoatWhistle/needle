@@ -64,6 +64,12 @@ def build(catalog: SearchCatalog) -> Lexicon:
     for acronym, owners in acronyms.items():
         if len(owners) == 1:
             suppliers.setdefault(acronym, next(iter(owners)))
+    for family in catalog.families.values():
+        tokens = names[family.id]
+        slug = normalize(family.vendor)
+        for size in (2, 3):
+            if len(tokens) >= size and "".join(tokens[:size]) == slug:
+                suppliers.setdefault(" ".join(tokens[:size]), family.vendor)
     return Lexicon(terms, dict(words), names, transcribed, dict(categories), suppliers)
 
 

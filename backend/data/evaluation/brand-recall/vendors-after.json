@@ -1,0 +1,114 @@
+{
+ "date": "2026-11-28T06:41:56.240350+00:00",
+ "summary": {
+  "vendors": 661,
+  "found": 640
+ },
+ "failures": [
+  {
+   "query": "AIC",
+   "slug": "aic",
+   "top": []
+  },
+  {
+   "query": "CRMM",
+   "slug": "crmm",
+   "top": []
+  },
+  {
+   "query": "ELMA",
+   "slug": "elma",
+   "top": []
+  },
+  {
+   "query": "Enterprise Distributed Technologies",
+   "slug": "enterprisedt",
+   "top": []
+  },
+  {
+   "query": "ИЛАДА",
+   "slug": "ilada",
+   "top": []
+  },
+  {
+   "query": "IT Test",
+   "slug": "ittest",
+   "top": []
+  },
+  {
+   "query": "Клеверенс Софт",
+   "slug": "kleverens-soft",
+   "top": []
+  },
+  {
+   "query": "Liqvid",
+   "slug": "liquid",
+   "top": []
+  },
+  {
+   "query": "MobiSystems",
+   "slug": "mobilesystems",
+   "top": []
+  },
+  {
+   "query": "Точка Опоры",
+   "slug": "mpmanagement",
+   "top": []
+  },
+  {
+   "query": "Илья Образцов",
+   "slug": "obraztsov",
+   "top": []
+  },
+  {
+   "query": "Parental Control Kroha Sp. z o. o",
+   "slug": "parentalcontrol",
+   "top": []
+  },
+  {
+   "query": "ООО «Пёрфект Софт»",
+   "slug": "perfect-soft",
+   "top": []
+  },
+  {
+   "query": "PerfectSoft",
+   "slug": "perfectsoft",
+   "top": []
+  },
+  {
+   "query": "ИТ-экосистема «Лукоморье»",
+   "slug": "rtkitplus",
+   "top": []
+  },
+  {
+   "query": "ИП Рябинов",
+   "slug": "ryabinov",
+   "top": []
+  },
+  {
+   "query": "SETERE",
+   "slug": "setere",
+   "top": []
+  },
+  {
+   "query": "ООО «Сигнал Формат»",
+   "slug": "signalformat",
+   "top": []
+  },
+  {
+   "query": "Varwin",
+   "slug": "varwin",
+   "top": []
+  },
+  {
+   "query": "ООО «Виртуальные технологии в образовании»",
+   "slug": "virtualtechnologies",
+   "top": []
+  },
+  {
+   "query": "VISIONERO",
+   "slug": "visionero",
+   "top": []
+  }
+ ]
+}

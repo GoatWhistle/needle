@@ -1,4 +1,5 @@
 from collections import Counter
+from math import log1p
 from typing import Literal
 
 from app.domain.lexicon import Lexicon
@@ -70,13 +71,20 @@ def candidates(
             if image_editing_category(category.name):
                 task_ids.update(lex.categories.get(category.id, ()))
     vendor_ids = {f.id for f in catalog.families.values() if f.vendor == intent.vendor}
+    brand_query = (
+        intent.vendor is not None
+        and not primary
+        and intent.category_id is None
+        and not scope
+        and lex.suppliers.get(intent.normalized) == intent.vendor
+    )
     line_counts = (
         Counter(
             catalog.families[fid].category_id
             for fid in vendor_ids
             if catalog.families[fid].available_count
         )
-        if scope and scope.vendor and not primary and not scope.category_id
+        if (scope and scope.vendor and not primary and not scope.category_id) or brand_query
         else Counter[int]()
     )
     functional_words = words - _GENERIC
@@ -94,6 +102,8 @@ def candidates(
         }
         functional_words = {w for w in functional_words if not w.isdigit()}
     os_names = {"ос", "os", "linux", "windows", "unix"}
+    server_words = {"server", "сервер"}
+    server_primary = primary is not None and bool(server_words.intersection(lex.names[primary.id]))
     ids = set(retrieved) | category_ids | related | task_ids | vendor_ids
     for word in words:
         ids.update(lex.words.get(word, ()))
@@ -128,6 +138,8 @@ def candidates(
             )
             if primary.product_type != f.product_type or addon_mismatch(primary, f):
                 continue
+            if server_primary and not (f.server_edition or server_words.intersection(name)):
+                continue
             if not (
                 shared_name
                 or os_replacement
@@ -157,6 +169,7 @@ def candidates(
             + line_counts[f.category_id] / max(1, len(vendor_ids)) * 4
             + f.popularity * 0.02
             + f.margin * 0.01
+            + brand_query * log1p(min(f.available_count, 80))
         )
         ranked.append(RankedFamily(id=fid, verdict=tier, score=score))
     tiers = {"exact": 0, "substitute": 1, "alternative": 2}

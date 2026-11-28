@@ -1,0 +1,50 @@
+[
+  {
+    "from_family_id": 121231,
+    "to_family_id": 3953,
+    "kind": "compatible",
+    "source_url": "https://astra.ru/upload/parser_jira/certs/Prot_se18_rdy-30314.pdf",
+    "source_title": "Протокол совместных испытаний № 30314/2025 от 23.09.2025: Kaspersky Endpoint Security для Linux 12.3.0.1162 и Astra Linux SE 1.8",
+    "source_quote": "\"Kaspersky Endpoint Security для Linux\" версии 12.3.0.1162 функционирует в среде операционной системы специального назначения \"Astra Linux Special Edition\" РУСБ.10015-01 (очередное обновление 1.8) уровень защищенности \"Максимальный\" и признано совместимым"
+  },
+  {
+    "from_family_id": 121231,
+    "to_family_id": 173615,
+    "kind": "compatible",
+    "source_url": "https://astra.ru/upload/parser_jira/certs/1746867/Prot_se18_rdy-34059.pdf",
+    "source_title": "Протокол совместных испытаний № 34059/2026 от 07.07.2026: Кибер Бэкап 18.6 и Astra Linux SE 1.8",
+    "source_quote": "ПО функционирует в среде операционной системы специального назначения \"Astra Linux Special Edition\" РУСБ.10015-01 (очередное обновление 1.8) с уровнем защищенности \"максимальный\" и признано совместимым"
+  },
+  {
+    "from_family_id": 121231,
+    "to_family_id": 173614,
+    "kind": "compatible",
+    "source_url": "https://astra.ru/upload/parser_jira/certs/1746867/Prot_se18_rdy-34059.pdf",
+    "source_title": "Протокол совместных испытаний № 34059/2026 от 07.07.2026: Кибер Бэкап 18.6 и Astra Linux SE 1.8",
+    "source_quote": "ПО функционирует в среде операционной системы специального назначения \"Astra Linux Special Edition\" РУСБ.10015-01 (очередное обновление 1.8) с уровнем защищенности \"максимальный\" и признано совместимым"
+  },
+  {
+    "from_family_id": 121231,
+    "to_family_id": 22268,
+    "kind": "compatible",
+    "source_url": "https://astra.ru/upload/parser_jira/certs/cert_se18_RDY-32245.pdf",
+    "source_title": "Сертификат и протокол № 32245/2026: КриптоПро CSP 5.0 R4 (5.0.13600) и Astra Linux SE 1.8",
+    "source_quote": "\"КриптоПро CSP 5.0 R4\" версии 5.0.13600 функционирует в среде операционной системы специального назначения \"Astra Linux Special Edition\" РУСБ.10015-01 (очередное обновление 1.8) уровень защищенности \"Усиленный\" и признано совместимым"
+  },
+  {
+    "from_family_id": 121231,
+    "to_family_id": 42240,
+    "kind": "compatible",
+    "source_url": "https://astra.ru/upload/parser_jira/certs/Prot_se18_rdy-28752.pdf",
+    "source_title": "Протокол совместных испытаний № 28752/2025 от 02.06.2025: Secret Net Studio 8.2 и Astra Linux SE 1.8",
+    "source_quote": "ПО и операционная система специального назначения \"Astra Linux Special Edition\" РУСБ.10015-01 (очередное обновление 1.8) совместимы"
+  },
+  {
+    "from_family_id": 121231,
+    "to_family_id": 193420,
+    "kind": "compatible",
+    "source_url": "https://astra.ru/upload/parser_jira/certs/Prot_se18_rdy-27549.pdf",
+    "source_title": "Протокол совместных испытаний № 27549/2025 от 18.03.2025: Dr.Web Security Space (Linux) 11.1.4 и Astra Linux SE 1.8",
+    "source_quote": "ПО и операционная система специального назначения \"Astra Linux Special Edition\" РУСБ.10015-01 (очередное обновление 1.8) совместимы"
+  }
+]

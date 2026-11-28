@@ -1,8 +1,11 @@
+from collections import Counter
+from math import log1p
 from typing import Literal
 
 from app.domain.ambiguity import clarify
 from app.domain.category_results import category_results
 from app.domain.lexicon import lookup
+from app.domain.normalization import normalize
 from app.domain.product_tasks import product_task, query_task, task_fit
 from app.domain.purchase_purpose import PurchasePurpose, identify_purpose, purpose_results
 from app.domain.ranking import candidates
@@ -29,6 +32,56 @@ def _group(
 
 
 type CandidateVerdict = Literal["exact", "substitute", "irrelevant"]
+
+
+_TOPIC_NOISE = frozenset(
+    {
+        "программа",
+        "программный",
+        "обеспечение",
+        "по",
+        "для",
+        "и",
+        "решение",
+        "система",
+        "сервис",
+        "другой",
+        "российский",
+        "импортозамещение",
+        "организация",
+    }
+)
+
+
+def _topic(name: str) -> set[str]:
+    return set(normalize(name).split()) - _TOPIC_NOISE
+
+
+def _category_substitutes(
+    named: list[RankedFamily],
+    ranked: list[RankedFamily],
+    excluded: frozenset[int],
+    catalog: SearchCatalog,
+) -> list[RankedFamily]:
+    categories = Counter(catalog.families[r.id].category_id for r in named)
+    category, _ = categories.most_common(1)[0]
+    topic = _topic(catalog.categories[category].name)
+    related = {
+        c.id for c in catalog.categories.values() if c.id == category or topic & _topic(c.name)
+    }
+    present = {r.id for r in ranked} | excluded
+    return [
+        RankedFamily(
+            id=f.id,
+            verdict="substitute",
+            score=-2 + (f.category_id == category) * 0.5 + log1p(f.available_count) * 0.1,
+        )
+        for f in catalog.families.values()
+        if f.category_id in related
+        and f.available_count
+        and f.id not in present
+        and f.product_type == catalog.families[named[0].id].product_type
+    ]
 
 
 def assemble(
@@ -88,8 +141,13 @@ def assemble(
     named_purpose = supplier and any(
         query_task(" ".join(words[start:])) for start in range(len(words))
     )
-    if 0 < len(available) < 4 and (intent.family_id is not None or intent.vendor or named_purpose):
-        tasks = {product_task(catalog.families[r.id]) for r in available}
+    named = available or [r for r in ranked if r.verdict == "exact"]
+    if (
+        named
+        and len(available) < 4
+        and (intent.family_id is not None or intent.vendor or named_purpose)
+    ):
+        tasks = {product_task(catalog.families[r.id]) for r in named}
         if len(tasks) == 1 and (task := tasks.pop()) is not None:
             present = {r.id for r in ranked} | excluded
             ranked.extend(
@@ -101,6 +159,8 @@ def assemble(
                 for f in catalog.families.values()
                 if f.available_count and f.id not in present and product_task(f) == task
             )
+        elif not available:
+            ranked.extend(_category_substitutes(named, ranked, excluded, catalog))
     landing = intent.category_id if intent.family_id is None else None
     return PlannedResults(
         groups=(_group("results", landing, ranked, catalog, supplier),),

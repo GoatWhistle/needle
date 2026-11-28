@@ -169,7 +169,10 @@ def infer_terms(query: str, catalog: SearchCatalog) -> Intent:
     if not family_id and matches and (not term or term.kind != "category"):
         best = catalog.families[matches[0][1]]
         exact = set(lex.names[best.id]) == query_words
-        brand_only = term is not None and term.kind == "vendor" and len(matches) > 1
+        brand_only = len(matches) > 1 and (
+            (term is not None and term.kind == "vendor")
+            or (not exact and lex.suppliers.get(text) == best.vendor)
+        )
         family_series = (
             category_id
             and len(matches) > 1

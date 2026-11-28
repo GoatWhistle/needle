@@ -16,6 +16,7 @@ from app.usecase.dto import (
     Synonym,
     UpsellRule,
     VectorRecord,
+    VendorRelation,
 )
 from app.usecase.interface.catalog_view import CatalogView
 from app.usecase.interface.enrichment import EnrichmentRepository
@@ -47,6 +48,7 @@ class LexiconRepository(Protocol):
 
 class UpsellRepository(Protocol):
     async def save(self, rules: Iterable[UpsellRule]) -> None: ...
+    async def save_relations(self, relations: Iterable[VendorRelation]) -> None: ...
 
 
 class CustomerRepository(Protocol):

@@ -66,11 +66,20 @@ class Group:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class RelationEvidence:
+    family_id: int
+    source_url: str
+    source_title: str
+    source_quote: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Block:
     kind: str
     reason: str
     products: list[Product]
     reason_code: str | None = None
+    evidence: tuple[RelationEvidence, ...] = ()
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

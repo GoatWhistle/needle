@@ -70,7 +70,7 @@ const result: SearchResult = {
   groups: [
     { label: "results", category_id: 1, shortfall: 3, products: [product(1, "Sure Shield")] },
   ],
-  blocks: [{ kind: "unverified", reason: "", products: [unsure] }],
+  blocks: [{ kind: "unverified", reason: "", products: [unsure], evidence: [] }],
 }
 
 function view() {
