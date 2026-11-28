@@ -18,6 +18,14 @@ _MODES = re.compile(
     r"|(?P<new>нов\w* лицензи\w*|первичн\w* лицензи\w*|new licen[cs]e|full licen[cs]e))\b",
     re.IGNORECASE,
 )
+_SUPPORT_PURPOSE = re.compile(
+    r"\b(?:для|for|служб\w*|отдел\w*|команд\w*|сотрудник\w*|specialists?|team|helpdesk)"
+    r"\s*(?:(?:служб\w*|отдел\w*|команд\w*|сотрудник\w*|technical|tech)\s+)?$",
+    re.IGNORECASE,
+)
+_SUPPORT_OPERATOR = re.compile(
+    r"^\s+(?:agents?|teams?|staff|specialists?|engineers?)\b", re.IGNORECASE
+)
 _UNITS = r"(?P<device>пк|компьютер\w*|устройств\w*|рабочи[ех] станци\w*|devices?|pcs?)|(?P<user>пользовател\w*|users?)"
 _QUANTITY = rf"(?P<number>[0-9]{{1,7}}(?:[ \u00a0][0-9]{{3}})?)\s*(?:{_UNITS})\b"
 _QUERY_CAPACITY = re.compile(rf"(?<![\w.,-])(?:(?:на|для|for)\s+)?{_QUANTITY}", re.IGNORECASE)
@@ -108,6 +116,13 @@ def parse_constraints(query: str) -> LicenseConstraints:
         _MODE_NAMES[match.lastgroup]: match[0]
         for match in _MODES.finditer(query)
         if match.lastgroup is not None
+        and (
+            match.lastgroup != "support"
+            or (
+                not _SUPPORT_PURPOSE.search(query[: match.start()])
+                and not _SUPPORT_OPERATOR.match(query[match.end() :])
+            )
+        )
     }
     capacities: dict[CapacityUnit, CapacityConstraint] = {}
     for match in _QUERY_CAPACITY.finditer(query):

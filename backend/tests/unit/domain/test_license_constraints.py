@@ -70,3 +70,29 @@ def test_model_output_requires_literal_evidence_and_matching_units() -> None:
     output["capacity"][0]["unit"] = "user"
     with pytest.raises(ValueError, match="Ungrounded"):
         decode_license_constraints(query, output)
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "программа для техподдержки",
+        "нужен софт для технической поддержки пользователей",
+        "buy remote desktop for support agents",
+    ],
+)
+def test_support_operator_purpose_stays_in_retrieval_query(query: str) -> None:
+    constraints = parse_constraints(query)
+    assert not constraints.explicit
+    assert constraints.retrieval_query(query) == query
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "купить техподдержку для Nova Optimum",
+        "договор на техническую поддержку Nova Optimum",
+        "buy a support contract for Nova Optimum",
+    ],
+)
+def test_support_purchase_requests_a_support_offer(query: str) -> None:
+    assert [item.mode for item in parse_constraints(query).purchase] == ["support"]
