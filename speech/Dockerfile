@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1.7
 ARG PYTHON_IMAGE=python:3.12.15-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.11.33@sha256:77280f2f771df71f90786c314fe1bbc1e023feac652969bbf139c280babf2eb7
 
@@ -24,7 +25,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
     && install -d -o speech -g speech /var/cache/needle/speech
 WORKDIR /srv
 COPY --from=dependencies /opt/venv /opt/venv
-COPY src ./src
+COPY --chmod=755 src ./src
 ENV PATH=/opt/venv/bin:$PATH \
     PYTHONPATH=/srv/src \
     PYTHONDONTWRITEBYTECODE=1 \
