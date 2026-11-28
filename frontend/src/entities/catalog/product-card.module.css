@@ -48,6 +48,11 @@
   font-size: var(--font-size-caption);
 }
 
+.facts :is(a, button) {
+  position: relative;
+  z-index: var(--layer-raised);
+}
+
 .facts {
   grid-area: facts;
   min-inline-size: 0;
@@ -68,6 +73,8 @@
 }
 
 .actions {
+  position: relative;
+  z-index: var(--layer-raised);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

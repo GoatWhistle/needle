@@ -4,7 +4,7 @@ import common from "../src/shared/i18n/locales/en/common.json" with { type: "jso
 import en from "../src/shared/i18n/locales/en/search.json" with { type: "json" }
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 
-test("a wide storefront adds product columns and its campaigns search the buyer catalogue", async ({
+test("a wide storefront adds product columns and its examples search the buyer catalogue", async ({
   page,
 }) => {
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded catalogue")
@@ -29,9 +29,8 @@ test("a wide storefront adds product columns and its campaigns search the buyer 
     if (width === 375) {
       const examples = await page.getByRole("region", { name: en.start.tryNeedle }).boundingBox()
       expect(examples?.width).toBe(workspace?.width)
-      const banner = await page.locator("[data-campaign]").first().boundingBox()
-      expect(banner?.width).toBe(workspace?.width)
-      expect(banner?.x).toBe(width - (banner?.x ?? 0) - (banner?.width ?? 0))
+      const field = await page.locator("[data-search-home] [data-search-field]").boundingBox()
+      expect(field?.width).toBe(workspace?.width)
     }
     columns.push(
       await shelf
@@ -44,14 +43,14 @@ test("a wide storefront adds product columns and its campaigns search the buyer 
   expect(columns[1]).toBeGreaterThan(columns[0] ?? 0)
   expect(columns[2]).toBeGreaterThan(columns[1] ?? 0)
   expect(logged).toBe(0)
-  for (const key of ["office", "astra"] as const) {
+  for (const key of ["layout", "task"] as const) {
     const received = page.waitForResponse((r) => r.url().endsWith("/api/v1/search"))
-    await page.getByRole("button", { name: en.campaign[key].action }).click()
+    await page.getByRole("link", { name: new RegExp(en.lab.queries[key]) }).click()
     const response = await received
     expect(response.ok()).toBe(true)
     expect(response.request().postDataJSON()).toMatchObject({
       customer_id: 2,
-      query: ru.campaign[key].query,
+      query: ru.lab.queries[key],
     })
     await expect(page.getByRole("article").first()).toBeVisible()
     await page.goBack()
@@ -115,7 +114,7 @@ test("changing the demo profile replaces the shelf and background on the same pa
   const cards = page.locator("main article h3")
   await expect(cards).toHaveCount(16)
   const original = await cards.allTextContents()
-  await page.getByRole("button", { name: common.shell.menu }).click()
+  await page.getByRole("button", { name: common.demo.control }).click()
   const profile = page.getByRole("combobox", { name: en.profileLabel })
   const pick = async (index: number) => {
     await profile.click()

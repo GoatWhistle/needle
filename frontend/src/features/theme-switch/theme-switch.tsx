@@ -8,7 +8,12 @@ const THEME_ICON: Readonly<Record<Theme, IconName>> = {
   dark: "theme-dark",
 }
 
-export function ThemeSwitch({ compact = false }: { readonly compact?: boolean }) {
+interface ThemeSwitchProps {
+  readonly compact?: boolean
+  readonly labelled?: boolean
+}
+
+export function ThemeSwitch({ compact = false, labelled = false }: ThemeSwitchProps) {
   const { t } = useTranslation()
   const { theme, setTheme } = useTheme()
   const transition = usePreferenceTransition("theme")
@@ -26,6 +31,7 @@ export function ThemeSwitch({ compact = false }: { readonly compact?: boolean })
         onClick={() => transition.run(() => setTheme(next))}
       >
         <Icon name={THEME_ICON[next]} size="sm" />
+        {labelled && action}
       </Button>
     )
   }

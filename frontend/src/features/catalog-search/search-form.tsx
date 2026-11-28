@@ -20,9 +20,12 @@ interface Props {
   onChange: (value: string) => void
   onSearch: (value: string) => void
   pending: boolean
+  readonly placeholder: string
+  readonly size?: "regular" | "large"
 }
 
-export function SearchForm({ value, onChange, onSearch, pending, endSlot, ref }: Props) {
+export function SearchForm(props: Props) {
+  const { value, onChange, onSearch, pending, endSlot, ref, placeholder, size = "regular" } = props
   const { t } = useTranslation()
   const price = useStorefrontPrice()
   const errorText = useErrorText()
@@ -58,7 +61,8 @@ export function SearchForm({ value, onChange, onSearch, pending, endSlot, ref }:
         ref={ref}
         endSlot={endSlot}
         label={t("search:label")}
-        placeholder={t("search:placeholder")}
+        placeholder={placeholder}
+        size={size}
         listLabel={t("search:suggestions")}
         submitLabel={t("search:submit")}
         clearLabel={t("search:clear")}

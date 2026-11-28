@@ -1,25 +1,27 @@
 {
   "start": {
-    "title": "Software and hardware",
     "catalogue": "Full catalogue",
     "selection": "Products from the catalogue",
     "catalogButton": "Catalogue",
     "requestPrice": "Request a quote",
     "tryNeedle": "How search reads your query",
-    "store": "Softline Store"
+    "store": "Softline Store",
+    "headline": "Type it as you remember it",
+    "lede": "A name by ear, a task or a seat count. Search fixes the keyboard layout and typos itself.",
+    "placeholder": "Product or task"
   },
   "lab": {
     "labels": {
-      "layout": "Keyboard layout",
-      "capacity": "Seat count",
-      "server": "Two meanings",
-      "edition": "Edition"
+      "layout": "Wrong layout",
+      "name": "Name by ear",
+      "task": "Task",
+      "capacity": "Seat count"
     },
     "queries": {
       "layout": "rfcgthcrbq",
-      "capacity": "antivirus for 50 computers",
-      "server": "server",
-      "edition": "astra linux voronezh"
+      "name": "kaspersky small office",
+      "task": "video call software",
+      "capacity": "antivirus for 50 computers"
     },
     "compareLink": "Compare with BM25"
   },
@@ -170,18 +172,6 @@
   "variantNumber": "Offer {{id, number}}",
   "lowestPriceFirst": "Lowest price first",
   "familyStart": "Variants from {{price}}",
-  "campaign": {
-    "office": {
-      "title": "Alternatives to Microsoft Office",
-      "action": "Find office software",
-      "query": "Alternatives to Microsoft Office"
-    },
-    "astra": {
-      "title": "Astra Linux Voronezh",
-      "action": "Find a licence",
-      "query": "Astra Linux Voronezh"
-    }
-  },
   "purchaseModes": {
     "new": "New licence",
     "renewal": "Renewal",
@@ -219,7 +209,6 @@
     "transliteration": "transliteration read",
     "spelling": "typo fixed",
     "ambiguous": "two meanings, pick a group below",
-    "meanings": "two meanings",
     "platform": "{{platform}} compatibility"
   },
   "found": {
@@ -274,7 +263,7 @@
     "vulnerability_scanning": "Vulnerability scanning"
   },
   "namedScopeAbsent": "The catalog has no confirmed {{name}} offering for this task",
-  "scopeUnavailable": "No offer with verified purchase conditions was found for this task",
+  "scopeUnavailable": "No offers with verified purchase conditions",
   "recovery": {
     "categories": "Related categories",
     "examples": "Example searches",
@@ -311,5 +300,12 @@
     "327030_650": "Protect workstations with remote access.",
     "687_1033": "Back up protected documents.",
     "3656_650": "Protect endpoints after scanning the network."
+  },
+  "ledger": {
+    "typed": "You type",
+    "read": "Needle reads",
+    "found": "First result",
+    "byTask": "matched to the task",
+    "byCapacity": "seat count applied"
   }
 }

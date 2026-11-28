@@ -86,13 +86,6 @@
   border: var(--hairline) solid var(--border-subtle);
   border-radius: var(--radius-sm);
 }
-.imageFill {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-}
 .fieldFrame {
   border: var(--hairline) solid var(--border-control);
   border-radius: var(--radius-md);

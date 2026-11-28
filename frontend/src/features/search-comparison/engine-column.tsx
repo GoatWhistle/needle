@@ -1,6 +1,7 @@
 import { useId } from "react"
 import type { SearchResult } from "@/entities/catalog"
 import { CatalogCover } from "@/entities/catalog/catalog-cover"
+import { ProductLink } from "@/entities/catalog/product-link"
 import { useTranslation } from "@/shared/i18n"
 import { staggerStyle } from "@/shared/motion"
 import { SectionHeader } from "@/shared/ui"
@@ -50,8 +51,12 @@ export function EngineColumn({
                 <CatalogCover url={product.picture_url} vendor={product.vendor} />
               </div>
               <div lang="ru">
-                <strong title={product.name}>{product.name}</strong>
-                <p>{product.category}</p>
+                <ProductLink destination={{ to: product.url }}>
+                  <span className={styles.text}>
+                    <strong title={product.name}>{product.name}</strong>
+                    <span className={styles.category}>{product.category}</span>
+                  </span>
+                </ProductLink>
               </div>
             </li>
           ))}

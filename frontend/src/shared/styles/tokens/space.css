@@ -22,6 +22,7 @@
   --target-min: 44px;
   --control-height: 44px;
   --control-height-compact: var(--target-min);
+  --field-height-large: 60px;
   --icon-sm: 16px;
   --icon-md: 20px;
   --icon-lg: 24px;

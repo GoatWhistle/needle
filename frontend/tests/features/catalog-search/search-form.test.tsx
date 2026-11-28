@@ -18,7 +18,15 @@ beforeEach(() => {
 
 function Probe() {
   const [value, setValue] = useState("")
-  return <SearchForm value={value} onChange={setValue} onSearch={() => {}} pending={false} />
+  return (
+    <SearchForm
+      value={value}
+      onChange={setValue}
+      onSearch={() => {}}
+      pending={false}
+      placeholder={value}
+    />
+  )
 }
 
 function view() {

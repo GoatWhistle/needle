@@ -5,6 +5,7 @@ import { useTranslation } from "@/shared/i18n"
 import { useTheme } from "@/shared/theme"
 import { Icon } from "@/shared/ui"
 import styles from "./app-header.module.css"
+import { HeaderPreferences } from "./header-preferences"
 import { StoreMenu } from "./store-menu"
 
 export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElement> }) {
@@ -56,6 +57,7 @@ export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElemen
             {t("common:shell.staff")}
           </Link>
           <StoreMenu catalog={catalog} demo />
+          <HeaderPreferences />
           <StoreMenu catalog={catalog} />
         </>
       ) : (
@@ -65,7 +67,7 @@ export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElemen
             <span>{t("common:shell.buyer")}</span>
           </Link>
           <StoreMenu catalog={null} demo />
-          <StoreMenu catalog={null} />
+          <HeaderPreferences />
         </div>
       )}
     </header>

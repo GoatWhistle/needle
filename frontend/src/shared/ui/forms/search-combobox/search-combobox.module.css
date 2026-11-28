@@ -50,6 +50,19 @@
     outline: var(--focus-ring-width) solid Highlight;
   }
 }
+.form[data-size="large"] .controls {
+  min-block-size: var(--field-height-large);
+  border-radius: var(--radius-md);
+}
+.form[data-size="large"] .inputBox.inputBox {
+  padding-inline-start: var(--space-20);
+  font-size: var(--font-size-body);
+}
+.form[data-size="large"] .submit.submit {
+  inline-size: var(--field-height-large);
+  align-self: stretch;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
 .panel {
   composes: fieldFrame popupSurface anchoredPopup from "../../../styles/compose.module.css";
   position: absolute;

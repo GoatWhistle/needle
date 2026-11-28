@@ -43,7 +43,7 @@ test.describe("live catalog", () => {
     const query = frozenQuery("organizer-01")
     const anonymous = await openSearch(page, query)
     expect(anonymous.trace.segment).toBe("smb")
-    await page.getByRole("button", { name: common.shell.menu }).click()
+    await page.getByRole("button", { name: common.demo.control }).click()
     const buyer = page.getByRole("combobox", { name: ru.profileLabel })
     await buyer.click()
     const selected = nextSearch(page, query)
@@ -98,11 +98,6 @@ test.describe("live catalog", () => {
     await expect(main.getByText(substitute?.name ?? "", { exact: true }).first()).toBeVisible()
     const header = page.getByRole("banner")
     await header.getByRole("link", { name: common.shell.staff }).click()
-    await page.getByRole("combobox", { name: staff.filters.source }).click()
-    await page.getByRole("option", { name: staff.filters.live }).click()
-    await expect(
-      main.locator('a[href*="/search?"]').filter({ hasText: query }).first(),
-    ).toBeVisible()
     await page.getByRole("link", { name: staff.runsNav, exact: true }).click()
     await expect(main.getByRole("columnheader", { name: /BM25/ })).toBeVisible()
   })

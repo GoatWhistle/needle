@@ -19,6 +19,7 @@ export function ComplementStrip({
         {products.map((product) => (
           <li key={product.family_id}>
             <ProductTile
+              onOpen={() => onClick(product.family_id)}
               product={product}
               facts={
                 product.position_name !== product.name && (

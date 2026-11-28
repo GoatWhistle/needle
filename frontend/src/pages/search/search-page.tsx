@@ -13,6 +13,7 @@ import type { SearchComboboxHandle } from "@/shared/ui/forms/search-combobox/sea
 import { SearchAnswer, useAnswer } from "./search-answer"
 import styles from "./search-page.module.css"
 import { SearchStart } from "./search-start"
+import { useSearchFieldHost } from "./use-search-field-host"
 
 export function SearchPage() {
   const { t } = useTranslation()
@@ -34,11 +35,17 @@ export function SearchPage() {
   useEffect(() => setValue(term), [term])
   useDemoRequest(legacy ? "1" : null)
   const result = useAnswer(term, customerId, literal)
+  const home = !term && !catalogue
+  const [heroSlot, setHeroSlot] = useState<HTMLDivElement | null>(null)
+  const field = useSearchFieldHost(home ? heroSlot : searchHost, () =>
+    queryControl.current?.restoreFocus(),
+  )
   function updateDraft(query: string) {
     voiceControl.current?.cancel()
     setValue(query)
   }
   function submit(query: string) {
+    field.keepFocus()
     updateDraft(query)
     const next = new URLSearchParams(params)
     next.delete("literal")
@@ -54,6 +61,8 @@ export function SearchPage() {
   const form = (
     <SearchForm
       ref={queryControl}
+      size={home ? "large" : "regular"}
+      placeholder={t(home ? "search:start.placeholder" : "search:placeholder")}
       value={voicePreview?.slice(0, 256) ?? value}
       onChange={updateDraft}
       onSearch={submit}
@@ -77,9 +86,14 @@ export function SearchPage() {
   )
   return (
     <div className={styles.page}>
-      {searchHost && createPortal(form, searchHost)}
-      {!term && !catalogue && (
-        <SearchStart catalogUrl={catalogUrl} customerId={customerId} onSearch={submit} />
+      {createPortal(form, field.host)}
+      {home && (
+        <SearchStart
+          catalogUrl={catalogUrl}
+          customerId={customerId}
+          fieldRef={setHeroSlot}
+          onSearch={submit}
+        />
       )}
       {!term && catalogue && (
         <CatalogLanding

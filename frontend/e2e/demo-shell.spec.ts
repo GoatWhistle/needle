@@ -24,9 +24,7 @@ test.describe("buyer demo shell", () => {
     await page.keyboard.press("Escape")
     await expect(demo).toBeFocused()
     await expect(page.getByRole("contentinfo")).toBeVisible()
-    await expect(
-      page.getByRole("banner").getByRole("combobox", { name: search.label }),
-    ).toBeVisible()
+    await expect(page.getByRole("main").getByRole("combobox", { name: search.label })).toBeVisible()
     await page.getByRole("link", { name: common.shell.staff }).click()
     await expect(page.getByRole("main").getByRole("switch")).toHaveCount(0)
   })

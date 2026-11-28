@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { act, render, screen, waitFor, within } from "@testing-library/react"
+import { act, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { useState } from "react"
 import { createMemoryRouter, Outlet, RouterProvider } from "react-router"
@@ -20,7 +20,11 @@ vi.mock("@/features/voice-input/voice-input.queries", () => ({
   speechStatus: vi.fn(),
   transcribeSpeech: vi.fn(),
 }))
-vi.mock("@/pages/search/search-start", () => ({ SearchStart: () => null }))
+vi.mock("@/pages/search/search-start", () => ({
+  SearchStart: ({ fieldRef }: { fieldRef: (slot: HTMLDivElement | null) => void }) => (
+    <div ref={fieldRef} />
+  ),
+}))
 
 const recognize = vi.mocked(transcribeSpeech)
 const findProducts = vi.mocked(search)
@@ -54,9 +58,8 @@ async function setup() {
       </LocaleProvider>
     </QueryClientProvider>,
   )
-  const header = within(screen.getByRole("banner"))
-  const mic = await header.findByRole("button", { name: copy.voice.label })
-  const input = header.getByRole<HTMLInputElement>("combobox", { name: copy.label })
+  const mic = await screen.findByRole("button", { name: copy.voice.label })
+  const input = screen.getByRole<HTMLInputElement>("combobox", { name: copy.label })
   return { router, mic, input, user: userEvent.setup() }
 }
 
