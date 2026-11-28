@@ -120,6 +120,8 @@ Use the existing shared search box (Recommended)
 
 ## Current state
 
+- Live dictation is in `fix/voice-search` at `b04599a`. The search field previews local GigaAM results during recording. Stop submits one search after the final transcript. Escape restores the previous draft. Frontend verify passed with 374 tests. The voice-enabled frontend runs on the isolated stand at http://127.0.0.1:18081/search. See the [browser checks](../docs/evidence.md#диктовка-в-строке-поиска). A physical microphone and Safari have not been tested in this pass.
+
 - 28.11: UX audit screenshots and work index committed at `52259c8` on `feat/smart-search`. The owner requested pushing the branch and fast-forwarding `main` to include it. No new product checks were run for the merge.
 
 - Voice-search integration is verified on branch `fix/voice-search` at `1916035`. `needle-g1` is healthy with voice enabled at http://127.0.0.1:18081/search. Compose uses `../needle-g1-a05b4f8/.env`, `.local/voice-integration/compose.yml`, `TAG=voice-integration`, `SPEECH_PORT=18101`, and `SPEECH_RECOGNIZER=gigaam`. The local Compose override builds backend and speech from a Git archive because the checkout file modes blocked the container users. Reuse `.local/voice-integration/` for reports and 48 screenshots. Frontend verify passed (372 tests), as did 46 backend speech contract tests. Chromium passed eight real GigaAM pairs, eight state-matrix cases, and the voice-disabled text search. See [integration evidence](../docs/evidence.md#голосовой-и-ручной-ввод-на-needle-g1) and prior isolated Compose verification in `a713ef2`.
