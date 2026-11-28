@@ -33,6 +33,24 @@ class Diagnosis:
     family_id: int | None
 
 
+@dataclass(frozen=True, slots=True)
+class Rewrite:
+    text: str
+    scope_id: str | None
+    family_id: int | None
+    reason: str
+
+
+class QueryRewriter(Protocol):
+    async def rewrite(
+        self,
+        raw_query: str,
+        preserved_constraints: Intent,
+        scopes: tuple[str, ...],
+        candidates: tuple[SearchFamily, ...],
+    ) -> TaskAnswer[Rewrite | None]: ...
+
+
 class IntentParser(Protocol):
     async def parse(
         self, query: str, previous: Intent, candidates: tuple[SearchFamily, ...]
@@ -63,3 +81,4 @@ class TaskProviders:
     judge: CandidateJudge
     enrichment: FamilyEnricher
     analyst: FailureAnalyst
+    rewriter: QueryRewriter | None = None

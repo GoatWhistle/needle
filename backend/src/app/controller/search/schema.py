@@ -9,6 +9,7 @@ from app.domain.license_constraints import CapacityUnit, CheckState, PurchaseMod
 
 
 class SearchInput(BaseModel):
+    delivery: Literal["initial", "final"] = "final"
     query: str = Field(min_length=1, max_length=256)
     use_model: bool = True
     literal: bool = False
@@ -135,6 +136,10 @@ class AbsenceSchema(ResultSchema):
 
 
 class SearchResponse(ResultSchema):
+    revision: int = 1
+    refinement_state: Literal["unavailable", "eligible", "pending", "retained", "accepted"] = (
+        "unavailable"
+    )
     absence: AbsenceSchema | None = None
     corrected_query: CorrectedQuerySchema | None
     search_id: UUID
@@ -151,7 +156,20 @@ class SearchResponse(ResultSchema):
     trace: JsonSchema
 
 
+class RefineInput(BaseModel):
+    session_id: UUID
+
+
+class RecentSearchSchema(ResultSchema):
+    search_id: UUID
+    query: str
+    created_at: datetime
+    refinement_state: str
+    revision: int
+
+
 class InteractionInput(BaseModel):
+    revision: Literal[1, 2] | None = None
     family_id: int
     action: Literal["click", "order"]
 

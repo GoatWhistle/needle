@@ -11,6 +11,8 @@ from app.usecase.activity_measurements import ActivityMeasurements
 from app.usecase.category_evidence import SearchAbsence
 from app.usecase.dto import SearchRecord
 
+type RefinementState = Literal["unavailable", "eligible", "pending", "retained", "accepted"]
+
 type FillRole = Literal["exact", "replacement", "complement", "unpriced", "requested"]
 
 
@@ -83,6 +85,8 @@ class SearchResult:
     trace: JsonSchema
     corrected_query: CorrectedQuery | None = None
     absence: SearchAbsence | None = None
+    refinement_state: RefinementState = "unavailable"
+    revision: int = 1
 
     def record(self, created_at: datetime, *, synthetic: bool) -> SearchRecord:
         shown = dict.fromkeys(p.family_id for g in self.groups for p in g.products)
