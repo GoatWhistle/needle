@@ -1,21 +1,111 @@
-.steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--space-16);
-  list-style: none;
-  padding-block: var(--space-12);
+.details {
+  --columns: minmax(12rem, 1fr) minmax(0, 1.65fr) minmax(6rem, 8rem);
+  color: var(--text-primary);
   overflow-wrap: anywhere;
-  font-size: var(--font-size-label);
+}
+.header,
+.step {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: center;
+  gap: var(--space-24);
+  padding-inline: var(--space-20);
+}
+.header {
+  padding-block: var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--weight-medium);
+}
+.header > :last-child {
+  text-align: end;
+}
+.steps {
+  list-style: none;
+  padding: 0;
 }
 .step {
-  composes: evidencePanel from "../../../shared/styles/compose.module.css";
+  padding-block: var(--space-12);
+  border-block-end: var(--hairline) solid var(--border-subtle);
 }
-.steps li > div {
+.stage {
+  display: grid;
+  gap: var(--space-2);
+}
+.stage strong {
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-height-label);
+}
+.source,
+.metrics {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-8);
+  align-items: baseline;
   color: var(--text-secondary);
 }
-.steps p {
-  font-variant-numeric: var(--font-numeric);
+.source {
+  gap: var(--space-2) var(--space-8);
+  font-size: var(--font-size-caption);
+}
+.metrics {
+  gap: var(--space-4) var(--space-16);
+  font-size: var(--font-size-body-sm);
+}
+.metrics b {
+  margin-inline-start: var(--space-2);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.time {
+  grid-column: 3;
+  display: grid;
+  justify-items: end;
+  font-size: var(--font-size-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.time meter {
+  inline-size: 100%;
+  border-radius: var(--radius-pill);
+}
+.step[data-model] .source,
+.step[data-model] .time {
+  color: var(--text-accent);
+}
+.note {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  padding-block-start: var(--space-16);
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+.note svg {
+  flex: none;
+  align-self: flex-start;
+}
+@media (max-width: 47.99rem) {
+  .header {
+    display: none;
+  }
+  .step {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-4) var(--space-12);
+    padding-inline: 0;
+  }
+  .time {
+    grid-column: 2;
+    grid-row: 1;
+    min-inline-size: 5rem;
+  }
+  .metrics {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .metrics:empty {
+    display: none;
+  }
 }

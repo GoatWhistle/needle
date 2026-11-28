@@ -226,6 +226,31 @@
     "count_other": "{{count, number}} products"
   },
   "traceLicence": "Licence condition check",
+  "traceScope": "Category selection",
+  "traceInitial": "Initial results",
+  "traceLiteral": "Literal query search",
+  "traceNamed": "Product name search",
+  "traceSeconds": "{{value}} s",
+  "traceColumns": {
+    "stage": "Stage",
+    "details": "Stage details",
+    "time": "Time"
+  },
+  "traceMetrics": {
+    "lexical": "Lexical matches",
+    "semantic": "Semantic matches",
+    "fused": "After merging",
+    "groups": "Groups",
+    "candidates": "Candidates",
+    "verified": "Verified",
+    "unknown": "Unknown",
+    "mismatch": "Mismatches",
+    "available": "Available",
+    "blocks": "Recommendation blocks",
+    "model_calls": "External calls",
+    "input_tokens": "Input tokens",
+    "output_tokens": "Output tokens"
+  },
   "traceOther": "Additional step",
   "verifiedChecks": "Conditions confirmed: {{count, number}}",
   "unknownChecks": "Conditions without data: {{count, number}}",

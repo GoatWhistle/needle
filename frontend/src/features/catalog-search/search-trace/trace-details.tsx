@@ -1,10 +1,16 @@
 import type { SearchResult } from "@/entities/catalog"
 import { useFormatters, useTranslation } from "@/shared/i18n"
+import { Icon } from "@/shared/ui"
+import { Meter } from "@/shared/ui/data-display/meter/meter"
 import styles from "./trace-details.module.css"
-import { recordedSteps } from "./trace-steps"
+import { recordedSteps, type TraceStep } from "./trace-steps"
 
 const titles = {
   intent: "search:traceIntent",
+  category_scope: "search:traceScope",
+  initial_assembly: "search:traceInitial",
+  literal_bm25: "search:traceLiteral",
+  named_products: "search:traceNamed",
   buyer_context: "search:traceBuyer",
   intent_refinement: "search:traceRefinement",
   candidate_judge: "search:traceJudge",
@@ -14,21 +20,21 @@ const titles = {
   assembly: "search:traceAssembly",
   license_verification: "search:traceLicence",
 } as const
-const counts = {
-  model_calls: "search:modelCalls",
-  lexical: "search:lexical",
-  semantic: "search:semantic",
-  fused: "search:fused",
-  groups: "search:groups",
-  available: "search:available",
-  blocks: "search:blocks",
-  candidates: "search:candidates",
-  verified: "search:verifiedChecks",
-  unknown: "search:unknownChecks",
-  mismatch: "search:mismatchChecks",
-  input_tokens: "search:inputTokens",
-  output_tokens: "search:outputTokens",
-} as const
+const counts = [
+  "lexical",
+  "semantic",
+  "fused",
+  "groups",
+  "candidates",
+  "verified",
+  "unknown",
+  "mismatch",
+  "available",
+  "blocks",
+  "model_calls",
+  "input_tokens",
+  "output_tokens",
+] as const
 
 const reasons = {
   cache_miss: "search:cacheMiss",
@@ -55,45 +61,80 @@ function StepSource({ step }: { step: Record<string, unknown> }) {
   )
 }
 
+function elapsedOf(step: TraceStep) {
+  const value = step.task_ms ?? step.duration_ms
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : undefined
+}
+
 export function TraceDetails({ trace }: { readonly trace: SearchResult["trace"] }) {
   const { t } = useTranslation()
   const format = useFormatters()
   const recorded = recordedSteps(trace)
+  const longest = Math.max(1, ...recorded.map((step) => elapsedOf(step) ?? 0))
   const occurrences = new Map<string, number>()
   const noTasks =
     (trace.model_mode === "live" || trace.model_mode === "cache_only") &&
     recorded.length > 0 &&
     recorded.every((step) => typeof step.model_calls !== "number")
   return (
-    <div>
+    <div className={styles.details}>
       {noTasks && <p>{t("search:tasksSkipped")}</p>}
-      <ol className={styles.steps}>
+      {recorded.length > 0 && (
+        <div className={styles.header} aria-hidden="true">
+          <span>{t("search:traceColumns.stage")}</span>
+          <span>{t("search:traceColumns.details")}</span>
+          <span>{t("search:traceColumns.time")}</span>
+        </div>
+      )}
+      <ol className={styles.steps} role="list">
         {recorded.map((step) => {
           const occurrence = (occurrences.get(step.name) ?? 0) + 1
           occurrences.set(step.name, occurrence)
           const key = titles[step.name as keyof typeof titles]
-          const elapsed = step.task_ms ?? step.duration_ms
+          const elapsed = elapsedOf(step)
           return (
-            <li className={styles.step} key={`${step.name}-${occurrence}`}>
-              <strong>{t(key ?? "search:traceOther")}</strong>
-              <div>
-                {typeof elapsed === "number" && (
-                  <span>{t("search:duration", { value: format.number(elapsed, 2) })}</span>
-                )}
-                <StepSource step={step} />
+            <li
+              className={styles.step}
+              key={`${step.name}-${occurrence}`}
+              data-model={step.source === "model" || undefined}
+            >
+              <div className={styles.stage}>
+                <strong>{key ? t(key) : step.name.replaceAll("_", " ")}</strong>
+                <div className={styles.source}>
+                  <StepSource step={step} />
+                </div>
               </div>
-              {typeof step.normalized === "string" && <p lang="ru">{step.normalized}</p>}
-              {Object.entries(counts).map(
-                ([field, label]) =>
-                  typeof step[field] === "number" && (
-                    <p key={field}>{t(label, { count: step[field] })}</p>
-                  ),
+              <div className={styles.metrics}>
+                {typeof step.normalized === "string" && <span lang="ru">«{step.normalized}»</span>}
+                {counts.map((field) => {
+                  const value = step[field]
+                  return (
+                    typeof value === "number" && (
+                      <span key={field}>
+                        {t(`search:traceMetrics.${field}`)} <b>{format.integer(value)}</b>
+                      </span>
+                    )
+                  )
+                })}
+              </div>
+              {elapsed !== undefined && (
+                <div className={styles.time}>
+                  <span>
+                    {elapsed >= 1000
+                      ? t("search:traceSeconds", { value: format.number(elapsed / 1000, 2) })
+                      : t("search:duration", { value: format.number(elapsed, 2) })}
+                  </span>
+                  <Meter aria-hidden="true" value={elapsed} max={longest} />
+                </div>
               )}
             </li>
           )
         })}
       </ol>
-      <p>{t("search:synthetic")}</p>
+      <p className={styles.note}>
+        <Icon name="info" size="sm" />
+        {t("search:synthetic")}
+      </p>
     </div>
   )
 }
