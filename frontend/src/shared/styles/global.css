@@ -53,6 +53,10 @@ samp {
   outline-offset: var(--focus-ring-offset);
 }
 
+:where(a) {
+  color: var(--text-accent);
+}
+
 ::selection {
   background-color: var(--action-primary);
   color: var(--action-primary-text);

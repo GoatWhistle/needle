@@ -73,7 +73,8 @@ export function ProposalCard({ proposal, open, onReviewed, onToggle }: ProposalC
           size="compact"
           icon="check"
           onClick={() => review.mutate({ id: proposal.id, decision: "accept" })}
-          disabled={occupied || review.isPending}
+          disabled={occupied}
+          pending={review.isPending && review.variables.decision === "accept"}
         >
           {t("staff:proposals.accept")}
         </Button>
@@ -81,7 +82,8 @@ export function ProposalCard({ proposal, open, onReviewed, onToggle }: ProposalC
           size="compact"
           variant="ghost"
           onClick={() => review.mutate({ id: proposal.id, decision: "reject" })}
-          disabled={review.isPending}
+          disabled={review.isPending && review.variables.decision === "accept"}
+          pending={review.isPending && review.variables.decision === "reject"}
         >
           {t("staff:proposals.reject")}
         </Button>
