@@ -120,15 +120,24 @@ class ModelSearch:
         picks = tuple(id_ for id_ in grounded.ids if id_ in eligible)
         if not picks:
             return ModelPlan(rules, fallback="ungrounded")
-        if intent.family_id in rule_families and not intent.explicit_replacement:
-            picks = tuple(dict.fromkeys((intent.family_id, *picks)))
+        pinned = (
+            intent.family_id
+            if intent.confidence >= 0.85
+            and intent.family_id in rule_families
+            and intent.family_id in card_ids
+            and not intent.explicit_replacement
+            else None
+        )
+        ordering = tuple(dict.fromkeys((pinned, *picks))) if pinned is not None else picks
         planned = prioritize(
             candidate_plan,
-            picks,
+            ordering,
             card_ids,
             self.catalog,
             guarded=guarded,
-            fill_ids=self._named_product_fill(reading, picks, rule_families),
+            fill_ids=set(rule_families)
+            if pinned is not None or intent.dictionary_form
+            else self._named_product_fill(reading, picks, rule_families),
         )
         return ModelPlan(planned, picks, model_scopes=model_scopes)
 

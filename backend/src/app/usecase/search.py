@@ -26,6 +26,7 @@ from app.usecase.model_search import ModelPlan, ModelSearch, trace_model_result
 from app.usecase.online_search import Trace, rank_online
 from app.usecase.search_intent import resolve_intent
 from app.usecase.search_results import Product, SearchResult
+from app.usecase.shopper_groups import shopper_groups
 
 
 class Search:
@@ -175,6 +176,7 @@ class Search:
                 groups, blocks = await self.display.fill(
                     tx.view, planned, intent.attributes, intent.family_id, buyer, prepared=prepared
                 )
+                groups, blocks = shopper_groups(groups, blocks)
             else:
                 groups = await self.display.groups(tx.view, planned, intent.attributes)
                 blocks = []
