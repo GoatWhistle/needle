@@ -29,7 +29,7 @@
   "submit": "Найти",
   "clear": "Очистить запрос",
   "searching": "Ищем в каталоге «{{query}}»",
-  "completed": "Доступные товары по запросу «{{query}}»: {{count, number}}",
+  "completed": "Доступные товары: {{count, number}}",
   "suggestions": "Подходящие товары",
   "try": "Например",
   "exampleQuery": "астра линукс воронеж",

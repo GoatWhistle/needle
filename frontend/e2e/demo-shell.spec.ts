@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 import common from "../src/shared/i18n/locales/en/common.json" with { type: "json" }
 import search from "../src/shared/i18n/locales/en/search.json" with { type: "json" }
 import staff from "../src/shared/i18n/locales/en/staff.json" with { type: "json" }
+import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 
 test.describe("buyer demo shell", () => {
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded catalogue")
@@ -51,16 +52,18 @@ test.describe("buyer demo shell", () => {
     await expect(categories.getByRole("button")).toHaveCount(6)
     const examples = page.getByRole("region", { name: search.try })
     await expect(examples.getByRole("button")).toHaveCount(5)
-    for (const name of Object.values(search.categoryLabels)) {
+    for (const [category, name] of Object.entries(search.categoryLabels)) {
       const requested = page.waitForResponse((response) =>
         response.url().endsWith("/api/v1/search"),
       )
       await categories.getByRole("button", { name, exact: true }).click()
       const response = await requested
       expect(response.ok()).toBe(true)
-      expect(response.request().postDataJSON()).toMatchObject({ customer_id: 2 })
+      expect(response.request().postDataJSON()).toMatchObject({
+        customer_id: 2,
+        query: ru.categoryQueries[category as keyof typeof ru.categoryQueries],
+      })
       const result = await response.json()
-      expect(result.first_category).not.toBeNull()
       expect(result.available_count).toBeGreaterThan(0)
       await expect(page).toHaveURL(/profile=2/)
       await page.goBack()

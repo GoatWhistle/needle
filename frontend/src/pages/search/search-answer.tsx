@@ -87,8 +87,7 @@ export function SearchAnswer({ term, customerId, result, comparedInitially }: Se
         />
       )}
       <span role="status" className="visually-hidden">
-        {result.data &&
-          t("search:completed", { query: result.data.query, count: result.data.available_count })}
+        {result.data && t("search:completed", { count: result.data.available_count })}
       </span>
     </>
   )

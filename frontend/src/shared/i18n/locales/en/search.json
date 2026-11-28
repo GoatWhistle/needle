@@ -29,7 +29,7 @@
   "submit": "Search",
   "clear": "Clear search",
   "searching": "Searching the catalogue for “{{query}}”",
-  "completed": "Available products for “{{query}}”: {{count, number}}",
+  "completed": "Available products: {{count, number}}",
   "suggestions": "Suggested products",
   "try": "Try a search",
   "exampleQuery": "Astra Linux Voronezh",
