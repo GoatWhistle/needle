@@ -21,6 +21,7 @@ export function ComparisonSplit({
   const errorText = useErrorText()
   const wide = useMediaQuery("(min-width: 64rem)")
   const [tab, setTab] = useState<(typeof engines)[number]>("smart")
+  const [enter] = useState(() => document.documentElement.dataset.inputModality !== "keyboard")
   const report = useQuery({
     queryKey: ["search-comparison", query, customerId],
     queryFn: ({ signal }) => compareSearch(query, customerId, signal),
@@ -36,7 +37,7 @@ export function ComparisonSplit({
       />
     )
   return (
-    <section className={styles.split} aria-label={t("search:split.title")}>
+    <section className={styles.split} data-reveal={enter} aria-label={t("search:split.title")}>
       <p className={styles.method}>{t("search:split.method")}</p>
       {!wide && (
         <Segmented

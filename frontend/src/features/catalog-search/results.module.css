@@ -2,11 +2,6 @@
   display: grid;
   gap: var(--space-16);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .results[data-reveal="true"] {
-    animation: var(--motion-response-in);
-  }
-}
 .heading {
   display: flex;
   flex-wrap: wrap;
@@ -66,7 +61,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .results[data-reveal="true"] .list > li {
-    animation: var(--motion-rise-in);
+    animation: var(--motion-response-in);
     animation-delay: calc(var(--i) * var(--stagger));
   }
 }
