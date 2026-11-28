@@ -78,10 +78,12 @@ export function SearchPage() {
   )
   const masthead = (
     <div className={styles.panel}>
-      <h1 className={styles.title} tabIndex={-1}>
-        {t("search:landingTitle")}
-      </h1>
-      <p className={styles.scope}>{t("search:catalogScope")}</p>
+      <div>
+        <h1 className={styles.title} tabIndex={-1}>
+          {t("search:landingTitle")}
+        </h1>
+        <p className={styles.scope}>{t("search:catalogScope")}</p>
+      </div>
       <ProfilePicker />
     </div>
   )
