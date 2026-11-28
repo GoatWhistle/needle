@@ -92,6 +92,8 @@ services:
         source: ${NEEDLE_LOGIN_DIR:-${CODEX_HOME:-${HOME}/.codex}}
         target: /run/host-login/provider
         read_only: true
+        bind:
+          create_host_path: true
     env_file:
       - path: .env
         required: false
