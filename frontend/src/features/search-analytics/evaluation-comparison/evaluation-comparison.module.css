@@ -66,6 +66,22 @@
   background: var(--surface-selected-soft);
 }
 
+.engines {
+  display: grid;
+  gap: var(--space-16);
+  margin-block-start: var(--space-24);
+  padding-block-start: var(--space-24);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.engines > header h3 {
+  font-size: var(--font-size-subheading);
+}
+
+.engines .metadata > button {
+  justify-self: end;
+}
+
 @media (min-width: 48rem) {
   .metadata {
     grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.42fr);

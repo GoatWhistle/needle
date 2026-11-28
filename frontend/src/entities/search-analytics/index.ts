@@ -13,8 +13,6 @@ export {
   type FailureGroup,
   type FamilyChoice,
   type GapDecision,
-  useConfirmedGaps,
-  useExportGaps,
   useFailureGroup,
   useGapFamilies,
   useRecordGapDecision,

@@ -16,8 +16,6 @@ test("the overview sends only the selected failure cluster with the current scop
       new URL(r.url()).searchParams.get("synthetic") === "true",
   )
   await page.goto("/staff")
-  await page.getByRole("combobox", { name: ru.filters.source }).click()
-  await page.getByRole("option", { name: ru.filters.synthetic }).click()
   const data: components["schemas"]["MetricsResponse"] = await (await metrics).json()
   const cluster = data.measurements.clusters[0]
   if (!cluster) throw new Error("A failure cluster is required")

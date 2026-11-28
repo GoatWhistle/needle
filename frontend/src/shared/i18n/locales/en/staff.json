@@ -5,9 +5,6 @@
   "notMeasured": "No measurement",
   "ratio": "{{numerator}} of {{denominator}}",
   "filters": {
-    "source": "Data source",
-    "live": "Live traffic",
-    "synthetic": "Synthetic data",
     "period": "Period",
     "days": "Last {{count, number}} days",
     "engine": "Search engine"
@@ -47,6 +44,11 @@
     "mode": {
       "rules": "Rules",
       "model": "Language model"
+    },
+    "comparison": {
+      "title": "Comparison with BM25 and the store snapshot",
+      "description": "Run {{current}} measured smart search only. Run {{run}} measured all three engines on the same set; its results follow.",
+      "open": "Open run {{run}}"
     }
   },
   "traffic": {
@@ -109,9 +111,7 @@
     "details": "Run {{run, number}} details",
     "frozen": "Evaluation sample: {{count, number}} queries, run {{run}} on {{date}}.",
     "syntheticSample": "Synthetic sessions",
-    "visitorSample": "Visitor sessions",
     "syntheticMethod": "The same scripted searches run against both engines. Some deliberately request products missing from the catalogue.",
-    "visitorMethod": "The search journal records actual visits. Visitors choose their queries, so engine totals can cover different requests.",
     "volume": "{{count, number}} searches over {{days, number}} days with {{engine}}.",
     "demandCount": "Searches indicating possible or confirmed gaps: {{count, number}}.",
     "observed": "Measured searches: {{count, number}}",
@@ -177,18 +177,7 @@
     "selectedForAnalyst": "Sent to the analyst: {{count, number}} query variants"
   },
   "gaps": {
-    "title": "Assortment gaps",
-    "intro": "Confirmed feed gaps for the category manager.",
-    "confirmed": "Confirmed gaps",
-    "export": "Download CSV",
-    "empty": "No confirmed gaps yet",
-    "emptyHint": "Open a failed-query group in the overview and save a decision.",
     "queries": "Customer queries",
-    "period": "Demand period",
-    "timeRange": "{{start}} to {{end}}",
-    "sessions": "Distinct sessions",
-    "searches": "Searches",
-    "decidedAt": "Decision date",
     "detail": "Failed-query group review.",
     "close": "Close group review",
     "demand": "Distinct sessions: {{sessions, number}}. Searches: {{searches, number}}.",
@@ -227,7 +216,6 @@
     "save": "Save decision",
     "saved": "Decision saved.",
     "openProposals": "Open proposals",
-    "openGaps": "Open assortment gaps",
     "status": {
       "absent": "Gap confirmed",
       "present": "Product found",
@@ -238,7 +226,9 @@
     "title": "Daily searches",
     "legend": "Top bar: all searches. Lower bar: failed searches. Dates in UTC.",
     "counts": "Searches: {{total}}, failed: {{failed}}",
-    "earlier": "Earlier days ({{count, number}})"
+    "earlier": "Earlier days ({{count, number}})",
+    "sparse": "Days with searches in the period: {{count, number}}. The trend needs at least three, so only those days are listed.",
+    "none": "No searches in the selected period."
   },
   "intents": {
     "variants": "Query variants ({{count, number}})"

@@ -34,9 +34,31 @@ function TrendRows({
   )
 }
 
+const minimumTrendDays = 3
+
 export function DailyTrend({ daily }: { readonly daily: SearchMetrics["daily"] }) {
   const { t } = useTranslation()
   if (!daily?.length) return null
+  const active = daily.filter((day) => day.searches > 0)
+  if (active.length < minimumTrendDays) {
+    const scale = Math.max(1, ...active.map((day) => day.searches))
+    return (
+      <section className={styles.trend} aria-labelledby="daily-trend">
+        <SectionHeader id="daily-trend" as="h3" title={t("staff:trend.title")} />
+        <p className={styles.legend}>
+          {active.length === 0
+            ? t("staff:trend.none")
+            : t("staff:trend.sparse", { count: active.length })}
+        </p>
+        {active.length > 0 && (
+          <>
+            <p className={styles.legend}>{t("staff:trend.legend")}</p>
+            <TrendRows days={active} scale={scale} />
+          </>
+        )}
+      </section>
+    )
+  }
   const latest = daily.slice(-8)
   const earlier = daily.slice(0, -8)
   const scale = Math.max(1, ...daily.map((day) => day.searches))

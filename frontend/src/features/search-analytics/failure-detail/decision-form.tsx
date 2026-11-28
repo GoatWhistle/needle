@@ -87,9 +87,6 @@ export function DecisionForm({ scope, suggestedFamily }: DecisionFormProps) {
         {save.data?.outcome === "present" && (
           <Link to="/staff#staff-analyst">{t("staff:gaps.openProposals")}</Link>
         )}
-        {save.data?.outcome === "absent_in_feed" && (
-          <Link to="/staff#staff-gaps">{t("staff:gaps.openGaps")}</Link>
-        )}
       </div>
     </form>
   )

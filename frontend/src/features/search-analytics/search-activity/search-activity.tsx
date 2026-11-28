@@ -2,7 +2,6 @@ import { useState } from "react"
 import { type MetricsFilters, useSearchMetrics } from "@/entities/search-analytics"
 import { useTranslation } from "@/shared/i18n"
 import { SectionHeader, Select } from "@/shared/ui"
-import { AssortmentGaps } from "../assortment-gaps/assortment-gaps"
 import { EvaluationComparison } from "../evaluation-comparison/evaluation-comparison"
 import { FrozenLead } from "../frozen-lead/frozen-lead"
 import { ProposalQueue } from "../proposal-queue/proposal-queue"
@@ -16,16 +15,11 @@ const periods = [7, 30, 90] as const
 export function SearchActivity({ section = "" }: { readonly section?: string }) {
   const { t } = useTranslation()
   const [days, setDays] = useState<number>(7)
-  const [synthetic, setSynthetic] = useState(true)
+  const synthetic = true
   const [engine, setEngine] = useState<MetricsFilters["engine"]>("smart")
   const isOverview = section === ""
   const isAnalyst = section === "#staff-analyst"
-  const isGaps = section === "#staff-gaps"
-  const metrics = useSearchMetrics(
-    { days, synthetic, engine },
-    isOverview,
-    isOverview && !synthetic,
-  )
+  const metrics = useSearchMetrics({ days, synthetic, engine }, isOverview, false)
 
   return (
     <div className={styles.section}>
@@ -37,25 +31,14 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
           />
           <div className={styles.filters}>
             <Select
-              label={t("staff:filters.source")}
-              options={[
-                { value: "live", label: t("staff:filters.live") },
-                { value: "synthetic", label: t("staff:filters.synthetic") },
-              ]}
-              value={synthetic ? "synthetic" : "live"}
-              onChange={(source) => setSynthetic(source === "synthetic")}
+              label={t("staff:filters.period")}
+              options={periods.map((days) => ({
+                value: String(days),
+                label: t("staff:filters.days", { count: days }),
+              }))}
+              value={String(days)}
+              onChange={(value) => setDays(Number(value))}
             />
-            {!isGaps && (
-              <Select
-                label={t("staff:filters.period")}
-                options={periods.map((days) => ({
-                  value: String(days),
-                  label: t("staff:filters.days", { count: days }),
-                }))}
-                value={String(days)}
-                onChange={(value) => setDays(Number(value))}
-              />
-            )}
             {isOverview && (
               <Select
                 label={t("staff:filters.engine")}
@@ -77,7 +60,7 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
               filters={{ days, synthetic, engine }}
               metrics={data}
               takenAt={metrics.dataUpdatedAt}
-              comparison={synthetic && <SyntheticComparison days={days} />}
+              comparison={<SyntheticComparison days={days} />}
             />
           )}
         </ReportContent>
@@ -86,11 +69,8 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
         <div className={styles.cohorts}>
           <FrozenLead />
           <aside className={styles.sample} aria-labelledby="traffic-source">
-            <SectionHeader
-              id="traffic-source"
-              title={t(synthetic ? "staff:quality.syntheticSample" : "staff:quality.visitorSample")}
-            />
-            <p>{t(synthetic ? "staff:quality.syntheticMethod" : "staff:quality.visitorMethod")}</p>
+            <SectionHeader id="traffic-source" title={t("staff:quality.syntheticSample")} />
+            <p>{t("staff:quality.syntheticMethod")}</p>
             <ReportContent result={metrics}>
               {(data) => (
                 <p>
@@ -108,10 +88,7 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
           </aside>
         </div>
       )}
-      {isAnalyst && (
-        <ProposalQueue key={`${synthetic}/${days}`} synthetic={synthetic} days={days} />
-      )}
-      {isGaps && <AssortmentGaps key={String(synthetic)} synthetic={synthetic} />}
+      {isAnalyst && <ProposalQueue key={days} synthetic={synthetic} days={days} />}
       {section === "#staff-benchmarks" && <EvaluationComparison />}
     </div>
   )

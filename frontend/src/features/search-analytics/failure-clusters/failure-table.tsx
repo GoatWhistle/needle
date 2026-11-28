@@ -81,9 +81,15 @@ export function FailureTable({
             </th>
           )}
           <th scope="col">{t("staff:activity.query")}</th>
-          <th scope="col">{t("staff:failures.count")}</th>
-          <th scope="col">{t("staff:failures.why")}</th>
-          <th scope="col">{t("staff:failures.state")}</th>
+          <th scope="col" className={styles.countHead}>
+            {t("staff:failures.count")}
+          </th>
+          <th scope="col" className={styles.reasonHead}>
+            {t("staff:failures.why")}
+          </th>
+          <th scope="col" className={styles.stateHead}>
+            {t("staff:failures.state")}
+          </th>
         </tr>
       </thead>
       <tbody>

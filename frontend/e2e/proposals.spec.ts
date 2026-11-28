@@ -15,8 +15,6 @@ test("review applies a proven synonym immediately to the same search", async ({
   const live = process.env.E2E_REVIEW_MODE === "live"
   await page.addInitScript(() => localStorage.setItem("app-locale", "ru"))
   await page.goto("/staff")
-  await page.getByRole("combobox", { name: ru.filters.source }).click()
-  await page.getByRole("option", { name: ru.filters.synthetic }).click()
   await page.getByRole("link", { name: ru.analyst, exact: true }).click()
   const analyzed = page.waitForResponse((r) => r.url().endsWith("/api/v1/analysis"), {
     timeout: 210_000,

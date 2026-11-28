@@ -19,8 +19,6 @@ test("failure rows have room for the query at 375px", async ({ page }) => {
     route.fulfill({ json: [{ query: term }] }),
   )
   await page.goto("/staff")
-  await page.getByRole("combobox", { name: staff.filters.source }).click()
-  await page.getByRole("option", { name: staff.filters.synthetic }).click()
   const row = page.locator("table[aria-labelledby=cluster-heading] tr").filter({ hasText: term })
   await expect(row).toContainText(staff.failures.status.checked)
   const query = row.getByText(term, { exact: true }).first()
@@ -36,8 +34,6 @@ test("failure rows have room for the query at 375px", async ({ page }) => {
 
 test("both synthetic comparison values fit at 375px", async ({ page }) => {
   await page.goto("/staff")
-  await page.getByRole("combobox", { name: staff.filters.source }).click()
-  await page.getByRole("option", { name: staff.filters.synthetic }).click()
   const report = page.locator("#synthetic-comparison").locator("xpath=../..")
   const pair = report
     .locator("strong")

@@ -47,11 +47,7 @@ export function FrozenResult({
               <div key={engine} data-primary={engine === "smart"}>
                 <dt>{t(`staff:engines.${engine}`)}</dt>
                 <dd>
-                  <MeasuredRatio
-                    share={rate}
-                    digits={0}
-                    tone={engine === "smart" ? undefined : "neutral"}
-                  />
+                  <MeasuredRatio share={rate} tone={engine === "smart" ? undefined : "neutral"} />
                 </dd>
               </div>
             )

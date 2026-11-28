@@ -29,7 +29,6 @@ export function useRecordGapDecision(query: GroupScope) {
       Promise.all([
         client.invalidateQueries({ queryKey: ["failure-group"] }),
         client.invalidateQueries({ queryKey: ["search-metrics"] }),
-        client.invalidateQueries({ queryKey: ["assortment-gaps", query.synthetic] }),
         client.invalidateQueries({ queryKey: ["proposals", query.synthetic] }),
       ]),
   })
@@ -40,33 +39,5 @@ export function useGapFamilies(q: string) {
     queryKey: ["gap-families", q],
     queryFn: ({ signal }) =>
       unwrap(api.GET("/api/v1/assortment-gaps/families", { params: { query: { q } }, signal })),
-  })
-}
-
-export function useConfirmedGaps(synthetic: boolean) {
-  return useQuery({
-    queryKey: ["assortment-gaps", synthetic],
-    queryFn: ({ signal }) =>
-      unwrap(api.GET("/api/v1/assortment-gaps", { params: { query: { synthetic } }, signal })),
-  })
-}
-
-export function useExportGaps(synthetic: boolean) {
-  return useMutation({
-    mutationFn: () =>
-      unwrap(
-        api.GET("/api/v1/assortment-gaps/export", {
-          params: { query: { synthetic } },
-          parseAs: "blob",
-        }),
-      ),
-    onSuccess: (csv) => {
-      const url = URL.createObjectURL(csv)
-      const link = document.createElement("a")
-      link.href = url
-      link.download = "assortment-gaps.csv"
-      link.click()
-      URL.revokeObjectURL(url)
-    },
   })
 }
