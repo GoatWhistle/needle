@@ -21,6 +21,7 @@ test("storefront preserves buyer results without exposing team diagnostics", asy
   expect(calls).not.toContain("/api/v1/model-status")
   for (const path of [
     "model-status",
+    "search/00000000-0000-0000-0000-000000000000/trace",
     "evaluation/runs",
     "metrics",
     "proposals",
@@ -31,7 +32,12 @@ test("storefront preserves buyer results without exposing team diagnostics", asy
   expect((await request.get("/api/v1/families/-528223/positions")).ok()).toBe(true)
   const metrics = await request.get("/api/v1/store/metrics?synthetic=false")
   expect(metrics.ok()).toBe(true)
-  expect(await metrics.json()).not.toHaveProperty("measurements")
+  const publicReport = await metrics.json()
+  expect(publicReport).not.toHaveProperty("measurements")
+  expect(publicReport).toEqual(await (await request.get("/api/v1/store/metrics")).json())
+  for (const path of ["evaluation/search", "analysis"]) {
+    expect((await request.post("/api/v1/" + path, { data: {} })).status()).toBe(404)
+  }
 })
 
 test("landing page only runs a search when the shopper chooses an example", async ({ page }) => {
