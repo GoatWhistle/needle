@@ -26,7 +26,7 @@ test.describe("buyer demo shell", () => {
     await model.press("Escape")
     await expect(model).toBeHidden()
     await expect(demo).toBeFocused()
-    await expect(page.getByRole("contentinfo")).toHaveCount(0)
+    await expect(page.getByRole("contentinfo")).toBeVisible()
     await expect(
       page.getByRole("banner").getByRole("combobox", { name: search.label }),
     ).toBeVisible()

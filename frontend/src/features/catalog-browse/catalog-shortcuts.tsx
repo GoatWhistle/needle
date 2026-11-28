@@ -2,7 +2,7 @@ import { useTranslation } from "@/shared/i18n"
 import { Button, type IconName, ScrollArea, SectionHeader } from "@/shared/ui"
 import styles from "./catalog-shortcuts.module.css"
 
-const categories = ["office", "antivirus", "os", "backup", "servers", "laptops"] as const
+export const categories = ["office", "antivirus", "os", "backup", "servers", "laptops"] as const
 const categoryIcons = {
   os: "monitor",
   antivirus: "shield",
