@@ -52,16 +52,21 @@ async def check_catalog(url: str, initial_data: Path) -> None:
                        (SELECT count(*) FROM synonym WHERE origin = 'catalog')
             """)
             row = await cur.fetchone()
-            assert row is not None and row[:4] == (136040, 4413, 16, 37)
+            assert row is not None and row[:4] == (136040, 4413, 16, 31)
             assert isinstance(row[4], int) and row[4] > 0
             counts = await conn.execute(
                 "SELECT origin, count(*) FROM upsell_rule GROUP BY origin ORDER BY origin"
             )
-            assert await counts.fetchall() == [("briefing", 4), ("model", 27), ("team", 6)]
+            assert await counts.fetchall() == [("briefing", 4), ("model", 21), ("team", 6)]
+            relations = await conn.execute(
+                "SELECT count(*) FROM relation WHERE kind = 'compatible' AND source_title <> ''"
+            )
+            assert await relations.fetchone() == (6,)
 
 
 def test_full_feed_is_atomic_across_concurrent_seeders(database_url: str, tmp_path: Path) -> None:
     baseline = json.loads((DATA / "upsell" / "candidates-v1.json").read_bytes())["existing_rules"]
     (tmp_path / "feed").symlink_to(DATA / "feed", target_is_directory=True)
     (tmp_path / "upsell_rules.json").write_text(json.dumps(baseline))
+    (tmp_path / "vendor_relations.json").write_text("[]")
     asyncio.run(check_catalog(database_url, tmp_path))
