@@ -1,3 +1,4 @@
+import asyncio
 from dataclasses import replace
 from datetime import UTC, datetime
 from typing import Literal
@@ -6,12 +7,18 @@ from uuid import UUID
 from app.domain.license_constraints import LicenseConstraints
 from app.domain.search import Intent
 from app.domain.search_alias import SearchAlias
+from app.usecase.category_evidence import suggestion_ids
+from app.usecase.dto import Customer
 from app.usecase.search_repair import SearchRepair
-from app.usecase.search_results import SearchResult
+from app.usecase.search_results import Product, SearchResult
 from app.usecase.search_rules import SearchRules
 
 
 class Search(SearchRules):
+    async def profiles(self) -> list[Customer]:
+        async with self.uow() as tx:
+            return await tx.customers.demo_profiles()
+
     async def execute(
         self,
         query: str,
@@ -60,3 +67,11 @@ class Search(SearchRules):
                 await tx.journal.append(result.record(datetime.now(UTC), synthetic=synthetic))
                 await tx.commit()
         return result
+
+    async def suggest(self, prefix: str, limit: int) -> list[Product]:
+        ids = await asyncio.to_thread(self.suggestions.families, prefix, limit)
+        if len(prefix.strip()) >= 3:
+            intent = await asyncio.to_thread(self.infer, prefix, self.catalog)
+            ids = suggestion_ids(prefix, intent, self.catalog, ids)
+        async with self.uow() as tx:
+            return list((await self.display.products(tx.view, ids[:limit], ())).values())

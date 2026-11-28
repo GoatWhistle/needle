@@ -14,8 +14,7 @@ from app.domain.retrieval import baseline_results, reciprocal_rank
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
 from app.domain.search_alias import SearchAlias, alias_intent
 from app.usecase.buyer_context import BuyerContext
-from app.usecase.category_evidence import scope_absence, suggestion_ids, trace_scope
-from app.usecase.dto import Customer
+from app.usecase.category_evidence import scope_absence, trace_scope
 from app.usecase.fill_trace import fill_trace
 from app.usecase.interface import Embeddings
 from app.usecase.interface.index import SuggestionIndex, TextIndex, VectorIndex
@@ -24,7 +23,7 @@ from app.usecase.interface.tasks import TaskProviders
 from app.usecase.license_selection import license_groups
 from app.usecase.merchandising import Merchandising
 from app.usecase.online_search import Trace, rank_online
-from app.usecase.search_results import Product, SearchResult
+from app.usecase.search_results import SearchResult
 
 
 class SearchRules:
@@ -58,10 +57,6 @@ class SearchRules:
         self.assemble = assemble
         self.display = Merchandising(catalog)
 
-    async def profiles(self) -> list[Customer]:
-        async with self.uow() as tx:
-            return await tx.customers.demo_profiles()
-
     async def _rules(
         self,
         query: str,
@@ -83,14 +78,8 @@ class SearchRules:
         def trace(name: str, **detail: object) -> None:
             nonlocal previous
             now = perf_counter()
-            steps.append(
-                {
-                    "name": name,
-                    "source": "rules",
-                    "duration_ms": round((now - previous) * 1000, 2),
-                    **detail,
-                }
-            )
+            duration_ms = round((now - previous) * 1000, 2)
+            steps.append({"name": name, "source": "rules", "duration_ms": duration_ms, **detail})
             previous = now
 
         customer = None
@@ -170,7 +159,6 @@ class SearchRules:
                 and not any(self.catalog.families[f].available_count for f in pool),
             )
         buyer = BuyerContext(customer, self.catalog)
-        search_id = uuid4()
         async with self.uow() as tx:
             if smart:
                 needs_license_check = any(
@@ -223,8 +211,8 @@ class SearchRules:
                 "model_calls": sum(step.get("model_calls", 0) for step in steps),
                 **fill_trace(groups, baseline=not smart),
             }
-            result = SearchResult(
-                search_id=search_id,
+            return SearchResult(
+                search_id=uuid4(),
                 session_id=session_id,
                 query=query,
                 engine=engine,
@@ -239,7 +227,6 @@ class SearchRules:
                 available_count=count,
                 trace=history,
             )
-        return result
 
     async def _retrieve(self, intent: Intent, query: str, trace: Trace) -> list[Hit]:
         lexical, encoded = await asyncio.gather(
@@ -258,11 +245,3 @@ class SearchRules:
             fused_ids=[h.id for h in hits if h.kind == "family"],
         )
         return hits
-
-    async def suggest(self, prefix: str, limit: int) -> list[Product]:
-        ids = await asyncio.to_thread(self.suggestions.families, prefix, limit)
-        if len(prefix.strip()) >= 3:
-            intent = await asyncio.to_thread(self.infer, prefix, self.catalog)
-            ids = suggestion_ids(prefix, intent, self.catalog, ids)
-        async with self.uow() as tx:
-            return list((await self.display.products(tx.view, ids[:limit], ())).values())
