@@ -142,7 +142,7 @@ def summarize(samples: list[JsonSchema]) -> JsonSchema:
 
 def run(args: argparse.Namespace) -> None:
     filename, key = FILES[args.suite]
-    label_bytes = (ROOT / filename).read_bytes()
+    label_bytes = (args.labels or ROOT / filename).read_bytes()
     labels = json.loads(label_bytes)[key]
     if args.suite == "tz":
         labels = labels[7:] if args.controls else labels[:7]
@@ -197,9 +197,10 @@ def main() -> None:
     parser.add_argument("--namespace", required=True)
     parser.add_argument("--build", required=True)
     parser.add_argument("--controls", action="store_true")
+    parser.add_argument("--labels", type=Path)
     args = parser.parse_args()
-    if args.controls and args.suite != "tz":
-        parser.error("--controls requires the tz suite")
+    if (args.controls or args.labels) and args.suite != "tz":
+        parser.error("--controls and --labels are valid only for the tz suite")
     run(args)
 
 
