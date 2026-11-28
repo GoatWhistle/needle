@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useCallback, useLayoutEffect, useRef, useState } from "react"
 import { ApiError } from "@/shared/api"
 import { recordClip } from "./record-clip"
 
@@ -46,7 +46,13 @@ export function useVoiceRecorder({ maxSeconds, transcribe, onTranscript }: Recor
   useLayoutEffect(() => {
     callbacks.current = { transcribe, onTranscript }
   }, [transcribe, onTranscript])
-  useEffect(() => () => active.current?.controller.abort(), [])
+  useLayoutEffect(
+    () => () => {
+      active.current?.controller.abort()
+      active.current = null
+    },
+    [],
+  )
 
   async function capture(session: RecordingSession) {
     const { signal } = session.controller
@@ -70,8 +76,10 @@ export function useVoiceRecorder({ maxSeconds, transcribe, onTranscript }: Recor
       signal.throwIfAborted()
       delete session.stop
       setState({ phase: "transcribing" })
-      const transcript = await callbacks.current.transcribe(clip, signal)
+      const transcript = (await callbacks.current.transcribe(clip, signal)).trim()
       signal.throwIfAborted()
+      if (!transcript) throw new ApiError(422, "no_speech")
+      active.current = null
       setState({ phase: "idle", transcript })
       callbacks.current.onTranscript(transcript)
     } catch (error) {
@@ -91,13 +99,13 @@ export function useVoiceRecorder({ maxSeconds, transcribe, onTranscript }: Recor
     void start(session)
   }
 
-  function cancel() {
+  const cancel = useCallback(() => {
     const session = active.current
     if (!session) return
     active.current = null
     session.controller.abort()
     setState({ phase: "idle", cancelled: true })
-  }
+  }, [])
 
   return { state, toggle, cancel }
 }

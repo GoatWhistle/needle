@@ -5,7 +5,7 @@ import { CatalogLanding } from "@/features/catalog-browse/catalog-landing"
 import { CatalogShortcuts } from "@/features/catalog-browse/catalog-shortcuts"
 import { buyerProfileId } from "@/features/catalog-search/buyer-profile"
 import { SearchForm } from "@/features/catalog-search/search-form"
-import { VoiceButton } from "@/features/voice-input"
+import { VoiceButton, type VoiceButtonHandle } from "@/features/voice-input"
 import { useDemoRequest } from "@/shared/demo-layer"
 import { useDocumentTitle, useTranslation } from "@/shared/i18n"
 import { prefersReducedMotion } from "@/shared/motion"
@@ -20,6 +20,7 @@ export function SearchPage() {
   const [params, setParams] = useSearchParams()
   const searchHost = useOutletContext<HTMLDivElement | null>()
   const queryControl = useRef<SearchComboboxHandle>(null)
+  const voiceControl = useRef<VoiceButtonHandle>(null)
   const legacy = (params.get("compare") ?? "").trim().slice(0, 256)
   const term = (params.get("q") ?? "").trim() || legacy
   const literal = params.get("literal") === "1"
@@ -32,8 +33,12 @@ export function SearchPage() {
   useEffect(() => setValue(term), [term])
   useDemoRequest(legacy ? "1" : null)
   const result = useAnswer(term, customerId, literal)
-  function submit(query: string) {
+  function updateDraft(query: string) {
+    voiceControl.current?.cancel()
     setValue(query)
+  }
+  function submit(query: string) {
+    updateDraft(query)
     const next = new URLSearchParams(params)
     next.delete("literal")
     next.delete("compare")
@@ -49,10 +54,15 @@ export function SearchPage() {
     <SearchForm
       ref={queryControl}
       value={value}
-      onChange={setValue}
+      onChange={updateDraft}
       onSearch={submit}
-      pending={result.isFetching}
-      endSlot={<VoiceButton onTranscript={(query) => queryControl.current?.submitQuery(query)} />}
+      pending={result.isFetching && value.trim() === term}
+      endSlot={
+        <VoiceButton
+          ref={voiceControl}
+          onTranscript={(query) => queryControl.current?.submitQuery(query)}
+        />
+      }
     />
   )
   const masthead = (

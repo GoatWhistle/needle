@@ -1,1 +1,1 @@
-export { VoiceButton } from "./voice-button/voice-button"
+export { VoiceButton, type VoiceButtonHandle } from "./voice-button/voice-button"

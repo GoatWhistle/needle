@@ -1,8 +1,9 @@
 import { resolve } from "node:path"
 import AxeBuilder from "@axe-core/playwright"
-import { expect, type Page, test } from "@playwright/test"
+import { expect, type Page, type Request, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
-import copy from "../src/shared/i18n/locales/en/search.json" with { type: "json" }
+import en from "../src/shared/i18n/locales/en/search.json" with { type: "json" }
+import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 
 const E2E_URL = process.env.E2E_BASE_URL
 const WAV = process.env.E2E_VOICE_WAV
@@ -12,19 +13,26 @@ const STATUS = "/api/v1/speech/status"
 const TRANSCRIPTIONS = "/api/v1/speech/transcriptions"
 const SEARCH = "/api/v1/search"
 const INITIAL_QUERY = "Astra Linux"
+const PROFILE = 7
+const COPY = { en, ru }
 const START_VIEWS = [
-  { view: "landing", route: "/search" },
-  { view: "catalog", route: "/search?view=catalog" },
-  { view: "results", route: `/search?${new URLSearchParams({ q: INITIAL_QUERY })}` },
-]
+  { view: "landing", params: {}, theme: "light", locale: "en" },
+  { view: "catalog", params: { view: "catalog" }, theme: "light", locale: "ru" },
+  { view: "results", params: { q: INITIAL_QUERY }, theme: "dark", locale: "en" },
+  { view: "landing", params: {}, theme: "dark", locale: "ru" },
+] as const
 
 type SearchResult = components["schemas"]["SearchResponse"]
 
-async function loadSearch(page: Page, route: string) {
-  await page.addInitScript(() => {
-    localStorage.setItem("app-locale", "en")
-    localStorage.setItem("needle.use-model", "false")
-  })
+async function loadSearch(page: Page, route: string, theme = "light", locale = "en") {
+  await page.addInitScript(
+    ({ theme, locale }) => {
+      localStorage.setItem("app-theme", theme)
+      localStorage.setItem("app-locale", locale)
+      localStorage.setItem("needle.use-model", "false")
+    },
+    { theme, locale },
+  )
   const status = page.waitForResponse((response) => new URL(response.url()).pathname === STATUS)
   await page.goto(route)
   const response = await status
@@ -35,6 +43,10 @@ async function loadSearch(page: Page, route: string) {
 
 function firstFamily(response: SearchResult) {
   return response.groups.flatMap((group) => group.products)[0]?.family_id
+}
+
+function isSearch(request: Request) {
+  return new URL(request.url()).pathname === SEARCH && request.method() === "POST"
 }
 
 test.use({
@@ -57,39 +69,49 @@ test.describe("voice-enabled search", () => {
   )
 
   for (const width of [375, 1440]) {
-    for (const { view, route } of START_VIEWS) {
-      test(`transcribes and searches from ${view} at ${width}px`, async ({ page }) => {
+    for (const { view, params, theme, locale } of START_VIEWS) {
+      test(`transcribes and searches from ${view} at ${width}px ${theme} ${locale}`, async ({
+        page,
+      }) => {
+        const copy = COPY[locale]
+        const route = `/search?${new URLSearchParams({ ...params, profile: String(PROFILE) })}`
         await page.setViewportSize({ width, height: 900 })
-        expect(await loadSearch(page, route)).toMatchObject({ available: true, max_seconds: 15 })
+        expect(await loadSearch(page, route, theme, locale)).toMatchObject({
+          available: true,
+          max_seconds: 15,
+        })
+        await expect(page.locator("html")).toHaveAttribute("data-theme", theme)
+        await expect(page.locator("html")).toHaveAttribute("lang", locale)
 
         const header = page.getByRole("banner")
         const mic = header.getByRole("button", { name: copy.voice.label })
         const input = header.getByRole("combobox", { name: copy.label })
         await expect(mic).toHaveCount(1)
         await expect(input).toHaveCount(1)
-        if (view === "results")
+        if (view === "results") {
           await expect(page.locator("#search-query")).toHaveText(INITIAL_QUERY)
+          await expect(header.getByRole("button", { name: copy.clear })).toBeVisible()
+        }
 
-        const baseline = await page.request.post("/api/v1/evaluation/search", {
-          data: { query: QUERY, use_model: false },
+        const requests: Request[] = []
+        page.on("request", (request) => {
+          if (isSearch(request)) requests.push(request)
         })
-        expect(baseline.ok()).toBe(true)
-        const typed: SearchResult = await baseline.json()
-        expect(firstFamily(typed)).toBeDefined()
-
-        await mic.focus()
+        await input.focus()
+        await page.keyboard.press("Tab")
+        if (view === "results") await page.keyboard.press("Tab")
+        await expect(mic).toBeFocused()
+        expect(await mic.evaluate((button) => button.matches(":focus-visible"))).toBe(true)
         await page.keyboard.press("Space")
         await expect(mic).toHaveAttribute("aria-pressed", "true")
         await expect(
           mic.getByText(copy.voice.timer.replace("{{seconds, number}}", String(SAMPLE_SECONDS))),
         ).toBeVisible()
+        expect(requests).toHaveLength(0)
         const transcription = page.waitForResponse(
           (response) => new URL(response.url()).pathname === TRANSCRIPTIONS,
         )
-        const search = page.waitForResponse(
-          (response) =>
-            new URL(response.url()).pathname === SEARCH && response.request().method() === "POST",
-        )
+        const search = page.waitForResponse((response) => isSearch(response.request()))
         await page.keyboard.press("Enter")
 
         const recognized = await transcription
@@ -102,12 +124,33 @@ test.describe("voice-enabled search", () => {
 
         const results = await search
         expect(results.ok(), await results.text()).toBe(true)
-        expect(results.request().postDataJSON()).toMatchObject({ query: clip.text })
-        expect(firstFamily(await results.json())).toBe(firstFamily(typed))
+        const voiceFamily = firstFamily(await results.json())
+        expect(voiceFamily).toBeDefined()
+        const voicePayload = results.request().postDataJSON()
+        expect(voicePayload).toMatchObject({
+          query: clip.text,
+          customer_id: PROFILE,
+          use_model: false,
+          literal: false,
+          engine: "smart",
+        })
         await expect(input).toHaveValue(clip.text)
         await expect(input).toBeFocused()
         await expect(input).toHaveAttribute("aria-expanded", "false")
         await expect(mic).toHaveCount(1)
+        await expect(page.locator("#search-query")).toHaveText(clip.text)
+        expect(requests).toHaveLength(1)
+
+        const typedSearch = page.waitForResponse((response) => isSearch(response.request()))
+        await header.getByRole("button", { name: copy.clear }).click()
+        await input.fill(clip.text)
+        await input.press("Enter")
+        const typed = await typedSearch
+        expect(typed.ok(), await typed.text()).toBe(true)
+        expect(typed.request().postDataJSON()).toEqual(voicePayload)
+        expect(firstFamily(await typed.json())).toBe(voiceFamily)
+        expect(requests).toHaveLength(2)
+        test.info().annotations.push({ type: "first-family-id", description: String(voiceFamily) })
 
         const audit = await new AxeBuilder({ page })
           .include("header")
@@ -119,7 +162,7 @@ test.describe("voice-enabled search", () => {
   }
 })
 
-test("the disabled voice endpoint returns HTTP 200 and the header has no microphone", async ({
+test("with voice disabled the microphone stays hidden and typed search still runs", async ({
   page,
 }) => {
   test.skip(!E2E_URL || process.env.E2E_VOICE_DISABLED !== "1", "Requires the voice-disabled stand")
@@ -129,6 +172,14 @@ test("the disabled voice endpoint returns HTTP 200 and the header has no microph
     max_seconds: 15,
   })
   const header = page.getByRole("banner")
-  await expect(header.getByRole("combobox", { name: copy.label })).toBeVisible()
-  await expect(header.getByRole("button", { name: copy.voice.label })).toHaveCount(0)
+  const input = header.getByRole("combobox", { name: en.label })
+  await expect(input).toBeVisible()
+  await expect(header.getByRole("button", { name: en.voice.label })).toHaveCount(0)
+  const search = page.waitForResponse((response) => isSearch(response.request()))
+  await input.fill(INITIAL_QUERY)
+  await input.press("Enter")
+  const response = await search
+  expect(response.ok(), await response.text()).toBe(true)
+  expect(firstFamily(await response.json())).toBeDefined()
+  await expect(page.locator("#search-query")).toHaveText(INITIAL_QUERY)
 })
