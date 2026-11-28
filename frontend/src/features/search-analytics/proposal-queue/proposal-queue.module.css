@@ -10,29 +10,8 @@
   composes: secondaryText from "../../../shared/styles/compose.module.css";
 }
 
-.current {
-  display: grid;
-  gap: var(--space-8);
-  overflow-wrap: anywhere;
-}
-
-.current ul {
-  display: grid;
-  gap: var(--space-12);
-  list-style: none;
-  padding: 0;
-}
-
-.current li {
-  display: grid;
-  gap: var(--space-8);
-  padding-block: var(--space-12);
-  border-block-start: var(--hairline) solid var(--border-subtle);
-}
-
 .source,
-.usage,
-.outcome {
+.usage {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -97,10 +76,6 @@
 
 .scores thead th:first-child {
   inline-size: 43%;
-}
-.current strong svg {
-  display: inline-block;
-  vertical-align: middle;
 }
 .cards {
   grid-auto-flow: row dense;

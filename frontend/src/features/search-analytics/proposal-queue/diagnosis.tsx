@@ -1,20 +1,13 @@
 import { useTranslation } from "@/shared/i18n"
-import { Disclosure, Icon, StatusBadge } from "@/shared/ui"
-import { ProposalEvidence } from "./proposal-evidence"
+import { StatusBadge } from "@/shared/ui"
 import styles from "./proposal-queue.module.css"
 import { Telemetry } from "./telemetry"
 
-const modes = {
+export const modeLabels = {
   live: "staff:diagnosis.live",
   cached: "staff:diagnosis.cached",
   rules: "staff:diagnosis.rules",
   unknown: "staff:diagnosis.unknown",
-} as const
-
-const verdicts = {
-  selected: "staff:proof.selected",
-  passed: "staff:proof.passed",
-  rejected: "staff:diagnosis.rejected",
 } as const
 
 const reasons = {
@@ -24,13 +17,13 @@ const reasons = {
   cache_miss: "staff:diagnosis.cacheMiss",
 } as const
 
-function record(value: unknown): Record<string, unknown> {
+export function record(value: unknown): Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : {}
 }
 
-function diagnosisMode(step: Record<string, unknown>): keyof typeof modes {
+export function diagnosisMode(step: Record<string, unknown>): keyof typeof modeLabels {
   if (step.mode === "live" || step.mode === "cached" || step.mode === "rules") return step.mode
   if (step.source === "observed_reformulation" || step.source === "rules") return "rules"
   if (step.source === "model" && typeof step.cached === "boolean")
@@ -46,7 +39,7 @@ export function Diagnosis({ value }: { value: unknown }) {
   return (
     <div className={styles.diagnosis}>
       <div className={styles.source}>
-        <StatusBadge>{t(modes[mode])}</StatusBadge>
+        <StatusBadge>{t(modeLabels[mode])}</StatusBadge>
         {mode === "rules" && step.cached === true && (
           <span>{t("staff:diagnosis.cachedAttempt")}</span>
         )}
@@ -54,56 +47,5 @@ export function Diagnosis({ value }: { value: unknown }) {
       {reason && <p>{t(reason)}</p>}
       <Telemetry step={step} />
     </div>
-  )
-}
-
-export function AnalysisSteps({ steps }: { steps: readonly Record<string, unknown>[] }) {
-  const { t } = useTranslation()
-  if (steps.length === 0) return null
-  return (
-    <section className={styles.current} aria-labelledby="current-check-heading">
-      <strong id="current-check-heading">{t("staff:diagnosis.current")}</strong>
-      <ul>
-        {steps.map((step) => (
-          <li key={[step.query, step.family_id, step.checked_at].join("/")}>
-            <div className={styles.outcome}>
-              {typeof step.query === "string" && (
-                <strong>
-                  <bdi>
-                    {typeof step.target_name === "string" ? (
-                      <>
-                        {step.query} <Icon name="arrow-right" size="sm" /> {step.target_name}
-                      </>
-                    ) : (
-                      step.query
-                    )}
-                  </bdi>
-                </strong>
-              )}
-              {typeof step.verified === "boolean" && (
-                <StatusBadge tone={step.verified ? "success" : "warning"}>
-                  {t(step.verified ? "staff:diagnosis.verified" : "staff:diagnosis.rejected")}
-                </StatusBadge>
-              )}
-            </div>
-            {typeof step.verdict === "string" && step.verdict in verdicts && (
-              <span>{t(verdicts[step.verdict as keyof typeof verdicts])}</span>
-            )}
-            <Diagnosis value={step} />
-            {step.evidence &&
-            typeof step.evidence === "object" &&
-            "sample_size" in step.evidence &&
-            typeof step.evidence.sample_size === "number" ? (
-              <Disclosure
-                lazy
-                label={t("staff:proposals.sample", { count: step.evidence.sample_size })}
-              >
-                <ProposalEvidence evidence={record(step.evidence)} />
-              </Disclosure>
-            ) : null}
-          </li>
-        ))}
-      </ul>
-    </section>
   )
 }
