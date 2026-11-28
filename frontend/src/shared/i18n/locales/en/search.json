@@ -204,6 +204,8 @@
     "platform": "Platform compatibility"
   },
   "noVerifiedOffers": "No verified licences found",
+  "vendorVerified": "Compatible according to the vendor",
+  "vendorVerifiedNote": "Compatibility is confirmed by joint testing protocols. The link under each card opens the document.",
   "unverifiedOffers": "To be confirmed",
   "suggestEmpty": "No suggestions. Press Enter to search the whole catalogue.",
   "suggestLoading": "Looking for suggestions",

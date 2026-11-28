@@ -5,7 +5,7 @@ from psycopg import AsyncConnection
 from psycopg.rows import class_row, scalar_row
 
 from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
-from app.usecase.dto import LicenseOffer, Position, UpsellRule, VectorRecord
+from app.usecase.dto import LicenseOffer, Position, UpsellRule, VectorRecord, VendorRelation
 from app.usecase.interface.storefront_offer import StorefrontOffer
 from app.usecase.interface.variant_inventory import VariantOffer
 
@@ -149,6 +149,21 @@ class PostgresView:
                 WHERE category_id = ANY(%s) ORDER BY category_id, needed_category_id
             """,
                 (list(category_ids),),
+            )
+            return await cur.fetchall()
+
+    async def relations(self, family_ids: Sequence[int]) -> list[VendorRelation]:
+        async with self.conn.cursor(row_factory=class_row(VendorRelation)) as cur:
+            await cur.execute(
+                """
+                SELECT from_family_id, to_family_id, kind, source_url,
+                    coalesce(source_title, '') AS source_title,
+                    coalesce(source_quote, '') AS source_quote
+                FROM relation
+                WHERE from_family_id = ANY(%s) AND kind = 'compatible'
+                ORDER BY from_family_id, to_family_id
+            """,
+                (list(family_ids),),
             )
             return await cur.fetchall()
 

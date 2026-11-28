@@ -492,6 +492,11 @@ export interface components {
             products: components["schemas"]["ProductSchema"][];
             /** Reason Code */
             reason_code?: string | null;
+            /**
+             * Evidence
+             * @default []
+             */
+            evidence: components["schemas"]["RelationEvidenceSchema"][];
         };
         /** BrowsePageSchema */
         BrowsePageSchema: {
@@ -1059,6 +1064,17 @@ export interface components {
             count: number;
             /** Decoded */
             decoded?: string | null;
+        };
+        /** RelationEvidenceSchema */
+        RelationEvidenceSchema: {
+            /** Family Id */
+            family_id: number;
+            /** Source Url */
+            source_url: string;
+            /** Source Title */
+            source_title: string;
+            /** Source Quote */
+            source_quote: string;
         };
         /** ReviewInput */
         ReviewInput: {

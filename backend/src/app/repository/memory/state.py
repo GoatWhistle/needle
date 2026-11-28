@@ -3,7 +3,15 @@ from dataclasses import dataclass, field
 
 from app.repository.memory.activity import MemoryJournal, MemoryModelCache, MemoryProposals
 from app.repository.memory.assortment import MemoryAssortment
-from app.usecase.dto import Catalog, Customer, Position, Synonym, UpsellRule, VectorRecord
+from app.usecase.dto import (
+    Catalog,
+    Customer,
+    Position,
+    Synonym,
+    UpsellRule,
+    VectorRecord,
+    VendorRelation,
+)
 from app.usecase.interface.enrichment import Enrichment
 
 
@@ -70,12 +78,18 @@ class MemoryLexicon:
 @dataclass(slots=True)
 class MemoryUpsell:
     rules: list[UpsellRule] = field(default_factory=list)
+    relations: list[VendorRelation] = field(default_factory=list)
 
     async def save(self, rules: Iterable[UpsellRule]) -> None:
         existing = {(rule.category_id, rule.needed_category_id): rule for rule in self.rules}
         for rule in rules:
             existing.setdefault((rule.category_id, rule.needed_category_id), rule)
         self.rules = list(existing.values())
+
+    async def save_relations(self, relations: Iterable[VendorRelation]) -> None:
+        existing = {(r.from_family_id, r.to_family_id, r.kind): r for r in self.relations}
+        existing.update({(r.from_family_id, r.to_family_id, r.kind): r for r in relations})
+        self.relations = sorted(existing.values(), key=lambda r: (r.from_family_id, r.to_family_id))
 
 
 @dataclass(slots=True)

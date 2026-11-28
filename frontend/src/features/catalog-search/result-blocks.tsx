@@ -10,6 +10,7 @@ const titles = {
   requested: "search:sought",
   complements: "search:complements",
   unverified: "search:unverifiedOffers",
+  vendor_verified: "search:vendorVerified",
 } as const
 
 const complementReasons = {
@@ -63,8 +64,14 @@ export function ResultBlocks({
       <section className={styles.section} key={key}>
         <SectionHeader id={`block-${block.kind}-${block.products[0]?.family_id}`} title={title} />
         {reasonKey ? <p>{t(reasonKey)}</p> : catalogReason && <p lang="ru">{catalogReason}</p>}
-        {block.kind === "complements" ? (
-          <ComplementStrip label={title} products={block.products} onClick={onClick} />
+        {block.kind === "vendor_verified" && <p>{t("search:vendorVerifiedNote")}</p>}
+        {block.kind === "complements" || block.kind === "vendor_verified" ? (
+          <ComplementStrip
+            label={title}
+            products={block.products}
+            onClick={onClick}
+            evidence={block.evidence}
+          />
         ) : (
           <OfferList products={block.products} onClick={onClick} />
         )}

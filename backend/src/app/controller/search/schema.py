@@ -103,11 +103,19 @@ class GroupSchema(ResultSchema):
     shortfall: int
 
 
+class RelationEvidenceSchema(ResultSchema):
+    family_id: int
+    source_url: str
+    source_title: str
+    source_quote: str
+
+
 class BlockSchema(ResultSchema):
     kind: str
     reason: str
     products: list[ProductSchema]
     reason_code: str | None = None
+    evidence: list[RelationEvidenceSchema] = []
 
 
 class PurchaseConstraintSchema(ResultSchema):

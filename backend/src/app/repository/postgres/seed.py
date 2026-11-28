@@ -3,7 +3,7 @@ from collections.abc import Iterable
 from psycopg import AsyncConnection
 from psycopg.rows import class_row
 
-from app.usecase.dto import Customer, Synonym, UpsellRule
+from app.usecase.dto import Customer, Synonym, UpsellRule, VendorRelation
 
 COPY_TERMS = """
 COPY synonym (text, normalized, vendor_id, family_id, category_id, origin) FROM STDIN
@@ -75,6 +75,26 @@ class PostgresUpsell:
                 INSERT INTO upsell_rule (category_id, needed_category_id, reason, origin)
                 VALUES (%s, %s, %s, %s)
                 ON CONFLICT (category_id, needed_category_id) DO NOTHING
+                """,
+                rows,
+            )
+
+    async def save_relations(self, relations: Iterable[VendorRelation]) -> None:
+        rows = sorted(
+            (r.from_family_id, r.to_family_id, r.kind, r.source_url, r.source_quote, r.source_title)
+            for r in relations
+        )
+        async with self.conn.cursor() as cur:
+            await cur.executemany(
+                """
+                INSERT INTO relation (
+                    from_family_id, to_family_id, kind, source_url, source_quote, source_title
+                )
+                VALUES (%s, %s, %s, %s, %s, %s)
+                ON CONFLICT (from_family_id, to_family_id, kind) DO UPDATE SET
+                    source_url = EXCLUDED.source_url,
+                    source_quote = EXCLUDED.source_quote,
+                    source_title = EXCLUDED.source_title
                 """,
                 rows,
             )

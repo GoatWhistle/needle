@@ -3,7 +3,7 @@ from collections.abc import Iterator, Sequence
 from random import Random
 
 from app.domain.catalog_identity import catalog_key
-from app.usecase.dto import Catalog, Customer, Synonym, UpsellRule
+from app.usecase.dto import Catalog, Customer, Synonym, UpsellRule, VendorRelation
 from app.usecase.interface.storage import Feed, UnitOfWorkFactory
 
 
@@ -49,7 +49,13 @@ class ImportCatalog:
         self.uow = uow
         self.feed = feed
 
-    async def execute(self, *, expected_digest: str, rules: Sequence[UpsellRule]) -> bool:
+    async def execute(
+        self,
+        *,
+        expected_digest: str,
+        rules: Sequence[UpsellRule],
+        relations: Sequence[VendorRelation] = (),
+    ) -> bool:
         if self.feed.digest() != expected_digest:
             raise ValueError("Catalog feed checksum mismatch")
         async with self.uow() as tx:
@@ -61,5 +67,6 @@ class ImportCatalog:
                 await tx.lexicon.add_catalog_terms(catalog_terms(catalog))
                 await tx.customers.save(profiles(catalog))
             await tx.upsell.save(rules)
+            await tx.upsell.save_relations(relations)
             await tx.commit()
         return imported

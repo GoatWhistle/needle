@@ -77,6 +77,16 @@ class UpsellRule:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class VendorRelation:
+    from_family_id: int
+    to_family_id: int
+    kind: str
+    source_url: str
+    source_title: str
+    source_quote: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Customer:
     id: int
     name: str

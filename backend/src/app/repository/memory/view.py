@@ -5,7 +5,7 @@ from dataclasses import replace
 from app.domain.catalog import available, representative, synthetic_signals
 from app.domain.search import SearchCatalog, SearchCategory, SearchFamily, Term
 from app.repository.memory.state import MemoryState
-from app.usecase.dto import LicenseOffer, Position, UpsellRule, VectorRecord
+from app.usecase.dto import LicenseOffer, Position, UpsellRule, VectorRecord, VendorRelation
 from app.usecase.interface.storefront_offer import StorefrontOffer
 from app.usecase.interface.variant_inventory import VariantOffer
 
@@ -135,6 +135,13 @@ class MemoryView:
 
     async def rules(self, category_ids: Sequence[int]) -> list[UpsellRule]:
         return [r for r in self.state.upsell.rules if r.category_id in category_ids]
+
+    async def relations(self, family_ids: Sequence[int]) -> list[VendorRelation]:
+        return [
+            r
+            for r in self.state.upsell.relations
+            if r.from_family_id in family_ids and r.kind == "compatible"
+        ]
 
     async def promotions(self, category_ids: Sequence[int]) -> list[int]:
         content = self.state.catalog.content

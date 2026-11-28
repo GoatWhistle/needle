@@ -213,9 +213,7 @@ class SearchRules:
             products = {p.family_id: p for g in groups for p in g.products}
             count = sum(p.available for p in products.values())
             if smart and not count:
-                named = await named_products(
-                    self.display, tx.view, query, intent.attributes, buyer
-                )
+                named = await named_products(self.display, tx.view, query, intent.attributes, buyer)
                 if named is not None:
                     groups = [*groups, named]
                     products.update({p.family_id: p for p in named.products})
