@@ -96,3 +96,21 @@ def test_support_operator_purpose_stays_in_retrieval_query(query: str) -> None:
 )
 def test_support_purchase_requests_a_support_offer(query: str) -> None:
     assert [item.mode for item in parse_constraints(query).purchase] == ["support"]
+
+
+@pytest.mark.parametrize(
+    "title, part",
+    [
+        ("Microsoft Windows 11 Pro FQC-10572, электронный ключ", "FQC-10572"),
+        ("Microsoft Windows 11 Home (Домашняя) KW9-00664, электронный ключ", "KW9-00664"),
+    ],
+)
+def test_identified_retail_windows_activation_keys_are_standalone(title: str, part: str) -> None:
+    rules = parse_constraints("Windows").for_software()
+    facts = {"Тип лицензии": ["ESD"]}
+    (check,) = check_license(rules, title, facts)
+    assert (check.state, check.evidence, check.source) == ("verified", part, "title")
+    unverified = check_license(rules, title.replace(part, "ESD-UNKNOWN"), facts)
+    assert unverified[0].state == "unknown"
+    conflict = check_license(rules, title + " продление", facts)
+    assert conflict[0].state == "mismatch"

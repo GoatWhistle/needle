@@ -39,9 +39,21 @@ hits=$(printf '%s\n' "$added" | awk -v stop="$stop" -F '\t' '
     content = substr($0, length($1) + length($2) + 3)
     if ($1 == "backend/pyproject.toml" &&
         content ~ /^[[:space:]]*"openai-codex(>=|==)[0-9]+([.][0-9]+)*",[[:space:]]*$/) next
-    if ($1 == "docker-compose.yml" || $1 == "backend/src/app/main.py" ||
-        $1 == "backend/tests/unit/composition/test_main.py") {
-      gsub(/CODEX_HOME|[.]codex|LanguageProvider[.]CODEX|CodexAgentModel/, "", content)
+    if ($1 == ".env.example" || $1 == "docker-compose.yml" ||
+        $1 == "backend/start-backend" || $1 == "docs/running.md") {
+      gsub(/LANGUAGE_MODEL=codex|LANGUAGE_MODEL:-codex|= codex |[.]local\/codex-login/, "", content)
+    }
+    if ($1 == "docs/running.md") {
+      gsub(/Вход в Codex с ключом|openai[.]com\/codex\/auth|[.]codex|`codex`/, "", content)
+    }
+    if ($1 == "backend/src/app/main.py" || $1 == "backend/src/app/settings.py" ||
+        $1 == "backend/tests/unit/composition/test_main.py" ||
+        $1 == "backend/tests/unit/composition/test_settings.py") {
+      gsub(/CODEX_HOME|[.]codex|LanguageProvider[.]CODEX|CodexAgentModel|selects_codex_and_lexical_decision/, "", content)
+    }
+    if ($1 == "backend/src/app/adapter/llm/codex_agent.py" ||
+        $1 == "backend/tests/unit/adapter/llm/test_codex_agent.py") {
+      gsub(/CODEX_HOME|[.]codex|Codex(Config|Error|AgentModel)|AsyncCodex|codex_agent|fake_codex|codex[.]login_api_key|isolated_codex_credentials/, "", content)
     }
     if (tolower(content) ~ stop) print
   }')

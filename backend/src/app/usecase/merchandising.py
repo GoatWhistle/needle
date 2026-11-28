@@ -7,6 +7,7 @@ from app.domain.catalog import available, promotion, representative
 from app.domain.search import PlannedResults, SearchCatalog
 from app.domain.upsell import compatibility_attributes, complementary, coverage
 from app.usecase.buyer_context import BuyerContext
+from app.usecase.catalog_groups import group_cards
 from app.usecase.dto import Position, UpsellRule
 from app.usecase.interface.catalog_view import CatalogView
 from app.usecase.position_price import minimum_price
@@ -83,23 +84,13 @@ class Merchandising:
         buyer: BuyerContext | None = None,
         primary_id: int | None = None,
     ) -> list[Group]:
-        roles = {f.id: f.verdict for g in planned.groups for f in g.families}
+        roles = {
+            f.id: f.verdict
+            for g in planned.groups
+            for f in (g.candidates if g.model_ordered else g.families)
+        }
         products = await self.products(view, list(roles), attrs, verdicts=dict(roles), buyer=buyer)
-        result = []
-        for group in planned.groups:
-            cards = [products[f.id] for f in group.families if f.id in products]
-            if buyer:
-                cards = buyer.order_group(group, cards, attrs, primary_id)
-            result.append(
-                Group(
-                    label=group.label,
-                    vendor_fallback=group.vendor_fallback,
-                    category_id=group.category_id,
-                    shortfall=group.shortfall,
-                    products=cards,
-                )
-            )
-        return result
+        return group_cards(planned, products, self.catalog, attrs, buyer, primary_id)
 
     async def fill(
         self,
@@ -113,8 +104,10 @@ class Merchandising:
     ) -> tuple[list[Group], list[Block]]:
         groups, extra = prepared or (await self.groups(view, planned, attrs, buyer, primary_id), [])
         primary = next((p for g in groups for p in g.products if p.family_id == primary_id), None)
-        if primary_id is not None and primary is None and (
-            prepared is None or primary_id == planned.requested_family_id
+        if (
+            primary_id is not None
+            and primary is None
+            and (prepared is None or primary_id == planned.requested_family_id)
         ):
             primary = (await self.products(view, [primary_id], attrs, buyer=buyer)).get(primary_id)
         sources: list[Product | None] = []
@@ -124,14 +117,19 @@ class Merchandising:
         leads = [p for p in sources if p is not None]
         rules = await view.rules([p.category_id for p in leads]) if leads else []
         filled: list[Group] = []
-        for group, source in zip(groups, sources, strict=True):
+        for group, source, plan in zip(groups, sources, planned.groups, strict=True):
             priced = [
                 replace(p, role="exact" if p.verdict == "exact" else "replacement")
                 for p in group.products
                 if p.available and p.verdict in {"exact", "substitute"}
             ][:4]
             shortfall = 4 - len(priced)
-            allow_supplements = not (group.license_checked or planned.explicit_replacement or planned.purpose_scoped)
+            allow_supplements = not (
+                group.license_checked
+                or planned.explicit_replacement
+                or planned.purpose_scoped
+                or plan.model_ordered
+            )
             if source and shortfall and allow_supplements:
                 priced.extend(await self.supplements(view, source, rules, priced, shortfall, attrs))
             fallback = [

@@ -2,6 +2,8 @@ from dataclasses import dataclass
 from typing import Literal, Protocol
 
 from app.domain.inference import Usage
+from app.domain.model_selection import CandidateCard, ModelSelection
+from app.domain.query_reading import CatalogMap, QueryReading
 from app.domain.search import Intent, SearchFamily
 
 
@@ -63,3 +65,13 @@ class TaskProviders:
     judge: CandidateJudge
     enrichment: FamilyEnricher
     analyst: FailureAnalyst
+
+
+class QueryReader(Protocol):
+    async def read(self, query: str, catalog: CatalogMap) -> TaskAnswer[QueryReading]: ...
+
+
+class CandidateSelector(Protocol):
+    async def select(
+        self, query: str, reading: QueryReading | None, cards: tuple[CandidateCard, ...]
+    ) -> TaskAnswer[ModelSelection]: ...

@@ -1,6 +1,7 @@
 import json
 import tempfile
 from collections.abc import Mapping
+from pathlib import Path
 
 from openai_codex import ApprovalMode, AsyncCodex, CodexConfig, CodexError, Sandbox, TurnResult
 from openai_codex.types import ReasoningEffort, TurnStatus
@@ -19,16 +20,22 @@ ISOLATION_OVERRIDES = (
 
 
 class CodexAgentModel:
-    def __init__(self, models: Mapping[Tier, str] = DEFAULT_MODELS) -> None:
+    def __init__(
+        self, models: Mapping[Tier, str] = DEFAULT_MODELS, *, api_key: str | None = None
+    ) -> None:
         self._models = dict(models)
+        self._api_key = api_key
 
     @property
     def models(self) -> Mapping[Tier, str]:
         return self._models
 
     async def _run(self, request: StructuredRequest, cwd: str) -> TurnResult:
-        config = CodexConfig(config_overrides=ISOLATION_OVERRIDES, cwd=cwd)
+        env = {"CODEX_HOME": str(Path(cwd) / ".codex")} if self._api_key else None
+        config = CodexConfig(config_overrides=ISOLATION_OVERRIDES, cwd=cwd, env=env)
         async with AsyncCodex(config) as codex:
+            if self._api_key:
+                await codex.login_api_key(self._api_key)
             thread = await codex.thread_start(
                 approval_mode=ApprovalMode.deny_all,
                 base_instructions=request.system,
@@ -47,7 +54,7 @@ class CodexAgentModel:
         try:
             with tempfile.TemporaryDirectory(prefix="llm-agent-") as cwd:
                 result = await self._run(request, cwd)
-        except (CodexError, RuntimeError) as exc:
+        except (CodexError, OSError, RuntimeError) as exc:
             raise ModelFailure(f"Language model failed: {exc}") from exc
         if result.status != TurnStatus.completed or result.final_response is None:
             reason = result.error.message if result.error else result.status.value

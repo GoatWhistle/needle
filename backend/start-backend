@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-if [ "${LANGUAGE_MODEL:-none}" != none ] && [ -f /run/host-login/provider/auth.json ]; then
+if [ "${LANGUAGE_MODEL:-codex}" = codex ] && [ -z "${OPENAI_API_KEY:-}" ] && [ -f /run/host-login/provider/auth.json ]; then
     install -o app -g app -m 600 /run/host-login/provider/auth.json /run/model-session/auth.json
 fi
 exec setpriv --reuid=app --regid=app --init-groups --no-new-privs "$@"

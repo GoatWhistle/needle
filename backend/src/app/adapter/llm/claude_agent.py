@@ -37,7 +37,7 @@ class ClaudeAgentModel:
                 ):
                     if isinstance(message, ResultMessage):
                         result = message
-        except ClaudeSDKError as exc:
+        except (ClaudeSDKError, OSError) as exc:
             raise ModelFailure(f"Language model failed: {exc}") from exc
         if result is None:
             raise ModelFailure("Language model failed: no ResultMessage")

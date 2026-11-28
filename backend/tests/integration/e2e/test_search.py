@@ -7,11 +7,15 @@ from psycopg import connect
 
 from app.domain.inference import Completion, StructuredRequest, Tier, Usage
 from app.main import create_app
-from app.settings import Settings
+from app.settings import LanguageProvider, Settings
 
 
 def test_catalog_search_click_and_metrics(search_database_url: str) -> None:
-    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
+    with TestClient(
+        create_app(
+            Settings(database_url=search_database_url, language_provider=LanguageProvider.NONE)
+        )
+    ) as client:
         response = client.post("/api/v1/search", json={"query": "астра линукс воронеж"})
         assert response.status_code == 200
         result = response.json()
@@ -83,19 +87,20 @@ class CatalogOnlyModel:
     models: ClassVar[dict[Tier, str]] = {tier: "fixture" for tier in Tier}
 
     async def complete(self, request: StructuredRequest) -> Completion:
-        if "verdicts" in request.schema["properties"]:
+        if "picks" in request.schema["properties"]:
             candidates = json.loads(request.prompt)["candidates"]
             return Completion(
-                {"verdicts": [{"family_id": f["id"], "verdict": "irrelevant"} for f in candidates]},
+                {"picks": [{"id": candidates[0]["id"], "reason": "Fixture"}], "abstain": False},
                 Usage("fixture", input_tokens=10, output_tokens=8),
             )
         return Completion(
             {
-                "family_id": None,
                 "vendor": None,
-                "category_id": None,
-                "attributes": [],
-                "confidence": 0,
+                "task": "office",
+                "product": "Office",
+                "rewrite": "офисный пакет",
+                "constraints": [],
+                "abstain": False,
             },
             Usage("fixture", input_tokens=7, output_tokens=5),
         )
@@ -107,11 +112,23 @@ def test_configured_search_reuses_postgres_task_cache(
     monkeypatch.setattr("app.main.build_language_model", lambda _: CatalogOnlyModel())
     settings = Settings(database_url=search_database_url)
     with TestClient(create_app(settings)) as client:
-        query = {"query": "незнакомый прибор для кабинета"}
+        query = {"query": "офис"}
         first = client.post("/api/v1/evaluation/search", json=query)
         assert first.status_code == 200
         first_trace = first.json()["trace"]
-        assert first_trace["model_calls"] > 0
+        assert first_trace["model_calls"] == 2
+        result = first.json()
+        assert first_trace["model_selected_ids"]
+        assert not result["ambiguous"]
+        assert result["intent"]["scopes"][0]["id"] == "office"
+        assert result["groups"][0]["products"][0]["product_type"] == "software"
+        assert client.get(f"/api/v1/search/{first.json()['search_id']}/trace").status_code == 404
+        buyer = client.post("/api/v1/search", json=query)
+        assert buyer.json()["groups"] == first.json()["groups"]
+        assert (
+            client.get(f"/api/v1/search/{buyer.json()['search_id']}/trace").json()
+            == buyer.json()["trace"]
+        )
         repeated = client.post("/api/v1/evaluation/search", json=query)
         assert repeated.status_code == 200
         trace = repeated.json()["trace"]
@@ -128,7 +145,11 @@ def test_buyer_profiles_and_search_context(search_database_url: str) -> None:
             INSERT INTO customer (id, name, segment, purchased_family_ids, synthetic)
             VALUES (999999, 'Private', 'government', '{}', false)
         """)
-    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
+    with TestClient(
+        create_app(
+            Settings(database_url=search_database_url, language_provider=LanguageProvider.NONE)
+        )
+    ) as client:
         profiles = client.get("/api/v1/profiles")
         assert profiles.status_code == 200
         rows = profiles.json()
@@ -168,7 +189,11 @@ def test_buyer_profiles_and_search_context(search_database_url: str) -> None:
 
 
 def test_buyer_and_evaluation_routes_can_repeat_literal_query(search_database_url: str) -> None:
-    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
+    with TestClient(
+        create_app(
+            Settings(database_url=search_database_url, language_provider=LanguageProvider.NONE)
+        )
+    ) as client:
         for route in ("/api/v1/search", "/api/v1/evaluation/search"):
             corrected = client.post(route, json={"query": "rfcgthcrbq"}).json()
             assert corrected["corrected_query"] == {"text": "касперский", "kind": "layout"}
@@ -182,7 +207,11 @@ def test_buyer_and_evaluation_routes_can_repeat_literal_query(search_database_ur
 
 
 def test_buyer_and_evaluation_use_the_same_reviewed_scope(search_database_url: str) -> None:
-    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
+    with TestClient(
+        create_app(
+            Settings(database_url=search_database_url, language_provider=LanguageProvider.NONE)
+        )
+    ) as client:
         query = {"query": "корпоративные почтовые ящики", "use_model": False}
         responses = [
             client.post(path, json=query)

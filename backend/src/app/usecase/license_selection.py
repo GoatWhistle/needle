@@ -54,7 +54,7 @@ async def license_groups(
         checked = any(candidate.id in software for candidate in pool) or constraints.explicit
         legacy = tuple(
             candidate
-            for candidate in group.families
+            for candidate in (pool if group.model_ordered else group.families)
             if not constraints.explicit and candidate.id not in software
         )
         ranked = tuple(
@@ -99,7 +99,9 @@ async def license_groups(
                 label=group.label,
                 category_id=group.category_id,
                 shortfall=4 - sum(card.available for card in cards),
-                products=buyer.order_group(group, cards, attrs, primary_id),
+                products=cards
+                if group.model_ordered
+                else buyer.order_group(group, cards, attrs, primary_id),
                 vendor_fallback=group.vendor_fallback,
                 license_checked=checked,
             )

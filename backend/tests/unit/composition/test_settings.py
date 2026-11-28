@@ -4,10 +4,10 @@ from app.adapter.decision.system_one import TYPESAFE_URL
 from app.settings import ConfigError, DecisionProvider, LanguageProvider, Settings, load_settings
 
 
-def test_empty_environment_selects_offline_providers() -> None:
+def test_empty_environment_selects_codex_and_lexical_decision() -> None:
     assert load_settings({}) == Settings()
     assert Settings().decision_provider is DecisionProvider.LEXICAL
-    assert Settings().language_provider is LanguageProvider.NONE
+    assert Settings().language_provider is LanguageProvider.CODEX
 
 
 def test_environment_selects_paid_providers() -> None:
@@ -73,3 +73,10 @@ def test_environment_selects_speech_provider_and_timeout() -> None:
 def test_invalid_speech_settings_report_the_variable(name: str, value: str) -> None:
     with pytest.raises(ConfigError, match=name):
         load_settings({name: value})
+
+
+def test_environment_configures_key_and_model_deadline() -> None:
+    settings = load_settings({"OPENAI_API_KEY": "test-key", "MODEL_SEARCH_DEADLINE_S": "12"})
+
+    assert settings.openai_api_key == "test-key"
+    assert settings.model_search_deadline_s == 12

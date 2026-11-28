@@ -1,19 +1,17 @@
 import asyncio
 from collections.abc import Callable
-from dataclasses import asdict, replace
+from dataclasses import replace
 from datetime import UTC, datetime
 from time import perf_counter
 from typing import Literal
 from uuid import UUID, uuid4
 
-from app.domain.catalog_identity import catalog_key
 from app.domain.errors import ProfileNotFound
 from app.domain.inference import JsonSchema
 from app.domain.license_constraints import LicenseConstraints, parse_constraints
-from app.domain.normalization import normalize
 from app.domain.retrieval import baseline_results, reciprocal_rank
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
-from app.domain.search_alias import SearchAlias, alias_intent
+from app.domain.search_alias import SearchAlias
 from app.usecase.buyer_context import BuyerContext
 from app.usecase.category_evidence import scope_absence, suggestion_ids, trace_scope
 from app.usecase.dto import Customer
@@ -24,7 +22,9 @@ from app.usecase.interface.storage import UnitOfWorkFactory
 from app.usecase.interface.tasks import TaskProviders
 from app.usecase.license_selection import license_groups
 from app.usecase.merchandising import Merchandising
+from app.usecase.model_search import ModelPlan, ModelSearch, trace_model_result
 from app.usecase.online_search import Trace, rank_online
+from app.usecase.search_intent import resolve_intent
 from app.usecase.search_results import Product, SearchResult
 
 
@@ -43,8 +43,10 @@ class Search:
         *,
         tasks: TaskProviders | None = None,
         cache_only: bool = False,
+        model_search: ModelSearch | None = None,
     ) -> None:
         self.tasks = tasks
+        self.model_search = model_search
         self.cache_only = cache_only
         self.catalog = catalog
         self.lexical = lexical
@@ -101,6 +103,8 @@ class Search:
                 raise ProfileNotFound()
         smart = engine == "smart" and not literal
         model_enabled = use_model and self.tasks is not None and smart
+        commercial_enabled = smart and use_model and self.model_search is not None
+        model_plan: ModelPlan | None = None
         correction = None
         constraints = LicenseConstraints()
         if not smart:
@@ -115,31 +119,21 @@ class Search:
                 else parse_constraints(query)
             )
             model_enabled = model_enabled and not constraints.explicit
-            retrieval_query = constraints.retrieval_query(query) if constraints.explicit else query
-            intent = await asyncio.to_thread(self.infer, retrieval_query or query, self.catalog)
-            correction = intent.corrected_query
-            if correction is not None and constraints.explicit:
-                correction = (
-                    None
-                    if normalize(retrieval_query) == normalize(correction.text)
-                    else (await asyncio.to_thread(self.infer, query, self.catalog)).corrected_query
-                )
-            key = catalog_key(query)
-            async with self.uow() as tx:
-                alias_id = await tx.lexicon.accepted_family(key)
-            if preview_alias and preview_alias.key == key:
-                alias_id = preview_alias.family_id
-            intent = alias_intent(intent, alias_id, self.catalog)
-            trace(
-                "intent",
-                normalized=intent.normalized,
-                confidence=intent.confidence,
-                alias_family=alias_id,
-                corrections=[asdict(edit) for edit in intent.correction_decisions],
+            intent, correction = await resolve_intent(
+                query, constraints, self.catalog, self.infer, self.uow, preview_alias, trace
             )
             hits = await self._retrieve(intent, query, trace)
             trace_scope(intent, hits, self.catalog, trace)
-            if model_enabled and self.tasks is not None and not intent.scopes:
+            if commercial_enabled and self.model_search is not None:
+                rules = await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
+                model_plan = await self.model_search.execute(
+                    query, intent, hits, rules, self._retrieve, trace
+                )
+                planned = model_plan.planned
+                if model_plan.model_scopes:
+                    intent = replace(intent, scopes=model_plan.model_scopes)
+                    trace_scope(intent, hits, self.catalog, trace)
+            elif model_enabled and self.tasks is not None and not intent.scopes:
                 intent, planned = await rank_online(
                     self.tasks,
                     query,
@@ -202,11 +196,15 @@ class Search:
                 "literal": literal,
                 "duration_ms": round((perf_counter() - started) * 1000, 2),
                 "model_mode": ("cache_only" if self.cache_only else "live")
-                if model_enabled
+                if model_enabled or commercial_enabled
                 else "rules",
                 "model_calls": sum(step.get("model_calls", 0) for step in steps),
                 **fill_trace(groups, baseline=not smart),
             }
+            if smart and not (model_enabled or commercial_enabled):
+                history["model_fallback"] = "model_disabled"
+            if model_plan is not None:
+                history.update(trace_model_result(model_plan, products.values(), trace))
             result = SearchResult(
                 search_id=search_id,
                 session_id=session_id,

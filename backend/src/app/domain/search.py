@@ -116,6 +116,7 @@ class ResultGroup:
     candidates: tuple[RankedFamily, ...] = ()
     named_vendor: str | None = None
     prefer_three: bool = False
+    model_ordered: bool = False
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

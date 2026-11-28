@@ -26,6 +26,10 @@ class TaskTimeout(TaskFailure):
     pass
 
 
+class InvalidTaskOutput(TaskFailure):
+    pass
+
+
 class CacheMiss(TaskFailure):
     def __init__(self, model: str) -> None:
         super().__init__("No cached language model result", 0, model)
@@ -65,7 +69,7 @@ class TaskExecutor:
             try:
                 value = decode(cached.output)
             except (KeyError, TypeError, ValueError) as exc:
-                raise TaskFailure("Cached task output failed validation", 0, model) from exc
+                raise InvalidTaskOutput("Cached task output failed validation", 0, model) from exc
             else:
                 return TaskAnswer(value, Usage(model, input_tokens=0, output_tokens=0), True)
         if self.cache_only:
@@ -80,7 +84,9 @@ class TaskExecutor:
         try:
             value = decode(answer.output)
         except (KeyError, TypeError, ValueError) as exc:
-            raise TaskFailure("Invalid language model task output", 1, model, answer.usage) from exc
+            raise InvalidTaskOutput(
+                "Invalid language model task output", 1, model, answer.usage
+            ) from exc
         usage = answer.usage
         async with self.uow() as tx:
             await tx.cache.save(

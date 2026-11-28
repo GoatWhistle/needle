@@ -1,5 +1,4 @@
 import sys
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -21,7 +20,7 @@ def anyio_backend() -> str:
 @pytest.mark.parametrize(
     ("settings", "decision", "language"),
     [
-        (Settings(), LexicalDecisionModel, type(None)),
+        (Settings(), LexicalDecisionModel, CodexAgentModel),
         (
             Settings(
                 decision_provider=DecisionProvider.SYSTEM_ONE,
@@ -75,13 +74,5 @@ def test_missing_llm_group_fails_at_startup(
         create_app(Settings(language_provider=provider))
 
 
-def test_automatic_provider_requires_readable_login(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setenv("CODEX_HOME", str(tmp_path))
-    settings = Settings(language_provider=LanguageProvider.AUTO)
-    for data in ("", "{}", "[]", '{"tokens":{}}'):
-        (tmp_path / "auth.json").write_text(data)
-        assert build_language_model(settings) is None
-    (tmp_path / "auth.json").write_text('{"tokens":{"access_token":"test"}}')
-    assert isinstance(build_language_model(settings), CodexAgentModel)
+def test_disabled_provider_has_no_language_model() -> None:
+    assert build_language_model(Settings(language_provider=LanguageProvider.NONE)) is None

@@ -12,7 +12,7 @@ from app.domain.grounding import grounded_intent, grounded_verdicts
 from app.domain.inference import Usage
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog, SearchFamily
 from app.usecase.interface.tasks import TaskAnswer, TaskProviders, Verdict
-from app.usecase.task_execution import CacheMiss, TaskTimeout
+from app.usecase.task_execution import CacheMiss, InvalidTaskOutput, TaskTimeout
 
 
 class Trace(Protocol):
@@ -51,6 +51,8 @@ async def decide[T, R](
                 if isinstance(exc, CacheMiss)
                 else "timeout"
                 if isinstance(exc, (TimeoutError, TaskTimeout))
+                else "invalid_output"
+                if isinstance(exc, InvalidTaskOutput)
                 else "provider_failure"
             ),
             cached=False,

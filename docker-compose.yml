@@ -75,11 +75,14 @@ services:
       HF_HUB_CACHE: /var/cache/needle/models
       HF_HUB_OFFLINE: "1"
       CODEX_HOME: /run/model-session
-      LANGUAGE_MODEL: ${LANGUAGE_MODEL:-auto}
+      LANGUAGE_MODEL: ${LANGUAGE_MODEL:-codex}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      MODEL_SEARCH_DEADLINE_S: ${MODEL_SEARCH_DEADLINE_S:-45}
       LANGUAGE_MODEL_CACHE_NAMESPACE: ${LANGUAGE_MODEL_CACHE_NAMESPACE:-}
       SEED_SYNTHETIC_TRAFFIC: "true"
       LANGUAGE_MODEL_CACHE_ONLY: "${LANGUAGE_MODEL_CACHE_ONLY:-false}"
-      LANGUAGE_MODEL_TIMEOUT_S: ${LANGUAGE_MODEL_TIMEOUT_S:-40}
+      LANGUAGE_MODEL_TIMEOUT_S: ${LANGUAGE_MODEL_TIMEOUT_S:-30}
       SPEECH_RECOGNIZER: ${SPEECH_RECOGNIZER:-none}
       SPEECH_URL: ${SPEECH_URL:-http://speech:8000}
       SPEECH_TIMEOUT_S: ${SPEECH_TIMEOUT_S:-10}
@@ -88,7 +91,7 @@ services:
     volumes:
       - "${BGE_CACHE:-model-cache}:/var/cache/needle/models:ro"
       - type: bind
-        source: ${NEEDLE_LOGIN_DIR:-${CODEX_HOME:-${HOME}/.codex}}
+        source: ${NEEDLE_LOGIN_DIR:-./.local/codex-login}
         target: /run/host-login/provider
         read_only: true
     env_file:

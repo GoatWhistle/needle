@@ -51,6 +51,11 @@ _TYPES: dict[str, PurchaseMode] = {
 _STANDALONE_TITLE = re.compile(
     r"\b(?:подписка|лицензия в месяц при покупке на год)\b", re.IGNORECASE
 )
+_RETAIL_WINDOWS = re.compile(
+    r"^Microsoft Windows 11 (?:Pro (FQC-10572)|Home(?: \(Домашняя\))? (KW9-00664)),? "
+    r"электронный ключ\b",
+    re.IGNORECASE,
+)
 _MODE_NAMES: dict[str, PurchaseMode] = {
     "new": "new",
     "renewal": "renewal",
@@ -157,6 +162,16 @@ def purchase_fact(
         for match in _MODES.finditer(title)
         if match.lastgroup is not None
     }
+    if (
+        not raw
+        and not marks
+        and (retail := _RETAIL_WINDOWS.search(title))
+        and any(
+            _feed_key(key) == "тип лицензии" and any(_feed_key(value) == "esd" for value in values)
+            for key, values in attributes.items()
+        )
+    ):
+        return "new", retail.group(1) or retail.group(2), "title"
     if not raw and not marks and (standalone := _STANDALONE_TITLE.search(title)):
         return "new", standalone[0], "title"
     if len(set(raw.values()) | marks.keys()) != 1:

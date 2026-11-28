@@ -18,7 +18,7 @@ from app.repository.index.bm25 import Bm25Index
 from app.repository.index.suggest import PrefixIndex
 from app.repository.index.vector import FaissIndex
 from app.repository.postgres.uow import PostgresUnitOfWork
-from app.task_runtime import build_tasks
+from app.task_runtime import build_model_search, build_tasks
 from app.usecase.activity import SearchActivity
 from app.usecase.analysis import RunAnalysis
 from app.usecase.check_proposal import CheckProposal
@@ -44,6 +44,7 @@ async def open_search(
     timeout_s: float = 8.0,
     cache_only: bool = False,
     cache_namespace: str = "",
+    model_deadline_s: float = 45.0,
 ) -> AsyncIterator[SearchRuntime | None]:
     if database_url is None:
         yield None
@@ -77,6 +78,19 @@ async def open_search(
         encoder = await asyncio.to_thread(BgeM3)
         try:
             tasks = build_tasks(language, transaction, timeout_s, cache_only, cache_namespace)
+            model_search = (
+                build_model_search(
+                    language,
+                    transaction,
+                    catalog,
+                    model_deadline_s,
+                    timeout_s,
+                    cache_only,
+                    cache_namespace,
+                )
+                if language is not None
+                else None
+            )
             engine = Search(
                 catalog,
                 lexical,
@@ -87,8 +101,8 @@ async def open_search(
                 transaction,
                 infer,
                 assemble,
-                tasks=tasks,
                 cache_only=cache_only,
+                model_search=model_search,
             )
             cases = load_evaluation_cases(
                 Path(__file__).resolve().parents[2] / "benchmarks" / "eval-set-v1.json"
