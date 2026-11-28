@@ -156,7 +156,18 @@ Implement the plan.
 
 а попробуй на terra low 6.1 fast, на sol 6.2 low fast и gpt 6.2 astra low fast и сравни все варианты. понял задачу?
 
+смотри, я щас  на 8080 обновляю фронтенд, подтяни его в ветку эту. ну в ветку получается for-serve
+
+подтяни еще раз новый с 8080
+
+ты можешь же просто мерджить фронт аккуратно, нет?
+
 ## Current state
+
+- Shopper storefront on `feat/for-server` at `088d331`, follow-up design notes at `9e407b8`. Port 8280 serves the new search home, four catalogue previews, updated product cards and empty-result choices. Public preview responses are cached per query/profile for ten minutes. Public API changes are in `f6cc12a`. Verified frontend build and 372 tests, backend Ruff, mypy and 426 unit tests, public buyer search, report and main page at both widths in RU/EN and light/dark.
+- Use a frontend-only three-way merge for further refreshes. Local Git ref `refs/needle-sync/frontend-8080` stores the working-tree snapshot of the donor, including its uncommitted frontend files. Compare trees including new donor files using an isolated index. Resolve the shopper API, model-enabled submit and synthetic staff report on the receiver. No push requested.
+
+
 
 - Compared Terra 6.1, Sol 6.2 and Astra 6.2 Low/Fast on 19 acceptance queries in an isolated instance on `feat/for-server`, baseline image 942a6999, benchmark runner `9fad119`. Medians 12.03, 13.26 and 13.83 s. Deployed Sol Medium/Fast was 11.50 s. All four scored 19 family first, 18 strict. One cold observation per query. [Report and raw traces](../docs/shopper-low-fast-comparison.md).
 
