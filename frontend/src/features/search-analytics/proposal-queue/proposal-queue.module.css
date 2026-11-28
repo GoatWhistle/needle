@@ -88,3 +88,7 @@
   color: var(--text-accent);
   text-decoration: underline;
 }
+.queue:focus,
+.queue:focus-visible {
+  outline: none;
+}
