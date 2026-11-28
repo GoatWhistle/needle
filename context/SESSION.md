@@ -118,9 +118,29 @@ Use the existing shared search box (Recommended)
 
 забей, я уверен, что все работает. это не тестируй
 
+зайди в контекст того, что от нас хотят (ТЗ) и как мы это сделали(изучай по файлам , а не по мд документам_
+
+оцени по критериям проделанную работу
+
+а вот оцени по критериям версию в ветке feat/for-server
+
+а что нужно изменить вот в решении вообще в двух ветках, если не трогать поиск? как поднимать и чем поднимать баллы?
+
+мне нужно, чтобы все то, что спрашивали и просили находилось. типо прям идеально. и нужно скрыть, что там сидит codex, как это можно сделать?
+
 ## Current state
 
 - Operating cost workbook complete on `chore/cost-sheet` after J4 was fast-forwarded into `feat/smart-search` (`bb6ca2f`). Evidence and workbook `d9f5366`, measured backend `3cdea23`. At 0/30/60% cache hits, 15,000 searches cost ₽3,010.92/2,382.82/1,754.73 monthly before VAT. Discovery P16 timed out and called the model again on repeat with unreported tokens. Ruff, mypy, 437 backend unit tests and 79 recalculated workbook formulas passed. Local stand restored to rules with GigaAM ready. [Evidence](../docs/evidence.md#сколько-стоит-эксплуатация-поиска).
+
+- Reviewed for-server 11df1df shopper-facing diagnostics and archived coverage. Proposed catalog-backed exact matches, truthful offer counts, and a provider-neutral shopper API. No product changes or new model calls.
+
+- Advised on non-search improvements for smart-search (e70eeb4) and for-server (11df1df): operating costs, verified assortment-gap workflow, pilot integration and branch-specific demo. No product changes or runtime checks.
+
+- Assessed committed feat/for-server at 11df1df against the six jury criteria. S5 cold archive predates f270e12 (read every query). Discovery strict 19→25/46, 19/46 with four priced slots, cold p95 15.22 s. No fresh model calls.
+
+- Reviewed the six official jury criteria at `feat/jargon-dictionary` / `e70eeb4` using saved runs, the demo and the actual workbook. The cost sheet excludes hosting and live traffic. No new product run.
+
+- Reviewed organizer originals, implementation and saved evaluation responses on `feat/smart-search` at `e70eeb4`. No new runtime checks. The organizer first-result miss was max patrol. AnyDesk and Кибер Бэкап returned fewer than four primary offers.
 
 - 28.11 consolidation: everything is on `feat/smart-search` except `feat/for-server` (separate commercial LLM-search idea, worktree `../needle-for-server`, own stand on 8280/18200/55434) and sealed `chore/blind-review`. Merged: G1, G2 backend, G3 synchronous single repair and its paired results, live dictation, jargon baseline J0 (`17e83d0`) and research `work/research/jargon-v1.md`. G2 frontend `7257d93` (absence notice, scope names) was written for the old layout and is not merged; patch, snapshot history bundle, progressive-delivery stash and worktree diffs are in `.local/archive/2026-11-28-g1-snapshot/`. Snapshot `../needle-g1-a05b4f8` deleted. Ruff, mypy, 400 backend unit, 9 integration tests and frontend verify (374 tests) passed.
 - Stand: http://127.0.0.1:8080/search, one port scheme 8080/8000/55432, one stand at a time. Start: `SPEECH_RECOGNIZER=gigaam docker compose --profile voice up -d --build --wait`; `speech` has no host port. Voice is switched in `.env` (`COMPOSE_PROFILES=voice`, `SPEECH_RECOGNIZER=gigaam`); images copy sources with fixed modes, so host umask no longer matters.
