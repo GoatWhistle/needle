@@ -26,7 +26,8 @@ test("the overview sends only the selected failure cluster with the current scop
   const row = page
     .getByRole("row")
     .filter({ has: page.getByRole("link", { name: cluster.query, exact: true }) })
-  await row.getByRole("checkbox").check()
+  await row.locator("label").click()
+  await expect(row.getByRole("checkbox")).toBeChecked()
   await page.getByRole("button", { name: ru.failures.review }).click()
   expect((await request).postDataJSON()).toMatchObject({
     cluster_key: cluster.key,

@@ -28,6 +28,8 @@ test("a wide storefront adds product columns and its campaigns search the buyer 
     expect(bounds?.width).toBe(workspace?.width)
     expect(bounds?.x).toBe(workspace?.x)
     if (width === 375) {
+      const examples = await page.getByRole("region", { name: en.start.tryNeedle }).boundingBox()
+      expect(examples?.width).toBe(workspace?.width)
       const banner = await page.locator("[data-campaign]").first().boundingBox()
       expect(banner?.width).toBe(workspace?.width)
       expect(banner?.x).toBe(width - (banner?.x ?? 0) - (banner?.width ?? 0))

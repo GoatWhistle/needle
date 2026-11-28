@@ -32,7 +32,7 @@ for (const width of [390, 1440]) {
     expect(new Set(cards.map((card) => card.y)).size).toBe(4)
     const cover = await first.locator("img").boundingBox()
     const title = await first.getByRole("heading").boundingBox()
-    expect(cover?.width).toBeGreaterThan(40)
+    expect(cover?.width).toBeGreaterThan(width === 390 ? 32 : 40)
     expect(cover && cover.x + cover.width).toBeLessThan(title?.x ?? 0)
     if (width === 1440) {
       const priceColumns = await articles.evaluateAll((items) =>

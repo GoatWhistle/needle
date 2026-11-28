@@ -63,7 +63,7 @@
   .shortcuts {
     display: contents;
   }
-  .categories {
+  .categories[data-inline="false"] {
     grid-area: rail;
   }
   .categories h2 {
