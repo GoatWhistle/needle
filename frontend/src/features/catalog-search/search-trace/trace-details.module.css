@@ -1,0 +1,21 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-16);
+  list-style: none;
+  padding-block: var(--space-12);
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-label);
+}
+.step {
+  composes: evidencePanel from "../../../shared/styles/compose.module.css";
+}
+.steps li > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  color: var(--text-secondary);
+}
+.steps p {
+  font-variant-numeric: var(--font-numeric);
+}

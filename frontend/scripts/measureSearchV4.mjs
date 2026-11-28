@@ -21,15 +21,14 @@ try {
     locale: "ru-RU",
   })
   await page.addInitScript(() => {
-    localStorage.setItem("needle.use-model", "false")
     document.addEventListener("submit", () => performance.mark("v4-submit"), true)
   })
   await page.route("**/api/v1/search", async (route) => {
     const request = route.request()
     const input = request.postDataJSON()
-    if (input.use_model !== false || input.customer_id) throw new Error("Unexpected buyer mode")
+    if (input.customer_id) throw new Error("Unexpected buyer mode")
     const url = request.url().replace(/\/search$/, "/evaluation/search")
-    await route.continue({ url })
+    await route.continue({ url, postData: { ...input, use_model: false } })
   })
   await page.goto(new URL("/search", baseUrl).href)
   await page.locator("search [role=combobox]").waitFor()

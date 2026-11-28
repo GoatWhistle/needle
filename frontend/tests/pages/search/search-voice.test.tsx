@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event"
 import { useState } from "react"
 import { createMemoryRouter, Outlet, RouterProvider } from "react-router"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
-import { modelStatus, search, suggest } from "@/entities/catalog"
+import { search, suggest } from "@/entities/catalog"
 import { previewAudio } from "@/features/voice-input/preview-audio"
 import { speechStatus, transcribeSpeech } from "@/features/voice-input/voice-input.queries"
 import { SearchPage } from "@/pages/search/search-page"
@@ -14,11 +14,7 @@ import errors from "@/shared/i18n/locales/en/errors.json"
 import copy from "@/shared/i18n/locales/en/search.json"
 import { fakeMedia, pending } from "../../features/voice-input/fake-media"
 
-vi.mock("@/entities/catalog", () => ({
-  modelStatus: vi.fn(),
-  search: vi.fn(),
-  suggest: vi.fn(),
-}))
+vi.mock("@/entities/catalog", () => ({ search: vi.fn(), suggest: vi.fn() }))
 vi.mock("@/features/voice-input/preview-audio", () => ({ previewAudio: vi.fn() }))
 vi.mock("@/features/voice-input/voice-input.queries", () => ({
   speechStatus: vi.fn(),
@@ -78,7 +74,6 @@ async function stopRecording({ mic, user }: Awaited<ReturnType<typeof setup>>) {
 beforeEach(() => {
   fakeMedia()
   vi.mocked(previewAudio).mockResolvedValue(undefined)
-  vi.mocked(modelStatus).mockResolvedValue({ mode: "live" })
   vi.mocked(speechStatus).mockResolvedValue({ available: true, model: "v4_ctc", max_seconds: 15 })
   vi.mocked(suggest).mockResolvedValue([])
   findProducts.mockReturnValue(pending<Awaited<ReturnType<typeof search>>>().promise)
@@ -145,7 +140,6 @@ it("searches once for the transcript with the current profile and mode, then acc
       attributes: {},
       constraint_checks: [],
       price_kopecks: 0,
-      renewal_only: false,
       old_price_kopecks: 0,
       available: true,
       url: "https://example.test/astra",

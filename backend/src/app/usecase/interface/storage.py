@@ -4,6 +4,7 @@ from typing import Protocol, Self
 from uuid import UUID
 
 from app.domain.inference import JsonSchema
+from app.usecase.assortment_record import GapDecision
 from app.usecase.dto import (
     Catalog,
     Customer,
@@ -18,6 +19,7 @@ from app.usecase.dto import (
 )
 from app.usecase.interface.catalog_view import CatalogView
 from app.usecase.interface.enrichment import EnrichmentRepository
+from app.usecase.refinement_record import RecentSearch, RefinementClaim
 
 
 class Feed(Protocol):
@@ -54,6 +56,25 @@ class CustomerRepository(Protocol):
 
 
 class JournalRepository(Protocol):
+    async def start_refinement(
+        self,
+        id_: UUID,
+        session: UUID,
+        snapshot: JsonSchema,
+        ids: list[int],
+        state: str,
+        deadline: datetime,
+    ) -> None: ...
+    async def claim_refinement(
+        self, id_: UUID, session: UUID, now: datetime
+    ) -> RefinementClaim | None: ...
+    async def finish_refinement(
+        self, record: SearchRecord, snapshot: JsonSchema, state: str
+    ) -> bool: ...
+    async def interaction_revision(
+        self, id_: UUID, family_id: int, ordered: bool, revision: int
+    ) -> bool: ...
+    async def recent(self, offset: int, limit: int) -> list[RecentSearch]: ...
     async def append(self, record: SearchRecord) -> None: ...
     async def get(self, id_: UUID) -> SearchRecord | None: ...
     async def since(self, start: datetime) -> list[SearchRecord]: ...
@@ -77,7 +98,15 @@ class ModelCache(Protocol):
     async def save(self, answer: ModelAnswer) -> None: ...
 
 
+class AssortmentRepository(Protocol):
+    async def latest(self, synthetic: bool, key: str | None = None) -> dict[str, GapDecision]: ...
+    async def lock(self, synthetic: bool, key: str) -> None: ...
+    async def append(self, decision: GapDecision) -> None: ...
+
+
 class UnitOfWork(Protocol):
+    @property
+    def assortment(self) -> AssortmentRepository: ...
     @property
     def enrichment(self) -> EnrichmentRepository: ...
     @property

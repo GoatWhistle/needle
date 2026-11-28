@@ -6,10 +6,14 @@ from uuid import UUID
 from app.domain.catalog_identity import catalog_key
 from app.domain.inference import JsonSchema
 from app.domain.license_constraints import ConstraintCheck
-from app.domain.search import CorrectedQuery, Intent, VendorFallback
+from app.domain.listed_capacity import ListedCapacity
+from app.domain.search import CorrectedQuery, Intent, ResultGroup, VendorFallback
+from app.usecase.activity_groups import DailySearches, IntentGroup
 from app.usecase.activity_measurements import ActivityMeasurements
 from app.usecase.category_evidence import SearchAbsence
 from app.usecase.dto import SearchRecord
+
+type RefinementState = Literal["unavailable", "eligible", "pending", "retained", "accepted"]
 
 type FillRole = Literal["exact", "replacement", "complement", "unpriced", "requested"]
 
@@ -46,9 +50,9 @@ class Product:
     min_price_kopecks: int | None = None
     in_stock: bool | None = None
     role: FillRole | None = None
-    renewal_only: bool = False
     compatibility: CompatibilityProof | None = None
     constraint_checks: tuple[ConstraintCheck, ...] = ()
+    listed_capacity: ListedCapacity | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -66,6 +70,7 @@ class Block:
     kind: str
     reason: str
     products: list[Product]
+    reason_code: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -84,6 +89,9 @@ class SearchResult:
     trace: JsonSchema
     corrected_query: CorrectedQuery | None = None
     absence: SearchAbsence | None = None
+    refinement_state: RefinementState = "unavailable"
+    revision: int = 1
+    review_pool: tuple[ResultGroup, ...] = ()
 
     def record(self, created_at: datetime, *, synthetic: bool) -> SearchRecord:
         shown = dict.fromkeys(p.family_id for g in self.groups for p in g.products)
@@ -94,9 +102,7 @@ class SearchResult:
             customer_id=self.trace.get("customer_id"),
             engine=self.engine,
             query=self.query,
-            normalized=catalog_key(self.query)
-            if self.intent.constraints.explicit
-            else self.intent.normalized,
+            normalized=catalog_key(self.query) if self.intent.constraints.explicit else self.intent.normalized,
             intent=asdict(self.intent),
             shown_family_ids=list(shown),
             available_count=self.available_count,
@@ -130,9 +136,12 @@ class SearchMetrics:
     shortfalls_measured: int
     failures_measured: int
     failed: int
-    reformulation_examples: list[tuple[str, str]]
     reformulations: int
     abandoned_failures: int
     orders: int
     top_queries: list[QueryCount]
     failures: list[FailedSearch]
+    sessions: int
+    daily: list[DailySearches]
+    popular_intents: list[IntentGroup]
+    failed_intents: list[IntentGroup]

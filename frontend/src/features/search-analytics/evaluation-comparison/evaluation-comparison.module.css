@@ -11,13 +11,12 @@
 }
 
 .run {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
   color: var(--text-secondary);
+  font-size: var(--font-size-body-sm);
   overflow-wrap: anywhere;
-}
-
-.run p {
-  font-weight: var(--weight-semibold);
-  color: var(--text-primary);
 }
 
 .viewport {
@@ -64,6 +63,22 @@
 
 .table [data-primary="true"] {
   background: var(--surface-selected-soft);
+}
+
+.engines {
+  display: grid;
+  gap: var(--space-16);
+  margin-block-start: var(--space-24);
+  padding-block-start: var(--space-24);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.engines > header h3 {
+  font-size: var(--font-size-subheading);
+}
+
+.engines .metadata > button {
+  justify-self: end;
 }
 
 @media (min-width: 48rem) {

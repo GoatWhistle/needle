@@ -14,7 +14,7 @@ export function ProductVariants({
       familyId={product.family_id}
       familyName={product.name}
       count={product.variant_count}
-      from={product.role === "requested" ? null : (product.min_price_kopecks ?? null)}
+      from={product.min_price_kopecks ?? null}
       onClick={onClick}
     />
   )

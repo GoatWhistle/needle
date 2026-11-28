@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "react-router"
-import { storePreview } from "@/entities/catalog"
+import { previewSearch } from "@/entities/catalog"
 import { CatalogCover } from "@/entities/catalog/catalog-cover"
 import { useErrorText, useFormatters, useTranslation } from "@/shared/i18n"
 import { ErrorState, Icon, Skeleton } from "@/shared/ui"
@@ -19,7 +19,7 @@ export function QueryRow({ label, query, customerId }: QueryRowProps) {
   const errorText = useErrorText()
   const preview = useQuery({
     queryKey: ["query-example", query, customerId],
-    queryFn: ({ signal }) => storePreview(query, customerId, signal),
+    queryFn: ({ signal }) => previewSearch(query, customerId, signal),
     staleTime: Number.POSITIVE_INFINITY,
     retry: false,
   })
@@ -65,7 +65,7 @@ export function QueryRow({ label, query, customerId }: QueryRowProps) {
                 {first.name}
               </span>
               <strong className={styles.price}>
-                {first.available && first.role !== "requested" && first.price_kopecks > 0
+                {first.price_kopecks > 0
                   ? format.money(first.price_kopecks / 100, "RUB")
                   : t("search:quote")}
               </strong>

@@ -79,11 +79,13 @@ export function SearchForm(props: Props) {
           name: p.name,
           vendor: p.vendor,
           media: <CatalogCover url={p.picture_url} vendor={p.vendor} />,
-          detail: price({
-            available: p.available ?? p.price_kopecks > 0,
-            price_kopecks: p.price_kopecks,
-            price_varies: false,
-          }),
+          detail: price(
+            p.storefront ?? {
+              available: p.available ?? p.price_kopecks > 0,
+              price_kopecks: p.price_kopecks,
+              price_varies: false,
+            },
+          ),
         }))}
       />
     </search>

@@ -24,6 +24,7 @@ export function useRowFacts(product: Product, matched: readonly string[]) {
   ]
   return {
     chips,
+    purchase: verified.find((check) => check.field === "purchase")?.purchase,
     matched: facts.filter((fact) => fact.matched && fact.group === "edition").map((f) => f.value),
     unknown: fields("unknown"),
     mismatched: fields("mismatch"),

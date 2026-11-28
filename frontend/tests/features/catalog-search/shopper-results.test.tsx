@@ -22,7 +22,6 @@ function product(id: number, name: string, extra: Partial<Product> = {}): Produc
     attributes: {},
     constraint_checks: [],
     price_kopecks: 10000,
-    renewal_only: false,
     old_price_kopecks: 0,
     available: true,
     url: "https://store.softline.ru/item",
@@ -46,6 +45,8 @@ const unsure = product(2, "Unsure Shield", {
 const result: SearchResult = {
   query: "antivirus",
   corrected_query: null,
+  revision: 1,
+  refinement_state: "unavailable",
   search_id: "search",
   session_id: "buyer",
   engine: "smart",
@@ -64,7 +65,7 @@ const result: SearchResult = {
       capacity: [{ minimum: 50, unit: "device", source: "for 50" }],
     },
   },
-
+  trace: {},
   available_count: 1,
   groups: [
     { label: "results", category_id: 1, shortfall: 3, products: [product(1, "Sure Shield")] },
@@ -92,14 +93,14 @@ it("states how the query was read in shopper words", () => {
   expect(screen.getByText(new RegExp(ru.found.similarBelow))).toBeTruthy()
 })
 
-it("keeps unconfirmed options collapsed with one muted mark each", async () => {
+it("opens clarification when exact matches are fewer than four", async () => {
   view()
-  expect(screen.queryByText("Unsure Shield")).toBeNull()
+  expect(screen.getByText("Unsure Shield")).toBeTruthy()
+  expect(screen.getByText(new RegExp(ru.clarification.listedPrice))).toBeTruthy()
   await userEvent.click(
     screen.getByRole("button", {
       name: ru.unverifiedCount.replace("{{count, number}}", "1"),
     }),
   )
-  expect(screen.getByText("Unsure Shield")).toBeTruthy()
-  expect(screen.getAllByText(ru.conditionsUnknown)).toHaveLength(1)
+  expect(screen.queryByText("Unsure Shield")).toBeNull()
 })

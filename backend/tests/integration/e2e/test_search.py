@@ -7,15 +7,11 @@ from psycopg import connect
 
 from app.domain.inference import Completion, StructuredRequest, Tier, Usage
 from app.main import create_app
-from app.settings import LanguageProvider, Settings
+from app.settings import Settings
 
 
 def test_catalog_search_click_and_metrics(search_database_url: str) -> None:
-    with TestClient(
-        create_app(
-            Settings(database_url=search_database_url, language_provider=LanguageProvider.NONE)
-        )
-    ) as client:
+    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
         response = client.post("/api/v1/search", json={"query": "астра линукс воронеж"})
         assert response.status_code == 200
         result = response.json()
@@ -50,13 +46,6 @@ def test_catalog_search_click_and_metrics(search_database_url: str) -> None:
         assert server["ambiguous"]
         assert {g["label"] for g in server["groups"]} >= {"hardware", "software"}
         assert all(g["shortfall"] == 0 for g in server["groups"])
-        preview = client.get("/api/v1/store/preview", params={"q": "астра линукс воронеж"})
-        assert preview.status_code == 200
-        assert preview.json()["groups"][0]["products"][0]["family_id"] == 121231
-        assert "trace" not in preview.json()
-        choices = client.get("/api/v1/search/alternatives", params={"q": "касперский"})
-        assert choices.status_code == 200
-        assert any(choice["kind"] == "example" for choice in choices.json())
         assert client.get("/api/v1/metrics").json()["searches"] == 1
         absent = client.post(
             "/api/v1/evaluation/search", json={"query": "Astra Linux Special Edition 99.99"}
@@ -94,20 +83,19 @@ class CatalogOnlyModel:
     models: ClassVar[dict[Tier, str]] = {tier: "fixture" for tier in Tier}
 
     async def complete(self, request: StructuredRequest) -> Completion:
-        if "picks" in request.schema["properties"]:
+        if "verdicts" in request.schema["properties"]:
             candidates = json.loads(request.prompt)["candidates"]
             return Completion(
-                {"picks": [{"id": candidates[0]["id"], "reason": "Fixture"}], "abstain": False},
+                {"verdicts": [{"family_id": f["id"], "verdict": "irrelevant"} for f in candidates]},
                 Usage("fixture", input_tokens=10, output_tokens=8),
             )
         return Completion(
             {
+                "family_id": None,
                 "vendor": None,
-                "task": "office",
-                "product": "Office",
-                "rewrite": "офисный пакет",
-                "constraints": [],
-                "abstain": False,
+                "category_id": None,
+                "attributes": [],
+                "confidence": 0,
             },
             Usage("fixture", input_tokens=7, output_tokens=5),
         )
@@ -119,25 +107,11 @@ def test_configured_search_reuses_postgres_task_cache(
     monkeypatch.setattr("app.main.build_language_model", lambda _: CatalogOnlyModel())
     settings = Settings(database_url=search_database_url)
     with TestClient(create_app(settings)) as client:
-        query = {"query": "офис"}
+        query = {"query": "незнакомый прибор для кабинета", "delivery": "initial"}
         first = client.post("/api/v1/evaluation/search", json=query)
         assert first.status_code == 200
         first_trace = first.json()["trace"]
-        assert first_trace["model_calls"] == 2
-        result = first.json()
-        assert first_trace["model_selected_ids"]
-        assert not result["ambiguous"]
-        scopes = [step for step in first_trace["steps"] if step["name"] == "category_scope"]
-        assert scopes[-1]["matches"][0]["id"] == "office"
-        assert result["groups"][0]["products"][0]["product_type"] == "software"
-        assert client.get(f"/api/v1/search/{first.json()['search_id']}/trace").status_code == 404
-        buyer = client.post("/api/v1/search", json=query)
-        assert buyer.json()["groups"] == first.json()["groups"]
-        assert "trace" not in buyer.json()
-        assert (
-            client.get(f"/api/v1/search/{buyer.json()['search_id']}/trace").json()["model_calls"]
-            == 0
-        )
+        assert first_trace["model_calls"] > 0
         repeated = client.post("/api/v1/evaluation/search", json=query)
         assert repeated.status_code == 200
         trace = repeated.json()["trace"]
@@ -154,11 +128,7 @@ def test_buyer_profiles_and_search_context(search_database_url: str) -> None:
             INSERT INTO customer (id, name, segment, purchased_family_ids, synthetic)
             VALUES (999999, 'Private', 'government', '{}', false)
         """)
-    with TestClient(
-        create_app(
-            Settings(database_url=search_database_url, language_provider=LanguageProvider.NONE)
-        )
-    ) as client:
+    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
         profiles = client.get("/api/v1/profiles")
         assert profiles.status_code == 200
         rows = profiles.json()
@@ -178,19 +148,18 @@ def test_buyer_profiles_and_search_context(search_database_url: str) -> None:
             )
             assert response.status_code == 200
             result = response.json()
-            trace = (
-                result.get("trace")
-                or client.get(f"/api/v1/search/{result['search_id']}/trace").json()
-            )
-            assert trace["customer_id"] == by_segment["individual"]
-            assert trace["segment"] == "individual"
+            assert result["trace"]["customer_id"] == by_segment["individual"]
+            assert result["trace"]["segment"] == "individual"
             with connect(search_database_url) as conn:
                 journal = conn.execute(
                     "SELECT customer_id FROM search_log WHERE id = %s", (result["search_id"],)
                 ).fetchone()
             assert journal == ((by_segment["individual"],) if route == "search" else None)
             if route == "search":
-                assert "trace" not in result
+                assert (
+                    client.get(f"/api/v1/search/{result['search_id']}/trace").json()
+                    == result["trace"]
+                )
         anon = client.post(
             "/api/v1/evaluation/search", json={"query": "Office", "customer_id": None}
         )
@@ -199,33 +168,21 @@ def test_buyer_profiles_and_search_context(search_database_url: str) -> None:
 
 
 def test_buyer_and_evaluation_routes_can_repeat_literal_query(search_database_url: str) -> None:
-    with TestClient(
-        create_app(
-            Settings(database_url=search_database_url, language_provider=LanguageProvider.NONE)
-        )
-    ) as client:
+    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
         for route in ("/api/v1/search", "/api/v1/evaluation/search"):
             corrected = client.post(route, json={"query": "rfcgthcrbq"}).json()
             assert corrected["corrected_query"] == {"text": "касперский", "kind": "layout"}
             literal = client.post(route, json={"query": "rfcgthcrbq", "literal": True}).json()
-            trace = (
-                literal.get("trace")
-                or client.get(f"/api/v1/search/{literal['search_id']}/trace").json()
-            )
-            assert literal["corrected_query"] is None and trace["literal"]
+            assert literal["corrected_query"] is None and literal["trace"]["literal"]
             assert literal["intent"]["normalized"] == "rfcgthcrbq"
-            assert literal["available_count"] == trace["model_calls"] == 0
+            assert literal["available_count"] == literal["trace"]["model_calls"] == 0
             if route == "/api/v1/search":
                 trace = client.get(f"/api/v1/search/{literal['search_id']}/trace").json()
                 assert trace["literal"]
 
 
 def test_buyer_and_evaluation_use_the_same_reviewed_scope(search_database_url: str) -> None:
-    with TestClient(
-        create_app(
-            Settings(database_url=search_database_url, language_provider=LanguageProvider.NONE)
-        )
-    ) as client:
+    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
         query = {"query": "корпоративные почтовые ящики", "use_model": False}
         responses = [
             client.post(path, json=query)
@@ -236,9 +193,6 @@ def test_buyer_and_evaluation_use_the_same_reviewed_scope(search_database_url: s
         buyer, evaluation = [r.json() for r in responses]
         assert buyer["groups"] == evaluation["groups"]
         for row in (buyer, evaluation):
-            trace = (
-                row.get("trace") or client.get(f"/api/v1/search/{row['search_id']}/trace").json()
-            )
-            scope = next(s for s in trace["steps"] if s["name"] == "category_scope")
+            scope = next(s for s in row["trace"]["steps"] if s["name"] == "category_scope")
             assert [m["id"] for m in scope["matches"]] == ["mail"]
             assert row["groups"][0]["products"]

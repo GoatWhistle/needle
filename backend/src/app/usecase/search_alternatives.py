@@ -4,9 +4,10 @@ from typing import Literal
 from uuid import uuid4
 
 from app.domain.license_constraints import parse_constraints
+from app.domain.platform_intent import split_linux_condition
 from app.usecase.search import Search
 
-type AlternativeKind = Literal["purchase", "capacity", "category", "example"]
+type AlternativeKind = Literal["platform", "purchase", "capacity", "category", "example"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -16,7 +17,7 @@ class SearchAlternative:
     count: int | None = None
 
 
-def relaxed_queries(query: str) -> list[tuple[AlternativeKind, str]]:
+def relaxed_queries(query: str, platform: str | None) -> list[tuple[AlternativeKind, str]]:
     candidates: list[tuple[AlternativeKind, str]] = []
     constraints = parse_constraints(query)
     for family, sources in (
@@ -27,6 +28,14 @@ def relaxed_queries(query: str) -> list[tuple[AlternativeKind, str]]:
             if source:
                 kind: AlternativeKind = "capacity" if family == "capacity" else "purchase"
                 candidates.append((kind, " ".join(query.replace(source, " ", 1).split())))
+    if platform and (condition := split_linux_condition(constraints.retrieval_query(query))):
+        subject, _, _ = condition
+        rest = query.replace(constraints.retrieval_query(query), subject, 1)
+        if rest == query:
+            parts = [item.source for item in constraints.capacity]
+            parts.extend(item.source for item in constraints.purchase if item.source)
+            rest = " ".join((subject, *parts))
+        candidates.insert(0, ("platform", rest))
     return [(kind, text) for kind, text in candidates if text and text != query]
 
 
@@ -57,7 +66,7 @@ class SearchAlternatives:
             if i in catalog.categories and catalog.categories[i].name.casefold() != query.casefold()
         ][:3]
         alternatives = []
-        for kind, text in relaxed_queries(query):
+        for kind, text in relaxed_queries(query, intent.platform):
             count = await self._count(text, customer_id)
             if count:
                 alternatives.append(SearchAlternative(kind, text, count))

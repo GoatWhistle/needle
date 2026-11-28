@@ -21,10 +21,17 @@ interface Props {
   readonly metrics: SearchMetrics
   readonly baseline: SearchMetrics | undefined
   readonly days: number
+  readonly samplePrefix?: string
   readonly takenAt: number
 }
 
-export function TrafficMeasures({ metrics: m, baseline: b, days, takenAt }: Props) {
+export function TrafficMeasures({
+  metrics: m,
+  baseline: b,
+  days,
+  takenAt,
+  samplePrefix = "",
+}: Props) {
   const { t } = useTranslation()
   const { percent, number, money, date } = useFormatters()
   const obs = m.measurements
@@ -85,7 +92,10 @@ export function TrafficMeasures({ metrics: m, baseline: b, days, takenAt }: Prop
                 </b>
               )}
               {measure.note && <span>{measure.note}</span>}
-              <small>{measure.detail}</small>
+              <small>
+                {samplePrefix}
+                {measure.detail}
+              </small>
             </dd>
           </div>
         ))}
@@ -95,7 +105,10 @@ export function TrafficMeasures({ metrics: m, baseline: b, days, takenAt }: Prop
           <dt>{t("staff:quality.modelShare")}</dt>
           <dd>
             <strong>{model === null ? missing : percent(model, 1)}</strong>
-            <small>{t("staff:quality.observed", { count: obs.model_measured })}</small>
+            <small>
+              {samplePrefix}
+              {t("staff:quality.observed", { count: obs.model_measured })}
+            </small>
           </dd>
         </div>
         <div>
@@ -106,7 +119,10 @@ export function TrafficMeasures({ metrics: m, baseline: b, days, takenAt }: Prop
                 ? missing
                 : money(obs.cost_per_thousand_rub, "RUB")}
             </strong>
-            <small>{t("staff:quality.costSample", { count: obs.cost_measured })}</small>
+            <small>
+              {samplePrefix}
+              {t("staff:quality.costSample", { count: obs.cost_measured })}
+            </small>
           </dd>
         </div>
       </dl>

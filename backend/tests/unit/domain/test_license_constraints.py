@@ -98,35 +98,6 @@ def test_support_purchase_requests_a_support_offer(query: str) -> None:
     assert [item.mode for item in parse_constraints(query).purchase] == ["support"]
 
 
-@pytest.mark.parametrize(
-    "title, part",
-    [
-        ("Microsoft Windows 11 Pro FQC-10572, электронный ключ", "FQC-10572"),
-        ("Microsoft Windows 11 Home (Домашняя) KW9-00664, электронный ключ", "KW9-00664"),
-    ],
-)
-def test_identified_retail_windows_activation_keys_are_standalone(title: str, part: str) -> None:
-    rules = parse_constraints("Windows").for_software()
-    facts = {"Тип лицензии": ["ESD"]}
-    (check,) = check_license(rules, title, facts)
-    assert (check.state, check.evidence, check.source) == ("verified", part, "title")
-    unverified = check_license(rules, title.replace(part, "ESD-UNKNOWN"), facts)
-    assert unverified[0].state == "unknown"
-    conflict = check_license(rules, title + " продление", facts)
-    assert conflict[0].state == "mismatch"
-
-
-def test_certified_media_pack_cannot_satisfy_a_new_corporate_licence() -> None:
-    title = "Kaspersky Standard Certified Media Pack Media Pack - Установочный комплект"
-    attributes = {"Тип лицензии": ["Полная версия"]}
-    (check,) = check_license(parse_constraints("Kaspersky").for_software(), title, attributes)
-    assert (check.state, check.evidence, check.source) == (
-        "mismatch",
-        "Certified Media Pack",
-        "title",
-    )
-
-
 def test_windows_desktop_digital_key_is_evidence_of_a_new_license() -> None:
     name = "Microsoft Windows 11 Pro FQC-10572, электронный ключ"
     facts = {
@@ -141,12 +112,7 @@ def test_windows_desktop_digital_key_is_evidence_of_a_new_license() -> None:
         == "unknown"
     )
     assert check_license(constraints, name + " для обновления", facts)[0].state == "mismatch"
-    assert (
-        check_license(
-            constraints, name.replace("FQC-10572", "ESD-OTHER"), {"Тип лицензии": ["ESD"]}
-        )[0].state
-        == "unknown"
-    )
+    assert check_license(constraints, name, {"Тип лицензии": ["ESD"]})[0].state == "unknown"
 
 
 def test_full_license_with_bundled_updates_is_not_an_upgrade() -> None:

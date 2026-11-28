@@ -21,7 +21,6 @@ function card(id: number, name: string, available: boolean): Product {
     attributes: {},
     constraint_checks: [],
     price_kopecks: available ? 10000 : 0,
-    renewal_only: false,
     old_price_kopecks: 0,
     url: "",
     picture_url: null,
@@ -35,6 +34,8 @@ it("identifies the unavailable product and lists its available replacements", ()
   const result = {
     query: "autocad",
     corrected_query: null,
+    revision: 1,
+    refinement_state: "unavailable",
     search_id: "search",
     session_id: "buyer",
     engine: "smart",
@@ -49,7 +50,7 @@ it("identifies the unavailable product and lists its available replacements", ()
       confidence: 1,
       attributes: [],
     },
-
+    trace: {},
     available_count: 1,
     blocks: [],
     groups: [
@@ -71,5 +72,5 @@ it("identifies the unavailable product and lists its available replacements", ()
     </MemoryRouter>,
   )
   expect(screen.getByText("Found 1 alternative.")).toBeTruthy()
-  expect(screen.getByText("Suitable alternatives")).toBeTruthy()
+  expect(screen.getByText(/AutoCAD is currently unavailable.*nanoCAD/)).toBeTruthy()
 })

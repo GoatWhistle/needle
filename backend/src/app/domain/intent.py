@@ -6,11 +6,35 @@ from app.domain.category_intent import resolve_category_intent
 from app.domain.intent_terms import infer_terms
 from app.domain.jargon_intent import jargon_intent
 from app.domain.normalization import normalize
+from app.domain.platform_intent import split_linux_condition
 from app.domain.product_tasks import replacement_subject
 from app.domain.search import Intent, SearchCatalog
 
 
 def infer(query: str, catalog: SearchCatalog) -> Intent:
+    condition = split_linux_condition(query)
+    if condition:
+        subject, platform, explicit = condition
+        subject_intent = infer(subject, catalog)
+        clear_subject = (
+            subject_intent.dictionary_form
+            or subject_intent.scopes
+            or subject_intent.family_id is not None
+        )
+        category_shorthand = subject_intent.dictionary_form and any(
+            match.line is None for match in subject_intent.scopes
+        )
+        if clear_subject and (explicit or category_shorthand):
+            reading = (
+                catalog_key(subject)
+                if subject_intent.dictionary_form
+                else subject_intent.normalized
+            )
+            return replace(
+                subject_intent,
+                normalized=f"{reading} {platform}",
+                platform=platform,
+            )
     base = infer_terms(query, catalog)
     if not catalog.scopes:
         return base

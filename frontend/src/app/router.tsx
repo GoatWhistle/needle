@@ -13,13 +13,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, loader: ({ request }) => redirect(`/search${new URL(request.url).search}`) },
       { path: "search", lazy: lazyPage(() => import("@/pages/search/search-page"), "SearchPage") },
-      {
-        path: "staff",
-        lazy:
-          import.meta.env.VITE_TEAM_WORKSPACE === "true"
-            ? lazyPage(() => import("@/pages/staff/staff-page"), "StaffPage")
-            : lazyPage(() => import("@/pages/staff/shopper-report"), "ShopperReport"),
-      },
+      { path: "staff", lazy: lazyPage(() => import("@/pages/staff/staff-page"), "StaffPage") },
       ...(hasDemoStorefront
         ? [
             {

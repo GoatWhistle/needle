@@ -6,7 +6,14 @@ from tests.unit.domain.test_search_rules import catalog, family
 
 from app.domain.assembly import assemble
 from app.domain.intent import infer
-from app.domain.jargon import JargonDictionary, JargonEntry, JargonKind, JargonTarget, MatchMode
+from app.domain.jargon import (
+    JargonDictionary,
+    JargonEntry,
+    JargonKind,
+    JargonTarget,
+    MatchMode,
+    ProductLine,
+)
 from app.domain.search import Hit
 
 SOURCE = "https://example.com/evidence"
@@ -49,7 +56,11 @@ CATALOG = replace(
             entry("субд", "databases", kind="abbreviation"),
             entry("гипервизор", "virtualization"),
             entry("открыть docx", "office", match="phrase", kind="task_phrase"),
-        )
+            JargonEntry(
+                "1с", JargonTarget("line", "ledger"), "abbreviation", "ru", SOURCE, "standalone"
+            ),
+        ),
+        lines=(ProductLine("ledger", "1С:Бухгалтерия", "accounting", None, (), SOURCE),),
     ),
 )
 
@@ -82,3 +93,26 @@ def test_category_word_in_a_modifier_does_not_take_over_the_query(query: str) ->
 @pytest.mark.parametrize("query", ["удалёнка", "виртуалка"])
 def test_ambiguous_colloquial_input_stays_in_general_search(query: str) -> None:
     assert not infer(query, CATALOG).scopes
+
+
+@pytest.mark.parametrize(
+    ("query", "term", "scope_id"),
+    [
+        ("офис под линукс", "офис", "office"),
+        ("офис для линукса", "офис", "office"),
+        ("офис linux", "офис", "office"),
+        ("винда под линукс", "винда", "operating_systems"),
+        ("1с под линукс", "1с", "accounting"),
+    ],
+)
+def test_platform_phrase_preserves_recognized_content(
+    query: str, term: str, scope_id: str | None
+) -> None:
+    intent = infer(query, CATALOG)
+    assert term in intent.normalized.split()
+    assert intent.platform == "linux"
+    assert "linux" in intent.normalized.split()
+    assert "под" not in intent.normalized.split()
+    assert not intent.corrected_query or intent.corrected_query.kind != "transliteration"
+    if scope_id:
+        assert [match.id for match in intent.scopes] == [scope_id]

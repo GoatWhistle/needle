@@ -4,6 +4,7 @@ import { type SearchResult, searchAlternatives } from "@/entities/catalog"
 import { useErrorText, useFormatters, useTranslation } from "@/shared/i18n"
 import { ErrorState, Icon, ScrollArea, SectionHeader, Skeleton } from "@/shared/ui"
 import { buyerProfileId } from "./buyer-profile"
+import { platformName } from "./platform-name"
 import styles from "./search-recovery.module.css"
 
 interface ChoiceRowProps {
@@ -62,7 +63,18 @@ export function SearchRecovery({
 
   return (
     <section className={styles.recovery} aria-labelledby="search-recovery">
-      <SectionHeader id="search-recovery" title={title} as="h3" />
+      <SectionHeader
+        id="search-recovery"
+        title={title}
+        as="h3"
+        description={
+          result.intent.platform
+            ? t("search:recovery.platformReason", {
+                platform: platformName(result.intent.platform),
+              })
+            : undefined
+        }
+      />
       {actions.isPending && <Skeleton lines={2} />}
       {actions.isError && (
         <ErrorState

@@ -23,15 +23,14 @@ export function Results({ result, reveal = false, tools, replacement }: ResultsP
   const summary = useFoundSummary(result)
   const client = useQueryClient()
   const empty = result.groups.every((group) => group.products.length === 0)
-  const missing = result.absence
-  const absenceTitle = missing?.name
-    ? t(missing.kind === "absent" ? "search:missingFamily" : "search:noMatchingLicense", {
-        name: missing.name,
-      })
-    : null
-  const hasRequested = result.groups.some((group) =>
-    group.products.some((p) => p.role === "requested"),
+  const requested = result.groups.some((group) =>
+    group.products.some((product) => product.role === "requested"),
   )
+  const absenceTitle = result.absence?.name
+    ? t("search:namedScopeAbsent", { name: result.absence.name })
+    : result.absence
+      ? t("search:scopeUnavailable")
+      : null
   const [enter] = useState(
     () => reveal && document.documentElement.dataset.inputModality !== "keyboard",
   )
@@ -60,13 +59,13 @@ export function Results({ result, reveal = false, tools, replacement }: ResultsP
       )}
       {replacement ?? (
         <>
-          {absenceTitle && !empty && !hasRequested && <Banner title={absenceTitle} />}
+          {absenceTitle && !empty && !requested && <Banner title={absenceTitle} />}
           <ResultGroups result={result} onClick={click.mutate} />
-          {empty && (
+          {(empty || (result.intent.platform && result.available_count < 4)) && (
             <SearchRecovery
               result={result}
               title={
-                absenceTitle ??
+                (!empty ? t("search:recovery.shortfall") : absenceTitle) ??
                 t(
                   result.intent.constraints?.purchase?.length
                     ? "search:noVerifiedOffers"
@@ -75,7 +74,7 @@ export function Results({ result, reveal = false, tools, replacement }: ResultsP
               }
             />
           )}
-          <ResultBlocks blocks={result.blocks} onClick={click.mutate} />
+          <ResultBlocks result={result} onClick={click.mutate} />
         </>
       )}
     </div>

@@ -23,13 +23,8 @@ def _group(
     available = [r for r in ordered if catalog.families[r.id].available_count]
     fallback = [r for r in ordered if not catalog.families[r.id].available_count]
     return ranked_group(
-        available,
-        catalog,
-        vendor,
-        label=label,
-        category=category,
-        fallback=fallback,
-        prefer_three=label == "hardware",
+        available, catalog, vendor, label=label, category=category,
+        fallback=fallback, prefer_three=label == "hardware",
     )
 
 

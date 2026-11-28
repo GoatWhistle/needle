@@ -34,7 +34,7 @@ it("leads with the latest measured reference-first rates and their separate deno
       </LocaleProvider>
     </MemoryRouter>,
   )
-  for (const amount of ["91%", "75%", "41%"]) expect(screen.getByText(amount)).toBeTruthy()
+  for (const amount of ["91.4%", "74.5%", "41.4%"]) expect(screen.getByText(amount)).toBeTruthy()
   expect(screen.getByText("41 of 55")).toBeTruthy()
   expect(screen.getByRole("link").getAttribute("href")).toContain("#staff-benchmarks")
 })

@@ -1,14 +1,17 @@
-import { Link } from "react-router"
+import type { ReactNode } from "react"
+import { Link, useLocation } from "react-router"
 import {
   type Proposal,
   useAnalysis,
+  useClusterAnalysis,
   useProposals,
   useReviewProposal,
 } from "@/entities/search-analytics"
 import { useAnalysisAttempts } from "@/entities/search-analytics/analysis-attempts"
 import { useErrorText, useTranslation } from "@/shared/i18n"
-import { Button, Card, Disclosure, Icon, SectionHeader } from "@/shared/ui"
+import { Button, Card, Disclosure, Icon } from "@/shared/ui"
 import { ReportContent } from "../report-content/report-content"
+import { SectionToolbar } from "../section-toolbar/section-toolbar"
 import { AnalysisSteps, Diagnosis } from "./diagnosis"
 import { ProposalEvidence } from "./proposal-evidence"
 import styles from "./proposal-queue.module.css"
@@ -78,12 +81,24 @@ function ProposalCard({
   )
 }
 
-export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: number }) {
+interface ProposalQueueProps {
+  readonly synthetic: boolean
+  readonly days: number
+  readonly filters?: ReactNode
+}
+
+export function ProposalQueue({ synthetic, days, filters }: ProposalQueueProps) {
   const { t } = useTranslation()
   const errorText = useErrorText()
   const proposals = useProposals(synthetic)
   const history = useAnalysisAttempts(synthetic)
-  const analysis = useAnalysis(synthetic, days)
+  const { state } = useLocation()
+  const selected: string[] = Array.isArray(state?.failureKeys)
+    ? state.failureKeys.filter((key: unknown) => typeof key === "string")
+    : []
+  const queue = useAnalysis(synthetic, days)
+  const selectedAnalysis = useClusterAnalysis(synthetic, days)
+  const analysis = selected.length > 0 ? selectedAnalysis : queue
   const review = useReviewProposal()
   const reviewed = review.data
   return (
@@ -93,26 +108,26 @@ export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: n
       className={styles.queue}
       aria-labelledby="proposal-heading"
     >
-      <div className={styles.heading}>
-        <SectionHeader
-          id="proposal-heading"
-          as="h2"
-          title={t("staff:reviewQueue")}
-          description={t(
-            synthetic ? "staff:proposals.syntheticSource" : "staff:proposals.liveSource",
-          )}
-        />
+      <SectionToolbar id="proposal-heading" title={t("staff:reviewQueue")}>
+        {filters}
         <Button
           icon="frame"
           onClick={() => {
             review.reset()
-            analysis.mutate()
+            if (selected.length > 0) selectedAnalysis.mutate(selected)
+            else queue.mutate()
           }}
           disabled={analysis.isPending || review.isPending}
         >
           {t(analysis.isPending ? "staff:proposals.analyzing" : "staff:proposals.analyze")}
         </Button>
-      </div>
+      </SectionToolbar>
+      <p className={styles.source}>
+        {t(synthetic ? "staff:proposals.syntheticSource" : "staff:proposals.liveSource")}
+      </p>
+      {selected.length > 0 && (
+        <p>{t("staff:failures.selectedForAnalyst", { count: selected.length })}</p>
+      )}
       <p aria-live="polite" className={styles.feedback}>
         {analysis.isError || review.isError ? errorText(analysis.error ?? review.error) : null}
         {analysis.isSuccess &&

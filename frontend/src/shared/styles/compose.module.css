@@ -86,10 +86,6 @@
   border: var(--hairline) solid var(--border-subtle);
   border-radius: var(--radius-sm);
 }
-.choiceControl {
-  border-radius: var(--radius-md);
-  cursor: pointer;
-}
 .fieldFrame {
   border: var(--hairline) solid var(--border-control);
   border-radius: var(--radius-md);

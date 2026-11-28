@@ -12,23 +12,14 @@ export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value)
 }
 
-export function browserLocale(): Locale | null {
-  const languages = globalThis.navigator?.languages ?? []
-  for (const language of languages) {
-    const base = language.slice(0, 2).toLowerCase()
-    if (isLocale(base)) return base
-  }
-  return null
-}
-
 export function readStoredLocale(): Locale {
   try {
     const stored = globalThis.localStorage?.getItem(LOCALE_STORAGE_KEY)
     if (isLocale(stored)) return stored
   } catch {
-    return browserLocale() ?? DEFAULT_LOCALE
+    return DEFAULT_LOCALE
   }
-  return browserLocale() ?? DEFAULT_LOCALE
+  return DEFAULT_LOCALE
 }
 
 export function storeLocale(locale: Locale): void {

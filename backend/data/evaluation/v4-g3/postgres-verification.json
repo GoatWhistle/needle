@@ -1,0 +1,29 @@
+{
+  "journal_rows": {
+    "A_before": 144,
+    "A_after": 144,
+    "B_before": 144,
+    "B_after": 144
+  },
+  "rewrite_cache_writes_in_B_window": {
+    "rows": 7,
+    "models": [
+      "gpt-6.1-terra"
+    ],
+    "input_tokens": 56632,
+    "output_tokens": 450
+  },
+  "rewrite_cache_window_msk": [
+    "2026-11-28T04:50:02+03:00",
+    "2026-11-28T04:51:20+03:00"
+  ],
+  "equal_paired_result_fields": [
+    "groups",
+    "blocks",
+    "absence",
+    "intent",
+    "corrected_query",
+    "available_count"
+  ],
+  "pairs_checked": 47
+}

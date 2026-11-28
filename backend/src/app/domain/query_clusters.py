@@ -21,6 +21,8 @@ class SearchObservation:
 @dataclass(slots=True)
 class QueryCluster:
     queries: dict[str, int] = field(default_factory=dict)
+    failures: list[SearchObservation] = field(default_factory=list)
+    reformulations: list[tuple[SearchObservation, SearchObservation]] = field(default_factory=list)
     followups: list[tuple[UUID, UUID, int]] = field(default_factory=list)
 
     @property
@@ -35,17 +37,20 @@ def cluster_queries(observations: Sequence[SearchObservation]) -> dict[str, Quer
     for row in sorted(observations, key=lambda r: (r.created_at, r.id)):
         key = catalog_key(row.query)
         if row.failed and key:
-            counts = clusters[key].queries
-            counts[row.query] = counts.get(row.query, 0) + 1
+            cluster = clusters[key]
+            cluster.failures.append(row)
+            cluster.queries[row.query] = cluster.queries.get(row.query, 0) + 1
         previous = last.get(row.session)
-        if previous and previous.failed and row.clicked_priced is not None:
+        if previous and previous.failed:
             previous_key = catalog_key(previous.query)
             if (
                 previous_key
                 and previous_key != key
-                and row.clicked_priced not in previous.priced
                 and 0 < (row.created_at - previous.created_at).total_seconds() <= 60
             ):
-                clusters[previous_key].followups.append((previous.id, row.id, row.clicked_priced))
+                cluster = clusters[previous_key]
+                cluster.reformulations.append((previous, row))
+                if row.clicked_priced is not None and row.clicked_priced not in previous.priced:
+                    cluster.followups.append((previous.id, row.id, row.clicked_priced))
         last[row.session] = row
     return dict(clusters)

@@ -2,7 +2,17 @@ import { api, type components, type paths, unwrap } from "@/shared/api"
 
 export type Product = components["schemas"]["ProductSchema"]
 export type SearchResult = components["schemas"]["SearchResponse"]
+export type RequestedConditions = SearchResult["intent"]["constraints"]
 export type ResultGroup = components["schemas"]["GroupSchema"]
+
+export function searchAlternatives(q: string, customerId: number | null, signal: AbortSignal) {
+  return unwrap(
+    api.GET("/api/v1/search/alternatives", {
+      params: { query: { q, ...(customerId === null ? {} : { customer_id: customerId }) } },
+      signal,
+    }),
+  )
+}
 
 export function suggest(q: string, signal: AbortSignal) {
   return unwrap(api.GET("/api/v1/suggest", { params: { query: { q, limit: 5 } }, signal }))
@@ -36,10 +46,10 @@ export function search(query: string, customerId: number | null = null, literal 
     api.POST("/api/v1/search", {
       body: {
         query,
-        use_model: true,
         literal,
         session_id: buyerSession(customerId),
         engine: "smart",
+        delivery: "final",
         customer_id: customerId,
       },
     }),
@@ -55,15 +65,6 @@ export function recordClick(searchId: string, familyId: number) {
   )
 }
 
-export function storePreview(query: string, customerId: number | null, signal: AbortSignal) {
-  return unwrap(
-    api.GET("/api/v1/store/preview", {
-      params: { query: { q: query, customer_id: customerId } },
-      signal,
-    }),
-  )
-}
-
 export function previewSearch(
   query: string,
   customerId: number | null,
@@ -72,18 +73,17 @@ export function previewSearch(
 ) {
   return unwrap(
     api.POST("/api/v1/evaluation/search", {
-      body: { query, customer_id: customerId, engine, use_model: false, literal: false },
+      body: {
+        query,
+        customer_id: customerId,
+        engine,
+        delivery: "final",
+        use_model: false,
+        literal: false,
+      },
       signal,
     }),
   )
-}
-
-export async function compareSearch(query: string, customerId: number | null, signal: AbortSignal) {
-  const [baseline, smart] = await Promise.all([
-    previewSearch(query, customerId, signal, "baseline"),
-    previewSearch(query, customerId, signal),
-  ])
-  return { baseline, smart }
 }
 
 export function familyPositions(
@@ -125,19 +125,6 @@ export function browseCatalog(
           ...(customerId === null ? {} : { customer_id: customerId }),
         },
       },
-      signal,
-    }),
-  )
-}
-
-export function modelStatus(signal: AbortSignal) {
-  return unwrap(api.GET("/api/v1/model-status", { signal }))
-}
-
-export function searchAlternatives(q: string, customerId: number | null, signal: AbortSignal) {
-  return unwrap(
-    api.GET("/api/v1/search/alternatives", {
-      params: { query: { q, ...(customerId === null ? {} : { customer_id: customerId }) } },
       signal,
     }),
   )

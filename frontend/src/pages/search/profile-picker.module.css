@@ -1,0 +1,4 @@
+.profile {
+  inline-size: min(100%, var(--panel-min));
+  min-inline-size: 0;
+}

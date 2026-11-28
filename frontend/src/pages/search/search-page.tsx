@@ -9,6 +9,7 @@ import { VoiceButton, type VoiceButtonHandle } from "@/features/voice-input"
 import { useDocumentTitle, useTranslation } from "@/shared/i18n"
 import { prefersReducedMotion } from "@/shared/motion"
 import type { SearchComboboxHandle } from "@/shared/ui/forms/search-combobox/search-combobox"
+import { ProfilePicker } from "./profile-picker"
 import { SearchAnswer, useAnswer } from "./search-answer"
 import styles from "./search-page.module.css"
 import { SearchStart } from "./search-start"
@@ -48,6 +49,7 @@ export function SearchPage() {
     const next = new URLSearchParams(params)
     next.delete("literal")
     next.delete("compare")
+    next.delete("tab")
     next.set("q", query)
     setParams(next, {
       viewTransition:
@@ -76,10 +78,13 @@ export function SearchPage() {
   )
   const masthead = (
     <div className={styles.panel}>
-      <h1 className={styles.title} tabIndex={-1}>
-        {t("search:landingTitle")}
-      </h1>
-      <p className={styles.scope}>{t("search:catalogScope")}</p>
+      <div>
+        <h1 className={styles.title} tabIndex={-1}>
+          {t("search:landingTitle")}
+        </h1>
+        <p className={styles.scope}>{t("search:catalogScope")}</p>
+      </div>
+      <ProfilePicker />
     </div>
   )
   return (
@@ -105,7 +110,7 @@ export function SearchPage() {
           {t("search:title")}
         </h1>
       )}
-      <SearchAnswer term={term} result={result} />
+      <SearchAnswer term={term} customerId={customerId} result={result} />
     </div>
   )
 }

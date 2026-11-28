@@ -52,14 +52,6 @@ _BUNDLED_UPDATES = re.compile(r"\bподписк\w* на обновлени\w*\b
 _STANDALONE_TITLE = re.compile(
     r"\b(?:подписка|лицензия в месяц при покупке на год)\b", re.IGNORECASE
 )
-_CERTIFIED_MEDIA_PACK = re.compile(r"\bKaspersky\b.*\b(Certified\s+Media\s+Pack)\b", re.IGNORECASE)
-_RETAIL_WINDOWS = re.compile(
-    r"^Microsoft Windows 11 (?:Pro (FQC-10572)|Home(?: \(Домашняя\))? (KW9-00664)),? "
-    r"электронный ключ\b",
-    re.IGNORECASE,
-)
-
-
 _WINDOWS_DESKTOP_KEY = re.compile(
     r"Microsoft Windows 11 (?:Home|Pro) (?:\(Домашняя\) )?[A-Z0-9-]+, электронный ключ",
     re.IGNORECASE,
@@ -117,7 +109,7 @@ class LicenseConstraints:
 
 @dataclass(frozen=True, slots=True)
 class ConstraintCheck:
-    field: Literal["purchase", "device", "user"]
+    field: Literal["purchase", "device", "user", "platform"]
     state: CheckState
     evidence: str | None = None
     source: Literal["feed", "title"] | None = None
@@ -163,8 +155,6 @@ def _feed_key(value: str) -> str:
 def purchase_fact(
     title: str, attributes: dict[str, list[str]]
 ) -> tuple[PurchaseMode | None, str | None, Literal["feed", "title"] | None]:
-    if media := _CERTIFIED_MEDIA_PACK.search(title):
-        return "addon", media[1], "title"
     raw = {
         value: _TYPES[_feed_key(value)]
         for key, values in attributes.items()
@@ -177,16 +167,6 @@ def purchase_fact(
         for match in _MODES.finditer(_BUNDLED_UPDATES.sub("", title))
         if match.lastgroup is not None
     }
-    if (
-        not raw
-        and not marks
-        and (retail := _RETAIL_WINDOWS.search(title))
-        and any(
-            _feed_key(key) == "тип лицензии" and any(_feed_key(value) == "esd" for value in values)
-            for key, values in attributes.items()
-        )
-    ):
-        return "new", retail.group(1) or retail.group(2), "title"
     if not raw and not marks and (standalone := _STANDALONE_TITLE.search(title)):
         return "new", standalone[0], "title"
     if not raw and not marks and _WINDOWS_DESKTOP_KEY.fullmatch(title):

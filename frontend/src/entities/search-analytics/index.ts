@@ -6,9 +6,17 @@ export {
   type SearchMetrics,
   useEvaluationRuns,
   useSearchMetrics,
-  useShopperMetrics,
+  useStandMode,
 } from "./analytics.queries"
-
+export {
+  type DecisionInput,
+  type FailureGroup,
+  type FamilyChoice,
+  type GapDecision,
+  useFailureGroup,
+  useGapFamilies,
+  useRecordGapDecision,
+} from "./assortment.queries"
 export {
   type Proposal,
   useAnalysis,

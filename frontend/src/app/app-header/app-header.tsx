@@ -61,8 +61,9 @@ export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElemen
         </>
       ) : (
         <div className={styles.controls}>
-          <Link to={home} className={styles.utility}>
-            <Icon name="search" size="sm" /> {t("common:shell.buyer")}
+          <Link to={home} className={styles.utility} aria-label={t("common:shell.buyer")}>
+            <Icon name="search" size="sm" />
+            <span>{t("common:shell.buyer")}</span>
           </Link>
           <HeaderPreferences />
         </div>

@@ -1,0 +1,32 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-20);
+  min-inline-size: 0;
+}
+.tab {
+  composes: sectionLink from "../../../styles/compose.module.css";
+}
+.tabs .tab {
+  justify-content: center;
+  min-inline-size: var(--target-min);
+  padding-inline: 0;
+  border-radius: 0;
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+  border-block-end: var(--focus-ring-width) solid transparent;
+}
+.tabs .tab[aria-current="page"] {
+  color: var(--text-primary);
+  border-color: var(--text-accent);
+}
+@media (max-width: 47.99rem) {
+  .tabs {
+    column-gap: var(--space-16);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .tabs .tab:hover {
+    color: var(--text-accent);
+  }
+}

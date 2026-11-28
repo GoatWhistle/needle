@@ -4,18 +4,16 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 
+from app.controller.browse_catalog import CatalogCardSchema, catalog_service
 from app.controller.errors import ErrorResponse
 from app.controller.search.schema import (
-    DiagnosticSearchResponse,
     InteractionInput,
     MetricsResponse,
-    ProductSchema,
     ProfileSchema,
-    QueryCountSchema,
     SearchAlternativeSchema,
     SearchInput,
     SearchResponse,
-    ShopperMetricsResponse,
+    SuggestionSchema,
 )
 from app.domain.inference import JsonSchema
 from app.usecase.activity import SearchActivity
@@ -51,24 +49,13 @@ async def search(body: SearchInput, request: Request) -> SearchResponse:
         engine=body.engine,
         use_model=body.use_model,
         literal=body.literal,
-    )
-    return SearchResponse.model_validate(result)
-
-
-@router.get("/store/preview", responses={404: {"model": ErrorResponse}})
-async def store_preview(
-    request: Request,
-    q: Annotated[str, Query(min_length=1, max_length=256, pattern=r"\S")],
-    customer_id: Annotated[int | None, Query(gt=0)] = None,
-) -> SearchResponse:
-    result = await search_service(request).execute(
-        q, uuid4(), customer_id=customer_id, log=False, use_model=False
+        delivery=body.delivery,
     )
     return SearchResponse.model_validate(result)
 
 
 @router.post("/evaluation/search", responses={404: {"model": ErrorResponse}})
-async def evaluate(body: SearchInput, request: Request) -> DiagnosticSearchResponse:
+async def evaluate(body: SearchInput, request: Request) -> SearchResponse:
     result = await search_service(request).execute(
         body.query,
         body.session_id or uuid4(),
@@ -77,8 +64,9 @@ async def evaluate(body: SearchInput, request: Request) -> DiagnosticSearchRespo
         log=False,
         use_model=body.use_model,
         literal=body.literal,
+        delivery=body.delivery,
     )
-    return DiagnosticSearchResponse.model_validate(result)
+    return SearchResponse.model_validate(result)
 
 
 @router.get("/search/alternatives", responses={404: {"model": ErrorResponse}})
@@ -99,10 +87,16 @@ async def suggest(
     request: Request,
     q: Annotated[str, Query(min_length=1, max_length=256)],
     limit: Annotated[int, Query(ge=1, le=12)] = 6,
-) -> list[ProductSchema]:
-    return [
-        ProductSchema.model_validate(p) for p in await search_service(request).suggest(q, limit)
-    ]
+) -> list[SuggestionSchema]:
+    products = await search_service(request).suggest(q, limit)
+    offers = catalog_service(request).by_family
+    suggestions = []
+    for product in products:
+        schema = SuggestionSchema.model_validate(product)
+        if offer := offers.get(product.family_id):
+            schema.storefront = CatalogCardSchema.model_validate(offer)
+        suggestions.append(schema)
+    return suggestions
 
 
 @router.get("/search/{search_id}/trace", responses={404: {"model": ErrorResponse}})
@@ -125,25 +119,8 @@ async def metrics(
     synthetic: bool = False,
     engine: Literal["smart", "baseline"] = "smart",
 ) -> MetricsResponse:
+    end = datetime.now(UTC)
     result = await activity_service(request).metrics(
-        datetime.now(UTC) - timedelta(days=days), synthetic, engine
+        end - timedelta(days=days), synthetic, engine, end=end
     )
     return MetricsResponse.model_validate(result)
-
-
-@router.get("/store/metrics")
-async def shopper_metrics(request: Request) -> ShopperMetricsResponse:
-    result = await activity_service(request).metrics(
-        datetime.now(UTC) - timedelta(days=30), True, "smart"
-    )
-    return ShopperMetricsResponse(
-        searches=result.searches,
-        failed=result.failed,
-        reformulations=result.reformulations,
-        reformulation_examples=result.reformulation_examples,
-        top_queries=[QueryCountSchema.model_validate(q) for q in result.top_queries],
-        failed_queries=[
-            QueryCountSchema(query=c.query, count=c.count)
-            for c in result.measurements.clusters[:10]
-        ],
-    )

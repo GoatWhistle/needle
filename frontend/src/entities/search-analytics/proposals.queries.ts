@@ -21,7 +21,6 @@ export function useAnalysis(synthetic: boolean, days: number) {
           body: {
             synthetic,
             days,
-            use_model: true,
             ...(clusterKey ? { cluster_key: clusterKey } : {}),
           },
         }),
@@ -39,7 +38,7 @@ export function useClusterAnalysis(synthetic: boolean, days: number) {
       for (const key of keys) {
         const outcome = await unwrap(
           api.POST("/api/v1/analysis", {
-            body: { synthetic, days, use_model: true, cluster_key: key },
+            body: { synthetic, days, cluster_key: key },
           }),
         )
         total.checked += outcome.checked

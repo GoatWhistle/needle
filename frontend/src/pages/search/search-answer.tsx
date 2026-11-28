@@ -1,17 +1,21 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { useLocation } from "react-router"
+import { useLocation, useSearchParams } from "react-router"
 import { search } from "@/entities/catalog"
 import { Results } from "@/features/catalog-search/results"
+import { SearchTrace } from "@/features/catalog-search/search-trace/search-trace"
+import { ComparisonSplit } from "@/features/search-comparison/comparison-split"
 import { useErrorText, useTranslation } from "@/shared/i18n"
 import { useLoadingIndicator } from "@/shared/motion"
 import { ErrorState, ProgressBar, Skeleton } from "@/shared/ui"
+import { ResultTabs, resultView } from "./result-tabs"
+import { searchKeyOf } from "./search-key"
 import styles from "./search-page.module.css"
 
 export function useAnswer(term: string, customerId: number | null, literal: boolean) {
-  const location = useLocation()
+  const searchKey = searchKeyOf(useLocation())
   const client = useQueryClient()
   return useQuery({
-    queryKey: ["buyer-search", location.key, term, customerId, literal],
+    queryKey: ["buyer-search", searchKey, term, customerId, literal],
     queryFn: async () => {
       const response = await search(term, customerId, literal)
       void client.invalidateQueries({ queryKey: ["search-metrics"] })
@@ -27,12 +31,15 @@ export function useAnswer(term: string, customerId: number | null, literal: bool
 
 interface SearchAnswerProps {
   readonly term: string
+  readonly customerId: number | null
   readonly result: ReturnType<typeof useAnswer>
 }
 
-export function SearchAnswer({ term, result }: SearchAnswerProps) {
+export function SearchAnswer({ term, customerId, result }: SearchAnswerProps) {
   const { t } = useTranslation()
   const errors = useErrorText()
+  const [params] = useSearchParams()
+  const view = resultView(params)
   const loading = useLoadingIndicator({ pending: result.isFetching, hasData: !!result.data })
   return (
     <>
@@ -57,11 +64,22 @@ export function SearchAnswer({ term, result }: SearchAnswerProps) {
         />
       )}
       {result.data && (
-        <Results key={result.data.search_id} result={result.data} reveal={loading === "skeleton"} />
+        <Results
+          key={result.data.search_id}
+          result={result.data}
+          reveal={loading === "skeleton"}
+          tools={<ResultTabs />}
+          replacement={
+            view === "compare" ? (
+              <ComparisonSplit result={result.data} customerId={customerId} />
+            ) : view === "trace" ? (
+              <SearchTrace result={result.data} />
+            ) : undefined
+          }
+        />
       )}
       <span role="status" className="visually-hidden">
-        {result.data &&
-          t("search:completed", { query: result.data.query, count: result.data.available_count })}
+        {result.data && t("search:completed", { count: result.data.available_count })}
       </span>
     </>
   )

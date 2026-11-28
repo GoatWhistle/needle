@@ -5,11 +5,8 @@
   "notMeasured": "No measurement",
   "ratio": "{{numerator}} of {{denominator}}",
   "filters": {
-    "source": "Data source",
-    "live": "Live traffic",
-    "synthetic": "Synthetic data",
     "period": "Period",
-    "days": "Last {{count, number}} days",
+    "days": "{{count, number}} days",
     "engine": "Search engine"
   },
   "engines": {
@@ -33,7 +30,6 @@
   },
   "evaluation": {
     "title": "Evaluation runs",
-    "description": "Published measurements compare the engines on a fixed set of queries. Each cell gives the count that met the criterion and the count that could be measured.",
     "runPicker": "Evaluation run",
     "runCompleted": "Run {{run}}, {{date}}",
     "tableLabel": "Evaluation results by engine",
@@ -42,13 +38,25 @@
     "referenceFirst": "Reference product ranked first",
     "fourAvailable": "Real choice: 4 or more in stock",
     "precision": "Relevant results in the first four slots",
-    "noRuns": "No evaluation runs have been published"
+    "noRuns": "No evaluation runs have been published",
+    "sample": "Evaluation sample, {{count, number}} queries",
+    "mode": {
+      "rules": "Rules",
+      "model": "Language model"
+    },
+    "comparison": {
+      "title": "Comparison with BM25 and the store snapshot",
+      "description": "Run {{current}} measured smart search only. Run {{run}} measured all three engines on the same set; its results follow.",
+      "open": "Open run {{run}}"
+    }
   },
   "traffic": {
     "title": "Comparison on synthetic sessions",
     "before": "Before: BM25",
     "after": "After: smart search",
-    "failed": "Failed searches"
+    "failed": "Failed searches",
+    "direction": "Searches, from BM25 to smart search",
+    "delta": "{{value}} pp"
   },
   "proposals": {
     "title": "Analyst proposals",
@@ -93,20 +101,16 @@
   },
   "overview": "Overview",
   "analyst": "Analyst",
-  "analystIntro": "Review synonyms for unsuccessful searches and decide which ones to add to the dictionary.",
-  "analysisScope": "Analysis scope",
   "reviewQueue": "Review queue",
   "runsNav": "Runs",
   "publishedResults": "Results by engine",
   "quality": {
     "details": "Run {{run, number}} details",
-    "frozen": "Frozen sample: {{count, number}} catalogue queries. Run date: {{date}}",
+    "frozen": "Evaluation sample: {{count, number}} queries, run {{run}} on {{date}}.",
     "syntheticSample": "Synthetic sessions",
-    "visitorSample": "Visitor sessions",
     "syntheticMethod": "The same scripted searches run against both engines. Some deliberately request products missing from the catalogue.",
-    "visitorMethod": "The search journal records actual visits. Visitors choose their queries, so engine totals can cover different requests.",
     "volume": "{{count, number}} searches over {{days, number}} days with {{engine}}.",
-    "demandCount": "Absent-product demand: {{count, number}} searches.",
+    "demandCount": "Searches indicating possible or confirmed gaps: {{count, number}}.",
     "observed": "Measured searches: {{count, number}}",
     "unchanged": "Unchanged vs BM25",
     "lower": "{{points}} percentage points lower vs BM25",
@@ -137,7 +141,10 @@
     "speed": "Response time, p95",
     "milliseconds": "{{value}} ms",
     "speedNote": "Half answer within {{value}} ms",
-    "sample": "Searches: {{count, number}}. Days: {{days, number}}. Taken: {{date}}"
+    "sample": "Searches: {{count, number}}. Days: {{days, number}}. Taken: {{date}}",
+    "sourceSynthetic": "Synthetic sessions",
+    "sourceLive": "Visitor sessions",
+    "sessionSample": "{{source}}: {{count, number}} sessions over {{days, number}} days"
   },
   "failures": {
     "review": "Send to the analyst",
@@ -148,11 +155,12 @@
     "why": "Reason",
     "state": "Status",
     "reason": {
-      "absent": "Not in the catalogue, demand recorded",
+      "absent": "Suspected absence or confirmed gap",
       "empty": "Nothing found",
       "abandoned": "No product opened",
       "unmatched": "No priced match",
-      "unrecorded": "Not recorded"
+      "unrecorded": "Not recorded",
+      "mixed": "Mixed reasons"
     },
     "status": {
       "pending": "Awaiting decision",
@@ -161,10 +169,65 @@
       "checked": "Checked, no proposal",
       "open": "Not reviewed",
       "unknown": "Unknown"
+    },
+    "nextStep": "Select queries to send them to the analyst.",
+    "selectedForAnalyst": "Sent to the analyst: {{count, number}} query variants"
+  },
+  "gaps": {
+    "queries": "Customer queries",
+    "detail": "Failed-query group review.",
+    "close": "Close group review",
+    "demand": "Distinct sessions: {{sessions, number}}. Searches: {{searches, number}}.",
+    "followups": "Follow-up searches ({{count, number}})",
+    "followupWindow": "The next different query in the same session within one minute.",
+    "followupFrom": "After “{{query}}”",
+    "clicked": "Clicked “{{family}}”",
+    "noClick": "No product click",
+    "noFollowups": "No follow-up searches within one minute.",
+    "suggestion": "Catalog check suggestion",
+    "outcomes": {
+      "present": "Product is in the feed",
+      "absent_in_feed": "Product is missing from the feed",
+      "insufficient_data": "Insufficient evidence"
+    },
+    "reasons": {
+      "named_product_outside_scope": "The check found no “{{name}}” in the requested category.",
+      "no_verified_offer_in_scope": "The check found no verified offers in the requested category.",
+      "matched_family": "The check identified the “{{name}}” family.",
+      "no_evidence": "The check could neither identify a product family nor establish that the product is missing.",
+      "named_product_not_offered": "The “{{name}}” product line has no family in the feed.",
+      "no_verified_offer_for_line": "The check found no verified offer for the “{{name}}” product line."
+    },
+    "current": "Current decision",
+    "record": "Record a decision",
+    "outcome": "Review outcome",
+    "chooseOutcome": "Choose an outcome",
+    "findFamily": "Search by name or vendor",
+    "family": "Product family",
+    "chooseFamily": "Choose a family",
+    "familyOption": "{{name}} ({{vendor}})",
+    "suggestedFamily": "{{name}} ({{vendor}}), suggested by the check",
+    "loadingFamilies": "Finding families…",
+    "noFamilies": "No families found. Try a different name.",
+    "basis": "Basis",
+    "save": "Save decision",
+    "saved": "Decision saved.",
+    "openProposals": "Open proposals",
+    "status": {
+      "absent": "Gap confirmed",
+      "present": "Product found",
+      "open": "Open"
     }
   },
-  "samplePeriod": "Synthetic sessions over the past 30 days",
-  "rephrases": "Reformulations",
-  "nextQuery": "Next query",
-  "failedCount": "Searches without a match or a click"
+  "trend": {
+    "title": "Daily searches",
+    "legend": "Top bar: all searches. Lower bar: failed searches. Dates in UTC.",
+    "counts": "Searches: {{total}}, failed: {{failed}}",
+    "earlier": "Earlier days ({{count, number}})",
+    "sparse": "Days with searches in the period: {{count, number}}. The trend needs at least three, so only those days are listed.",
+    "none": "No searches in the selected period."
+  },
+  "intents": {
+    "variants": "Query variants ({{count, number}})"
+  }
 }

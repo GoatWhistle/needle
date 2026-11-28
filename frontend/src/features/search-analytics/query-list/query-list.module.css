@@ -45,6 +45,26 @@
   outline-offset: calc(-1 * var(--focus-ring-offset));
 }
 
+.reading {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.variants {
+  display: grid;
+  padding-inline: var(--space-12);
+}
+
+.variants li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-8);
+  padding-block: var(--space-4);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .link:hover {
     text-decoration: underline;

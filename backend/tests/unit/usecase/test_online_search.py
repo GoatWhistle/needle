@@ -82,7 +82,7 @@ def test_rewrite_retrieves_again_and_judge_controls_primary_before_fill() -> Non
     engine, lexical = search(parser, judge)
     for i in (5, 6):
         engine.catalog.families[i] = replace(engine.catalog.families[i], vendor="second")
-    result = asyncio.run(engine.execute(QUERY, uuid4()))
+    result = asyncio.run(engine.execute(QUERY, uuid4(), delivery="initial"))
     assert [call.args[0] for call in lexical.search.call_args_list] == [QUERY, "disk бэкап"]
     assert [(p.family_id, p.role) for p in result.groups[0].products] == [
         (4, "exact"),
@@ -106,9 +106,9 @@ def test_failures_and_unknown_candidates_preserve_keyless_results() -> None:
         (Verdict(1, "exact"), Verdict(999, "exact")), USAGE, False
     )
     engine, _ = search(parser, judge)
-    online = asyncio.run(engine.execute(QUERY, uuid4()))
+    online = asyncio.run(engine.execute(QUERY, uuid4(), delivery="initial"))
     engine.tasks = None
-    offline = asyncio.run(engine.execute(QUERY, uuid4()))
+    offline = asyncio.run(engine.execute(QUERY, uuid4(), delivery="initial"))
     assert online.groups == offline.groups and online.intent == offline.intent
     assert online.groups[0].shortfall == 4
     assert online.trace["model_calls"] == 2 and offline.trace["model_calls"] == 0
@@ -119,8 +119,8 @@ def test_failures_and_unknown_candidates_preserve_keyless_results() -> None:
 def test_baseline_and_confident_rules_do_not_call_tasks() -> None:
     parser, judge = AsyncMock(), AsyncMock()
     engine, _ = search(parser, judge, confidence=0.98)
-    smart = asyncio.run(engine.execute(QUERY, uuid4()))
-    baseline = asyncio.run(engine.execute(QUERY, uuid4(), engine="baseline"))
+    smart = asyncio.run(engine.execute(QUERY, uuid4(), delivery="initial"))
+    baseline = asyncio.run(engine.execute(QUERY, uuid4(), engine="baseline", delivery="initial"))
     assert smart.trace["model_calls"] == baseline.trace["model_calls"] == 0
     parser.parse.assert_not_called()
     judge.judge.assert_not_called()
@@ -131,7 +131,7 @@ def test_programming_errors_surface() -> None:
     parser.parse.side_effect = RuntimeError("broken parser")
     engine, _ = search(parser, judge)
     with pytest.raises(RuntimeError, match="broken parser"):
-        asyncio.run(engine.execute(QUERY, uuid4()))
+        asyncio.run(engine.execute(QUERY, uuid4(), delivery="initial"))
 
 
 def test_intents_and_verdicts_use_matching_card_evidence() -> None:
@@ -160,7 +160,7 @@ def test_family_selection_protects_primary_and_replacement_rules() -> None:
         Intent(normalized="disk backup", family_id=1), USAGE, True
     )
     engine, _ = search(parser, judge)
-    result = asyncio.run(engine.execute(QUERY, uuid4()))
+    result = asyncio.run(engine.execute(QUERY, uuid4(), delivery="initial"))
     assert result.intent.family_id == 1 and result.groups[0].products[0].family_id == 1
     assert result.groups[0].products[0].role == "exact"
     assert result.trace["model_calls"] == 0

@@ -3,13 +3,12 @@ from datetime import datetime
 from uuid import UUID
 
 from app.domain.inference import JsonSchema
+from app.repository.memory.refinements import MemoryRefinements
 from app.usecase.dto import ModelAnswer, Recommendation, SearchRecord, StoredProposal
 
 
 @dataclass(slots=True)
-class MemoryJournal:
-    records: dict[UUID, SearchRecord] = field(default_factory=dict)
-
+class MemoryJournal(MemoryRefinements):
     async def append(self, record: SearchRecord) -> None:
         if record.id in self.records:
             raise ValueError("Duplicate search identifier")

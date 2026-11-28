@@ -2,20 +2,18 @@ import { expect, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
 import ru from "../src/shared/i18n/locales/ru/staff.json" with { type: "json" }
 
-test.skip(process.env.E2E_TEAM_WORKSPACE !== "1", "Exercises the local team workspace")
-
 test("the overview sends only the selected failure cluster with the current scope", async ({
   page,
 }) => {
   test.skip(!process.env.E2E_BASE_URL, "Requires a running analytics backend")
   await page.addInitScript(() => {
     localStorage.setItem("app-locale", "ru")
-    localStorage.setItem("needle.use-model", "false")
   })
   const metrics = page.waitForResponse(
     (r) =>
       new URL(r.url()).pathname.endsWith("/metrics") &&
-      new URL(r.url()).searchParams.get("engine") === "smart",
+      new URL(r.url()).searchParams.get("engine") === "smart" &&
+      new URL(r.url()).searchParams.get("synthetic") === "true",
   )
   await page.goto("/staff")
   const data: components["schemas"]["MetricsResponse"] = await (await metrics).json()
@@ -27,16 +25,17 @@ test("the overview sends only the selected failure cluster with the current scop
   const request = page.waitForRequest((r) => new URL(r.url()).pathname.endsWith("/analysis"))
   const row = page
     .getByRole("row")
-    .filter({ has: page.getByRole("link", { name: cluster.query, exact: true }) })
+    .filter({ has: page.getByRole("button", { name: cluster.query, exact: true }) })
   await row.locator("label").click()
   await expect(row.getByRole("checkbox")).toBeChecked()
   await page.getByRole("button", { name: ru.failures.review }).click()
-  expect((await request).postDataJSON()).toMatchObject({
+  const payload = (await request).postDataJSON()
+  expect(payload).toMatchObject({
     cluster_key: cluster.key,
     synthetic: true,
     days: 7,
-    use_model: false,
   })
+  expect(payload).not.toHaveProperty("use_model")
   await page.getByRole("link", { name: ru.quality.openAnalyst }).click()
   await expect(page).toHaveURL(/#staff-analyst$/)
 })

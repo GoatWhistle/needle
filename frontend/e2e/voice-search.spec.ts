@@ -19,7 +19,6 @@ const SAMPLE_SECONDS = Number(process.env.E2E_VOICE_SECONDS ?? 4)
 const STATUS = "/api/v1/speech/status"
 const TRANSCRIPTIONS = "/api/v1/speech/transcriptions"
 const SEARCH = "/api/v1/search"
-const MODEL_STATUS = "/api/v1/model-status"
 const INITIAL_QUERY = "Astra Linux"
 const PROFILE = 7
 const COPY = { en, ru }
@@ -31,16 +30,6 @@ const START_VIEWS = [
 ] as const
 
 type SearchResult = components["schemas"]["SearchResponse"]
-
-async function searchMode(page: Page) {
-  const response = await page.request.get(
-    new URL(MODEL_STATUS, process.env.E2E_TEAM_API ?? "http://127.0.0.1:18200").href,
-  )
-  expect(response.ok()).toBe(true)
-  const { mode }: components["schemas"]["ModelStatus"] = await response.json()
-  test.skip(mode === "live" && process.env.E2E_VOICE_LIVE !== "1", "Live calls require an opt-in")
-  return mode
-}
 
 async function loadSearch(page: Page, route: string, theme = "light", locale = "en") {
   await page.addInitScript(
@@ -115,8 +104,6 @@ test.describe("voice-enabled search", () => {
       test(`transcribes and searches from ${view} at ${width}px ${theme} ${locale}`, async ({
         page,
       }) => {
-        test.setTimeout(120_000)
-        await searchMode(page)
         const copy = COPY[locale]
         const route = `/search?${new URLSearchParams({ ...params, profile: String(PROFILE) })}`
         await page.setViewportSize({ width, height: 900 })
@@ -127,13 +114,14 @@ test.describe("voice-enabled search", () => {
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme)
         await expect(page.locator("html")).toHaveAttribute("lang", locale)
 
-        const mic = page.getByRole("button", { name: copy.voice.label })
-        const input = page.getByRole("combobox", { name: copy.label })
+        const header = page.getByRole("banner")
+        const mic = header.getByRole("button", { name: copy.voice.label })
+        const input = header.getByRole("combobox", { name: copy.label })
         await expect(mic).toHaveCount(1)
         await expect(input).toHaveCount(1)
         if (view === "results") {
-          await expect(page.locator("#search-query")).toHaveText(INITIAL_QUERY, { timeout: 90_000 })
-          await expect(page.getByRole("button", { name: copy.clear })).toBeVisible()
+          await expect(page.locator("#search-query")).toHaveText(INITIAL_QUERY)
+          await expect(header.getByRole("button", { name: copy.clear })).toBeVisible()
         }
 
         const requests: Request[] = []
@@ -163,15 +151,13 @@ test.describe("voice-enabled search", () => {
         expect(clip.text).toBe(QUERY)
 
         expect(results.ok(), await results.text()).toBe(true)
-        const voiceResult: SearchResult = await results.json()
-        const voiceFamily = firstFamily(voiceResult)
+        const voiceFamily = firstFamily(await results.json())
         expect(voiceFamily).toBeDefined()
-        expect(voiceResult).not.toHaveProperty("trace")
         const voicePayload = results.request().postDataJSON()
         expect(voicePayload).toMatchObject({
           query: clip.text,
           customer_id: PROFILE,
-          use_model: true,
+          use_model: false,
           literal: false,
           engine: "smart",
         })
@@ -183,7 +169,7 @@ test.describe("voice-enabled search", () => {
         expect(requests).toHaveLength(1)
 
         const typedSearch = page.waitForResponse((response) => isSearch(response.request()))
-        await page.getByRole("button", { name: copy.clear }).click()
+        await header.getByRole("button", { name: copy.clear }).click()
         await input.fill(clip.text)
         await input.press("Enter")
         const typed = await typedSearch
@@ -207,13 +193,12 @@ test("with voice disabled the microphone stays hidden and typed search still run
   page,
 }) => {
   test.skip(!E2E_URL || process.env.E2E_VOICE_DISABLED !== "1", "Requires the voice-disabled stand")
-  await searchMode(page)
   expect(await loadSearch(page, "/search")).toEqual({
     available: false,
     model: null,
     max_seconds: 15,
   })
-  const header = page.getByRole("main")
+  const header = page.getByRole("banner")
   const input = header.getByRole("combobox", { name: en.label })
   await expect(input).toBeVisible()
   await expect(header.getByRole("button", { name: en.voice.label })).toHaveCount(0)

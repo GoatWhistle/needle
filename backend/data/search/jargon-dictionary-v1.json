@@ -277,6 +277,28 @@
       "match": "standalone"
     },
     {
+      "form": "1с",
+      "target": {
+        "kind": "line",
+        "id": "accounting-1c"
+      },
+      "kind": "abbreviation",
+      "language": "ru",
+      "source": "https://www.buhonline.ru/forum/index.php?g=posts&t=14815",
+      "match": "standalone"
+    },
+    {
+      "form": "1c",
+      "target": {
+        "kind": "line",
+        "id": "accounting-1c"
+      },
+      "kind": "abbreviation",
+      "language": "en",
+      "source": "https://v8.1c.ru/buhv8/",
+      "match": "standalone"
+    },
+    {
       "form": "1c бухгалтерия",
       "target": {
         "kind": "line",

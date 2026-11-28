@@ -5,8 +5,6 @@ import ru from "../src/shared/i18n/locales/ru/staff.json" with { type: "json" }
 type Proposal = components["schemas"]["ProposalResponse"]
 type Search = components["schemas"]["SearchResponse"]
 
-test.skip(process.env.E2E_TEAM_WORKSPACE !== "1", "Exercises the local team workspace")
-
 test("review applies a proven synonym immediately to the same search", async ({
   page,
   request,
@@ -15,12 +13,8 @@ test("review applies a proven synonym immediately to the same search", async ({
   test.skip(!query || !process.env.E2E_BASE_URL, "Requires a pending proposal on a demo database")
   test.setTimeout(240_000)
   const live = process.env.E2E_REVIEW_MODE === "live"
-  await page.addInitScript(() => {
-    localStorage.setItem("app-locale", "ru")
-  })
+  await page.addInitScript(() => localStorage.setItem("app-locale", "ru"))
   await page.goto("/staff")
-  await page.getByRole("combobox", { name: ru.filters.source }).click()
-  await page.getByRole("option", { name: ru.filters.synthetic }).click()
   await page.getByRole("link", { name: ru.analyst, exact: true }).click()
   const analyzed = page.waitForResponse((r) => r.url().endsWith("/api/v1/analysis"), {
     timeout: 210_000,
@@ -28,7 +22,7 @@ test("review applies a proven synonym immediately to the same search", async ({
   await page.getByRole("button", { name: ru.proposals.analyze }).click()
   const response = await analyzed
   expect(response.ok()).toBeTruthy()
-  expect(response.request().postDataJSON().use_model).toBe(true)
+  expect(response.request().postDataJSON()).not.toHaveProperty("use_model")
   const analysis: components["schemas"]["AnalysisResponse"] = await response.json()
   const step = analysis.steps?.find((item) => item.query === query)
   expect(step?.verified).toBe(true)

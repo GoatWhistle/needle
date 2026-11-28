@@ -5,15 +5,17 @@
 .method,
 .corrected {
   composes: secondaryText from "../../shared/styles/compose.module.css";
+  overflow-wrap: anywhere;
 }
 .columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: var(--space-24);
+  gap: var(--space-12);
 }
 .column {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--space-8);
   min-inline-size: 0;
@@ -26,9 +28,40 @@
   gap: var(--space-8);
   list-style: none;
 }
-@media (min-width: 64rem) {
-  .columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--space-40) minmax(0, 1fr);
+  align-items: start;
+  min-inline-size: 0;
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+  font-size: var(--font-size-label);
+  overflow-wrap: anywhere;
+}
+.text {
+  display: grid;
+}
+.category {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+.cover {
+  composes: photoMount from "../../shared/styles/compose.module.css";
+  aspect-ratio: 1;
+}
+
+@media (max-width: 47.99rem) {
+  .item {
+    grid-template-columns: var(--space-24) minmax(0, 1fr);
+  }
+
+  .item strong {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

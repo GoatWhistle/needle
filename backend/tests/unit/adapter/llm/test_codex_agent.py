@@ -73,9 +73,6 @@ def fake_codex(outcome: TurnResult | Exception, calls: dict[str, Any] | None = N
         ) -> None:
             return None
 
-        async def login_api_key(self, api_key: str) -> None:
-            seen["api_key"] = api_key
-
         async def thread_start(self, **options: Any) -> FakeThread:
             seen["thread_start"] = options
             return FakeThread(outcome, seen)
@@ -100,7 +97,6 @@ async def test_returns_structured_output_and_usage(monkeypatch: pytest.MonkeyPat
     assert "project_doc_max_bytes=0" in calls["config"].config_overrides
     start = calls["thread_start"]
     assert start["approval_mode"] == ApprovalMode.deny_all
-    assert start["service_tier"] == "priority"
     assert start["sandbox"] == Sandbox.read_only
     assert start["ephemeral"] is True
     assert start["base_instructions"] == "Answer briefly"
@@ -133,14 +129,3 @@ async def test_failures_become_model_failure(
 
     with pytest.raises(ModelFailure):
         await CodexAgentModel().complete(REQUEST)
-
-
-@pytest.mark.anyio
-async def test_api_key_uses_isolated_codex_credentials(monkeypatch: pytest.MonkeyPatch) -> None:
-    calls: dict[str, Any] = {}
-    monkeypatch.setattr(codex_agent, "AsyncCodex", fake_codex(result(), calls))
-
-    await CodexAgentModel(api_key="test-key").complete(REQUEST)
-
-    assert calls["api_key"] == "test-key"
-    assert calls["config"].env == {"CODEX_HOME": f"{calls['config'].cwd}/.codex"}

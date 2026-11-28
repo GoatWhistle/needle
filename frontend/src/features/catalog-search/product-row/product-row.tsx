@@ -1,9 +1,7 @@
-import type { Product } from "@/entities/catalog"
+import type { Product, RequestedConditions } from "@/entities/catalog"
 import { OfferPrice } from "@/entities/catalog/offer-price"
 import { ProductCard } from "@/entities/catalog/product-card"
 import { StoreLink } from "@/entities/catalog/store-link"
-import { useTranslation } from "@/shared/i18n"
-import { StatusBadge } from "@/shared/ui"
 import styles from "./product-row.module.css"
 import { ProductVariants } from "./product-variants"
 import { RowFacts } from "./row-facts"
@@ -16,7 +14,7 @@ interface ProductRowProps {
   readonly matched?: readonly string[]
   readonly analogOf?: string | undefined
   readonly showVerdict: boolean
-  readonly compact?: boolean
+  readonly requested?: RequestedConditions
 }
 
 export function ProductRow({
@@ -25,9 +23,8 @@ export function ProductRow({
   matched = [],
   analogOf,
   showVerdict,
-  compact = false,
+  requested,
 }: ProductRowProps) {
-  const { t } = useTranslation()
   const facts = useRowFacts(product, matched)
   const position = product.position_name?.trim()
   return (
@@ -51,27 +48,11 @@ export function ProductRow({
               matched={facts.matched}
               showVerdict={showVerdict}
             />
-            {product.role === "requested" && (
-              <StatusBadge>
-                {t(product.renewal_only ? "search:renewalOnly" : "search:unavailableTerms")}
-              </StatusBadge>
-            )}
-            {(product.in_stock ?? product.available) && product.role !== "requested" && (
-              <span className={styles.stock}>{t("search:inStock")}</span>
-            )}
-            <RowFacts facts={facts} />
+            <RowFacts facts={facts} product={product} requested={requested} />
           </div>
         </div>
       }
-      price={
-        product.role !== "requested" && (
-          <OfferPrice
-            product={product}
-            size={compact ? "compact" : "row"}
-            showFamilyStart={false}
-          />
-        )
-      }
+      price={<OfferPrice product={product} size="compact" showFamilyStart={false} />}
       actions={
         <>
           <StoreLink url={product.url} onClick={() => onClick(product.family_id)} iconOnly />

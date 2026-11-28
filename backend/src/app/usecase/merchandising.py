@@ -4,14 +4,13 @@ from dataclasses import replace
 from itertools import batched
 
 from app.domain.catalog import available, promotion, representative
-from app.domain.search import PlannedResults, SearchCatalog
+from app.domain.category_intent import capable_families
+from app.domain.search import Intent, PlannedResults, SearchCatalog
 from app.domain.upsell import compatibility_attributes, complementary, coverage
 from app.usecase.buyer_context import BuyerContext
-from app.usecase.catalog_groups import group_cards
 from app.usecase.dto import Position, UpsellRule
 from app.usecase.interface.catalog_view import CatalogView
 from app.usecase.position_price import minimum_price
-from app.usecase.requested_product import place_requested
 from app.usecase.search_results import Block, CompatibilityProof, Group, Product
 
 
@@ -85,13 +84,23 @@ class Merchandising:
         buyer: BuyerContext | None = None,
         primary_id: int | None = None,
     ) -> list[Group]:
-        roles = {
-            f.id: f.verdict
-            for g in planned.groups
-            for f in (g.candidates if g.model_ordered else g.families)
-        }
+        roles = {f.id: f.verdict for g in planned.groups for f in g.families}
         products = await self.products(view, list(roles), attrs, verdicts=dict(roles), buyer=buyer)
-        return group_cards(planned, products, self.catalog, attrs, buyer, primary_id)
+        result = []
+        for group in planned.groups:
+            cards = [products[f.id] for f in group.families if f.id in products]
+            if buyer:
+                cards = buyer.order_group(group, cards, attrs, primary_id)
+            result.append(
+                Group(
+                    label=group.label,
+                    vendor_fallback=group.vendor_fallback,
+                    category_id=group.category_id,
+                    shortfall=group.shortfall,
+                    products=cards,
+                )
+            )
+        return result
 
     async def fill(
         self,
@@ -102,6 +111,7 @@ class Merchandising:
         buyer: BuyerContext | None = None,
         *,
         prepared: tuple[list[Group], list[Block]] | None = None,
+        intent: Intent | None = None,
     ) -> tuple[list[Group], list[Block]]:
         groups, extra = prepared or (await self.groups(view, planned, attrs, buyer, primary_id), [])
         primary = next((p for g in groups for p in g.products if p.family_id == primary_id), None)
@@ -118,7 +128,7 @@ class Merchandising:
         leads = [p for p in sources if p is not None]
         rules = await view.rules([p.category_id for p in leads]) if leads else []
         filled: list[Group] = []
-        for group, source, plan in zip(groups, sources, planned.groups, strict=True):
+        for group, source in zip(groups, sources, strict=True):
             priced = [
                 replace(p, role="exact" if p.verdict == "exact" else "replacement")
                 for p in group.products
@@ -126,10 +136,7 @@ class Merchandising:
             ][:4]
             shortfall = 4 - len(priced)
             allow_supplements = not (
-                group.license_checked
-                or planned.explicit_replacement
-                or planned.purpose_scoped
-                or plan.model_ordered
+                group.license_checked or planned.explicit_replacement or planned.purpose_scoped
             )
             if source and shortfall and allow_supplements:
                 priced.extend(await self.supplements(view, source, rules, priced, shortfall, attrs))
@@ -146,9 +153,16 @@ class Merchandising:
         blocks = (
             []
             if planned.explicit_replacement
-            else await self.recommendations(view, leads, shown, rules)
+            else await self.recommendations(view, leads, shown, rules, intent)
         )
-        return await place_requested(view, planned, primary, filled, extra + blocks)
+        if primary and primary.family_id == planned.requested_family_id:
+            requested = replace(primary, role="requested")
+            if planned.explicit_replacement:
+                blocks.append(Block(kind="requested", reason="", products=[requested]))
+            elif not primary.available and filled:
+                alternatives = [p for p in filled[0].products if p.family_id != primary.family_id]
+                filled[0] = replace(filled[0], products=[requested, *alternatives])
+        return filled, extra + blocks
 
     async def supplements(
         self,
@@ -215,6 +229,7 @@ class Merchandising:
         leads: Sequence[Product],
         shown: set[int],
         rules: Sequence[UpsellRule],
+        intent: Intent | None = None,
     ) -> list[Block]:
         if not leads:
             return []
@@ -227,13 +242,39 @@ class Merchandising:
             if ids:
                 products = await self.products(view, ids, ())
                 blocks.append(
-                    Block(kind="complements", reason=rule.reason, products=list(products.values()))
+                    Block(
+                        kind="complements",
+                        reason=rule.reason,
+                        products=list(products.values()),
+                        reason_code=f"{rule.category_id}_{rule.needed_category_id}",
+                    )
                 )
                 shown.update(products)
-        sale = [
-            family_id for family_id in await view.promotions(categories) if family_id not in shown
-        ]
+        sale = await self.scoped_promotions(view, categories, shown, intent)
         products = await self.products(view, sale, (), sale=True) if sale else {}
         if products:
             blocks.append(Block(kind="promotion", reason="", products=list(products.values())))
         return blocks
+
+    async def scoped_promotions(
+        self,
+        view: CatalogView,
+        categories: list[int],
+        shown: set[int],
+        intent: Intent | None,
+    ) -> list[int]:
+        allowed = None
+        if intent is not None:
+            if intent.scopes:
+                allowed = {
+                    id_ for scope in intent.scopes for id_ in capable_families(scope, self.catalog)
+                }
+            elif intent.category_id is not None and intent.family_id is None:
+                categories = [intent.category_id]
+            else:
+                return []
+        return [
+            id_
+            for id_ in await view.promotions(categories)
+            if id_ not in shown and (allowed is None or id_ in allowed)
+        ]

@@ -1,9 +1,7 @@
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
-from app.domain.inference import Usage
-from app.domain.model_selection import CandidateCard, ModelSelection
-from app.domain.query_reading import CatalogMap, QueryReading
+from app.domain.inference import JsonSchema, Usage
 from app.domain.search import Intent, SearchFamily
 
 
@@ -33,6 +31,28 @@ class Diagnosis:
     cause: Literal["catalog_gap", "not_found", "unavailable", "ambiguous"]
     synonym: str | None
     family_id: int | None
+
+
+@dataclass(frozen=True, slots=True)
+class Rewrite:
+    text: str
+    scope_id: str | None
+    family_id: int | None
+    reason: str
+
+
+class OfferReviewer(Protocol):
+    async def select(self, payload: JsonSchema) -> TaskAnswer[list[list[int]]]: ...
+
+
+class QueryRewriter(Protocol):
+    async def rewrite(
+        self,
+        raw_query: str,
+        preserved_constraints: Intent,
+        scopes: tuple[str, ...],
+        candidates: tuple[SearchFamily, ...],
+    ) -> TaskAnswer[Rewrite | None]: ...
 
 
 class IntentParser(Protocol):
@@ -65,13 +85,5 @@ class TaskProviders:
     judge: CandidateJudge
     enrichment: FamilyEnricher
     analyst: FailureAnalyst
-
-
-class QueryReader(Protocol):
-    async def read(self, query: str, catalog: CatalogMap) -> TaskAnswer[QueryReading]: ...
-
-
-class CandidateSelector(Protocol):
-    async def select(
-        self, query: str, reading: QueryReading, cards: tuple[CandidateCard, ...]
-    ) -> TaskAnswer[ModelSelection]: ...
+    rewriter: QueryRewriter | None = None
+    reviewer: OfferReviewer | None = None

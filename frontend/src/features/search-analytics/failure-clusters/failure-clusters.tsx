@@ -9,6 +9,7 @@ import {
 import { useAnalysisAttempts } from "@/entities/search-analytics/analysis-attempts"
 import { useErrorText, useTranslation } from "@/shared/i18n"
 import { Button, Card, EmptyState, SectionHeader } from "@/shared/ui"
+import { FailureDetail } from "../failure-detail/failure-detail"
 import styles from "./failure-clusters.module.css"
 import { FailureTable } from "./failure-table"
 
@@ -24,6 +25,8 @@ export function FailureClusters({ metrics, filters }: Props) {
   const proposals = useProposals(filters.synthetic)
   const attempts = useAnalysisAttempts(filters.synthetic)
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set())
+  const [group, setGroup] = useState<{ key: string; query: string } | null>(null)
+  const [detailOpen, setDetailOpen] = useState(false)
   const actionable = filters.engine === "smart"
   return (
     <Card as="section" className={styles.panel} aria-labelledby="cluster-heading">
@@ -50,6 +53,20 @@ export function FailureClusters({ metrics, filters }: Props) {
           </div>
         )}
       </div>
+      {actionable && metrics.measurements.clusters.length > 0 && (
+        <p className={styles.selected}>
+          {t("staff:failures.nextStep")}{" "}
+          {selected.size > 0 && (
+            <Link
+              to="/staff#staff-analyst"
+              state={{ failureKeys: [...selected] }}
+              className={styles.query}
+            >
+              {t("staff:failures.review")}
+            </Link>
+          )}
+        </p>
+      )}
       <p role="status" className={styles.feedback}>
         {action.isError && errorText(action.error)}
         {action.isSuccess && (
@@ -72,9 +89,23 @@ export function FailureClusters({ metrics, filters }: Props) {
           attempts={attempts.data}
           selected={actionable ? selected : null}
           onSelect={setSelected}
+          onOpen={(cluster) => {
+            setGroup(cluster)
+            setDetailOpen(true)
+          }}
         />
       ) : (
         <EmptyState icon="empty" title={t("staff:activity.noFailures")} />
+      )}
+      {group && (
+        <FailureDetail
+          key={group.key}
+          group={group}
+          open={detailOpen}
+          synthetic={filters.synthetic}
+          days={filters.days}
+          onClose={() => setDetailOpen(false)}
+        />
       )}
     </Card>
   )

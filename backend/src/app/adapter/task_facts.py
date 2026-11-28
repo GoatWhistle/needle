@@ -7,7 +7,6 @@ from app.domain.search import SearchFamily
 
 STRING = {"type": "string"}
 INTEGER = {"type": "integer"}
-BOOLEAN = {"type": "boolean"}
 
 
 def array(items: JsonSchema) -> JsonSchema:
@@ -69,12 +68,7 @@ def validate(value: object, schema: JsonSchema) -> None:
         for item in value:
             validate(item, schema["items"])
     elif (
-        kind == "boolean"
-        and type(value) is bool
-        or kind == "integer"
-        and type(value) is int
-        or kind == "number"
-        and type(value) in (float, int)
+        kind == "integer" and type(value) is int or kind == "number" and type(value) in (float, int)
     ):
         pass
     elif kind == "string" and isinstance(value, str):

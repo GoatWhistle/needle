@@ -2,6 +2,7 @@ import { Link, useSearchParams } from "react-router"
 import type { SearchResult } from "@/entities/catalog"
 import { useTranslation } from "@/shared/i18n"
 import { groupLabelKey } from "./group-labels"
+import { platformName } from "./platform-name"
 import styles from "./understanding.module.css"
 
 const corrections = {
@@ -22,7 +23,8 @@ export function Understanding({ result }: { readonly result: SearchResult }) {
     !category &&
     !constraints?.capacity?.length &&
     !constraints?.purchase?.some((purchase) => purchase.source) &&
-    !result.ambiguous
+    !result.ambiguous &&
+    !result.intent.platform
   )
     return null
   const literal = new URLSearchParams(params)
@@ -49,6 +51,11 @@ export function Understanding({ result }: { readonly result: SearchResult }) {
           .map(({ mode }) => (
             <li key={mode}>{t(`search:purchaseModes.${mode}`)}</li>
           ))}
+        {result.intent.platform && (
+          <li>
+            {t("search:understood.platform", { platform: platformName(result.intent.platform) })}
+          </li>
+        )}
         {result.ambiguous && <li>{t("search:understood.ambiguous")}</li>}
         {correction && <li>{t(corrections[correction.kind])}</li>}
       </ul>

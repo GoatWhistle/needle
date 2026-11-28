@@ -166,18 +166,10 @@ Implement the plan.
 
 подтяни еще раз новый с 8080))) ну я прям меняю и меняю его
 
+быстрее брат делай, тесты не пиши, не тестируй!!!
+
 ## Current state
 
-- Shopper storefront on `feat/for-server` refreshed from `feat/smart-search` at `a59aef7` after shopper baseline `a1c792b`. Header language and theme controls and full-card supplier links are deployed on 8280. Production build only for this refresh, by user request. Port 8280 serves the new search home, four catalogue previews, updated product cards and empty-result choices. Public preview responses are cached per query/profile for ten minutes. Public API changes are in `f6cc12a`. Verified frontend build and 372 tests, backend Ruff, mypy and 426 unit tests, public buyer search, report and main page at both widths in RU/EN and light/dark.
-- Use a frontend-only three-way merge for further refreshes. The user stopped additional test runs. Local Git ref `refs/needle-sync/frontend-8080` stores the working-tree snapshot of the donor, including its uncommitted frontend files. Compare trees including new donor files using an isolated index. Resolve the shopper API, model-enabled submit and synthetic staff report on the receiver. No push requested.
-
-
-
-- Compared Terra 6.1, Sol 6.2 and Astra 6.2 Low/Fast on 19 acceptance queries in an isolated instance on `feat/for-server`, baseline image 942a6999, benchmark runner `9fad119`. Medians 12.03, 13.26 and 13.83 s. Deployed Sol Medium/Fast was 11.50 s. All four scored 19 family first, 18 strict. One cold observation per query. [Report and raw traces](../docs/shopper-low-fast-comparison.md).
-
-- Shopper demo in `../needle-for-server` on `feat/for-server`. Search code and catalog data at `16b8c90`, storefront at `040b05d`, browser acceptance updates through `49daaa3`. Original branch snapshot `11df1df`, frozen acceptance queries and paraphrases at `91b696b`. The donor's dictionary and catalog grounding were ported without replacing the commercial query-reading path. Bare 1С is a broad ecosystem query. MaxPatrol distinguishes renewal-only from an explicitly requested renewal.
-- Shared shopper system prompt for both model tasks at `bb22cb5`. It is active on the stand. Branch commit `2ad057f` uses gpt-6.2-sol, medium reasoning and priority service. Both the query-reading and selection tasks reported the model in a live uncached search. Typed and voice searches use this branch.
-- Live storefront 8280, internal backend 18200, PostgreSQL 55434. Voice uses local GigaAM and the same model-enabled search as typed text. Only the synthetic 30-day report is exposed on public /staff. [Run and team workspace](../docs/running.md) · [demo](../docs/for-jury.md) · [paired search results](../docs/shopper-evaluation.md).
-- Final paired results: 19/19 families, 18/19 strictly buyable (renewal only for MaxPatrol), 17/19 with four buyable families. Median cold response 13.91 → 11.50 s on gpt-6.2-sol medium Fast. Prompt-only on gpt-6.1-terra: 18/19 paraphrases and 33/46 discovery family, 26/46 discovery strict vs 27/46 previously. Long MaxPatrol wording selects the right ID but post-license assembly loses the requested card. [Protocol](../docs/shopper-system-evaluation.md).
-- Full frontend verify passed (372 tests), backend Ruff, strict mypy, 426 unit and 10 integration tests passed; Chromium covered public routes, variants, dictation, both languages/themes at 375 and 1440, voice disabled and the internal staff view.
-- Historical expert-track work on `feat/smart-search` is independent of this shopper deployment. G0 baseline `1bcd0f4`, frozen discovery `8e8347d`, private blind `9c95fb6`; blind answers remain sealed until G6. Legacy reports and prior branch snapshots are in [evidence](../docs/evidence.md). The owner previously waived human voice recordings. Browser audio checks use synthesis.
+- `feat/for-server` (parent `417e598`) deploys the full smart-search frontend at `ba7aed2` on 8280, including staff, profiles, BM25 comparison and trace. Separate shopper API on 18200 and database on 55434. Future syncs copy the complete donor frontend.
+- Backend uses the donor smart pipeline, then a grounded final offer review through the configured SDK before logging ordinary buyer searches. CODEX_MODEL defaults to gpt-6.2-sol, Medium/Fast. BM25 and homepage previews are unlogged and rules-only. No tests or live search probes in this rollout per explicit instruction. Model submissions have not been exercised on this version.
+- See docs/running.md for deployment. Historical shopper benchmark results predate this final review path.

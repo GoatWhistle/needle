@@ -9,5 +9,5 @@ def test_estimate_records_zero_cached_and_unknown_usage_separately() -> None:
         model_cost_rub(
             {"model_calls": 1, "model": "gpt-6.2-sol", "input_tokens": 500000, "output_tokens": 0}
         )
-        == 82.313
+        == 82.2732
     )

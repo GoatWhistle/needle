@@ -6,6 +6,11 @@
   color: var(--text-primary);
 }
 .panel {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-48);
   min-inline-size: 0;
 }
 .pending {

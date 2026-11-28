@@ -3,9 +3,9 @@ import { useMediaQuery } from "@/shared/hooks"
 import { type MessageKey, useFormatters, useTranslation } from "@/shared/i18n"
 import { Card, ScrollArea } from "@/shared/ui"
 import { MeasuredRatio } from "../measured-ratio/measured-ratio"
+import { publishedEngines } from "../report-content/published-run"
 import styles from "./evaluation-comparison.module.css"
 
-const engines = ["smart", "baseline", "store"] as const
 const measurements = [
   { key: "reference_first", label: "staff:evaluation.referenceFirst" },
   { key: "four_available", label: "staff:evaluation.fourAvailable" },
@@ -22,11 +22,15 @@ export function EvaluationTable({ results }: EvaluationTableProps) {
   const { integer } = useFormatters()
   const byEngine = new Map(results.map((result) => [result.engine, result]))
 
+  const engines = publishedEngines.filter((engine) => byEngine.has(engine))
+  const measured = measurements.filter(({ key }) =>
+    results.some((result) => result[key].denominator > 0),
+  )
   const narrow = useMediaQuery("(max-width: 48rem)")
   if (narrow)
     return (
       <div className={styles.mobileMeasures}>
-        {measurements.map(({ key, label }) => (
+        {measured.map(({ key, label }) => (
           <Card key={key} title={t(label)}>
             <dl>
               {engines.map((engine) => (
@@ -71,7 +75,7 @@ export function EvaluationTable({ results }: EvaluationTableProps) {
           </tr>
         </thead>
         <tbody>
-          {measurements.map(({ key, label }) => (
+          {measured.map(({ key, label }) => (
             <tr key={key}>
               <th scope="row">{t(label)}</th>
               {engines.map((engine) => (

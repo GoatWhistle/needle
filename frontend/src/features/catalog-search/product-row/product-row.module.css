@@ -58,7 +58,3 @@
     display: none;
   }
 }
-
-.stock {
-  composes: secondaryText from "../../../shared/styles/compose.module.css";
-}

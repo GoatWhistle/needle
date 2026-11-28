@@ -13,19 +13,15 @@
   "lab": {
     "labels": {
       "layout": "Wrong layout",
-      "capacity": "Seat count",
-      "server": "Two meanings",
-      "edition": "Edition",
       "name": "Name by ear",
-      "task": "Task"
+      "task": "Task",
+      "capacity": "Seat count"
     },
     "queries": {
       "layout": "rfcgthcrbq",
-      "capacity": "antivirus for 50 computers",
-      "server": "server",
-      "edition": "astra linux voronezh",
       "name": "kaspersky small office",
-      "task": "video call software"
+      "task": "video call software",
+      "capacity": "antivirus for 50 computers"
     }
   },
   "title": "Catalogue search",
@@ -33,8 +29,8 @@
   "placeholder": "Search the catalogue",
   "submit": "Search",
   "clear": "Clear search",
-  "searching": "Searching the catalog…",
-  "completed": "Available products for “{{query}}”: {{count, number}}",
+  "searching": "Searching the catalogue for “{{query}}”",
+  "completed": "Available products: {{count, number}}",
   "suggestions": "Suggested products",
   "try": "Try a search",
   "exampleQuery": "Astra Linux Voronezh",
@@ -43,14 +39,13 @@
   "suggestError": "Suggestions could not load",
   "searchError": "Search could not finish",
   "clickError": "The store visit could not be recorded",
-  "inStock": "In stock",
   "outStock": "Out of stock",
   "store": "Open in Softline",
   "noLink": "Supplier link unavailable",
   "results": "Product matches",
   "hardware": "Hardware",
   "software": "Software",
-  "trace": "How results were selected",
+  "trace": "Query trace",
   "synthetic": "Popularity and margin are synthetic ranking inputs. Prices and availability come from the catalogue.",
   "clarify": "Narrow your results",
   "all": "All groups",
@@ -60,15 +55,6 @@
   "serverTerm": "server",
   "servers": "Servers",
   "serverSoftware": "Server software",
-  "traceModelRead": "Language model reads the query",
-  "traceModelSelect": "Language model ranks products",
-  "traceModelCandidates": "Catalog candidates for the model",
-  "traceGround": "Check the selected IDs",
-  "traceGroundedResults": "Check catalog offers",
-  "modelInvalid": "The model returned an invalid response.",
-  "modelAbstain": "The model could not make a selection.",
-  "modelReadSkipped": "The query named a known product or vendor.",
-  "modelDropped": "IDs rejected: {{count, number}}",
   "traceIntent": "Query interpretation",
   "traceBaseline": "BM25 retrieval",
   "traceRetrieval": "Candidate retrieval",
@@ -139,8 +125,6 @@
   "sought": "You searched for",
   "vendorFallback": "No exact match. Available products from {{name}}.",
   "ecosystemFallback": "No exact match. Available products in the {{name}} ecosystem.",
-  "closeTrace": "Close trace",
-  "traceTotal": "Total search time {{value}} ms",
   "matchedFact": "Matched: {{value}}",
   "variants_one": "{{count, number}} variant",
   "variants_other": "{{count, number}} variants",
@@ -202,7 +186,8 @@
   "licenseFields": {
     "purchase": "Licence type",
     "device": "Device count",
-    "user": "User count"
+    "user": "User count",
+    "platform": "Platform compatibility"
   },
   "noVerifiedOffers": "No verified licences found",
   "unverifiedOffers": "To be confirmed",
@@ -220,7 +205,8 @@
     "layout": "keyboard layout fixed",
     "transliteration": "transliteration read",
     "spelling": "typo fixed",
-    "ambiguous": "two meanings, pick a group below"
+    "ambiguous": "two meanings, pick a group below",
+    "platform": "{{platform}} compatibility"
   },
   "found": {
     "one": "Found {{matches}}.",
@@ -232,10 +218,9 @@
   "unverifiedCount": "To be confirmed ({{count, number}})",
   "split": {
     "title": "Engine comparison",
-    "engine": "Engine",
     "smart": "Needle",
     "baseline": "BM25",
-    "method": "Both engines answer without the language model and the query is not logged.",
+    "method": "Needle shows the current results. BM25 runs the same words as a keyword search.",
     "corrected": "Corrected to “{{query}}”",
     "count_one": "{{count, number}} product",
     "count_other": "{{count, number}} products"
@@ -256,24 +241,6 @@
     "retry": "Record again",
     "timer": "{{seconds, number}} s"
   },
-  "shopperReplacements": "Suitable alternatives",
-  "renewalOnly": "Renewals only",
-  "unavailableTerms": "No offer for the requested terms",
-  "missingFamily": "{{name}} is absent from the catalog feed",
-  "noMatchingLicense": "No verified license for {{name}} matches these terms",
-  "ledger": {
-    "typed": "You type",
-    "read": "Needle reads",
-    "found": "First result",
-    "byTask": "matched to the task",
-    "byCapacity": "seat count applied"
-  },
-  "recovery": {
-    "categories": "Related categories",
-    "examples": "Example searches",
-    "try": "Remove a condition and search “{{query}}” ({{count}})",
-    "error": "Could not check alternative searches"
-  },
   "scopeNames": {
     "endpoint": "Endpoint protection",
     "office": "Office suites",
@@ -292,6 +259,80 @@
     "virtualization": "Virtualization platforms",
     "vulnerability_scanning": "Vulnerability scanning"
   },
+  "namedScopeAbsent": "The catalog has no confirmed {{name}} offering for this task",
+  "scopeUnavailable": "No offers with verified purchase conditions",
+  "recovery": {
+    "categories": "Related categories",
+    "examples": "Example searches",
+    "try": "Remove a condition and search “{{query}}” ({{count}})",
+    "shortfall": "Fewer than four verified offers",
+    "platformReason": "The catalog has fewer than four available licenses with verified support for {{platform}}.",
+    "error": "Could not check alternative searches"
+  },
+  "quantity": {
+    "node_one": "{{count}} node",
+    "node_other": "{{count}} nodes",
+    "device_one": "{{count}} device",
+    "device_other": "{{count}} devices",
+    "user_one": "{{count}} user",
+    "user_other": "{{count}} users"
+  },
+  "clarification": {
+    "quantities": "License covers {{listed}}, request is for {{requested}}.",
+    "capacity": "Coverage for {{requested}} is unverified.",
+    "fields": "Needs verification: {{fields}}.",
+    "listedPrice": "Price is for the listed offer.",
+    "estimate": "Estimated total for {{count}}: {{price}}."
+  },
+  "variantsFrom": "{{variants}} from {{price}}",
   "variantsAction": "Variants",
-  "variantsFrom": "{{variants}} from {{price}}"
+  "complementReasons": {
+    "1145_650": "Protect workstations that run office apps.",
+    "2050_1033": "Restore the system and files after a failure.",
+    "5184_1033": "Restore the system and files after a failure.",
+    "222320_1033": "Back up workstation data and settings.",
+    "7388_650": "Protect the devices people use to join company meetings.",
+    "650_1033": "Restore data after an infection.",
+    "1033_650": "Protect the workstations covered by this backup.",
+    "327030_650": "Protect workstations with remote access.",
+    "687_1033": "Back up protected documents.",
+    "3656_650": "Protect endpoints after scanning the network."
+  },
+  "ledger": {
+    "typed": "You type",
+    "read": "Needle reads",
+    "found": "First result",
+    "byTask": "matched to the task",
+    "byCapacity": "seat count applied"
+  },
+  "views": {
+    "label": "Result views",
+    "products": "Products",
+    "compare": "Compare with BM25",
+    "trace": "Trace"
+  },
+  "story": {
+    "title": "Found in {{seconds}} s",
+    "read": "Read the query",
+    "corrected": "You typed “{{from}}”, searching for “{{to}}”.",
+    "asWritten": "Searching for “{{query}}”.",
+    "condition": "Condition applied: {{condition}}.",
+    "category": "Category: {{category}}.",
+    "found_one": "Picked {{count, number}} candidate",
+    "found_other": "Picked {{count, number}} candidates",
+    "sources": "{{lexical, number}} matched by words, {{semantic, number}} by meaning. Duplicates merged.",
+    "checked_one": "Checked licences of {{count, number}} program",
+    "checked_other": "Checked licences of {{count, number}} programs",
+    "checks": "Variants were compared with stock and the query conditions.",
+    "profile": "Applied the buyer profile",
+    "applied": "The order or the licence variant changed for this profile.",
+    "unchanged": "The order stayed the same.",
+    "shown_one": "Showed {{count, number}} product in stock",
+    "shown_other": "Showed {{count, number}} products in stock",
+    "blocks_one": "Added {{count, number}} recommendation block.",
+    "blocks_other": "Added {{count, number}} recommendation blocks.",
+    "technical": "Technical details",
+    "hide": "Hide details",
+    "instant": "under 1 ms"
+  }
 }

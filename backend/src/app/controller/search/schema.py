@@ -1,14 +1,16 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.controller.browse_catalog import CatalogCardSchema
 from app.domain.inference import JsonSchema
 from app.domain.license_constraints import CapacityUnit, CheckState, PurchaseMode
 
 
 class SearchInput(BaseModel):
+    delivery: Literal["initial", "final"] = "final"
     query: str = Field(min_length=1, max_length=256)
     use_model: bool = True
     literal: bool = False
@@ -45,11 +47,17 @@ class CompatibilitySchema(ResultSchema):
 
 
 class ConstraintCheckSchema(ResultSchema):
-    field: Literal["purchase", "device", "user"]
+    field: Literal["purchase", "device", "user", "platform"]
     state: CheckState
     evidence: str | None = None
     source: Literal["feed", "title"] | None = None
     purchase: PurchaseMode | None = None
+
+
+class ListedCapacitySchema(ResultSchema):
+    count: int
+    unit: Literal["device", "user", "node"]
+    linear_price: bool
 
 
 class ProductSchema(ResultSchema):
@@ -73,9 +81,13 @@ class ProductSchema(ResultSchema):
     min_price_kopecks: int | None = None
     in_stock: bool | None = None
     role: Literal["exact", "replacement", "complement", "unpriced", "requested"] | None = None
-    renewal_only: bool = False
     compatibility: CompatibilitySchema | None = None
     constraint_checks: tuple[ConstraintCheckSchema, ...] = ()
+    listed_capacity: ListedCapacitySchema | None = None
+
+
+class SuggestionSchema(ProductSchema):
+    storefront: CatalogCardSchema | None = None
 
 
 class VendorFallbackSchema(ResultSchema):
@@ -95,6 +107,7 @@ class BlockSchema(ResultSchema):
     kind: str
     reason: str
     products: list[ProductSchema]
+    reason_code: str | None = None
 
 
 class PurchaseConstraintSchema(ResultSchema):
@@ -120,6 +133,7 @@ class IntentSchema(ResultSchema):
     category_id: int | None
     attributes: tuple[str, ...]
     confidence: float
+    platform: str | None = None
     constraints: LicenseConstraintsSchema = Field(default_factory=LicenseConstraintsSchema)
 
 
@@ -136,6 +150,10 @@ class AbsenceSchema(ResultSchema):
 
 
 class SearchResponse(ResultSchema):
+    revision: int = 1
+    refinement_state: Literal["unavailable", "eligible", "pending", "retained", "accepted"] = (
+        "unavailable"
+    )
     absence: AbsenceSchema | None = None
     corrected_query: CorrectedQuerySchema | None
     search_id: UUID
@@ -149,13 +167,29 @@ class SearchResponse(ResultSchema):
     groups: list[GroupSchema]
     blocks: list[BlockSchema]
     available_count: int
-
-
-class DiagnosticSearchResponse(SearchResponse):
     trace: JsonSchema
 
 
+class SearchAlternativeSchema(ResultSchema):
+    kind: Literal["platform", "purchase", "capacity", "category", "example"]
+    query: str
+    count: int | None
+
+
+class RefineInput(BaseModel):
+    session_id: UUID
+
+
+class RecentSearchSchema(ResultSchema):
+    search_id: UUID
+    query: str
+    created_at: datetime
+    refinement_state: str
+    revision: int
+
+
 class InteractionInput(BaseModel):
+    revision: Literal[1, 2] | None = None
     family_id: int
     action: Literal["click", "order"]
 
@@ -178,6 +212,7 @@ class FailureClusterSchema(ResultSchema):
     query: str
     count: int
     absent: bool
+    outcome: Literal["present", "absent_in_feed", "insufficient_data"] | None = None
 
 
 class ActivityMeasurementsSchema(ResultSchema):
@@ -192,13 +227,24 @@ class ActivityMeasurementsSchema(ResultSchema):
     clusters: list[FailureClusterSchema]
 
 
-class ShopperMetricsResponse(ResultSchema):
+class QueryVariantSchema(ResultSchema):
+    key: str
+    query: str
+    count: int
+    decoded: str | None = None
+
+
+class IntentGroupSchema(ResultSchema):
+    key: str
+    query: str
+    count: int
+    variants: list[QueryVariantSchema]
+
+
+class DailySearchesSchema(ResultSchema):
+    day: date
     searches: int
     failed: int
-    reformulations: int
-    reformulation_examples: list[tuple[str, str]]
-    top_queries: list[QueryCountSchema]
-    failed_queries: list[QueryCountSchema]
 
 
 class MetricsResponse(ResultSchema):
@@ -212,11 +258,9 @@ class MetricsResponse(ResultSchema):
     reformulations: int
     abandoned_failures: int
     orders: int
+    sessions: int | None = None
+    daily: list[DailySearchesSchema] | None = None
+    popular_intents: list[IntentGroupSchema] | None = None
+    failed_intents: list[IntentGroupSchema] | None = None
     top_queries: list[QueryCountSchema]
     failures: list[FailureSchema]
-
-
-class SearchAlternativeSchema(ResultSchema):
-    kind: Literal["purchase", "capacity", "category", "example"]
-    query: str
-    count: int | None

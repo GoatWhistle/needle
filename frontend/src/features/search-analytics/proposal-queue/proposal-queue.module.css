@@ -5,17 +5,12 @@
   min-inline-size: 0;
 }
 
-.actions,
-.heading {
+.actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: var(--space-12);
-}
-
-.actions {
-  justify-content: flex-start;
 }
 
 .feedback {
@@ -126,4 +121,8 @@
 .current strong svg {
   display: inline-block;
   vertical-align: middle;
+}
+.cards.cards h2 {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-heading);
 }

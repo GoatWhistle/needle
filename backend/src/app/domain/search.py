@@ -92,6 +92,7 @@ class Intent:
     confidence: float = 0.0
     corrected_query: CorrectedQuery | None = None
     dictionary_form: str | None = None
+    platform: str | None = None
     constraints: LicenseConstraints = field(default_factory=LicenseConstraints)
 
 
@@ -120,7 +121,6 @@ class ResultGroup:
     unpriced: tuple[RankedFamily, ...] = ()
     fill_same_supplier: bool = False
     prefer_three: bool = False
-    model_ordered: bool = False
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

@@ -1,0 +1,26 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-24);
+  min-block-size: var(--target-min);
+  min-inline-size: 0;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: var(--space-12);
+  min-inline-size: 0;
+}
+.controls > :has(button[role="combobox"]) {
+  min-inline-size: min(100%, 18rem);
+}
+@media (max-width: 47.99rem) {
+  .controls {
+    justify-content: start;
+    inline-size: 100%;
+  }
+}

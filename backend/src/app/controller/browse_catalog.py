@@ -33,6 +33,13 @@ router = APIRouter(
 )
 
 
+def catalog_service(request: Request) -> BrowseCatalog:
+    catalog = cast(BrowseCatalog | None, request.app.state.browse_catalog)
+    if catalog is None:
+        raise HTTPException(503)
+    return catalog
+
+
 @router.get("/catalog")
 async def browse_catalog(
     request: Request,
@@ -41,7 +48,6 @@ async def browse_catalog(
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=48)] = 16,
 ) -> BrowsePageSchema:
-    catalog = cast(BrowseCatalog | None, request.app.state.browse_catalog)
-    if catalog is None:
-        raise HTTPException(503)
-    return BrowsePageSchema.model_validate(catalog.execute(offset, limit, order, customer_id))
+    return BrowsePageSchema.model_validate(
+        catalog_service(request).execute(offset, limit, order, customer_id)
+    )

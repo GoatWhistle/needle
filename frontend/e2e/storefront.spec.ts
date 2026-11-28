@@ -6,7 +6,6 @@ import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 test("a wide storefront adds product columns and its examples search the buyer catalogue", async ({
   page,
 }) => {
-  test.setTimeout(150_000)
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded catalogue")
   await page.addInitScript(() => {
     localStorage.setItem("app-locale", "en")
@@ -63,7 +62,6 @@ test("the storefront browses catalog prices and preserves the buyer profile for 
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded catalogue")
   await page.addInitScript(() => {
     localStorage.setItem("app-locale", "en")
-    localStorage.setItem("needle.use-model", "false")
   })
   const first = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/v1/catalog")
   await page.goto("/search?profile=2")
@@ -102,7 +100,9 @@ test("the storefront browses catalog prices and preserves the buyer profile for 
   await expect(page.locator("#search-query")).toHaveText(sample.name)
 })
 
-test("catalogue links preserve the shelf for each buyer profile", async ({ page }) => {
+test("changing the demo profile replaces the shelf and background on the same page", async ({
+  page,
+}) => {
   test.skip(!process.env.E2E_BASE_URL, "Requires demo profiles and offers")
   await page.addInitScript(() => {
     localStorage.setItem("app-locale", "en")
@@ -112,13 +112,15 @@ test("catalogue links preserve the shelf for each buyer profile", async ({ page 
   const cards = page.locator("main article h3")
   await expect(cards).toHaveCount(16)
   const original = await cards.allTextContents()
+  const profile = page.getByRole("combobox", { name: en.profileLabel })
   const pick = async (index: number) => {
+    await profile.click()
     const received = page.waitForResponse(
       (r) =>
         new URL(r.url()).pathname === "/api/v1/catalog" &&
         new URL(r.url()).searchParams.get("customer_id") === String(index),
     )
-    await page.goto(`/search?view=catalog&profile=${index}`)
+    await page.getByRole("option").nth(index).click()
     const data: components["schemas"]["BrowsePageSchema"] = await (await received).json()
     await expect(cards).toHaveText(data.items.map((c) => c.name))
     await expect(page.locator("main [data-featured]")).toContainText(data.featured[0]?.name ?? "")

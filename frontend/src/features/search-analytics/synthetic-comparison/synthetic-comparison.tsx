@@ -1,6 +1,6 @@
 import { type SearchMetrics, useSearchMetrics } from "@/entities/search-analytics"
 import { useFormatters, useTranslation } from "@/shared/i18n"
-import { ScrollArea, SectionHeader } from "@/shared/ui"
+import { Icon, ScrollArea, SectionHeader } from "@/shared/ui"
 import { MeasuredRatio } from "../measured-ratio/measured-ratio"
 import { ReportContent } from "../report-content/report-content"
 import styles from "./synthetic-comparison.module.css"
@@ -62,6 +62,54 @@ function TrafficTable({ before, after }: { before: SearchMetrics; after: SearchM
   )
 }
 
+function ValuePair({ before, after }: { before: string; after: string }) {
+  return (
+    <strong className={styles.pair}>
+      <span>{before}</span>
+      <Icon name="arrow-right" size="sm" />
+      <span>{after}</span>
+    </strong>
+  )
+}
+
+function CompactTraffic({ before, after }: { before: SearchMetrics; after: SearchMetrics }) {
+  const { t } = useTranslation()
+  const { integer, number, percent } = useFormatters()
+  return (
+    <dl className={styles.compact} aria-label={t("staff:traffic.title")}>
+      <div>
+        <dt>{t("staff:traffic.direction")}</dt>
+        <dd>
+          <ValuePair before={integer(before.searches)} after={integer(after.searches)} />
+        </dd>
+      </div>
+      {measures.map(([count, total, label]) => {
+        const start = before[total] > 0 ? before[count] / before[total] : null
+        const end = after[total] > 0 ? after[count] / after[total] : null
+        const delta = start !== null && end !== null ? (end - start) * 100 : null
+        return (
+          <div key={count}>
+            <dt>{t(label)}</dt>
+            <dd>
+              <ValuePair
+                before={start === null ? t("staff:notMeasured") : percent(start, 1)}
+                after={end === null ? t("staff:notMeasured") : percent(end, 1)}
+              />
+              {delta !== null && (
+                <small>
+                  {t("staff:traffic.delta", {
+                    value: (delta > 0 ? "+" : "") + number(delta),
+                  })}
+                </small>
+              )}
+            </dd>
+          </div>
+        )
+      })}
+    </dl>
+  )
+}
+
 export function SyntheticComparison({ days }: { days: number }) {
   const { t } = useTranslation()
   const baseline = useSearchMetrics({ days, engine: "baseline", synthetic: true })
@@ -72,7 +120,12 @@ export function SyntheticComparison({ days }: { days: number }) {
       <ReportContent result={baseline}>
         {(before) => (
           <ReportContent result={smart}>
-            {(after) => <TrafficTable before={before} after={after} />}
+            {(after) => (
+              <>
+                <TrafficTable before={before} after={after} />
+                <CompactTraffic before={before} after={after} />
+              </>
+            )}
           </ReportContent>
         )}
       </ReportContent>

@@ -3,6 +3,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, replace
 from pathlib import Path
+from uuid import uuid4
 
 from psycopg import AsyncConnection
 from psycopg_pool import AsyncConnectionPool
@@ -19,9 +20,11 @@ from app.repository.index.bm25 import Bm25Index
 from app.repository.index.suggest import PrefixIndex
 from app.repository.index.vector import FaissIndex
 from app.repository.postgres.uow import PostgresUnitOfWork
-from app.task_runtime import build_model_search, build_tasks
+from app.task_runtime import build_tasks
 from app.usecase.activity import SearchActivity
 from app.usecase.analysis import RunAnalysis
+from app.usecase.assortment import ReviewAssortment
+from app.usecase.assortment_catalog import AssortmentCatalog
 from app.usecase.check_proposal import CheckProposal
 from app.usecase.interface.model import ConfiguredLanguageModel
 from app.usecase.interface.tasks import TaskProviders
@@ -36,6 +39,7 @@ class SearchRuntime:
     tasks: TaskProviders | None
     analysis: RunAnalysis
     review: ReviewProposal
+    assortment: ReviewAssortment
 
 
 @asynccontextmanager
@@ -45,7 +49,8 @@ async def open_search(
     timeout_s: float = 8.0,
     cache_only: bool = False,
     cache_namespace: str = "",
-    model_deadline_s: float = 45.0,
+    *,
+    refinement_deadline_s: float = 8.0,
 ) -> AsyncIterator[SearchRuntime | None]:
     if database_url is None:
         yield None
@@ -82,19 +87,6 @@ async def open_search(
         encoder = await asyncio.to_thread(BgeM3)
         try:
             tasks = build_tasks(language, transaction, timeout_s, cache_only, cache_namespace)
-            model_search = (
-                build_model_search(
-                    language,
-                    transaction,
-                    catalog,
-                    model_deadline_s,
-                    timeout_s,
-                    cache_only,
-                    cache_namespace,
-                )
-                if language is not None
-                else None
-            )
             engine = Search(
                 catalog,
                 lexical,
@@ -105,20 +97,20 @@ async def open_search(
                 transaction,
                 infer,
                 assemble,
+                tasks=tasks,
                 cache_only=cache_only,
-                model_search=model_search,
+                refinement_deadline_s=refinement_deadline_s,
+            )
+            await engine.execute(
+                "антивирус для 50 компьютеров", uuid4(), log=False, use_model=False
             )
             cases = load_evaluation_cases(
                 Path(__file__).resolve().parents[2] / "benchmarks" / "eval-set-v1.json"
             )
             gate = CheckProposal(engine, cases)
-            absent = {c.id: c.query for c in cases.cases if c.reference.kind == "missing"}
             yield SearchRuntime(
                 engine,
-                SearchActivity(
-                    transaction,
-                    absent,
-                ),
+                SearchActivity(transaction),
                 tasks,
                 RunAnalysis(
                     transaction,
@@ -126,9 +118,9 @@ async def open_search(
                     gate,
                     tasks.analyst if tasks else None,
                     probe=gate.batch,
-                    absent_cases=absent,
                 ),
                 ReviewProposal(transaction, gate, catalog),
+                ReviewAssortment(transaction, AssortmentCatalog(engine)),
             )
         finally:
             await encoder.aclose()
