@@ -1,9 +1,10 @@
 import { useState } from "react"
 import { type EvaluationRun, useEvaluationRuns, useStandMode } from "@/entities/search-analytics"
 import { useFormatters, useTranslation } from "@/shared/i18n"
-import { EmptyState, SectionHeader, Select } from "@/shared/ui"
+import { EmptyState, Select } from "@/shared/ui"
 import { comparisonRun, latestRun } from "../report-content/published-run"
 import { ReportContent } from "../report-content/report-content"
+import { SectionToolbar } from "../section-toolbar/section-toolbar"
 import { EngineComparison } from "./engine-comparison"
 import styles from "./evaluation-comparison.module.css"
 import { EvaluationTable } from "./evaluation-table"
@@ -28,10 +29,10 @@ function PublishedComparison({ runs }: PublishedComparisonProps) {
 
   return (
     <div className={styles.comparison}>
-      <div className={styles.metadata}>
-        <RunHeading run={current} />
+      <SectionToolbar id="evaluation-heading" title={t("staff:publishedResults")}>
         {runs.length > 1 ? (
           <Select
+            hideLabel
             label={t("staff:evaluation.runPicker")}
             options={runs.map((entry) => ({
               value: String(entry.run),
@@ -44,7 +45,8 @@ function PublishedComparison({ runs }: PublishedComparisonProps) {
             onChange={setSelectedRun}
           />
         ) : null}
-      </div>
+      </SectionToolbar>
+      <RunHeading run={current} />
       <EvaluationTable results={current.engines} />
       {comparison ? (
         <EngineComparison current={current} comparison={comparison} onOpen={setSelectedRun} />
@@ -62,9 +64,8 @@ export function EvaluationComparison() {
       id="evaluation-report"
       tabIndex={-1}
       className={styles.comparison}
-      aria-labelledby="evaluation-heading"
+      aria-label={t("staff:publishedResults")}
     >
-      <SectionHeader id="evaluation-heading" title={t("staff:publishedResults")} />
       <ReportContent result={reports}>
         {(runs) => <PublishedComparison runs={runs} />}
       </ReportContent>

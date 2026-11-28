@@ -1,11 +1,12 @@
 import { useState } from "react"
 import { type MetricsFilters, useSearchMetrics } from "@/entities/search-analytics"
 import { useTranslation } from "@/shared/i18n"
-import { SectionHeader, Select } from "@/shared/ui"
+import { SectionHeader, Segmented } from "@/shared/ui"
 import { EvaluationComparison } from "../evaluation-comparison/evaluation-comparison"
 import { FrozenLead } from "../frozen-lead/frozen-lead"
 import { ProposalQueue } from "../proposal-queue/proposal-queue"
 import { ReportContent } from "../report-content/report-content"
+import { SectionToolbar } from "../section-toolbar/section-toolbar"
 import { SyntheticComparison } from "../synthetic-comparison/synthetic-comparison"
 import { ActivityReport } from "./activity-report"
 import styles from "./search-activity.module.css"
@@ -21,38 +22,33 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
   const isAnalyst = section === "#staff-analyst"
   const metrics = useSearchMetrics({ days, synthetic, engine }, isOverview, false)
 
+  const period = (
+    <Segmented
+      label={t("staff:filters.period")}
+      options={periods.map((days) => ({
+        value: String(days),
+        label: t("staff:filters.days", { count: days }),
+      }))}
+      value={String(days)}
+      onChange={(value) => setDays(Number(value))}
+    />
+  )
   return (
-    <div className={styles.section}>
-      <div hidden={section === "#staff-benchmarks"}>
-        <div className={styles.heading}>
-          <SectionHeader
-            id="activity-heading"
-            title={t(isOverview ? "staff:activity.title" : "staff:analysisScope")}
+    <div className={styles.section} key={section}>
+      {isOverview && (
+        <SectionToolbar id="activity-heading" title={t("staff:activity.title")}>
+          {period}
+          <Segmented
+            label={t("staff:filters.engine")}
+            options={[
+              { value: "smart", label: t("staff:engines.smart") },
+              { value: "baseline", label: t("staff:engines.baseline") },
+            ]}
+            value={engine}
+            onChange={(value) => setEngine(value === "baseline" ? "baseline" : "smart")}
           />
-          <div className={styles.filters}>
-            <Select
-              label={t("staff:filters.period")}
-              options={periods.map((days) => ({
-                value: String(days),
-                label: t("staff:filters.days", { count: days }),
-              }))}
-              value={String(days)}
-              onChange={(value) => setDays(Number(value))}
-            />
-            {isOverview && (
-              <Select
-                label={t("staff:filters.engine")}
-                options={[
-                  { value: "smart", label: t("staff:engines.smart") },
-                  { value: "baseline", label: t("staff:engines.baseline") },
-                ]}
-                value={engine}
-                onChange={(value) => setEngine(value === "baseline" ? "baseline" : "smart")}
-              />
-            )}
-          </div>
-        </div>
-      </div>
+        </SectionToolbar>
+      )}
       {isOverview && (
         <ReportContent result={metrics}>
           {(data) => (
@@ -88,7 +84,7 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
           </aside>
         </div>
       )}
-      {isAnalyst && <ProposalQueue key={days} synthetic={synthetic} days={days} />}
+      {isAnalyst && <ProposalQueue key={days} synthetic={synthetic} days={days} filters={period} />}
       {section === "#staff-benchmarks" && <EvaluationComparison />}
     </div>
   )

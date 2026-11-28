@@ -11,13 +11,12 @@
 }
 
 .run {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
   color: var(--text-secondary);
+  font-size: var(--font-size-body-sm);
   overflow-wrap: anywhere;
-}
-
-.run p {
-  font-weight: var(--weight-semibold);
-  color: var(--text-primary);
 }
 
 .viewport {

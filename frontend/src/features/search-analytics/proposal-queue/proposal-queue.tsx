@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { Link, useLocation } from "react-router"
 import {
   type Proposal,
@@ -8,8 +9,9 @@ import {
 } from "@/entities/search-analytics"
 import { useAnalysisAttempts } from "@/entities/search-analytics/analysis-attempts"
 import { useErrorText, useTranslation } from "@/shared/i18n"
-import { Button, Card, Disclosure, Icon, SectionHeader } from "@/shared/ui"
+import { Button, Card, Disclosure, Icon } from "@/shared/ui"
 import { ReportContent } from "../report-content/report-content"
+import { SectionToolbar } from "../section-toolbar/section-toolbar"
 import { AnalysisSteps, Diagnosis } from "./diagnosis"
 import { ProposalEvidence } from "./proposal-evidence"
 import styles from "./proposal-queue.module.css"
@@ -79,7 +81,13 @@ function ProposalCard({
   )
 }
 
-export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: number }) {
+interface ProposalQueueProps {
+  readonly synthetic: boolean
+  readonly days: number
+  readonly filters?: ReactNode
+}
+
+export function ProposalQueue({ synthetic, days, filters }: ProposalQueueProps) {
   const { t } = useTranslation()
   const errorText = useErrorText()
   const proposals = useProposals(synthetic)
@@ -100,15 +108,8 @@ export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: n
       className={styles.queue}
       aria-labelledby="proposal-heading"
     >
-      <div className={styles.heading}>
-        <SectionHeader
-          id="proposal-heading"
-          as="h2"
-          title={t("staff:reviewQueue")}
-          description={t(
-            synthetic ? "staff:proposals.syntheticSource" : "staff:proposals.liveSource",
-          )}
-        />
+      <SectionToolbar id="proposal-heading" title={t("staff:reviewQueue")}>
+        {filters}
         <Button
           icon="frame"
           onClick={() => {
@@ -120,7 +121,10 @@ export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: n
         >
           {t(analysis.isPending ? "staff:proposals.analyzing" : "staff:proposals.analyze")}
         </Button>
-      </div>
+      </SectionToolbar>
+      <p className={styles.source}>
+        {t(synthetic ? "staff:proposals.syntheticSource" : "staff:proposals.liveSource")}
+      </p>
       {selected.length > 0 && (
         <p>{t("staff:failures.selectedForAnalyst", { count: selected.length })}</p>
       )}

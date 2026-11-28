@@ -6,7 +6,7 @@
   "ratio": "{{numerator}} of {{denominator}}",
   "filters": {
     "period": "Period",
-    "days": "Last {{count, number}} days",
+    "days": "{{count, number}} days",
     "engine": "Search engine"
   },
   "engines": {
@@ -30,7 +30,6 @@
   },
   "evaluation": {
     "title": "Evaluation runs",
-    "description": "Published measurements compare the engines on a fixed set of queries. Each cell gives the count that met the criterion and the count that could be measured.",
     "runPicker": "Evaluation run",
     "runCompleted": "Run {{run}}, {{date}}",
     "tableLabel": "Evaluation results by engine",
@@ -102,8 +101,6 @@
   },
   "overview": "Overview",
   "analyst": "Analyst",
-  "analystIntro": "Review synonyms for unsuccessful searches and decide which ones to add to the dictionary.",
-  "analysisScope": "Analysis scope",
   "reviewQueue": "Review queue",
   "runsNav": "Runs",
   "publishedResults": "Results by engine",

@@ -14,9 +14,11 @@ interface LinkTabsProps {
   readonly label: string
   readonly tabs: readonly LinkTab[]
   readonly replace?: boolean
+  readonly preventScrollReset?: boolean
 }
 
-export function LinkTabs({ label, tabs, replace = false }: LinkTabsProps) {
+export function LinkTabs(props: LinkTabsProps) {
+  const { label, tabs, replace = false, preventScrollReset = false } = props
   return (
     <nav className={styles.tabs} aria-label={label}>
       {tabs.map((tab) => (
@@ -25,6 +27,7 @@ export function LinkTabs({ label, tabs, replace = false }: LinkTabsProps) {
           key={tab.to}
           to={tab.to}
           replace={replace}
+          preventScrollReset={preventScrollReset}
           state={tab.state}
           aria-current={tab.current ? "page" : undefined}
         >
