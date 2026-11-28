@@ -67,6 +67,8 @@ class RunAnalysis:
         )
         if cluster_key is not None:
             clusters = {k: v for k, v in clusters.items() if k == catalog_key(cluster_key)}
+        async with self.uow() as tx:
+            occupied = await tx.lexicon.occupied_keys(list(clusters))
         existing = {catalog_key(p.synonym_text): p.family_id for p in pending if p.synonym_text}
         absent_ids = {
             r.id for r in rows if r.synthetic == synthetic and absent_search(r, decisions)
@@ -76,7 +78,7 @@ class RunAnalysis:
         steps: list[JsonSchema] = []
         for key, cluster in clusters.items():
             decision = decisions.get(key)
-            if decision is not None and decision.outcome != "insufficient_data":
+            if key in occupied or (decision and decision.outcome != "insufficient_data"):
                 continue
             fid = cluster.target
             async with self.uow() as tx:

@@ -4,7 +4,7 @@ import {
   useAnalysis,
   useClusterAnalysis,
   useProposals,
-  useReviewProposal,
+  type Proposal,
 } from "@/entities/search-analytics"
 import { useAnalysisAttempts } from "@/entities/search-analytics/analysis-attempts"
 import { useErrorText, useTranslation } from "@/shared/i18n"
@@ -33,8 +33,7 @@ export function ProposalQueue({ synthetic, days, filters }: ProposalQueueProps) 
   const queue = useAnalysis(synthetic, days)
   const selectedAnalysis = useClusterAnalysis(synthetic, days)
   const analysis = selected.length > 0 ? selectedAnalysis : queue
-  const review = useReviewProposal()
-  const reviewed = review.data
+  const [reviewed, setReviewed] = useState<Proposal | null>(null)
   const [opened, setOpened] = useState<number | null>(null)
   return (
     <section
@@ -48,11 +47,11 @@ export function ProposalQueue({ synthetic, days, filters }: ProposalQueueProps) 
         <Button
           icon="frame"
           onClick={() => {
-            review.reset()
+            setReviewed(null)
             if (selected.length > 0) selectedAnalysis.mutate(selected)
             else queue.mutate()
           }}
-          disabled={analysis.isPending || review.isPending}
+          disabled={analysis.isPending}
         >
           {t(analysis.isPending ? "staff:proposals.analyzing" : "staff:proposals.analyze")}
         </Button>
@@ -64,7 +63,7 @@ export function ProposalQueue({ synthetic, days, filters }: ProposalQueueProps) 
         <p>{t("staff:failures.selectedForAnalyst", { count: selected.length })}</p>
       )}
       <p aria-live="polite" className={styles.feedback}>
-        {analysis.isError || review.isError ? errorText(analysis.error ?? review.error) : null}
+        {analysis.isError && errorText(analysis.error)}
         {analysis.isSuccess &&
           !reviewed &&
           t("staff:proposals.summary", {
@@ -99,8 +98,7 @@ export function ProposalQueue({ synthetic, days, filters }: ProposalQueueProps) 
                   proposal={proposal}
                   open={opened === proposal.id}
                   onToggle={() => setOpened(opened === proposal.id ? null : proposal.id)}
-                  pending={review.isPending || analysis.isPending}
-                  review={(decision) => review.mutate({ id: proposal.id, decision })}
+                  onReviewed={setReviewed}
                 />
               ))}
             </div>

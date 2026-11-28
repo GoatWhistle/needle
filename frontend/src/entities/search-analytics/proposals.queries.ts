@@ -50,7 +50,7 @@ export function useClusterAnalysis(synthetic: boolean, days: number) {
   })
 }
 
-export function useReviewProposal() {
+export function useReviewProposal(onReviewed: (proposal: Proposal) => void) {
   const client = useQueryClient()
   return useMutation({
     mutationFn: ({ id, decision }: { id: number; decision: Decision }) =>
@@ -60,6 +60,7 @@ export function useReviewProposal() {
           body: { decision },
         }),
       ),
+    onSuccess: onReviewed,
     onSettled: () => client.invalidateQueries({ queryKey: ["proposals"] }),
   })
 }

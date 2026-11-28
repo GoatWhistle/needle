@@ -1,5 +1,6 @@
 from dataclasses import replace
 
+from app.domain.catalog_identity import catalog_key
 from app.domain.errors import DomainError
 from app.domain.model_cost import model_cost_rub
 from app.domain.search import SearchCatalog
@@ -34,9 +35,14 @@ class ReviewProposal:
     async def pending(self, synthetic: bool) -> list[StoredProposal]:
         async with self.uow() as tx:
             rows = await tx.proposals.pending(synthetic)
+            occupied = await tx.lexicon.occupied_keys(
+                [catalog_key(row.synonym_text) for row in rows if row.synonym_text]
+            )
         results = []
         for row in rows:
             evidence = dict(row.evidence)
+            if row.synonym_text and catalog_key(row.synonym_text) in occupied:
+                evidence["dictionary_conflict"] = True
             diagnosis = evidence.get("diagnosis")
             if isinstance(diagnosis, dict):
                 evidence["diagnosis"] = {**diagnosis, "cost_rub": model_cost_rub(diagnosis)}
@@ -83,6 +89,11 @@ class ReviewProposal:
             ):
                 raise ProposalConflict()
             alias = SearchAlias(proposal.synonym_text, proposal.family_id)
+            async with self.uow() as tx:
+                if await tx.lexicon.occupied_keys([alias.key]):
+                    if finished := self.finished(await tx.proposals.get(proposal_id), status):
+                        return finished
+                    raise ProposalConflict()
             evidence = await self.gate.evaluate(alias, tuple(proposal.queries))
         async with self.uow() as tx:
             await tx.lexicon.lock_review()

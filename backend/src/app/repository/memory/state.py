@@ -43,6 +43,9 @@ class MemoryLexicon:
     accepted: dict[str, int] = field(default_factory=dict)
     terms: dict[str, Synonym] = field(default_factory=dict)
 
+    async def occupied_keys(self, keys: list[str]) -> set[str]:
+        return {key for key in keys if key in self.terms or key in self.accepted}
+
     async def lock_review(self) -> None:
         return None
 
