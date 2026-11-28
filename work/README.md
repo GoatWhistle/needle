@@ -14,6 +14,7 @@ that owns each one. Scrubbed at submission.
 | [plan-v4.md](plan-v4.md) | design session | G0–G6 implementation plan, acceptance gates and implementing-agent prompt |
 | [plan-ux.md](plan-ux.md) | review session | UX overhaul H0–H7: storefront, demo layer and cabinet split; frontend-only worktree on port 8081 with a review loop |
 | `plan-voice.md` | design session | Voice input on local GigaAM as a separate module: contracts, steps V0–V6, prompts for two streams |
+| [plan-for-server.md](plan-for-server.md) | design session | Commercial build on `feat/for-server`: model reads the query and selects from grounded candidates; provider via `.env` |
 | `solution.md`, `domain-model.md`, `schema.md` | design session | Solution, rules R1–R8, entities, tables |
 | `naming.md` | `naming` | Name candidates, scores, finalists, taglines, name origin |
 | `brand/` | `brand-identity` | Logo gallery and the chosen mark's rationale |
