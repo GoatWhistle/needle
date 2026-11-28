@@ -10,6 +10,22 @@ const groupKeys = {
   hardware: "search:hardware",
   software: "search:software",
   results: "search:results",
+  endpoint: "search:scopeNames.endpoint",
+  office: "search:scopeNames.office",
+  accounting: "search:scopeNames.accounting",
+  vpn: "search:scopeNames.vpn",
+  mail: "search:scopeNames.mail",
+  cad: "search:scopeNames.cad",
+  meetings: "search:scopeNames.meetings",
+  remote: "search:scopeNames.remote",
+  signature: "search:scopeNames.signature",
+  backup: "search:scopeNames.backup",
+  laser_printer: "search:scopeNames.laser_printer",
+  operating_systems: "search:scopeNames.operating_systems",
+  linux_os: "search:scopeNames.linux_os",
+  databases: "search:scopeNames.databases",
+  virtualization: "search:scopeNames.virtualization",
+  vulnerability_scanning: "search:scopeNames.vulnerability_scanning",
 } as const
 
 export function ResultGroups({
@@ -30,8 +46,10 @@ export function ResultGroups({
       if (group.label === "hardware") return t("search:servers")
       if (group.label === "software") return t("search:serverSoftware")
     }
-    const key = groupKeys[group.label as keyof typeof groupKeys]
-    return key ? t(key) : (group.products[0]?.category ?? group.label)
+    if (Object.hasOwn(groupKeys, group.label)) {
+      return t(groupKeys[group.label as keyof typeof groupKeys])
+    }
+    return group.products[0]?.category ?? group.label
   }
   return (
     <>

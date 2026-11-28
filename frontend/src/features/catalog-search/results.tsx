@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { type ReactNode, useState } from "react"
 import { recordClick, type SearchResult } from "@/entities/catalog"
 import { useErrorText, useTranslation } from "@/shared/i18n"
-import { EmptyState, ErrorState, SectionHeader } from "@/shared/ui"
+import { Banner, EmptyState, ErrorState, SectionHeader } from "@/shared/ui"
 import { ResultBlocks } from "./result-blocks"
 import { ResultGroups } from "./result-groups"
 import styles from "./results.module.css"
@@ -22,6 +22,14 @@ export function Results({ result, reveal = false, tools, replacement }: ResultsP
   const summary = useFoundSummary(result)
   const client = useQueryClient()
   const empty = result.groups.every((group) => group.products.length === 0)
+  const requested = result.groups.some((group) =>
+    group.products.some((product) => product.role === "requested"),
+  )
+  const absenceTitle = result.absence?.name
+    ? t("search:namedScopeAbsent", { name: result.absence.name })
+    : result.absence
+      ? t("search:scopeUnavailable")
+      : null
   const [enter] = useState(
     () => reveal && document.documentElement.dataset.inputModality !== "keyboard",
   )
@@ -50,15 +58,19 @@ export function Results({ result, reveal = false, tools, replacement }: ResultsP
       )}
       {replacement ?? (
         <>
+          {absenceTitle && !empty && !requested && <Banner title={absenceTitle} />}
           <ResultGroups result={result} onClick={click.mutate} />
           {empty && (
             <EmptyState
               icon="empty"
-              title={t(
-                result.intent.constraints?.purchase?.length
-                  ? "search:noVerifiedOffers"
-                  : "search:empty",
-              )}
+              title={
+                absenceTitle ??
+                t(
+                  result.intent.constraints?.purchase?.length
+                    ? "search:noVerifiedOffers"
+                    : "search:empty",
+                )
+              }
               description={t("search:emptyHint")}
             />
           )}
