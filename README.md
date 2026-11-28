@@ -146,15 +146,19 @@ docker compose up -d --build --wait
 его и произнесите запрос. Во время записи в строке появляются распознанные слова.
 Повторное нажатие отправляет итоговый текст в обычный поиск с настроенной моделью. Откройте витрину на `localhost` или через HTTPS.
 
+В `.env.example` голос включён через `COMPOSE_PROFILES=voice` и
+`SPEECH_RECOGNIZER=gigaam`. Для нового окружения скопируйте файл настроек, затем запустите Compose.
+
 ```bash
-SPEECH_RECOGNIZER=gigaam \
-  docker compose --profile voice up -d --build --wait
+cp .env.example .env
+docker compose up -d --build --wait
 ```
 
-При первом запуске `speech-prepare` скачивает закреплённые веса в том `speech-models`.
-Дальше `speech` распознаёт речь локально на CPU. Обычный запуск без профиля `voice`
-использует `SPEECH_RECOGNIZER=none`. В этом режиме витрина скрывает микрофон,
-а API сообщает `available: false`. [Ограничения голосового ввода](docs/limitations.md#ограничения-голосового-ввода) · [Синтетический замер](docs/evidence.md#что-показал-синтетический-прогон-голосового-поиска)
+При первом запуске `speech-prepare` скачивает веса в том `speech-models`.
+Если у вас уже есть `v4_ctc.ckpt`, укажите путь к папке в `.env` через `SPEECH_MODEL_CACHE`.
+Сервис проверит размер и SHA-256 файла и переиспользует его. Для запуска без микрофона
+задайте `SPEECH_RECOGNIZER=none` и уберите `COMPOSE_PROFILES` из `.env`.
+[Ограничения голосового ввода](docs/limitations.md#ограничения-голосового-ввода) · [Синтетический замер](docs/evidence.md#что-показал-синтетический-прогон-голосового-поиска)
 
 ## Устройство
 
