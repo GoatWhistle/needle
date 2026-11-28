@@ -118,6 +118,12 @@ Use the existing shared search box (Recommended)
 
 забей, я уверен, что все работает. это не тестируй
 
+Work in /Users/kaifarikman/hackathons/needle-assortment-gaps on branch feat/assortment-gaps.
+Read AGENTS.md, backend/AGENTS.md, frontend/AGENTS.md, then work/plan-assortment-gaps.md and
+implement it exactly. Use the separate stand on 8081/8001/55433 described there; never touch the
+main stand on 8080/8000/55432. Keep tests to the two listed in the plan and run checks once at the
+end. No push.
+
 ## Current state
 
 - 28.11 consolidation: everything is on `feat/smart-search` except `feat/for-server` (separate commercial LLM-search idea, worktree `../needle-for-server`, own stand on 8280/18200/55434) and sealed `chore/blind-review`. Merged: G1, G2 backend, G3 synchronous single repair and its paired results, live dictation, jargon baseline J0 (`17e83d0`) and research `work/research/jargon-v1.md`. G2 frontend `7257d93` (absence notice, scope names) was written for the old layout and is not merged; patch, snapshot history bundle, progressive-delivery stash and worktree diffs are in `.local/archive/2026-11-28-g1-snapshot/`. Snapshot `../needle-g1-a05b4f8` deleted. Ruff, mypy, 400 backend unit, 9 integration tests and frontend verify (374 tests) passed.
@@ -128,3 +134,6 @@ Use the existing shared search box (Recommended)
 - G0 complete, manifest `backend/data/evaluation/v4-before/manifest.json`; strict threshold 28/46 on first_role_and_license_correct.
 - Private `chore/blind-review` at `e137e3d`: owner-approved B labels and edge proposals, sealed until G6, key under ignored `.local/v4/`. A historical draft in main branch history contains the blind prompts; hand implementers a snapshot without it.
 - Open: `relation` graph table empty; broken campaign images on the home page; `.env.example` lacks `LLM_*`; pitch speech check reports stale slide hashes.
+
+- Assortment review on `feat/assortment-gaps`: feature `c49601b`, merged `feat/smart-search` at `bb6ca2f` in `5234b27`. Ruff, mypy, 433 backend unit tests, the new PostgreSQL integration test, 36 frontend rules, typecheck, lint, 374 frontend tests and build passed. Corrected Ruff imports and mypy typing, then resumed the stopped gates. Schema regeneration exposed stale search request defaults and fixture fields. Fixed the callers and fixtures, then resumed frontend verification at typecheck.
+- The isolated stand verified the three outcomes, the synonym queue, and identical CSV before and after a backend restart. The [walk and screenshots](../work/audits/assortment-gaps/README.md) show the two viewport widths, languages and themes. Local public assets needed readable modes for nginx in this worktree. The isolated stand is stopped with volumes retained. No required next actions.
