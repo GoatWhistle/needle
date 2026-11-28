@@ -48,7 +48,9 @@
     "title": "Comparison on synthetic sessions",
     "before": "Before: BM25",
     "after": "After: smart search",
-    "failed": "Failed searches"
+    "failed": "Failed searches",
+    "direction": "Searches, from BM25 to smart search",
+    "delta": "{{value}} pp"
   },
   "proposals": {
     "title": "Analyst proposals",

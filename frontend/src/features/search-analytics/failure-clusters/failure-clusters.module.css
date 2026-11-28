@@ -25,6 +25,7 @@
 }
 .table {
   composes: table ruled from "../report-content/report-content.module.css";
+  table-layout: auto;
 }
 .table :is(th, td) {
   padding: var(--space-4) var(--space-8);
@@ -58,36 +59,45 @@
   color: var(--text-warning);
 }
 @media (max-width: 47.99rem) {
-  .table thead tr,
-  .table tbody tr {
-    display: grid;
-    grid-template-columns: var(--space-48) minmax(0, 1fr) minmax(var(--space-48), 1fr);
-    align-items: center;
+  .table,
+  .table tbody,
+  .table thead {
+    display: block;
   }
-  .table thead th:nth-last-child(-n + 3) {
+  .table tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .table thead th:not(.pick) {
     display: none;
   }
   .table tbody tr {
+    grid-template-areas: "term term" "count reason" "pick state";
+    padding-block: var(--space-8);
     border-block-end: var(--hairline) solid var(--border-subtle);
   }
   .table tbody :is(th, td) {
     border: 0;
   }
   .table .pick {
-    grid-area: 1 / 1 / span 2;
     inline-size: auto;
   }
+  .table tbody .pick {
+    grid-area: pick;
+  }
   .term {
-    grid-area: 1 / 2 / auto / span 2;
+    grid-area: term;
   }
   .count {
-    grid-area: 2 / 3;
-    justify-self: end;
+    grid-area: count;
   }
   .reason {
-    grid-area: 2 / 2;
+    grid-area: reason;
+    align-self: center;
   }
   .state {
-    grid-area: 3 / 2 / auto / span 2;
+    grid-area: state;
+    align-self: center;
   }
 }

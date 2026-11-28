@@ -6,6 +6,7 @@
 }
 
 .banner {
+  scroll-margin-block-start: var(--header-height);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -16,6 +17,8 @@
 .title {
   font-size: var(--font-size-heading);
   letter-spacing: var(--tracking-heading);
+  border-radius: var(--radius-sm);
+  outline: none;
 }
 
 .banner p {

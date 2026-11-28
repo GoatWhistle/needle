@@ -1,4 +1,8 @@
 .header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--layer-sticky);
+  align-self: start;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -10,10 +14,6 @@
   background-color: var(--surface-base);
 }
 .header[data-buyer="true"] {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: var(--layer-sticky);
-  align-self: start;
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto auto auto;
   padding-block: var(--space-8);

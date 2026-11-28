@@ -10,3 +10,46 @@
   composes: table from "../evaluation-comparison/evaluation-comparison.module.css";
   min-inline-size: var(--field-max-width);
 }
+
+.compact {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .viewport {
+    display: none;
+  }
+
+  .compact {
+    display: grid;
+    gap: var(--space-8);
+    font-size: var(--font-size-label);
+    font-variant-numeric: var(--font-numeric);
+  }
+
+  .compact > div {
+    padding-block: var(--space-8);
+    border-block-start: var(--hairline) solid var(--border-subtle);
+  }
+
+  .compact dt {
+    color: var(--text-secondary);
+  }
+
+  .compact dd {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-12);
+  }
+
+  .pair {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .compact small {
+    color: var(--text-secondary);
+  }
+}

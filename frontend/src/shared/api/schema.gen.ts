@@ -513,6 +513,11 @@ export interface components {
             picture_url: string | null;
             /** Url */
             url: string;
+            /**
+             * Price Varies
+             * @default false
+             */
+            price_varies: boolean;
         };
         /** CatalogSuggestionSchema */
         CatalogSuggestionSchema: {
@@ -1069,6 +1074,58 @@ export interface components {
         };
         /** @enum {string} */
         SuggestionReason: "named_product_outside_scope" | "named_product_not_offered" | "no_verified_offer_in_scope" | "no_verified_offer_for_line" | "matched_family" | "no_evidence";
+        /** SuggestionSchema */
+        SuggestionSchema: {
+            /** Family Id */
+            family_id: number;
+            /** Name */
+            name: string;
+            /** Vendor */
+            vendor: string;
+            /** Vendor Slug */
+            vendor_slug: string;
+            /** Category Id */
+            category_id: number;
+            /** Category */
+            category: string;
+            /** Product Type */
+            product_type: string;
+            /** Position Id */
+            position_id: number;
+            /** Position Name */
+            position_name: string;
+            /** Attributes */
+            attributes: {
+                [key: string]: string[];
+            };
+            /** Price Kopecks */
+            price_kopecks: number;
+            /** Old Price Kopecks */
+            old_price_kopecks: number;
+            /** Available */
+            available: boolean;
+            /** Url */
+            url: string;
+            /** Picture Url */
+            picture_url: string | null;
+            /** Variant Count */
+            variant_count: number;
+            /** Verdict */
+            verdict: string;
+            /** Min Price Kopecks */
+            min_price_kopecks?: number | null;
+            /** In Stock */
+            in_stock?: boolean | null;
+            /** Role */
+            role?: ("exact" | "replacement" | "complement" | "unpriced" | "requested") | null;
+            compatibility?: components["schemas"]["CompatibilitySchema"] | null;
+            /**
+             * Constraint Checks
+             * @default []
+             */
+            constraint_checks: components["schemas"]["ConstraintCheckSchema"][];
+            storefront?: components["schemas"]["CatalogCardSchema"] | null;
+        };
         /** TranscribedQueryResponse */
         TranscribedQueryResponse: {
             /** Text */
@@ -1435,7 +1492,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ProductSchema"][];
+                    "application/json": components["schemas"]["SuggestionSchema"][];
                 };
             };
             /** @description Validation Error */

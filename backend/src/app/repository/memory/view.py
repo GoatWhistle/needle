@@ -16,7 +16,10 @@ class MemoryView:
 
     async def storefront_offers(self) -> list[StorefrontOffer]:
         best: dict[int, Position] = {}
+        prices: dict[int, set[int]] = defaultdict(set)
         for p in self.state.catalog.positions.values():
+            if available(p):
+                prices[p.family_id].add(p.price)
             current = best.get(p.family_id)
             if current is None or (not available(p), p.price, p.id) < (
                 not available(current),
@@ -25,7 +28,14 @@ class MemoryView:
             ):
                 best[p.family_id] = p
         return [
-            StorefrontOffer(p.family_id, p.price, available(p), p.picture_url, p.url)
+            StorefrontOffer(
+                p.family_id,
+                p.price,
+                available(p),
+                p.picture_url,
+                p.url,
+                price_varies=len(prices[p.family_id]) > 1,
+            )
             for p in best.values()
         ]
 

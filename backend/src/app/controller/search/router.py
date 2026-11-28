@@ -4,14 +4,15 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 
+from app.controller.browse_catalog import CatalogCardSchema, catalog_service
 from app.controller.errors import ErrorResponse
 from app.controller.search.schema import (
     InteractionInput,
     MetricsResponse,
-    ProductSchema,
     ProfileSchema,
     SearchInput,
     SearchResponse,
+    SuggestionSchema,
 )
 from app.domain.inference import JsonSchema
 from app.usecase.activity import SearchActivity
@@ -71,10 +72,16 @@ async def suggest(
     request: Request,
     q: Annotated[str, Query(min_length=1, max_length=256)],
     limit: Annotated[int, Query(ge=1, le=12)] = 6,
-) -> list[ProductSchema]:
-    return [
-        ProductSchema.model_validate(p) for p in await search_service(request).suggest(q, limit)
-    ]
+) -> list[SuggestionSchema]:
+    products = await search_service(request).suggest(q, limit)
+    offers = catalog_service(request).by_family
+    suggestions = []
+    for product in products:
+        schema = SuggestionSchema.model_validate(product)
+        if offer := offers.get(product.family_id):
+            schema.storefront = CatalogCardSchema.model_validate(offer)
+        suggestions.append(schema)
+    return suggestions
 
 
 @router.get("/search/{search_id}/trace", responses={404: {"model": ErrorResponse}})

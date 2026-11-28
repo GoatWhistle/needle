@@ -4,6 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.controller.browse_catalog import CatalogCardSchema
 from app.domain.inference import JsonSchema
 from app.domain.license_constraints import CapacityUnit, CheckState, PurchaseMode
 
@@ -76,6 +77,10 @@ class ProductSchema(ResultSchema):
     role: Literal["exact", "replacement", "complement", "unpriced", "requested"] | None = None
     compatibility: CompatibilitySchema | None = None
     constraint_checks: tuple[ConstraintCheckSchema, ...] = ()
+
+
+class SuggestionSchema(ProductSchema):
+    storefront: CatalogCardSchema | None = None
 
 
 class VendorFallbackSchema(ResultSchema):

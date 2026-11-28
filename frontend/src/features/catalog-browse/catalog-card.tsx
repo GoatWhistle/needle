@@ -1,7 +1,8 @@
 import { Link } from "react-router"
 import type { CatalogCard as CatalogItem } from "@/entities/catalog"
 import { CatalogCover } from "@/entities/catalog/catalog-cover"
-import { useFormatters, useTranslation } from "@/shared/i18n"
+import { useStorefrontPrice } from "@/entities/catalog/storefront-price"
+import { useTranslation } from "@/shared/i18n"
 import { Icon, SectionHeader, Skeleton } from "@/shared/ui"
 import styles from "./catalog-card.module.css"
 
@@ -13,7 +14,7 @@ export function CatalogCard({
   readonly searchTo?: string
 }) {
   const { t } = useTranslation()
-  const format = useFormatters()
+  const price = useStorefrontPrice()
   const supplier = /^https?:\/\//i.test(item.url) ? item.url : undefined
   const destination = searchTo ?? supplier
   const external = !searchTo && Boolean(supplier)
@@ -53,11 +54,7 @@ export function CatalogCard({
         )}
       </div>
       <div className={styles.offer} id={`offer-${item.family_id}`}>
-        <strong>
-          {item.available
-            ? t("search:fromPrice", { price: format.money(item.price_kopecks / 100, "RUB") })
-            : t(item.price_kopecks ? "search:outStock" : "search:quote")}
-        </strong>
+        <strong>{price(item)}</strong>
         {searchTo && <Icon name="arrow-right" size="sm" className={styles.arrow} />}
         {external && (
           <span className={styles.supplier}>
