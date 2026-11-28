@@ -10,6 +10,7 @@ from app.domain.license_constraints import (
     LicenseConstraints,
     check_license,
 )
+from app.domain.listed_capacity import listed_capacity
 from app.domain.platform_intent import linux_platform_evidence
 from app.domain.search import ResultGroup
 from app.domain.supplier_selection import select_suppliers
@@ -139,7 +140,15 @@ async def license_groups(
         if offers:
             chosen = buyer.choose(offers, attrs)
             card = display.product(chosen, "unverified")
-            unverified.append(replace(card, constraint_checks=unknown[id_][chosen.id][1]))
+            unverified.append(
+                replace(
+                    card,
+                    constraint_checks=unknown[id_][chosen.id][1],
+                    listed_capacity=listed_capacity(
+                        chosen.name, chosen.source_attributes or chosen.attributes
+                    ),
+                )
+            )
     detail = (
         {"candidate_family_ids": list(ids), "verified_family_ids": sorted(verified)}
         if diagnostics

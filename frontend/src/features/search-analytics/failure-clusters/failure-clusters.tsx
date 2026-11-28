@@ -53,6 +53,20 @@ export function FailureClusters({ metrics, filters }: Props) {
           </div>
         )}
       </div>
+      {actionable && metrics.measurements.clusters.length > 0 && (
+        <p className={styles.selected}>
+          {t("staff:failures.nextStep")}{" "}
+          {selected.size > 0 && (
+            <Link
+              to="/staff#staff-analyst"
+              state={{ failureKeys: [...selected] }}
+              className={styles.query}
+            >
+              {t("staff:failures.review")}
+            </Link>
+          )}
+        </p>
+      )}
       <p role="status" className={styles.feedback}>
         {action.isError && errorText(action.error)}
         {action.isSuccess && (

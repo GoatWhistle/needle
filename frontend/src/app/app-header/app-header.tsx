@@ -55,13 +55,16 @@ export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElemen
             <Icon name="activity-chart" size="sm" />
             {t("common:shell.staff")}
           </Link>
+          <StoreMenu catalog={catalog} demo />
           <StoreMenu catalog={catalog} />
         </>
       ) : (
         <div className={styles.controls}>
-          <Link to={home} className={styles.utility}>
-            <Icon name="search" size="sm" /> {t("common:shell.buyer")}
+          <Link to={home} className={styles.utility} aria-label={t("common:shell.buyer")}>
+            <Icon name="search" size="sm" />
+            <span>{t("common:shell.buyer")}</span>
           </Link>
+          <StoreMenu catalog={null} demo />
           <StoreMenu catalog={null} />
         </div>
       )}

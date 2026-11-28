@@ -69,10 +69,19 @@
   .categories h2 {
     margin-block-start: 0;
   }
+  .categories[data-inline="true"] {
+    margin-inline-end: calc(-1 * var(--space-12));
+  }
   .categoryList {
     display: flex;
     gap: var(--space-8);
     padding: var(--space-4);
+  }
+  .categories[data-inline="true"] .category {
+    inline-size: clamp(7rem, 37vw, 10rem);
+  }
+  .categories[data-inline="true"] .categoryList {
+    padding-inline-end: var(--space-32);
   }
   .category.category {
     flex: none;

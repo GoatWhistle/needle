@@ -50,7 +50,8 @@
   },
   "demo": {
     "label": "How search works",
-    "hint": "Show the trace, comparison and controls"
+    "hint": "Show the trace, comparison and controls",
+    "control": "Demo"
   },
   "footer": {
     "categories": "Categories",

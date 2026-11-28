@@ -33,15 +33,9 @@
     <script>
       try {
         const theme = localStorage.getItem("app-theme")
-        const systemDark = matchMedia("(prefers-color-scheme: dark)").matches
-        const dark = theme === "dark" || (theme !== "light" && systemDark)
-        document.documentElement.dataset.theme = dark ? "dark" : "light"
+        document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light"
         const stored = localStorage.getItem("app-locale")
-        const preferred = (navigator.languages || [])
-          .map((language) => language.slice(0, 2).toLowerCase())
-          .find((language) => language === "ru" || language === "en")
-        const locale = stored === "ru" || stored === "en" ? stored : preferred
-        if (locale !== undefined) document.documentElement.lang = locale
+        document.documentElement.lang = stored === "en" ? "en" : "ru"
       } catch {
         document.documentElement.dataset.theme = "light"
       }

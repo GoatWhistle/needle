@@ -17,7 +17,7 @@ function renderSwitch() {
 }
 
 describe("ThemeSwitch", () => {
-  it("follows the system theme until a choice is made, without a system option", () => {
+  it("uses light on first visit and offers both themes", () => {
     renderSwitch()
     expect(screen.getAllByRole("radio")).toHaveLength(2)
     expect((screen.getByRole("radio", { name: ru.theme.light }) as HTMLInputElement).checked).toBe(

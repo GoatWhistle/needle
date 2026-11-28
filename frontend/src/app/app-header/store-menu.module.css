@@ -40,11 +40,10 @@
   min-block-size: var(--target-min);
   font-size: var(--font-size-caption);
 }
-.demo {
+.demoControls {
   display: grid;
   gap: var(--space-12);
-  border-block-start: var(--hairline) solid var(--border-subtle);
-  padding-block-start: var(--space-12);
+  justify-items: start;
 }
 @media (max-width: 47.99rem) {
   .narrowLinks {
@@ -63,5 +62,16 @@
 @media (hover: hover) and (pointer: fine) {
   .link:hover {
     color: var(--text-accent);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .menu[data-demo-menu="true"] .trigger {
+    padding-inline: var(--space-8);
+  }
+
+  .menu[data-demo-menu="true"] .trigger > span > span {
+    display: inline;
+    white-space: nowrap;
   }
 }

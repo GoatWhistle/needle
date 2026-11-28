@@ -14,6 +14,8 @@ test.beforeEach(async ({ page }) => {
 
 test("failure rows have room for the query at 375px", async ({ page }) => {
   await page.goto("/staff")
+  await page.getByRole("combobox", { name: staff.filters.source }).click()
+  await page.getByRole("option", { name: staff.filters.synthetic }).click()
   const query = page
     .locator("table[aria-labelledby=cluster-heading] bdi")
     .filter({ hasText: "xspider" })
@@ -24,8 +26,15 @@ test("failure rows have room for the query at 375px", async ({ page }) => {
 
 test("both synthetic comparison values fit at 375px", async ({ page }) => {
   await page.goto("/staff")
-  const report = page.locator("#synthetic-comparison").locator("..")
-  const pair = report.getByText(/50,0\s*%.*26,4\s*%/).first()
+  await page.getByRole("combobox", { name: staff.filters.source }).click()
+  await page.getByRole("option", { name: staff.filters.synthetic }).click()
+  const report = page.locator("#synthetic-comparison").locator("xpath=../..")
+  const pair = report
+    .locator("strong")
+    .filter({
+      has: page.getByText(/^26,4\s*%$/, { exact: true }),
+    })
+    .filter({ has: page.getByText(/^50,0\s*%$/, { exact: true }) })
   await expect(pair).toBeVisible()
   await pair.scrollIntoViewIfNeeded()
   await expect(pair).toBeInViewport({ ratio: 1 })

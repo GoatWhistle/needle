@@ -14,7 +14,7 @@ test.describe("buyer demo shell", () => {
 
   test("demo keeps optional controls out of the storefront until opened", async ({ page }) => {
     await page.goto("/search?profile=2")
-    const demo = page.getByRole("button", { name: common.shell.menu })
+    const demo = page.getByRole("button", { name: common.demo.control })
     await demo.focus()
     await demo.press("Enter")
     await page.getByRole("switch", { name: common.demo.label }).press("Space")
@@ -75,19 +75,16 @@ test.describe("buyer demo shell", () => {
     await page.goto(`/search?q=${query}&profile=2&demo=1`)
     await expect(page.locator("[data-result-row]").first()).toBeVisible()
     const url = page.url()
-    const requests = ["baseline", "smart"].map((engine) =>
-      page.waitForResponse((response) => {
-        if (!response.url().endsWith("/evaluation/search")) return false
-        const body = response.request().postDataJSON()
-        return body.engine === engine && body.query === query
-      }),
-    )
+    const request = page.waitForResponse((response) => {
+      if (!response.url().endsWith("/evaluation/search")) return false
+      const body = response.request().postDataJSON()
+      return body.engine === "baseline" && body.query === query
+    })
     const compare = page.getByRole("button", { name: search.lab.compareLink })
     await compare.click()
-    for (const response of await Promise.all(requests)) {
-      expect(response.ok()).toBe(true)
-      expect(response.request().postDataJSON()).toMatchObject({ customer_id: 2, use_model: false })
-    }
+    const response = await request
+    expect(response.ok()).toBe(true)
+    expect(response.request().postDataJSON()).toMatchObject({ customer_id: 2, use_model: false })
     const split = page.getByRole("region", { name: search.split.title })
     await expect(split.getByRole("heading", { name: search.split.smart })).toBeVisible()
     await expect(split.getByRole("heading", { name: search.split.baseline })).toBeVisible()
@@ -105,7 +102,7 @@ test.describe("buyer demo shell", () => {
     const shopper = await rows.allTextContents()
     await expect(page.getByRole("button", { name: search.trace })).toHaveCount(0)
     await expect(page.getByRole("button", { name: search.lab.compareLink })).toHaveCount(0)
-    await page.getByRole("button", { name: common.shell.menu }).click()
+    await page.getByRole("button", { name: common.demo.control }).click()
     await page.getByRole("switch", { name: common.demo.label }).press("Space")
     await expect(page.getByRole("button", { name: search.trace })).toBeVisible()
     await expect(rows).toHaveText(shopper)

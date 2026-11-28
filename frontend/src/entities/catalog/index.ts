@@ -2,6 +2,7 @@ import { api, type components, type paths, unwrap } from "@/shared/api"
 
 export type Product = components["schemas"]["ProductSchema"]
 export type SearchResult = components["schemas"]["SearchResponse"]
+export type RequestedConditions = SearchResult["intent"]["constraints"]
 export type ResultGroup = components["schemas"]["GroupSchema"]
 
 export function searchAlternatives(q: string, customerId: number | null, signal: AbortSignal) {
@@ -83,14 +84,6 @@ export function previewSearch(
       signal,
     }),
   )
-}
-
-export async function compareSearch(query: string, customerId: number | null, signal: AbortSignal) {
-  const [baseline, smart] = await Promise.all([
-    previewSearch(query, customerId, signal, "baseline"),
-    previewSearch(query, customerId, signal),
-  ])
-  return { baseline, smart }
 }
 
 export function familyPositions(

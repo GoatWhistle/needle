@@ -2,11 +2,19 @@ import { useEffect, useId, useRef, useState } from "react"
 import { useTranslation } from "@/shared/i18n"
 import { useInputModality, usePresence, useReducedMotion } from "@/shared/motion"
 import { Button, Card, ScrollArea } from "@/shared/ui"
+import { DemoControls } from "./demo-controls"
 import styles from "./store-menu.module.css"
 import { StoreMenuBody } from "./store-menu-body"
 
-export function StoreMenu({ catalog }: { readonly catalog: string | null }) {
+export function StoreMenu({
+  catalog,
+  demo = false,
+}: {
+  readonly catalog: string | null
+  readonly demo?: boolean
+}) {
   const { t } = useTranslation()
+  const label = t(demo ? "common:demo.control" : "common:shell.menu")
   const [open, setOpen] = useState(false)
   const input = useInputModality()
   const instant = useReducedMotion() || input.instant
@@ -43,6 +51,7 @@ export function StoreMenu({ catalog }: { readonly catalog: string | null }) {
   return (
     <div
       className={styles.menu}
+      data-demo-menu={demo}
       ref={container}
       data-instant={instant}
       onKeyDownCapture={input.onKeyDown}
@@ -50,15 +59,15 @@ export function StoreMenu({ catalog }: { readonly catalog: string | null }) {
     >
       <Button
         variant="ghost"
-        icon={open ? "close" : "menu"}
+        icon={open ? "close" : demo ? "compare" : "menu"}
         className={styles.trigger}
-        aria-label={t("common:shell.menu")}
+        aria-label={label}
         ref={trigger}
         aria-expanded={open}
         aria-controls={panel}
         onClick={() => setOpen(!open)}
       >
-        {t("common:shell.menu")}
+        {label}
       </Button>
       <div
         className={styles.panel}
@@ -71,9 +80,13 @@ export function StoreMenu({ catalog }: { readonly catalog: string | null }) {
         onTransitionEnd={presence.onTransitionEnd}
       >
         {presence.mounted && (
-          <ScrollArea label={t("common:shell.menu")} className={styles.body}>
+          <ScrollArea label={label} className={styles.body}>
             <Card as="div">
-              <StoreMenuBody catalog={catalog} onNavigate={() => setOpen(false)} />
+              {demo ? (
+                <DemoControls buyer={catalog !== null} />
+              ) : (
+                <StoreMenuBody catalog={catalog} onNavigate={() => setOpen(false)} />
+              )}
             </Card>
           </ScrollArea>
         )}

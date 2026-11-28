@@ -74,7 +74,7 @@ export function Results({ result, reveal = false, tools, replacement }: ResultsP
               }
             />
           )}
-          <ResultBlocks blocks={result.blocks} onClick={click.mutate} />
+          <ResultBlocks result={result} onClick={click.mutate} />
         </>
       )}
     </div>

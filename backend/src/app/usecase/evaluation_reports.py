@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Protocol
+from typing import Literal, Protocol
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,6 +25,8 @@ class EvaluationRun:
     completed_at: datetime
     model: str
     engines: list[EngineMeasurement]
+    mode: Literal["rules", "model"] | None = None
+    label: str | None = None
 
 
 class EvaluationReports(Protocol):
@@ -36,4 +38,4 @@ class ListEvaluationRuns:
         self._reports = reports
 
     def execute(self) -> list[EvaluationRun]:
-        return sorted(self._reports.published(), key=lambda report: report.run, reverse=True)
+        return sorted(self._reports.published(), key=lambda report: (report.completed_at, report.run), reverse=True)

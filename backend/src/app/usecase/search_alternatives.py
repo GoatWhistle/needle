@@ -56,8 +56,7 @@ class SearchAlternatives:
         scope_ids = {scope.id for scope in intent.scopes}
         intended = [scope for scope in catalog.scopes if scope.id in scope_ids]
         hits = await asyncio.to_thread(self.search.lexical.search, intent.normalized, 32)
-        category_ids = [
-            *(i for scope in intended for i in scope.category_ids),
+        category_ids = [i for scope in intended for i in scope.category_ids] or [
             *(hit.id for hit in hits if hit.kind == "category"),
             *(catalog.families[hit.id].category_id for hit in hits if hit.kind == "family"),
         ]

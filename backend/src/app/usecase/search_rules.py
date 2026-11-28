@@ -190,7 +190,13 @@ class SearchRules:
                     )
                 intent = replace(intent, constraints=constraints, corrected_query=correction)
                 groups, blocks = await self.display.fill(
-                    tx.view, planned, intent.attributes, intent.family_id, buyer, prepared=prepared
+                    tx.view,
+                    planned,
+                    intent.attributes,
+                    intent.family_id,
+                    buyer,
+                    prepared=prepared,
+                    intent=intent,
                 )
             else:
                 groups = await self.display.groups(tx.view, planned, intent.attributes)

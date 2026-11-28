@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 
@@ -15,9 +16,20 @@ def test_runs_preserve_published_measurements_and_their_denominators() -> None:
         response = client.get("/api/v1/evaluation/runs")
     assert response.status_code == 200
     runs = response.json()
-    assert [r["run"] for r in runs] == sorted(published, reverse=True)
-    assert runs
-    for run in runs:
+    historical = [run for run in runs if run["run"] in published]
+    assert [run["run"] for run in historical] == sorted(published, reverse=True)
+    for label, archive in (("J4", "jargon-v1-after"), ("V5", "plan-v5-after")):
+        path = directory / archive / "original.json.gz"
+        if path.is_file():
+            run = next(run for run in runs if run["label"] == label)
+            report = json.loads(gzip.decompress(path.read_bytes()))
+            first = report["summary"]["first_family_relevant"]
+            assert run["mode"] == "rules"
+            assert run["engines"][0]["reference_first"] == {
+                "numerator": first["correct"],
+                "denominator": first["scored"],
+            }
+    for run in historical:
         report = published[run["run"]]
         assert {m["engine"] for m in run["engines"]} == set(report["engines"])
         for measurement in run["engines"]:

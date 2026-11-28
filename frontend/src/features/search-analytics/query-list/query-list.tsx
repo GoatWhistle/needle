@@ -1,12 +1,14 @@
 import { Link } from "react-router"
+import type { components } from "@/shared/api"
 import { Icon } from "@/shared/ui"
+import { IntentReading, IntentVariants } from "./intent-variants"
 import styles from "./query-list.module.css"
 
 export interface QueryRow {
   readonly id: string
   readonly query: string
   readonly detail: string
-  readonly note?: string
+  readonly variants?: readonly components["schemas"]["QueryVariantSchema"][]
 }
 
 interface QueryListProps {
@@ -38,12 +40,12 @@ export function QueryList({ label, rows, queryLabel, detailLabel }: QueryListPro
                 className={styles.link}
               >
                 <Icon name="search" size="sm" />
-                <bdi>{row.query}</bdi>
+                <IntentReading query={row.query} decoded={row.variants?.[0]?.decoded} />
               </Link>
+              {row.variants && <IntentVariants variants={row.variants} />}
             </th>
             <td>
               <span>{row.detail}</span>
-              {row.note ? <small>{row.note}</small> : null}
             </td>
           </tr>
         ))}

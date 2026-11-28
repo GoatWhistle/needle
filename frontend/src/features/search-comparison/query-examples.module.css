@@ -23,13 +23,11 @@
   overflow-wrap: anywhere;
 }
 .query {
+  composes: tableLink from "../../shared/styles/compose.module.css";
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: var(--space-8);
-  min-block-size: var(--target-min);
-  color: var(--text-primary);
-  text-decoration: none;
 }
 .query svg {
   grid-area: 1 / 2 / span 2;

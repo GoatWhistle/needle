@@ -80,7 +80,9 @@ export function SearchAnswer({ term, customerId, result, comparedInitially }: Se
             )
           }
           replacement={
-            demo && comparing ? <ComparisonSplit query={term} customerId={customerId} /> : undefined
+            demo && comparing ? (
+              <ComparisonSplit result={result.data} customerId={customerId} />
+            ) : undefined
           }
         />
       )}

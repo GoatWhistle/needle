@@ -25,3 +25,9 @@
     text-decoration-color: currentColor;
   }
 }
+
+.link[data-icon-only="true"] {
+  justify-content: center;
+  min-inline-size: var(--target-min);
+  color: var(--text-secondary);
+}

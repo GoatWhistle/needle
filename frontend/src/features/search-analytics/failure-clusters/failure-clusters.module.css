@@ -42,15 +42,15 @@
   min-inline-size: var(--target-min);
 }
 .query {
+  composes: tableLink from "../../../shared/styles/compose.module.css";
   display: flex;
   align-items: center;
-  min-block-size: var(--target-min);
-  color: var(--text-accent);
 }
 .review {
   max-inline-size: 100%;
   text-align: start;
-  color: var(--text-accent);
+  color: var(--text-primary);
+  text-decoration: none;
 }
 .count {
   font-variant-numeric: var(--font-numeric);
@@ -99,5 +99,12 @@
   .state {
     grid-area: state;
     align-self: center;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .query:hover,
+  .review:hover {
+    text-decoration: underline;
   }
 }

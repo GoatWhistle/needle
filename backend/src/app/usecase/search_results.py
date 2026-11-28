@@ -6,7 +6,9 @@ from uuid import UUID
 from app.domain.catalog_identity import catalog_key
 from app.domain.inference import JsonSchema
 from app.domain.license_constraints import ConstraintCheck
+from app.domain.listed_capacity import ListedCapacity
 from app.domain.search import CorrectedQuery, Intent, VendorFallback
+from app.usecase.activity_groups import DailySearches, IntentGroup
 from app.usecase.activity_measurements import ActivityMeasurements
 from app.usecase.category_evidence import SearchAbsence
 from app.usecase.dto import SearchRecord
@@ -50,6 +52,7 @@ class Product:
     role: FillRole | None = None
     compatibility: CompatibilityProof | None = None
     constraint_checks: tuple[ConstraintCheck, ...] = ()
+    listed_capacity: ListedCapacity | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -67,6 +70,7 @@ class Block:
     kind: str
     reason: str
     products: list[Product]
+    reason_code: str | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -136,3 +140,7 @@ class SearchMetrics:
     orders: int
     top_queries: list[QueryCount]
     failures: list[FailedSearch]
+    sessions: int
+    daily: list[DailySearches]
+    popular_intents: list[IntentGroup]
+    failed_intents: list[IntentGroup]

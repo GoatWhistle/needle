@@ -29,3 +29,11 @@ export function useEvaluationRuns() {
     queryFn: ({ signal }) => unwrap(api.GET(evaluationPath, { signal })),
   })
 }
+
+export function useStandMode() {
+  return useQuery({
+    queryKey: ["stand-mode"],
+    queryFn: ({ signal }) => unwrap(api.GET("/api/v1/model-status", { signal })),
+    select: (status) => status.mode,
+  })
+}

@@ -29,7 +29,7 @@
   min-inline-size: var(--target-min);
   min-block-size: var(--control-height-compact);
   padding-inline: var(--space-12);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   color: var(--text-secondary);
   background-color: var(--surface-sunken);
   cursor: pointer;

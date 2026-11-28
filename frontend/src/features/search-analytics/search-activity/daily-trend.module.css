@@ -1,0 +1,76 @@
+.trend {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+  min-inline-size: 0;
+}
+
+.legend {
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.days {
+  display: grid;
+  border-block-start: var(--hairline) solid var(--border-subtle);
+  font-size: var(--font-size-label);
+  font-variant-numeric: var(--font-numeric);
+}
+
+.days li {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-12);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+  padding-block: var(--space-8);
+}
+
+.bars {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.bars meter {
+  inline-size: 100%;
+  block-size: var(--space-4);
+  appearance: none;
+}
+
+.bars meter::-webkit-meter-bar {
+  border: none;
+  background: var(--surface-sunken);
+}
+
+.total::-webkit-meter-optimum-value {
+  background: var(--status-neutral);
+}
+
+.failed::-webkit-meter-optimum-value {
+  background: var(--text-accent);
+}
+
+.total::-moz-meter-bar {
+  background: var(--status-neutral);
+}
+
+.failed::-moz-meter-bar {
+  background: var(--text-accent);
+}
+
+.counts {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 47.99rem) {
+  .days li {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-4) var(--space-8);
+  }
+
+  .bars {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

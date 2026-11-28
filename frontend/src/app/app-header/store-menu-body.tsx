@@ -1,9 +1,6 @@
-import { Link, useSearchParams } from "react-router"
-import { BuyerProfile, buyerProfileId } from "@/features/catalog-search/buyer-profile"
-import { DemoSwitch } from "@/features/demo-switch/demo-switch"
+import { Link } from "react-router"
 import { LocaleSwitch } from "@/features/locale-switch"
 import { ThemeSwitch } from "@/features/theme-switch"
-import { useDemoLayer } from "@/shared/demo-layer"
 import { useTranslation } from "@/shared/i18n"
 import { Icon } from "@/shared/ui"
 import styles from "./store-menu.module.css"
@@ -16,16 +13,6 @@ export function StoreMenuBody({
   readonly onNavigate: () => void
 }) {
   const { t } = useTranslation()
-  const demo = useDemoLayer()
-  const [params, setParams] = useSearchParams()
-
-  function changeProfile(id: number | null) {
-    const next = new URLSearchParams(params)
-    if (id === null) next.delete("profile")
-    else next.set("profile", String(id))
-    setParams(next)
-  }
-
   return (
     <>
       {catalog !== null && (
@@ -43,12 +30,6 @@ export function StoreMenuBody({
       <div className={styles.preferences}>
         <LocaleSwitch compact />
         <ThemeSwitch compact />
-      </div>
-      <div className={styles.demo}>
-        <DemoSwitch />
-        {demo && catalog !== null && (
-          <BuyerProfile value={buyerProfileId(params)} onChange={changeProfile} />
-        )}
       </div>
     </>
   )

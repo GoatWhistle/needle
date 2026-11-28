@@ -16,7 +16,7 @@ const periods = [7, 30, 90] as const
 export function SearchActivity({ section = "" }: { readonly section?: string }) {
   const { t } = useTranslation()
   const [days, setDays] = useState<number>(7)
-  const [synthetic, setSynthetic] = useState(false)
+  const [synthetic, setSynthetic] = useState(true)
   const [engine, setEngine] = useState<MetricsFilters["engine"]>("smart")
   const isOverview = section === ""
   const isAnalyst = section === "#staff-analyst"

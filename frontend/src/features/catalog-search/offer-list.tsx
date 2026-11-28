@@ -1,4 +1,4 @@
-import type { Product } from "@/entities/catalog"
+import type { Product, RequestedConditions } from "@/entities/catalog"
 import { staggerStyle } from "@/shared/motion"
 import { ProductRow } from "./product-row/product-row"
 import styles from "./results.module.css"
@@ -9,14 +9,14 @@ export function OfferList({
   analogOf,
   onClick,
   showVerdict = false,
-  compact = false,
+  requested,
 }: {
   readonly products: readonly Product[]
   readonly matched?: readonly string[]
   readonly analogOf?: string | undefined
   readonly onClick: (id: number) => void
   readonly showVerdict?: boolean
-  readonly compact?: boolean
+  readonly requested?: RequestedConditions
 }) {
   if (!products.length) return null
   return (
@@ -29,7 +29,7 @@ export function OfferList({
             matched={matched}
             analogOf={analogOf}
             showVerdict={showVerdict}
-            compact={compact}
+            requested={requested}
           />
         </li>
       ))}

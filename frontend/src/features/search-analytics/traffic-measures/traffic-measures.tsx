@@ -21,10 +21,17 @@ interface Props {
   readonly metrics: SearchMetrics
   readonly baseline: SearchMetrics | undefined
   readonly days: number
+  readonly samplePrefix?: string
   readonly takenAt: number
 }
 
-export function TrafficMeasures({ metrics: m, baseline: b, days, takenAt }: Props) {
+export function TrafficMeasures({
+  metrics: m,
+  baseline: b,
+  days,
+  takenAt,
+  samplePrefix = "",
+}: Props) {
   const { t } = useTranslation()
   const { percent, number, money, date } = useFormatters()
   const obs = m.measurements
@@ -85,7 +92,10 @@ export function TrafficMeasures({ metrics: m, baseline: b, days, takenAt }: Prop
                 </b>
               )}
               {measure.note && <span>{measure.note}</span>}
-              <small>{measure.detail}</small>
+              <small>
+                {samplePrefix}
+                {measure.detail}
+              </small>
             </dd>
           </div>
         ))}

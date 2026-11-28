@@ -53,7 +53,7 @@ export function SearchRecovery({
       )}
       {categories && categories.length > 0 && (
         <div>
-          <h4>{t("search:recovery.categories")}</h4>
+          <SectionHeader id="recovery-categories" title={t("search:recovery.categories")} as="h3" />
           <ul className={styles.choices}>
             {categories.map((item) => (
               <li key={item.query}>
@@ -67,7 +67,7 @@ export function SearchRecovery({
       )}
       {examples && examples.length > 0 && (
         <div>
-          <h4>{t("search:recovery.examples")}</h4>
+          <SectionHeader id="recovery-examples" title={t("search:recovery.examples")} as="h3" />
           <ul className={styles.choices}>
             {examples.map((item) => (
               <li key={item.query}>

@@ -1,7 +1,8 @@
 import { useState } from "react"
-import { type EvaluationRun, useEvaluationRuns } from "@/entities/search-analytics"
+import { type EvaluationRun, useEvaluationRuns, useStandMode } from "@/entities/search-analytics"
 import { useFormatters, useTranslation } from "@/shared/i18n"
 import { EmptyState, SectionHeader, Select } from "@/shared/ui"
+import { latestRun } from "../report-content/published-run"
 import { ReportContent } from "../report-content/report-content"
 import styles from "./evaluation-comparison.module.css"
 import { EvaluationTable } from "./evaluation-table"
@@ -14,7 +15,9 @@ function PublishedComparison({ runs }: PublishedComparisonProps) {
   const { t } = useTranslation()
   const { date, dateTime, integer } = useFormatters()
   const [selectedRun, setSelectedRun] = useState<string>()
-  const current = runs.find((entry) => String(entry.run) === selectedRun) ?? runs[0]
+  const stand = useStandMode()
+  const current =
+    runs.find((entry) => String(entry.run) === selectedRun) ?? latestRun(runs, stand.data)
 
   if (!current) {
     return <EmptyState icon="empty" title={t("staff:evaluation.noRuns")} />
@@ -26,11 +29,16 @@ function PublishedComparison({ runs }: PublishedComparisonProps) {
         <div className={styles.run}>
           <p>
             {t("staff:evaluation.runCompleted", {
-              run: integer(current.run),
+              run: current.label ?? integer(current.run),
               date: dateTime(current.completed_at),
             })}
           </p>
-          {current.model ? <bdi>{current.model}</bdi> : null}
+          <p>
+            {t("staff:evaluation.sample", {
+              count: current.engines.find((item) => item.engine === "smart")?.observed ?? 0,
+            })}
+          </p>
+          {current.mode && <p>{t(`staff:evaluation.mode.${current.mode}`)}</p>}
         </div>
         {runs.length > 1 ? (
           <Select
@@ -38,7 +46,7 @@ function PublishedComparison({ runs }: PublishedComparisonProps) {
             options={runs.map((entry) => ({
               value: String(entry.run),
               label: t("staff:evaluation.runCompleted", {
-                run: integer(entry.run),
+                run: entry.label ?? integer(entry.run),
                 date: date(entry.completed_at),
               }),
             }))}

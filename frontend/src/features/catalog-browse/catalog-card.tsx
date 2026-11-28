@@ -1,9 +1,9 @@
 import { Link } from "react-router"
 import type { CatalogCard as CatalogItem } from "@/entities/catalog"
-import { CatalogCover } from "@/entities/catalog/catalog-cover"
+import { ProductCard } from "@/entities/catalog/product-card"
 import { useStorefrontPrice } from "@/entities/catalog/storefront-price"
 import { useTranslation } from "@/shared/i18n"
-import { Icon, SectionHeader, Skeleton } from "@/shared/ui"
+import { Icon, Skeleton } from "@/shared/ui"
 import styles from "./catalog-card.module.css"
 
 export function CatalogCard({
@@ -19,50 +19,38 @@ export function CatalogCard({
   const destination = searchTo ?? supplier
   const external = !searchTo && Boolean(supplier)
   return (
-    <article className={styles.card} aria-labelledby={`family-${item.family_id}`}>
-      <div className={styles.art}>
-        <CatalogCover vendor={item.vendor} url={item.picture_url} />
-      </div>
-      <div className={styles.details}>
-        <p className={styles.vendor} lang="ru">
-          {item.vendor}
-        </p>
-        <SectionHeader
-          as="h3"
-          id={`family-${item.family_id}`}
-          title={
-            destination ? (
-              <Link
-                to={destination}
-                viewTransition={Boolean(searchTo)}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noreferrer" : undefined}
-                aria-describedby={`offer-${item.family_id}`}
-                lang="ru"
-              >
-                {item.name}
-              </Link>
-            ) : (
-              <span lang="ru">{item.name}</span>
-            )
-          }
-        />
-        {!searchTo && (
-          <p className={styles.category} lang="ru">
-            {item.category}
-          </p>
-        )}
-      </div>
-      <div className={styles.offer} id={`offer-${item.family_id}`}>
-        <strong>{price(item)}</strong>
-        {searchTo && <Icon name="arrow-right" size="sm" className={styles.arrow} />}
-        {external && (
+    <ProductCard
+      density="tile"
+      className={styles.card}
+      name={item.name}
+      vendor={item.vendor}
+      pictureUrl={item.picture_url}
+      title={
+        destination ? (
+          <Link
+            className={styles.title}
+            to={destination}
+            viewTransition={Boolean(searchTo)}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noreferrer" : undefined}
+            lang="ru"
+          >
+            {item.name}
+          </Link>
+        ) : undefined
+      }
+      facts={!searchTo && <span lang="ru">{item.category}</span>}
+      price={<strong>{price(item)}</strong>}
+      actions={
+        searchTo ? (
+          <Icon name="arrow-right" size="sm" />
+        ) : external ? (
           <span className={styles.supplier}>
             {t("search:start.store")} <Icon name="external-link" size="sm" />
           </span>
-        )}
-      </div>
-    </article>
+        ) : undefined
+      }
+    />
   )
 }
 

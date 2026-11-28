@@ -490,6 +490,8 @@ export interface components {
             reason: string;
             /** Products */
             products: components["schemas"]["ProductSchema"][];
+            /** Reason Code */
+            reason_code?: string | null;
         };
         /** BrowsePageSchema */
         BrowsePageSchema: {
@@ -590,6 +592,18 @@ export interface components {
              */
             kind: "layout" | "transliteration" | "spelling";
         };
+        /** DailySearchesSchema */
+        DailySearchesSchema: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Searches */
+            searches: number;
+            /** Failed */
+            failed: number;
+        };
         /** DecisionInput */
         DecisionInput: {
             outcome: components["schemas"]["GapOutcome"];
@@ -629,6 +643,10 @@ export interface components {
             model: string;
             /** Engines */
             engines: components["schemas"]["EngineMeasurement"][];
+            /** Mode */
+            mode?: ("rules" | "model") | null;
+            /** Label */
+            label?: string | null;
         };
         /** FacetSchema */
         FacetSchema: {
@@ -785,6 +803,17 @@ export interface components {
              */
             status: "ok";
         };
+        /** IntentGroupSchema */
+        IntentGroupSchema: {
+            /** Key */
+            key: string;
+            /** Query */
+            query: string;
+            /** Count */
+            count: number;
+            /** Variants */
+            variants: components["schemas"]["QueryVariantSchema"][];
+        };
         /** IntentSchema */
         IntentSchema: {
             /** Normalized */
@@ -831,6 +860,18 @@ export interface components {
              */
             capacity: components["schemas"]["CapacityConstraintSchema"][];
         };
+        /** ListedCapacitySchema */
+        ListedCapacitySchema: {
+            /** Count */
+            count: number;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "device" | "user" | "node";
+            /** Linear Price */
+            linear_price: boolean;
+        };
         /** MeasuredShare */
         MeasuredShare: {
             /** Numerator */
@@ -859,6 +900,14 @@ export interface components {
             abandoned_failures: number;
             /** Orders */
             orders: number;
+            /** Sessions */
+            sessions?: number | null;
+            /** Daily */
+            daily?: components["schemas"]["DailySearchesSchema"][] | null;
+            /** Popular Intents */
+            popular_intents?: components["schemas"]["IntentGroupSchema"][] | null;
+            /** Failed Intents */
+            failed_intents?: components["schemas"]["IntentGroupSchema"][] | null;
             /** Top Queries */
             top_queries: components["schemas"]["QueryCountSchema"][];
             /** Failures */
@@ -933,6 +982,7 @@ export interface components {
              * @default []
              */
             constraint_checks: components["schemas"]["ConstraintCheckSchema"][];
+            listed_capacity?: components["schemas"]["ListedCapacitySchema"] | null;
         };
         /** ProfileSchema */
         ProfileSchema: {
@@ -998,6 +1048,17 @@ export interface components {
             query: string;
             /** Count */
             count: number;
+        };
+        /** QueryVariantSchema */
+        QueryVariantSchema: {
+            /** Key */
+            key: string;
+            /** Query */
+            query: string;
+            /** Count */
+            count: number;
+            /** Decoded */
+            decoded?: string | null;
         };
         /** ReviewInput */
         ReviewInput: {
@@ -1155,6 +1216,7 @@ export interface components {
              * @default []
              */
             constraint_checks: components["schemas"]["ConstraintCheckSchema"][];
+            listed_capacity?: components["schemas"]["ListedCapacitySchema"] | null;
             storefront?: components["schemas"]["CatalogCardSchema"] | null;
         };
         /** TranscribedQueryResponse */

@@ -18,7 +18,14 @@ export function ComplementStrip({
       <ul className={styles.strip}>
         {products.map((product) => (
           <li key={product.family_id}>
-            <ProductTile product={product}>
+            <ProductTile
+              product={product}
+              facts={
+                product.position_name !== product.name && (
+                  <span lang="ru">{product.position_name}</span>
+                )
+              }
+            >
               <StoreLink url={product.url} onClick={() => onClick(product.family_id)} />
             </ProductTile>
           </li>

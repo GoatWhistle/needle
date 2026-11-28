@@ -1,7 +1,8 @@
-import { Link } from "react-router"
+import { Link, useLocation } from "react-router"
 import {
   type Proposal,
   useAnalysis,
+  useClusterAnalysis,
   useProposals,
   useReviewProposal,
 } from "@/entities/search-analytics"
@@ -83,7 +84,13 @@ export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: n
   const errorText = useErrorText()
   const proposals = useProposals(synthetic)
   const history = useAnalysisAttempts(synthetic)
-  const analysis = useAnalysis(synthetic, days)
+  const { state } = useLocation()
+  const selected: string[] = Array.isArray(state?.failureKeys)
+    ? state.failureKeys.filter((key: unknown) => typeof key === "string")
+    : []
+  const queue = useAnalysis(synthetic, days)
+  const selectedAnalysis = useClusterAnalysis(synthetic, days)
+  const analysis = selected.length > 0 ? selectedAnalysis : queue
   const review = useReviewProposal()
   const reviewed = review.data
   return (
@@ -106,13 +113,17 @@ export function ProposalQueue({ synthetic, days }: { synthetic: boolean; days: n
           icon="frame"
           onClick={() => {
             review.reset()
-            analysis.mutate()
+            if (selected.length > 0) selectedAnalysis.mutate(selected)
+            else queue.mutate()
           }}
           disabled={analysis.isPending || review.isPending}
         >
           {t(analysis.isPending ? "staff:proposals.analyzing" : "staff:proposals.analyze")}
         </Button>
       </div>
+      {selected.length > 0 && (
+        <p>{t("staff:failures.selectedForAnalyst", { count: selected.length })}</p>
+      )}
       <p aria-live="polite" className={styles.feedback}>
         {analysis.isError || review.isError ? errorText(analysis.error ?? review.error) : null}
         {analysis.isSuccess &&

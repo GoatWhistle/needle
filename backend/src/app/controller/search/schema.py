@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 from uuid import UUID
 
@@ -54,6 +54,12 @@ class ConstraintCheckSchema(ResultSchema):
     purchase: PurchaseMode | None = None
 
 
+class ListedCapacitySchema(ResultSchema):
+    count: int
+    unit: Literal["device", "user", "node"]
+    linear_price: bool
+
+
 class ProductSchema(ResultSchema):
     family_id: int
     name: str
@@ -77,6 +83,7 @@ class ProductSchema(ResultSchema):
     role: Literal["exact", "replacement", "complement", "unpriced", "requested"] | None = None
     compatibility: CompatibilitySchema | None = None
     constraint_checks: tuple[ConstraintCheckSchema, ...] = ()
+    listed_capacity: ListedCapacitySchema | None = None
 
 
 class SuggestionSchema(ProductSchema):
@@ -100,6 +107,7 @@ class BlockSchema(ResultSchema):
     kind: str
     reason: str
     products: list[ProductSchema]
+    reason_code: str | None = None
 
 
 class PurchaseConstraintSchema(ResultSchema):
@@ -219,6 +227,26 @@ class ActivityMeasurementsSchema(ResultSchema):
     clusters: list[FailureClusterSchema]
 
 
+class QueryVariantSchema(ResultSchema):
+    key: str
+    query: str
+    count: int
+    decoded: str | None = None
+
+
+class IntentGroupSchema(ResultSchema):
+    key: str
+    query: str
+    count: int
+    variants: list[QueryVariantSchema]
+
+
+class DailySearchesSchema(ResultSchema):
+    day: date
+    searches: int
+    failed: int
+
+
 class MetricsResponse(ResultSchema):
     measurements: ActivityMeasurementsSchema
     searches: int
@@ -230,5 +258,9 @@ class MetricsResponse(ResultSchema):
     reformulations: int
     abandoned_failures: int
     orders: int
+    sessions: int | None = None
+    daily: list[DailySearchesSchema] | None = None
+    popular_intents: list[IntentGroupSchema] | None = None
+    failed_intents: list[IntentGroupSchema] | None = None
     top_queries: list[QueryCountSchema]
     failures: list[FailureSchema]

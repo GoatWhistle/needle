@@ -38,7 +38,6 @@
   "suggestError": "Suggestions could not load",
   "searchError": "Search could not finish",
   "clickError": "The store visit could not be recorded",
-  "inStock": "In stock",
   "outStock": "Out of stock",
   "store": "Open in Softline",
   "noLink": "Supplier link unavailable",
@@ -50,7 +49,6 @@
   "clarify": "Narrow your results",
   "all": "All groups",
   "empty": "No products found",
-  "emptyHint": "Try a vendor name or remove one of your requirements.",
   "promotion": "Special offers",
   "complements": "Completes the solution",
   "serverTerm": "server",
@@ -221,7 +219,8 @@
     "transliteration": "transliteration read",
     "spelling": "typo fixed",
     "ambiguous": "two meanings, pick a group below",
-    "meanings": "two meanings"
+    "meanings": "two meanings",
+    "platform": "{{platform}} compatibility"
   },
   "found": {
     "one": "Found {{matches}}.",
@@ -233,10 +232,9 @@
   "unverifiedCount": "To be confirmed ({{count, number}})",
   "split": {
     "title": "Engine comparison",
-    "engine": "Engine",
     "smart": "Needle",
     "baseline": "BM25",
-    "method": "Both engines answer without the language model and the query is not logged.",
+    "method": "Needle shows the current results. BM25 runs the same words as a keyword search.",
     "corrected": "Corrected to “{{query}}”",
     "count_one": "{{count, number}} product",
     "count_other": "{{count, number}} products"
@@ -284,5 +282,34 @@
     "shortfall": "Fewer than four verified offers",
     "platformReason": "The catalog has fewer than four available licenses with verified support for {{platform}}.",
     "error": "Could not check alternative searches"
+  },
+  "quantity": {
+    "node_one": "{{count}} node",
+    "node_other": "{{count}} nodes",
+    "device_one": "{{count}} device",
+    "device_other": "{{count}} devices",
+    "user_one": "{{count}} user",
+    "user_other": "{{count}} users"
+  },
+  "clarification": {
+    "quantities": "License covers {{listed}}, request is for {{requested}}.",
+    "capacity": "Coverage for {{requested}} is unverified.",
+    "fields": "Needs verification: {{fields}}.",
+    "listedPrice": "Price is for the listed offer.",
+    "estimate": "Estimated total for {{count}}: {{price}}."
+  },
+  "variantsFrom": "{{variants}} from {{price}}",
+  "variantsAction": "Variants",
+  "complementReasons": {
+    "1145_650": "Protect workstations that run office apps.",
+    "2050_1033": "Restore the system and files after a failure.",
+    "5184_1033": "Restore the system and files after a failure.",
+    "222320_1033": "Back up workstation data and settings.",
+    "7388_650": "Protect the devices people use to join company meetings.",
+    "650_1033": "Restore data after an infection.",
+    "1033_650": "Protect the workstations covered by this backup.",
+    "327030_650": "Protect workstations with remote access.",
+    "687_1033": "Back up protected documents.",
+    "3656_650": "Protect endpoints after scanning the network."
   }
 }

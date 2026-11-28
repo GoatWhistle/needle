@@ -93,14 +93,14 @@ it("states how the query was read in shopper words", () => {
   expect(screen.getByText(new RegExp(ru.found.similarBelow))).toBeTruthy()
 })
 
-it("keeps unconfirmed options collapsed with one muted mark each", async () => {
+it("opens clarification when exact matches are fewer than four", async () => {
   view()
-  expect(screen.queryByText("Unsure Shield")).toBeNull()
+  expect(screen.getByText("Unsure Shield")).toBeTruthy()
+  expect(screen.getByText(new RegExp(ru.clarification.listedPrice))).toBeTruthy()
   await userEvent.click(
     screen.getByRole("button", {
       name: ru.unverifiedCount.replace("{{count, number}}", "1"),
     }),
   )
-  expect(screen.getByText("Unsure Shield")).toBeTruthy()
-  expect(screen.getAllByText(ru.conditionsUnknown)).toHaveLength(1)
+  expect(screen.queryByText("Unsure Shield")).toBeNull()
 })

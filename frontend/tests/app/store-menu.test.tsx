@@ -16,7 +16,7 @@ afterEach(() => {
 
 function Probe({ requested = null }: { requested?: string | null }) {
   useDemoRequest(requested)
-  return <StoreMenu catalog="/search?view=catalog" />
+  return <StoreMenu catalog="/search?view=catalog" demo />
 }
 
 function view(requested: string | null = null) {
@@ -35,7 +35,7 @@ function view(requested: string | null = null) {
 
 it("shows only the buyer profile when the demo layer is on", async () => {
   view()
-  await userEvent.click(screen.getByRole("button", { name: common.shell.menu }))
+  await userEvent.click(screen.getByRole("button", { name: common.demo.control }))
   expect(screen.queryByText(search.profileLabel)).toBeNull()
   await userEvent.click(screen.getByRole("switch", { name: common.demo.label }))
   expect(screen.getAllByRole("switch")).toHaveLength(1)
@@ -45,7 +45,7 @@ it("shows only the buyer profile when the demo layer is on", async () => {
 
 it("turns the demo layer on from the address and remembers it", async () => {
   view("1")
-  await userEvent.click(screen.getByRole("button", { name: common.shell.menu }))
+  await userEvent.click(screen.getByRole("button", { name: common.demo.control }))
   expect(screen.getByRole<HTMLInputElement>("switch", { name: common.demo.label }).checked).toBe(
     true,
   )

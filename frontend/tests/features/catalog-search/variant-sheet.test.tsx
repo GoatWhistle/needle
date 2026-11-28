@@ -33,7 +33,13 @@ it("opens a sheet, appends the next twenty and expands offer details from its ro
   render(
     <QueryClientProvider client={new QueryClient()}>
       <LocaleProvider instance={createI18n("en")}>
-        <FamilyVariants familyId={1} familyName="Product" count={23} onClick={() => {}} />
+        <FamilyVariants
+          familyId={1}
+          familyName="Product"
+          count={23}
+          from={200}
+          onClick={() => {}}
+        />
       </LocaleProvider>
     </QueryClientProvider>,
   )

@@ -3,30 +3,9 @@ import type { ResultGroup, SearchResult } from "@/entities/catalog"
 import { useTranslation } from "@/shared/i18n"
 import { Button, SectionHeader } from "@/shared/ui"
 import { GroupAvailability } from "./group-availability"
+import { groupLabelKey } from "./group-labels"
 import { OfferList } from "./offer-list"
 import styles from "./results.module.css"
-
-const groupKeys = {
-  hardware: "search:hardware",
-  software: "search:software",
-  results: "search:results",
-  endpoint: "search:scopeNames.endpoint",
-  office: "search:scopeNames.office",
-  accounting: "search:scopeNames.accounting",
-  vpn: "search:scopeNames.vpn",
-  mail: "search:scopeNames.mail",
-  cad: "search:scopeNames.cad",
-  meetings: "search:scopeNames.meetings",
-  remote: "search:scopeNames.remote",
-  signature: "search:scopeNames.signature",
-  backup: "search:scopeNames.backup",
-  laser_printer: "search:scopeNames.laser_printer",
-  operating_systems: "search:scopeNames.operating_systems",
-  linux_os: "search:scopeNames.linux_os",
-  databases: "search:scopeNames.databases",
-  virtualization: "search:scopeNames.virtualization",
-  vulnerability_scanning: "search:scopeNames.vulnerability_scanning",
-} as const
 
 export function ResultGroups({
   result,
@@ -46,10 +25,8 @@ export function ResultGroups({
       if (group.label === "hardware") return t("search:servers")
       if (group.label === "software") return t("search:serverSoftware")
     }
-    if (Object.hasOwn(groupKeys, group.label)) {
-      return t(groupKeys[group.label as keyof typeof groupKeys])
-    }
-    return group.products[0]?.category ?? group.label
+    const label = groupLabelKey(group.label)
+    return label ? t(label) : (group.products[0]?.category ?? t("search:results"))
   }
   return (
     <>

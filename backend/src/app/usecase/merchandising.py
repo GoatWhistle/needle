@@ -4,7 +4,8 @@ from dataclasses import replace
 from itertools import batched
 
 from app.domain.catalog import available, promotion, representative
-from app.domain.search import PlannedResults, SearchCatalog
+from app.domain.category_intent import capable_families
+from app.domain.search import Intent, PlannedResults, SearchCatalog
 from app.domain.upsell import compatibility_attributes, complementary, coverage
 from app.usecase.buyer_context import BuyerContext
 from app.usecase.dto import Position, UpsellRule
@@ -110,11 +111,14 @@ class Merchandising:
         buyer: BuyerContext | None = None,
         *,
         prepared: tuple[list[Group], list[Block]] | None = None,
+        intent: Intent | None = None,
     ) -> tuple[list[Group], list[Block]]:
         groups, extra = prepared or (await self.groups(view, planned, attrs, buyer, primary_id), [])
         primary = next((p for g in groups for p in g.products if p.family_id == primary_id), None)
-        if primary_id is not None and primary is None and (
-            prepared is None or primary_id == planned.requested_family_id
+        if (
+            primary_id is not None
+            and primary is None
+            and (prepared is None or primary_id == planned.requested_family_id)
         ):
             primary = (await self.products(view, [primary_id], attrs, buyer=buyer)).get(primary_id)
         sources: list[Product | None] = []
@@ -131,7 +135,9 @@ class Merchandising:
                 if p.available and p.verdict in {"exact", "substitute"}
             ][:4]
             shortfall = 4 - len(priced)
-            allow_supplements = not (group.license_checked or planned.explicit_replacement or planned.purpose_scoped)
+            allow_supplements = not (
+                group.license_checked or planned.explicit_replacement or planned.purpose_scoped
+            )
             if source and shortfall and allow_supplements:
                 priced.extend(await self.supplements(view, source, rules, priced, shortfall, attrs))
             fallback = [
@@ -147,7 +153,7 @@ class Merchandising:
         blocks = (
             []
             if planned.explicit_replacement
-            else await self.recommendations(view, leads, shown, rules)
+            else await self.recommendations(view, leads, shown, rules, intent)
         )
         if primary and primary.family_id == planned.requested_family_id:
             requested = replace(primary, role="requested")
@@ -223,6 +229,7 @@ class Merchandising:
         leads: Sequence[Product],
         shown: set[int],
         rules: Sequence[UpsellRule],
+        intent: Intent | None = None,
     ) -> list[Block]:
         if not leads:
             return []
@@ -235,13 +242,39 @@ class Merchandising:
             if ids:
                 products = await self.products(view, ids, ())
                 blocks.append(
-                    Block(kind="complements", reason=rule.reason, products=list(products.values()))
+                    Block(
+                        kind="complements",
+                        reason=rule.reason,
+                        products=list(products.values()),
+                        reason_code=f"{rule.category_id}_{rule.needed_category_id}",
+                    )
                 )
                 shown.update(products)
-        sale = [
-            family_id for family_id in await view.promotions(categories) if family_id not in shown
-        ]
+        sale = await self.scoped_promotions(view, categories, shown, intent)
         products = await self.products(view, sale, (), sale=True) if sale else {}
         if products:
             blocks.append(Block(kind="promotion", reason="", products=list(products.values())))
         return blocks
+
+    async def scoped_promotions(
+        self,
+        view: CatalogView,
+        categories: list[int],
+        shown: set[int],
+        intent: Intent | None,
+    ) -> list[int]:
+        allowed = None
+        if intent is not None:
+            if intent.scopes:
+                allowed = {
+                    id_ for scope in intent.scopes for id_ in capable_families(scope, self.catalog)
+                }
+            elif intent.category_id is not None and intent.family_id is None:
+                categories = [intent.category_id]
+            else:
+                return []
+        return [
+            id_
+            for id_ in await view.promotions(categories)
+            if id_ not in shown and (allowed is None or id_ in allowed)
+        ]

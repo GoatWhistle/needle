@@ -10,15 +10,19 @@
   color: var(--text-secondary);
 }
 
-.recovery h4 {
-  font-weight: var(--weight-semibold);
+.recovery h3 {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-heading);
+}
+
+.recovery > header h3 {
+  font-size: var(--font-size-heading-lg);
 }
 
 .choices {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4) var(--space-12);
-  padding: 0;
+  column-gap: var(--space-12);
   list-style: none;
 }
 

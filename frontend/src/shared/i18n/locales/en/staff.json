@@ -42,7 +42,12 @@
     "referenceFirst": "Reference product ranked first",
     "fourAvailable": "Real choice: 4 or more in stock",
     "precision": "Relevant results in the first four slots",
-    "noRuns": "No evaluation runs have been published"
+    "noRuns": "No evaluation runs have been published",
+    "sample": "Evaluation sample, {{count, number}} queries",
+    "mode": {
+      "rules": "Rules",
+      "model": "Language model"
+    }
   },
   "traffic": {
     "title": "Comparison on synthetic sessions",
@@ -102,7 +107,7 @@
   "publishedResults": "Results by engine",
   "quality": {
     "details": "Run {{run, number}} details",
-    "frozen": "Frozen sample: {{count, number}} catalogue queries. Run date: {{date}}",
+    "frozen": "Evaluation sample: {{count, number}} queries, run {{run}} on {{date}}.",
     "syntheticSample": "Synthetic sessions",
     "visitorSample": "Visitor sessions",
     "syntheticMethod": "The same scripted searches run against both engines. Some deliberately request products missing from the catalogue.",
@@ -139,7 +144,10 @@
     "speed": "Response time, p95",
     "milliseconds": "{{value}} ms",
     "speedNote": "Half answer within {{value}} ms",
-    "sample": "Searches: {{count, number}}. Days: {{days, number}}. Taken: {{date}}"
+    "sample": "Searches: {{count, number}}. Days: {{days, number}}. Taken: {{date}}",
+    "sourceSynthetic": "Synthetic sessions",
+    "sourceLive": "Visitor sessions",
+    "sessionSample": "{{source}}: {{count, number}} sessions over {{days, number}} days"
   },
   "failures": {
     "review": "Send to the analyst",
@@ -154,7 +162,8 @@
       "empty": "Nothing found",
       "abandoned": "No product opened",
       "unmatched": "No priced match",
-      "unrecorded": "Not recorded"
+      "unrecorded": "Not recorded",
+      "mixed": "Mixed reasons"
     },
     "status": {
       "pending": "Awaiting decision",
@@ -163,7 +172,9 @@
       "checked": "Checked, no proposal",
       "open": "Not reviewed",
       "unknown": "Unknown"
-    }
+    },
+    "nextStep": "Select queries to send them to the analyst.",
+    "selectedForAnalyst": "Sent to the analyst: {{count, number}} query variants"
   },
   "gaps": {
     "title": "Assortment gaps",
@@ -222,5 +233,14 @@
       "present": "Product found",
       "open": "Open"
     }
+  },
+  "trend": {
+    "title": "Daily searches",
+    "legend": "Top bar: all searches. Lower bar: failed searches. Dates in UTC.",
+    "counts": "Searches: {{total}}, failed: {{failed}}",
+    "earlier": "Earlier days ({{count, number}})"
+  },
+  "intents": {
+    "variants": "Query variants ({{count, number}})"
   }
 }

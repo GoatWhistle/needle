@@ -132,3 +132,9 @@
     transition: none;
   }
 }
+
+.tableLink {
+  min-block-size: var(--target-min);
+  color: var(--text-primary);
+  text-decoration: none;
+}

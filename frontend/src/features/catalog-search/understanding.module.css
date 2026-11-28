@@ -13,9 +13,7 @@
   list-style: none;
 }
 .understanding li {
-  padding: var(--space-2) var(--space-8);
-  border-radius: var(--radius-sm);
-  background: var(--surface-sunken);
+  color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
 .literal {
@@ -23,4 +21,21 @@
   padding-inline: var(--space-4);
   color: var(--text-accent);
   overflow-wrap: anywhere;
+}
+
+.understanding li + li {
+  padding-inline-start: var(--space-8);
+  border-inline-start: var(--hairline) solid var(--border-subtle);
+}
+
+.understanding strong {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+@media (max-width: 47.99rem) {
+  .understanding,
+  .understanding ul {
+    font-size: var(--font-size-caption);
+  }
 }

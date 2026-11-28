@@ -84,9 +84,19 @@
 }
 .identity {
   display: grid;
+  min-inline-size: 0;
   overflow-wrap: anywhere;
 }
+.optionName {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
 .vendor {
+  overflow: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--text-secondary);
   font-size: var(--font-size-label);
 }
@@ -106,6 +116,15 @@
 @media (max-width: 47.99rem) {
   .form {
     position: static;
+  }
+  .options [role="option"] {
+    grid-template-columns: var(--space-32) minmax(0, 1fr);
+    column-gap: var(--space-8);
+    row-gap: 0;
+  }
+  .options strong {
+    grid-column: 2;
+    justify-self: start;
   }
   .panel {
     transform-origin: top center;

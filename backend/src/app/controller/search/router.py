@@ -119,7 +119,8 @@ async def metrics(
     synthetic: bool = False,
     engine: Literal["smart", "baseline"] = "smart",
 ) -> MetricsResponse:
+    end = datetime.now(UTC)
     result = await activity_service(request).metrics(
-        datetime.now(UTC) - timedelta(days=days), synthetic, engine
+        end - timedelta(days=days), synthetic, engine, end=end
     )
     return MetricsResponse.model_validate(result)

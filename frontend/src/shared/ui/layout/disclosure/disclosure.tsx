@@ -7,6 +7,7 @@ export interface DisclosureProps {
   readonly label: ReactNode
   readonly appearance?: "button" | "row"
   readonly lazy?: boolean
+  readonly openInitially?: boolean
   readonly closeLabel?: ReactNode
   readonly children: ReactNode
 }
@@ -16,10 +17,11 @@ export function Disclosure({
   closeLabel = label,
   appearance = "button",
   lazy = false,
+  openInitially = false,
   children,
 }: DisclosureProps) {
   const id = useId()
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(openInitially)
   const input = useInputModality()
   const instant = useReducedMotion() || input.instant
   const presence = usePresence(open, "--dur-fast-exit", instant)
