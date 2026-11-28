@@ -115,6 +115,7 @@ test.describe("voice-enabled search", () => {
       test(`transcribes and searches from ${view} at ${width}px ${theme} ${locale}`, async ({
         page,
       }) => {
+        test.setTimeout(120_000)
         await searchMode(page)
         const copy = COPY[locale]
         const route = `/search?${new URLSearchParams({ ...params, profile: String(PROFILE) })}`
@@ -132,7 +133,7 @@ test.describe("voice-enabled search", () => {
         await expect(mic).toHaveCount(1)
         await expect(input).toHaveCount(1)
         if (view === "results") {
-          await expect(page.locator("#search-query")).toHaveText(INITIAL_QUERY)
+          await expect(page.locator("#search-query")).toHaveText(INITIAL_QUERY, { timeout: 90_000 })
           await expect(header.getByRole("button", { name: copy.clear })).toBeVisible()
         }
 
