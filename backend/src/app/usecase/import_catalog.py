@@ -53,13 +53,13 @@ class ImportCatalog:
         if self.feed.digest() != expected_digest:
             raise ValueError("Catalog feed checksum mismatch")
         async with self.uow() as tx:
-            if not await tx.catalog.reserve("catalog", expected_digest):
-                return False
-            catalog = self.feed.catalog()
-            await tx.catalog.save_catalog(catalog)
-            await tx.catalog.add_positions(self.feed.positions(catalog))
-            await tx.lexicon.add_catalog_terms(catalog_terms(catalog))
+            imported = await tx.catalog.reserve("catalog", expected_digest)
+            if imported:
+                catalog = self.feed.catalog()
+                await tx.catalog.save_catalog(catalog)
+                await tx.catalog.add_positions(self.feed.positions(catalog))
+                await tx.lexicon.add_catalog_terms(catalog_terms(catalog))
+                await tx.customers.save(profiles(catalog))
             await tx.upsell.save(rules)
-            await tx.customers.save(profiles(catalog))
             await tx.commit()
-        return True
+        return imported

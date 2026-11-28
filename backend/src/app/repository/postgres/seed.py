@@ -66,16 +66,18 @@ class PostgresUpsell:
         self.conn = conn
 
     async def save(self, rules: Iterable[UpsellRule]) -> None:
-        async with (
-            self.conn.cursor() as cur,
-            cur.copy(
-                "COPY upsell_rule (category_id, needed_category_id, reason, origin) FROM STDIN"
-            ) as copy,
-        ):
-            for rule in rules:
-                await copy.write_row(
-                    (rule.category_id, rule.needed_category_id, rule.reason, rule.origin)
-                )
+        rows = sorted(
+            (rule.category_id, rule.needed_category_id, rule.reason, rule.origin) for rule in rules
+        )
+        async with self.conn.cursor() as cur:
+            await cur.executemany(
+                """
+                INSERT INTO upsell_rule (category_id, needed_category_id, reason, origin)
+                VALUES (%s, %s, %s, %s)
+                ON CONFLICT (category_id, needed_category_id) DO NOTHING
+                """,
+                rows,
+            )
 
 
 PROFILES = """
