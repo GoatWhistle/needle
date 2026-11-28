@@ -1,6 +1,7 @@
 from typing import Literal
 
 from app.domain.ambiguity import clarify
+from app.domain.category_results import category_results
 from app.domain.lexicon import lookup
 from app.domain.product_tasks import product_task, query_task, task_fit
 from app.domain.purchase_purpose import PurchasePurpose, identify_purpose, purpose_results
@@ -36,6 +37,8 @@ def assemble(
     catalog: SearchCatalog,
     verdicts: dict[int, CandidateVerdict] | None = None,
 ) -> PlannedResults:
+    if intent.scopes:
+        return category_results(intent, hits, catalog)
     lex = lookup(catalog)
     purpose = identify_purpose(intent.normalized, lex)
     if purpose and not intent.explicit_replacement:

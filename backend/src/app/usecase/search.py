@@ -10,11 +10,12 @@ from app.domain.catalog_identity import catalog_key
 from app.domain.errors import ProfileNotFound
 from app.domain.inference import JsonSchema
 from app.domain.license_constraints import LicenseConstraints, parse_constraints
-from app.domain.normalization import layout, normalize
+from app.domain.normalization import normalize
 from app.domain.retrieval import baseline_results, reciprocal_rank
 from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
 from app.domain.search_alias import SearchAlias, alias_intent
 from app.usecase.buyer_context import BuyerContext
+from app.usecase.category_evidence import scope_absence, suggestion_ids, trace_scope
 from app.usecase.dto import Customer
 from app.usecase.fill_trace import fill_trace
 from app.usecase.interface import Embeddings
@@ -137,7 +138,8 @@ class Search:
                 corrections=[asdict(edit) for edit in intent.correction_decisions],
             )
             hits = await self._retrieve(intent, query, trace)
-            if model_enabled and self.tasks is not None:
+            trace_scope(intent, hits, self.catalog, trace)
+            if model_enabled and self.tasks is not None and not intent.scopes:
                 intent, planned = await rank_online(
                     self.tasks,
                     query,
@@ -173,6 +175,7 @@ class Search:
                         intent.family_id,
                         trace,
                         not log,
+                        intent.scopes,
                     )
                 intent = replace(intent, constraints=constraints, corrected_query=correction)
                 groups, blocks = await self.display.fill(
@@ -211,6 +214,7 @@ class Search:
                 engine=engine,
                 intent=intent,
                 corrected_query=correction,
+                absence=scope_absence(intent, count),
                 ambiguous=planned.ambiguous,
                 first_category=planned.first_category,
                 category_vendor=planned.category_vendor,
@@ -238,9 +242,6 @@ class Search:
         ids = await asyncio.to_thread(self.suggestions.families, prefix, limit)
         if len(prefix.strip()) >= 3:
             intent = await asyncio.to_thread(self.infer, prefix, self.catalog)
-            resolved = intent.family_id
-            complete = intent.normalized in {normalize(prefix), normalize(layout(prefix))}
-            if resolved is not None and (resolved in ids or complete):
-                ids = [resolved, *(i for i in ids if i != resolved)]
+            ids = suggestion_ids(prefix, intent, self.catalog, ids)
         async with self.uow() as tx:
             return list((await self.display.products(tx.view, ids[:limit], ())).values())

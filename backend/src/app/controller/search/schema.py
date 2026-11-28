@@ -127,7 +127,15 @@ class CorrectedQuerySchema(ResultSchema):
     kind: Literal["layout", "transliteration", "spelling"]
 
 
+class AbsenceSchema(ResultSchema):
+    kind: Literal["absent", "unavailable"]
+    reason: str
+    scope: str
+    name: str | None = None
+
+
 class SearchResponse(ResultSchema):
+    absence: AbsenceSchema | None = None
     corrected_query: CorrectedQuerySchema | None
     search_id: UUID
     session_id: UUID

@@ -8,6 +8,7 @@ from app.domain.inference import JsonSchema
 from app.domain.license_constraints import ConstraintCheck
 from app.domain.search import CorrectedQuery, Intent, VendorFallback
 from app.usecase.activity_measurements import ActivityMeasurements
+from app.usecase.category_evidence import SearchAbsence
 from app.usecase.dto import SearchRecord
 
 type FillRole = Literal["exact", "replacement", "complement", "unpriced", "requested"]
@@ -81,6 +82,7 @@ class SearchResult:
     available_count: int
     trace: JsonSchema
     corrected_query: CorrectedQuery | None = None
+    absence: SearchAbsence | None = None
 
     def record(self, created_at: datetime, *, synthetic: bool) -> SearchRecord:
         shown = dict.fromkeys(p.family_id for g in self.groups for p in g.products)
