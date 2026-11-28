@@ -5,6 +5,7 @@ import { useState } from "react"
 import { createMemoryRouter, Outlet, RouterProvider } from "react-router"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
 import { search, suggest } from "@/entities/catalog"
+import { previewAudio } from "@/features/voice-input/preview-audio"
 import { speechStatus, transcribeSpeech } from "@/features/voice-input/voice-input.queries"
 import { SearchPage } from "@/pages/search/search-page"
 import { ApiError } from "@/shared/api"
@@ -14,6 +15,7 @@ import copy from "@/shared/i18n/locales/en/search.json"
 import { fakeMedia, pending } from "../../features/voice-input/fake-media"
 
 vi.mock("@/entities/catalog", () => ({ search: vi.fn(), suggest: vi.fn() }))
+vi.mock("@/features/voice-input/preview-audio", () => ({ previewAudio: vi.fn() }))
 vi.mock("@/features/voice-input/voice-input.queries", () => ({
   speechStatus: vi.fn(),
   transcribeSpeech: vi.fn(),
@@ -68,11 +70,51 @@ async function stopRecording({ mic, user }: Awaited<ReturnType<typeof setup>>) {
 
 beforeEach(() => {
   fakeMedia()
+  vi.mocked(previewAudio).mockResolvedValue(undefined)
   localStorage.setItem("needle.use-model", "false")
   vi.mocked(speechStatus).mockResolvedValue({ available: true, model: "v4_ctc", max_seconds: 15 })
   vi.mocked(suggest).mockResolvedValue([])
   findProducts.mockReturnValue(pending<Awaited<ReturnType<typeof search>>>().promise)
   document.documentElement.style.setProperty("--delay-debounce", "1ms")
+})
+
+it("shows provisional words without searching and submits the full recording once on stop", async () => {
+  const { mic, input, user } = await setup()
+  await user.click(mic)
+  const preview = vi.mocked(previewAudio).mock.calls[0]
+  if (!preview) throw new Error("Expected a recording")
+  recognize.mockResolvedValueOnce("kaspersky")
+  await act(() => preview[2](new Blob(["prefix"])))
+  expect(input.value).toBe("kaspersky")
+  expect(findProducts).not.toHaveBeenCalled()
+  const late = pending<string>()
+  const final = pending<string>()
+  recognize.mockReturnValueOnce(late.promise).mockReturnValueOnce(final.promise)
+  const delayedPreview = preview[2](new Blob(["more audio"]))
+  await user.click(mic)
+  expect(preview[1].aborted).toBe(true)
+  await act(async () => final.resolve(query))
+  await act(async () => {
+    late.resolve("older words")
+    await delayedPreview
+  })
+  expect(input.value).toBe(query)
+  expect(findProducts).toHaveBeenCalledExactlyOnceWith(query, 7, false, false)
+})
+
+it("restores the typed draft when dictation is cancelled after a preview", async () => {
+  const { input, mic, user } = await setup()
+  await user.type(input, draft)
+  await user.click(mic)
+  const preview = vi.mocked(previewAudio).mock.calls[0]
+  if (!preview) throw new Error("Expected a recording")
+  recognize.mockResolvedValueOnce("spoken words")
+  await act(() => preview[2](new Blob(["prefix"])))
+  expect(input.value).toBe("spoken words")
+  await user.keyboard("{Escape}")
+  expect(input.value).toBe(draft)
+  expect(preview[1].aborted).toBe(true)
+  expect(findProducts).not.toHaveBeenCalled()
 })
 
 afterEach(() => {

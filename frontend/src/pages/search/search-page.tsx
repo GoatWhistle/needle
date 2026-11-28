@@ -30,6 +30,7 @@ export function SearchPage() {
   if (customerId !== null) catalogueParams.set("profile", String(customerId))
   const catalogUrl = `/search?${catalogueParams}`
   const [value, setValue] = useState(term)
+  const [voicePreview, setVoicePreview] = useState<string | null>(null)
   useEffect(() => setValue(term), [term])
   useDemoRequest(legacy ? "1" : null)
   const result = useAnswer(term, customerId, literal)
@@ -53,13 +54,14 @@ export function SearchPage() {
   const form = (
     <SearchForm
       ref={queryControl}
-      value={value}
+      value={voicePreview?.slice(0, 256) ?? value}
       onChange={updateDraft}
       onSearch={submit}
       pending={result.isFetching && value.trim() === term}
       endSlot={
         <VoiceButton
           ref={voiceControl}
+          onPreview={setVoicePreview}
           onTranscript={(query) => queryControl.current?.submitQuery(query)}
         />
       }

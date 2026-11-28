@@ -22,7 +22,7 @@ function setup() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   const view = render(
     <QueryClientProvider client={client}>
-      <VoiceButton onTranscript={search} />
+      <VoiceButton onTranscript={search} onPreview={vi.fn()} />
     </QueryClientProvider>,
   )
   return { ...view, search }

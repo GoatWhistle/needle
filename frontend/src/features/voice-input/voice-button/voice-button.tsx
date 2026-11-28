@@ -14,11 +14,12 @@ export interface VoiceButtonHandle {
 interface VoiceButtonProps {
   readonly ref?: Ref<VoiceButtonHandle> | undefined
   readonly onTranscript: (query: string) => void
+  readonly onPreview: (query: string | null) => void
 }
 
 const SPEECH_HEALTH_INTERVAL = 10_000
 
-export function VoiceButton({ ref, onTranscript }: VoiceButtonProps) {
+export function VoiceButton({ ref, onTranscript, onPreview }: VoiceButtonProps) {
   const supported = supportsVoiceRecording()
   const status = useQuery({
     queryKey: ["speech-status"],
@@ -29,7 +30,14 @@ export function VoiceButton({ ref, onTranscript }: VoiceButtonProps) {
     refetchInterval: SPEECH_HEALTH_INTERVAL,
   })
   if (!supported || status.isError || !status.data?.available) return null
-  return <VoiceControl ref={ref} onTranscript={onTranscript} maxSeconds={status.data.max_seconds} />
+  return (
+    <VoiceControl
+      ref={ref}
+      onTranscript={onTranscript}
+      onPreview={onPreview}
+      maxSeconds={status.data.max_seconds}
+    />
+  )
 }
 
 function useVoiceFeedback(state: VoiceState) {
@@ -81,6 +89,7 @@ function idleAnnouncement(
 function VoiceControl({
   maxSeconds,
   onTranscript,
+  onPreview,
   ref,
 }: VoiceButtonProps & { readonly maxSeconds: number }) {
   const { t } = useTranslation()
@@ -94,6 +103,7 @@ function VoiceControl({
   const { state, toggle, cancel } = useVoiceRecorder({
     maxSeconds,
     onTranscript,
+    onPreview,
     transcribe: async (audio, signal) => {
       try {
         return await recognizer.mutateAsync({ audio, signal })

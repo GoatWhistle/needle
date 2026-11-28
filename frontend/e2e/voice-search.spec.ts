@@ -1,6 +1,13 @@
 import { resolve } from "node:path"
 import AxeBuilder from "@axe-core/playwright"
-import { expect, type Page, type Request, test } from "@playwright/test"
+import {
+  expect,
+  type Locator,
+  type Page,
+  type Request,
+  type Response,
+  test,
+} from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
 import en from "../src/shared/i18n/locales/en/search.json" with { type: "json" }
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
@@ -47,6 +54,31 @@ function firstFamily(response: SearchResult) {
 
 function isSearch(request: Request) {
   return new URL(request.url()).pathname === SEARCH && request.method() === "POST"
+}
+
+async function dictate(page: Page, input: Locator, mic: Locator, timer: string) {
+  const initial = await input.inputValue()
+  await page.keyboard.press("Space")
+  await expect(mic).toHaveAttribute("aria-pressed", "true")
+  await Promise.all([
+    expect.poll(() => input.inputValue()).not.toBe(initial),
+    expect(
+      mic.getByText(timer.replace("{{seconds, number}}", String(SAMPLE_SECONDS))),
+    ).toBeVisible(),
+  ])
+  await expect(mic).toHaveAttribute("aria-pressed", "true")
+}
+
+function observeTranscriptions(page: Page) {
+  const responses: Response[] = []
+  page.on("response", (response) => {
+    if (new URL(response.url()).pathname === TRANSCRIPTIONS) responses.push(response)
+  })
+  return () => {
+    const last = responses.at(-1)
+    if (!last) throw new Error("Search started without a transcription response")
+    return last
+  }
 }
 
 test.use({
@@ -102,27 +134,23 @@ test.describe("voice-enabled search", () => {
         if (view === "results") await page.keyboard.press("Tab")
         await expect(mic).toBeFocused()
         expect(await mic.evaluate((button) => button.matches(":focus-visible"))).toBe(true)
-        await page.keyboard.press("Space")
-        await expect(mic).toHaveAttribute("aria-pressed", "true")
-        await expect(
-          mic.getByText(copy.voice.timer.replace("{{seconds, number}}", String(SAMPLE_SECONDS))),
-        ).toBeVisible()
+        const finalTranscription = observeTranscriptions(page)
+        await dictate(page, input, mic, copy.voice.timer)
         expect(requests).toHaveLength(0)
-        const transcription = page.waitForResponse(
-          (response) => new URL(response.url()).pathname === TRANSCRIPTIONS,
-        )
         const search = page.waitForResponse((response) => isSearch(response.request()))
-        await page.keyboard.press("Enter")
+        if (width === 375) await mic.click()
+        else await page.keyboard.press("Enter")
 
-        const recognized = await transcription
+        const results = await search
+        const recognized = finalTranscription()
         expect(recognized.ok(), await recognized.text()).toBe(true)
         expect(recognized.request().headers()["content-type"]).toMatch(
           /^multipart\/form-data; boundary=/,
         )
         const clip: components["schemas"]["TranscribedQueryResponse"] = await recognized.json()
+        expect(clip.duration_ms).toBeGreaterThanOrEqual((SAMPLE_SECONDS - 1) * 1000)
         expect(clip.text).toBe(QUERY)
 
-        const results = await search
         expect(results.ok(), await results.text()).toBe(true)
         const voiceFamily = firstFamily(await results.json())
         expect(voiceFamily).toBeDefined()
