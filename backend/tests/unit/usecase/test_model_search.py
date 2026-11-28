@@ -1,12 +1,15 @@
 import asyncio
+import json
 from collections.abc import Mapping
 from unittest.mock import AsyncMock, Mock
 from uuid import uuid4
 
+import pytest
 from tests.unit.usecase.test_online_search import card
 
 from app.domain.errors import ModelFailure
 from app.domain.inference import Completion, JsonSchema, StructuredRequest, Tier, Usage
+from app.domain.normalization import normalize
 from app.domain.search import Hit, Intent, PlannedResults, RankedFamily, ResultGroup, SearchCatalog
 from app.repository.memory.uow import MemoryStore
 from app.task_runtime import build_model_search
@@ -19,18 +22,31 @@ MODELS = {Tier.FAST: "test", Tier.SMART: "test"}
 class Model:
     models: Mapping[Tier, str] = MODELS
 
-    def __init__(self, output: JsonSchema | Exception) -> None:
+    def __init__(
+        self, output: JsonSchema | Exception, *, read_output: JsonSchema | None = None
+    ) -> None:
         self.output = output
+        self.read_output = read_output
         self.calls: list[StructuredRequest] = []
 
     async def complete(self, request: StructuredRequest) -> Completion:
         self.calls.append(request)
         if isinstance(self.output, Exception):
             raise self.output
-        return Completion(self.output, Usage("test", 5, 23, 7))
+        output = self.output
+        if "rewrite" in request.schema["properties"]:
+            output = self.read_output or {
+                "task": None,
+                "vendor": None,
+                "product": None,
+                "rewrite": "",
+                "constraints": [],
+                "abstain": False,
+            }
+        return Completion(output, Usage("test", 5, 23, 7))
 
 
-def engine(model: Model, confidence: float = 0.98) -> Search:
+def engine(model: Model, confidence: float = 0.98, *, family_id: int | None = None) -> Search:
     cards = {i: card(i) for i in range(1, 8)}
     store = MemoryStore()
     for family in cards.values():
@@ -78,7 +94,9 @@ def engine(model: Model, confidence: float = 0.98) -> Search:
         Mock(),
         encoder,
         store.transaction,
-        lambda query, _: Intent(normalized=query, vendor="acme", confidence=confidence),
+        lambda query, _: Intent(
+            normalized=query, vendor="acme", confidence=confidence, family_id=family_id
+        ),
         assemble,
         model_search=build_model_search(model, store.transaction, catalog, 1),
     )
@@ -94,7 +112,7 @@ def test_grounded_selection_keeps_order_and_fills_after_licence_rejection() -> N
 
     assert [p.family_id for p in result.groups[0].products] == [3, 2, 1, 4]
     assert result.trace["model_fill_ids"] == [1, 4]
-    assert result.trace["model_calls"] == 1
+    assert result.trace["model_calls"] == 2
     ground = next(step for step in result.trace["steps"] if step["name"] == "ground")
     assert ground["dropped"] == [
         {"id": 999, "reason": "not_candidate"},
@@ -138,14 +156,15 @@ def test_timeout_uses_identical_rules_result() -> None:
 
 def test_invalid_reading_stops_before_selection() -> None:
     model = Model(
-        {
+        selection(1),
+        read_output={
             "task": "unlisted scope",
             "vendor": None,
             "product": None,
             "rewrite": "backup",
             "constraints": [],
             "abstain": False,
-        }
+        },
     )
     search = engine(model, confidence=0.3)
     online = asyncio.run(search.execute("backup", uuid4()))
@@ -154,3 +173,39 @@ def test_invalid_reading_stops_before_selection() -> None:
     assert online.groups == rules.groups
     assert online.trace["model_fallback"] == "invalid_output"
     assert len(model.calls) == 1
+
+
+@pytest.mark.parametrize("family_id", [None, 1], ids=["vendor", "family"])
+def test_confident_search_reads_original_and_retrieves_the_model_rewrite(
+    family_id: int | None,
+) -> None:
+    query = "acme"
+    rewrite = "acme disk backup"
+    model = Model(
+        selection(3),
+        read_output={
+            "task": None,
+            "vendor": "acme",
+            "product": None,
+            "rewrite": rewrite,
+            "constraints": [],
+            "abstain": False,
+        },
+    )
+    search = engine(model, family_id=family_id)
+    lexical = Mock()
+    lexical.search.side_effect = [
+        [Hit(id=1, kind="family", score=1.0)],
+        [Hit(id=7, kind="family", score=1.0)],
+    ]
+    search.lexical = lexical
+
+    result = asyncio.run(search.execute(query, uuid4()))
+
+    read, select = (json.loads(request.prompt) for request in model.calls)
+    assert read["query"] == select["query"] == query
+    assert read["catalog"]["vendors"]
+    assert select["reading"]["rewrite"] == rewrite
+    assert [call.args[0] for call in lexical.search.call_args_list] == [query, normalize(rewrite)]
+    assert {1, 7} <= {card["id"] for card in select["candidates"]}
+    assert result.trace["model_calls"] == 2

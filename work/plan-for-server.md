@@ -30,9 +30,8 @@ Product copy and the trace say plainly that a language model reads the query and
 
 ```
 query
-  └─ rules intent (existing)
-       ├─ confident (alias family, exact vendor/product) ── skip read
-       └─ otherwise ── LLM read: {task, vendor, product, rewrite, constraints, abstain}
+  └─ rules intent and initial catalog retrieval
+  └─ LLM read for every model-enabled search: {task, vendor, product, rewrite, constraints, abstain}
   └─ retrieval: hybrid search on original query ∪ rewrite, plus members of the read task scope (G2)
   └─ candidate cards: up to 40 families, compact (id, name, vendor, category, price from, in stock, one line)
   └─ LLM select: ordered family IDs (up to 8) with a short reason each, or abstain
@@ -41,7 +40,7 @@ query
   └─ response (same schema) + trace
 ```
 
-Two model calls at most per search, one when the rules are confident. Both go through the existing
+Two model tasks at most per search, with cached responses reused when available. Both go through the existing
 `TaskExecutor` path so cache, timeout, token and cost accounting already apply.
 
 ## Layout (Clean Architecture)
@@ -68,9 +67,9 @@ unknown ID dropped, duplicate dropped, abstain keeps rules result, fewer than fo
 filled and marked, licence mismatch removed even if the model ranked it first. Fake `LanguageModel`
 in tests only.
 
-**S1. Read step.** Catalog map adapter, read prompt, JSON schema, reader adapter. Rules-confident
-queries skip the call (trace records `skipped: confident`). Invalid task or vendor in the output
-counts as abstain.
+**S1. Read step.** Catalog map adapter, read prompt, JSON schema, reader adapter. The reader receives the original query and catalog map for every hybrid search
+with the model enabled. A distinct normalized rewrite triggers a second catalog retrieval.
+Invalid task or vendor in the output falls back to rules.
 
 **S2. Select step.** Candidate cards within a fixed token budget, select prompt, selector adapter,
 grounding and assembly. Trace records both calls with model ID, tokens, cache status, elapsed ms,

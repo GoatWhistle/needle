@@ -53,28 +53,20 @@ class ModelSearch:
         trace: Trace,
     ) -> ModelPlan:
         deadline = asyncio.get_running_loop().time() + self.deadline_s
-        reading = None
-        if intent.confidence >= 0.85 and (intent.family_id is not None or intent.vendor):
-            trace("model_read", skipped="confident", model_calls=0)
-        else:
-            reading, reason = await _call(
-                "model_read", lambda: self.reader.read(query, self.catalog_map), deadline, trace
-            )
-            if reading is None:
-                return ModelPlan(rules, fallback=reason)
+        reading, reason = await _call(
+            "model_read", lambda: self.reader.read(query, self.catalog_map), deadline, trace
+        )
+        if reading is None:
+            return ModelPlan(rules, fallback=reason)
 
-        rewrite = ""
+        rewrite = normalize(reading.rewrite or reading.product or "")
         rewritten = []
-        if reading:
-            rewrite = normalize(reading.rewrite or reading.product or "")
-            if rewrite and rewrite != intent.normalized:
-                try:
-                    async with asyncio.timeout_at(deadline):
-                        rewritten = await retrieve(
-                            replace(intent, normalized=rewrite), query, trace
-                        )
-                except TimeoutError:
-                    return ModelPlan(rules, fallback="timeout")
+        if rewrite and rewrite != intent.normalized:
+            try:
+                async with asyncio.timeout_at(deadline):
+                    rewritten = await retrieve(replace(intent, normalized=rewrite), query, trace)
+            except TimeoutError:
+                return ModelPlan(rules, fallback="timeout")
 
         scoped_intent = self._read_scope(intent, query, rewrite, reading)
         scoped_plan = category_results(scoped_intent, hits + rewritten, self.catalog)
@@ -138,13 +130,13 @@ class ModelSearch:
         return ModelPlan(planned, picks, model_scopes=model_scopes)
 
     def _read_scope(
-        self, intent: Intent, query: str, rewrite: str, reading: QueryReading | None
+        self, intent: Intent, query: str, rewrite: str, reading: QueryReading
     ) -> Intent:
         if (
             intent.scopes
             or intent.family_id is not None
             or intent.explicit_replacement
-            or not (reading and reading.task and rewrite)
+            or not (reading.task and rewrite)
         ):
             return replace(intent, scopes=())
         matches = resolve_category_intent(query, rewrite, self.catalog, vendor=intent.vendor)
@@ -153,9 +145,9 @@ class ModelSearch:
         return replace(intent, scopes=())
 
     def _named_product_fill(
-        self, reading: QueryReading | None, picks: tuple[int, ...], rule_ids: tuple[int, ...]
+        self, reading: QueryReading, picks: tuple[int, ...], rule_ids: tuple[int, ...]
     ) -> set[int]:
-        if not (reading and reading.vendor and reading.product):
+        if not (reading.vendor and reading.product):
             return set(rule_ids)
         product = normalize(reading.product)
 
@@ -167,8 +159,8 @@ class ModelSearch:
             {id_ for id_ in rule_ids if matches(id_)} if any(map(matches, picks)) else set(rule_ids)
         )
 
-    def _scope_ids(self, intent: Intent, reading: QueryReading | None) -> tuple[int, ...]:
-        if intent.scopes or not reading or not reading.task or intent.explicit_replacement:
+    def _scope_ids(self, intent: Intent, reading: QueryReading) -> tuple[int, ...]:
+        if intent.scopes or not reading.task or intent.explicit_replacement:
             return ()
         match = ScopeMatch(reading.task, None, None, None, "", intent.vendor or reading.vendor)
         return capable_families(match, self.catalog)[:12]

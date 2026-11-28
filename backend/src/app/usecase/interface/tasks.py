@@ -73,5 +73,5 @@ class QueryReader(Protocol):
 
 class CandidateSelector(Protocol):
     async def select(
-        self, query: str, reading: QueryReading | None, cards: tuple[CandidateCard, ...]
+        self, query: str, reading: QueryReading, cards: tuple[CandidateCard, ...]
     ) -> TaskAnswer[ModelSelection]: ...

@@ -16,7 +16,7 @@ class LlmCandidateSelector:
         self.instruction = instruction
 
     async def select(
-        self, query: str, reading: QueryReading | None, cards: tuple[CandidateCard, ...]
+        self, query: str, reading: QueryReading, cards: tuple[CandidateCard, ...]
     ) -> TaskAnswer[ModelSelection]:
         def decode(output: JsonSchema) -> ModelSelection:
             picks = output["picks"]
@@ -31,7 +31,7 @@ class LlmCandidateSelector:
             SCHEMA,
             {
                 "query": query,
-                "reading": asdict(reading) if reading else None,
+                "reading": asdict(reading),
                 "candidates": [asdict(card) for card in cards],
             },
             decode,
