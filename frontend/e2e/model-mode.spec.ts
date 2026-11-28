@@ -17,6 +17,7 @@ test("a buyer compares the same search on rules, with the provider and from cach
   test.setTimeout(150_000)
   await page.addInitScript(() => {
     localStorage.setItem("app-locale", "ru")
+    localStorage.setItem("needle.demo-layer", "true")
     if (localStorage.getItem("needle.use-model") === null) {
       localStorage.setItem("needle.use-model", "false")
     }
@@ -31,7 +32,7 @@ test("a buyer compares the same search on rules, with the provider and from cach
   expect(initial.trace.model_mode).toBe("rules")
   expect(initial.trace.model_calls).toBe(0)
   await page.getByRole("button", { name: common.shell.menu }).click()
-  const toggle = page.getByRole("switch")
+  const toggle = page.getByRole("switch", { name: common.model.label })
   await expect(toggle).not.toBeChecked()
   const live = search()
   await toggle.focus()

@@ -86,12 +86,6 @@
   border: var(--hairline) solid var(--border-subtle);
   border-radius: var(--radius-sm);
 }
-.photoStage {
-  display: grid;
-  place-items: center;
-  background: var(--surface-photo);
-  color: var(--text-on-photo);
-}
 .imageFill {
   position: absolute;
   inset: 0;

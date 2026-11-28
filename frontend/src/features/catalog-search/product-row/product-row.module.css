@@ -1,8 +1,8 @@
 .row.row {
   display: grid;
   grid-template-columns:
-    var(--space-64) minmax(0, 1fr) minmax(var(--space-80), max-content)
-    minmax(var(--space-80), max-content);
+    var(--space-64) minmax(0, 1fr) calc(var(--space-64) * 3)
+    calc(var(--space-64) * 3);
   grid-template-areas: "thumb identity price actions";
   align-items: center;
   column-gap: var(--space-24);

@@ -12,9 +12,9 @@ test("a wide storefront adds product columns and its campaigns search the buyer 
     localStorage.setItem("app-locale", "en")
     localStorage.setItem("needle.use-model", "false")
   })
-  let comparisons = 0
+  let logged = 0
   page.on("request", (request) => {
-    if (request.url().endsWith("/evaluation/search")) comparisons++
+    if (request.url().endsWith("/api/v1/search")) logged++
   })
   await page.goto("/search?profile=2")
   const shelf = page.getByRole("region", { name: en.start.selection })
@@ -42,7 +42,7 @@ test("a wide storefront adds product columns and its campaigns search the buyer 
   expect(columns[0]).toBe(2)
   expect(columns[1]).toBeGreaterThan(columns[0] ?? 0)
   expect(columns[2]).toBeGreaterThan(columns[1] ?? 0)
-  expect(comparisons).toBe(0)
+  expect(logged).toBe(0)
   for (const key of ["office", "astra"] as const) {
     const received = page.waitForResponse((r) => r.url().endsWith("/api/v1/search"))
     await page.getByRole("button", { name: en.campaign[key].action }).click()
@@ -106,7 +106,10 @@ test("changing the demo profile replaces the shelf and background on the same pa
   page,
 }) => {
   test.skip(!process.env.E2E_BASE_URL, "Requires demo profiles and offers")
-  await page.addInitScript(() => localStorage.setItem("app-locale", "en"))
+  await page.addInitScript(() => {
+    localStorage.setItem("app-locale", "en")
+    localStorage.setItem("needle.demo-layer", "true")
+  })
   await page.goto("/search")
   await page.getByRole("link", { name: en.start.catalogue }).click()
   const cards = page.locator("main article h3")

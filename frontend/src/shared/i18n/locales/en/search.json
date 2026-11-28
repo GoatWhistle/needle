@@ -1,37 +1,26 @@
 {
   "start": {
     "title": "Software and hardware",
-    "store": "Softline Store",
     "catalogue": "Full catalogue",
     "selection": "Products from the catalogue",
     "catalogButton": "Catalogue",
     "requestPrice": "Request a quote",
-    "business": "Business customers",
-    "contacts": "Contact Softline",
-    "delivery": "Payment and delivery",
-    "tryNeedle": "How search reads your query"
+    "tryNeedle": "How search reads your query",
+    "store": "Softline Store"
   },
   "lab": {
-    "title": "Query breakdown",
-    "example": "Select a query type",
     "labels": {
       "layout": "Keyboard layout",
+      "capacity": "Seat count",
       "server": "Two meanings",
-      "edition": "Edition",
-      "custom": "My query"
+      "edition": "Edition"
     },
     "queries": {
       "layout": "rfcgthcrbq",
+      "capacity": "antivirus for 50 computers",
       "server": "server",
-      "edition": "Astra Linux Voronezh"
+      "edition": "astra linux voronezh"
     },
-    "baseline": "Keyword search (BM25)",
-    "smart": "Needle smart search",
-    "open": "Open full results",
-    "input": "Original query",
-    "recognized": "Corrected to",
-    "replay": "Replay keyboard correction",
-    "interpreted": "First result in",
     "compareLink": "Compare with BM25"
   },
   "title": "Catalogue search",
@@ -131,7 +120,6 @@
   "catalogScope": "Software, licences and hardware",
   "personalOrder": "Categories and vendors from this profile’s purchases are shown first.",
   "personalPrice": "Prices are sorted across the catalogue. Ties favour categories and vendors from this profile’s purchases.",
-  "backToCatalog": "Back to catalogue",
   "searchLiteral": "Search for “{{query}}”",
   "unavailableReplacements": "{{name}} is currently unavailable. Closest alternatives include {{alternatives}}.",
   "unavailableSought": "{{name}} is currently unavailable.",
@@ -231,7 +219,8 @@
     "layout": "keyboard layout fixed",
     "transliteration": "transliteration read",
     "spelling": "typo fixed",
-    "ambiguous": "two meanings, pick a group below"
+    "ambiguous": "two meanings, pick a group below",
+    "meanings": "two meanings"
   },
   "found": {
     "one": "Found {{matches}}.",
@@ -240,5 +229,20 @@
   },
   "conditionsUnknown": "terms to be confirmed",
   "conditionsMismatch": "Does not match: {{fields}}",
-  "unverifiedCount": "To be confirmed ({{count, number}})"
+  "unverifiedCount": "To be confirmed ({{count, number}})",
+  "split": {
+    "title": "Engine comparison",
+    "engine": "Engine",
+    "smart": "Needle",
+    "baseline": "BM25",
+    "method": "Both engines answer without the language model and the query is not logged.",
+    "corrected": "Corrected to “{{query}}”",
+    "count_one": "{{count, number}} product",
+    "count_other": "{{count, number}} products"
+  },
+  "traceLicence": "Licence condition check",
+  "traceOther": "Additional step",
+  "verifiedChecks": "Conditions confirmed: {{count, number}}",
+  "unknownChecks": "Conditions without data: {{count, number}}",
+  "mismatchChecks": "Conditions not met: {{count, number}}"
 }

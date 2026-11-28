@@ -1,0 +1,75 @@
+.section {
+  display: grid;
+  gap: var(--space-12);
+  min-inline-size: 0;
+}
+.section h2 {
+  font-size: var(--font-size-subheading);
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--panel-min)), 1fr));
+  gap: var(--space-12);
+  list-style: none;
+}
+.list > li {
+  display: grid;
+}
+.example.example {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16);
+  overflow-wrap: anywhere;
+}
+.query {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-8);
+  min-block-size: var(--target-min);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.query svg {
+  grid-area: 1 / 2 / span 2;
+  color: var(--text-accent);
+}
+.label {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+.understood {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  padding-block: var(--space-8);
+  border-block: var(--hairline) solid var(--border-subtle);
+  font-size: var(--font-size-label);
+}
+.understood > span {
+  color: var(--text-secondary);
+}
+.first {
+  display: grid;
+  grid-template-columns: var(--target-min) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-12);
+  font-size: var(--font-size-label);
+}
+.thumb {
+  composes: photoMount from "../../shared/styles/compose.module.css";
+  grid-row: span 2;
+  aspect-ratio: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .query:hover strong {
+    text-decoration: underline;
+  }
+  .query svg {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .query:hover svg {
+    transform: translateX(var(--shift-anchor));
+  }
+}

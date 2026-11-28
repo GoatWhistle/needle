@@ -1,37 +1,26 @@
 {
   "start": {
     "title": "Программы и оборудование",
-    "store": "Softline Store",
     "catalogue": "Весь каталог",
     "selection": "Товары каталога",
     "catalogButton": "Каталог",
     "requestPrice": "Запрос цены",
-    "business": "Для юрлиц",
-    "contacts": "Контакты",
-    "delivery": "Оплата и доставка",
-    "tryNeedle": "Как поиск понимает запрос"
+    "tryNeedle": "Как поиск понимает запрос",
+    "store": "Softline Store"
   },
   "lab": {
-    "title": "Разбор запроса",
-    "example": "Выберите тип запроса",
     "labels": {
       "layout": "Раскладка",
+      "capacity": "Количество",
       "server": "Два смысла",
-      "edition": "Версия",
-      "custom": "Мой запрос"
+      "edition": "Версия"
     },
     "queries": {
       "layout": "rfcgthcrbq",
+      "capacity": "антивирус для 50 компьютеров",
       "server": "сервер",
       "edition": "астра линукс воронеж"
     },
-    "baseline": "По словам (BM25)",
-    "smart": "Умный поиск Needle",
-    "open": "Открыть полную выдачу",
-    "input": "Исходный запрос",
-    "recognized": "Исправлено на",
-    "replay": "Повторить смену раскладки",
-    "interpreted": "Первый результат в разделе",
     "compareLink": "Сравнить с BM25"
   },
   "title": "Поиск по каталогу",
@@ -131,7 +120,6 @@
   "catalogScope": "Программы, лицензии и оборудование",
   "personalOrder": "Сначала товары из категорий и от производителей, которые встречались в покупках профиля.",
   "personalPrice": "Цены отсортированы по всему каталогу. При одинаковой цене выше товары, связанные с покупками профиля.",
-  "backToCatalog": "В каталог",
   "searchLiteral": "Искать «{{query}}»",
   "unavailableReplacements": "{{name}} сейчас нет в наличии. Его могут заменить {{alternatives}}.",
   "unavailableSought": "{{name}} сейчас нет в наличии.",
@@ -243,7 +231,8 @@
     "layout": "исправили раскладку",
     "transliteration": "распознали транслитерацию",
     "spelling": "исправили опечатку",
-    "ambiguous": "два значения, выберите группу ниже"
+    "ambiguous": "два значения, выберите группу ниже",
+    "meanings": "два значения"
   },
   "found": {
     "one": "Нашли {{matches}}.",
@@ -252,5 +241,22 @@
   },
   "conditionsUnknown": "условия уточняются",
   "conditionsMismatch": "Не совпадает: {{fields}}",
-  "unverifiedCount": "Нужно уточнить ({{count, number}})"
+  "unverifiedCount": "Нужно уточнить ({{count, number}})",
+  "split": {
+    "title": "Сравнение движков",
+    "engine": "Движок",
+    "smart": "Needle",
+    "baseline": "BM25",
+    "method": "Оба движка отвечают без языковой модели, запрос не попадает в журнал.",
+    "corrected": "Исправлено на «{{query}}»",
+    "count_one": "{{count, number}} продукт",
+    "count_few": "{{count, number}} продукта",
+    "count_many": "{{count, number}} продуктов",
+    "count_other": "{{count, number}} продукта"
+  },
+  "traceLicence": "Проверка условий лицензии",
+  "traceOther": "Дополнительный этап",
+  "verifiedChecks": "Условий подтверждено: {{count, number}}",
+  "unknownChecks": "Условий без данных: {{count, number}}",
+  "mismatchChecks": "Условий не совпало: {{count, number}}"
 }
