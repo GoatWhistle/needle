@@ -1,10 +1,9 @@
-import { useId } from "react"
 import type { Product } from "@/entities/catalog"
-import { CatalogCover } from "@/entities/catalog/catalog-cover"
 import { OfferPrice } from "@/entities/catalog/offer-price"
+import { ProductCard } from "@/entities/catalog/product-card"
 import { StoreLink } from "@/entities/catalog/store-link"
 import { useTranslation } from "@/shared/i18n"
-import { Card, SectionHeader, StatusBadge } from "@/shared/ui"
+import { StatusBadge } from "@/shared/ui"
 import styles from "./product-row.module.css"
 import { ProductVariants } from "./product-variants"
 import { RowFacts } from "./row-facts"
@@ -21,7 +20,7 @@ interface ProductRowProps {
 }
 
 export function ProductRow({
-  product: p,
+  product,
   onClick,
   matched = [],
   analogOf,
@@ -29,58 +28,55 @@ export function ProductRow({
   compact = false,
 }: ProductRowProps) {
   const { t } = useTranslation()
-  const heading = useId()
-  const facts = useRowFacts(p, matched)
-  const position = p.position_name?.trim()
-  const inStock = p.in_stock ?? p.available
+  const facts = useRowFacts(product, matched)
+  const position = product.position_name?.trim()
   return (
-    <Card
-      as="article"
-      className={styles.row}
-      aria-labelledby={heading}
-      data-result-row
-      data-compact={compact}
-    >
-      <div className={styles.thumb}>
-        <CatalogCover url={p.picture_url} vendor={p.vendor} />
-      </div>
-      <div className={styles.identity}>
-        <div className={styles.title}>
-          <SectionHeader id={heading} as="h3" title={<span lang="ru">{p.name}</span>} />
-          <span className={styles.vendor} lang="ru">
-            {p.vendor}
-          </span>
-        </div>
-        {position && position !== p.name && (
-          <p className={styles.position} title={position} lang="ru">
-            {position}
-          </p>
-        )}
-        <div className={styles.line}>
-          <RowReason
-            product={p}
-            analogOf={analogOf}
-            matched={facts.matched}
-            showVerdict={showVerdict}
-          />
-          {p.role === "requested" && (
-            <StatusBadge>
-              {t(p.renewal_only ? "search:renewalOnly" : "search:unavailableTerms")}
-            </StatusBadge>
+    <ProductCard
+      density="row"
+      name={product.name}
+      vendor={product.vendor}
+      pictureUrl={product.picture_url}
+      facts={
+        <div className={styles.facts}>
+          {position && position !== product.name && (
+            <p className={styles.position} title={position} lang="ru">
+              {position}
+            </p>
           )}
-          <RowFacts facts={facts} />
+          <div className={styles.line}>
+            <RowReason
+              product={product}
+              analogOf={analogOf}
+              matched={facts.matched}
+              showVerdict={showVerdict}
+            />
+            {product.role === "requested" && (
+              <StatusBadge>
+                {t(product.renewal_only ? "search:renewalOnly" : "search:unavailableTerms")}
+              </StatusBadge>
+            )}
+            {(product.in_stock ?? product.available) && product.role !== "requested" && (
+              <span className={styles.stock}>{t("search:inStock")}</span>
+            )}
+            <RowFacts facts={facts} />
+          </div>
         </div>
-      </div>
-      <div className={styles.price}>
-        {p.role !== "requested" && <OfferPrice product={p} size={compact ? "compact" : "row"} />}
-        {inStock && p.role !== "requested" && (
-          <span className={styles.stock}>{t("search:inStock")}</span>
-        )}
-      </div>
-      <div className={styles.actions}>
-        <StoreLink url={p.url} onClick={() => onClick(p.family_id)} />
-        <ProductVariants product={p} onClick={onClick} />
-      </div>
-    </Card>
+      }
+      price={
+        product.role !== "requested" && (
+          <OfferPrice
+            product={product}
+            size={compact ? "compact" : "row"}
+            showFamilyStart={false}
+          />
+        )
+      }
+      actions={
+        <>
+          <StoreLink url={product.url} onClick={() => onClick(product.family_id)} iconOnly />
+          <ProductVariants product={product} onClick={onClick} />
+        </>
+      }
+    />
   )
 }

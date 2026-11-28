@@ -37,8 +37,14 @@ export function SuggestionList({ id, label, options, active, onChoose }: Suggest
             {option.media}
           </span>
           <span className={styles.identity} lang="ru">
-            <span>{option.name}</span>
-            {option.vendor && <span className={styles.vendor}>{option.vendor}</span>}
+            <span className={styles.optionName} title={option.name}>
+              {option.name}
+            </span>
+            {option.vendor && (
+              <span className={styles.vendor} title={option.vendor}>
+                {option.vendor}
+              </span>
+            )}
           </span>
           <strong>{option.detail}</strong>
         </div>

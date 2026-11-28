@@ -4,11 +4,8 @@
   gap: var(--space-16);
 }
 .heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  justify-content: space-between;
-  gap: var(--space-12) var(--space-16);
+  display: grid;
+  gap: var(--space-8);
   overflow-wrap: anywhere;
 }
 .summary {
@@ -66,5 +63,30 @@
   .results[data-reveal="true"] .list > li {
     animation: var(--motion-response-in);
     animation-delay: calc(var(--i) * var(--stagger));
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .results {
+    gap: var(--space-8);
+  }
+
+  .summary > p {
+    margin-block: 0;
+  }
+
+  .tools {
+    flex-wrap: nowrap;
+    gap: var(--space-4);
+  }
+
+  .tools button {
+    min-block-size: var(--target-min);
+    padding-inline: var(--space-8);
+    font-size: var(--font-size-caption);
+  }
+
+  .section h2 {
+    font-size: var(--font-size-body-sm);
   }
 }

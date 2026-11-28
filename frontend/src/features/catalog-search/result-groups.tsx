@@ -3,14 +3,9 @@ import type { ResultGroup, SearchResult } from "@/entities/catalog"
 import { useTranslation } from "@/shared/i18n"
 import { Button, SectionHeader } from "@/shared/ui"
 import { GroupAvailability } from "./group-availability"
+import { groupLabelKey } from "./group-labels"
 import { OfferList } from "./offer-list"
 import styles from "./results.module.css"
-
-const groupKeys = {
-  hardware: "search:hardware",
-  software: "search:software",
-  results: "search:results",
-} as const
 
 export function ResultGroups({
   result,
@@ -30,7 +25,7 @@ export function ResultGroups({
       if (group.label === "hardware") return t("search:servers")
       if (group.label === "software") return t("search:serverSoftware")
     }
-    const key = groupKeys[group.label as keyof typeof groupKeys]
+    const key = groupLabelKey(group.label)
     return key ? t(key) : (group.products[0]?.category ?? group.label)
   }
   return (

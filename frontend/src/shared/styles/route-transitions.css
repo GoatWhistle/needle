@@ -7,6 +7,16 @@
   view-transition-name: route-header;
 }
 
+:root[data-route-transition="forward"] [data-search-field],
+:root[data-route-transition="back"] [data-search-field] {
+  view-transition-name: search-field;
+}
+
+:root[data-route-transition]::view-transition-group(search-field) {
+  animation-duration: var(--dur-panel);
+  animation-timing-function: var(--ease-out);
+}
+
 :root[data-route-transition]::view-transition-old(root) {
   animation: var(--motion-route-out);
 }
@@ -33,7 +43,8 @@
 @media (prefers-reduced-motion: reduce) {
   :root[data-route-transition]::view-transition-old(root),
   :root[data-route-transition]::view-transition-new(root),
-  :root[data-route-transition]::view-transition-group(root) {
+  :root[data-route-transition]::view-transition-group(root),
+  :root[data-route-transition]::view-transition-group(search-field) {
     animation: none;
   }
 }

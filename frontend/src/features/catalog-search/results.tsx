@@ -2,10 +2,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { type ReactNode, useState } from "react"
 import { recordClick, type SearchResult } from "@/entities/catalog"
 import { useErrorText, useTranslation } from "@/shared/i18n"
-import { Banner, EmptyState, ErrorState, SectionHeader } from "@/shared/ui"
+import { Banner, ErrorState, SectionHeader } from "@/shared/ui"
 import { ResultBlocks } from "./result-blocks"
 import { ResultGroups } from "./result-groups"
 import styles from "./results.module.css"
+import { SearchRecovery } from "./search-recovery"
 import { Understanding } from "./understanding"
 import { useFoundSummary } from "./use-found-summary"
 
@@ -62,8 +63,8 @@ export function Results({ result, reveal = false, tools, replacement }: ResultsP
           {absenceTitle && !empty && !hasRequested && <Banner title={absenceTitle} />}
           <ResultGroups result={result} onClick={click.mutate} />
           {empty && (
-            <EmptyState
-              icon="empty"
+            <SearchRecovery
+              result={result}
               title={
                 absenceTitle ??
                 t(
@@ -72,7 +73,6 @@ export function Results({ result, reveal = false, tools, replacement }: ResultsP
                     : "search:empty",
                 )
               }
-              description={t("search:emptyHint")}
             />
           )}
           <ResultBlocks blocks={result.blocks} onClick={click.mutate} />

@@ -1,25 +1,31 @@
 {
   "start": {
-    "title": "Software and hardware",
     "catalogue": "Full catalogue",
     "selection": "Products from the catalogue",
     "catalogButton": "Catalogue",
     "requestPrice": "Request a quote",
-    "tryNeedle": "Example searches",
-    "store": "Softline Store"
+    "tryNeedle": "How search reads your query",
+    "store": "Softline Store",
+    "headline": "Type it as you remember it",
+    "lede": "A name by ear, a task or a seat count. Search fixes the keyboard layout and typos itself.",
+    "placeholder": "Product or task"
   },
   "lab": {
     "labels": {
-      "layout": "Keyboard layout",
+      "layout": "Wrong layout",
       "capacity": "Seat count",
       "server": "Two meanings",
-      "edition": "Edition"
+      "edition": "Edition",
+      "name": "Name by ear",
+      "task": "Task"
     },
     "queries": {
       "layout": "rfcgthcrbq",
       "capacity": "antivirus for 50 computers",
       "server": "server",
-      "edition": "astra linux voronezh"
+      "edition": "astra linux voronezh",
+      "name": "kaspersky small office",
+      "task": "video call software"
     }
   },
   "title": "Catalogue search",
@@ -49,7 +55,6 @@
   "clarify": "Narrow your results",
   "all": "All groups",
   "empty": "No products found",
-  "emptyHint": "Try a vendor name or remove one of your requirements.",
   "promotion": "Special offers",
   "complements": "Completes the solution",
   "serverTerm": "server",
@@ -180,18 +185,6 @@
   "variantNumber": "Offer {{id, number}}",
   "lowestPriceFirst": "Lowest price first",
   "familyStart": "Variants from {{price}}",
-  "campaign": {
-    "office": {
-      "title": "Alternatives to Microsoft Office",
-      "action": "Find office software",
-      "query": "Alternatives to Microsoft Office"
-    },
-    "astra": {
-      "title": "Astra Linux Voronezh",
-      "action": "Find a licence",
-      "query": "Astra Linux Voronezh"
-    }
-  },
   "purchaseModes": {
     "new": "New licence",
     "renewal": "Renewal",
@@ -267,5 +260,38 @@
   "renewalOnly": "Renewals only",
   "unavailableTerms": "No offer for the requested terms",
   "missingFamily": "{{name}} is absent from the catalog feed",
-  "noMatchingLicense": "No verified license for {{name}} matches these terms"
+  "noMatchingLicense": "No verified license for {{name}} matches these terms",
+  "ledger": {
+    "typed": "You type",
+    "read": "Needle reads",
+    "found": "First result",
+    "byTask": "matched to the task",
+    "byCapacity": "seat count applied"
+  },
+  "recovery": {
+    "categories": "Related categories",
+    "examples": "Example searches",
+    "try": "Remove a condition and search “{{query}}” ({{count}})",
+    "error": "Could not check alternative searches"
+  },
+  "scopeNames": {
+    "endpoint": "Endpoint protection",
+    "office": "Office suites",
+    "accounting": "Accounting",
+    "vpn": "VPN",
+    "mail": "Business email",
+    "cad": "CAD",
+    "meetings": "Video meetings",
+    "remote": "Remote support",
+    "signature": "Electronic signatures",
+    "backup": "Backup",
+    "laser_printer": "Laser printing",
+    "operating_systems": "Operating systems",
+    "linux_os": "Linux distributions",
+    "databases": "Database management systems",
+    "virtualization": "Virtualization platforms",
+    "vulnerability_scanning": "Vulnerability scanning"
+  },
+  "variantsAction": "Variants",
+  "variantsFrom": "{{variants}} from {{price}}"
 }

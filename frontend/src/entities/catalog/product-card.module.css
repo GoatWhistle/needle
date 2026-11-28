@@ -1,0 +1,99 @@
+.row,
+.tile {
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+
+.row {
+  grid-template-columns: var(--space-48) minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.75fr);
+  grid-template-areas: "cover identity facts offer";
+  align-items: center;
+  gap: var(--space-12);
+  padding-block: var(--space-8);
+}
+
+.tile {
+  grid-template-areas: "cover" "identity" "facts" "offer";
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--space-8);
+  padding-block-end: var(--space-12);
+  block-size: 100%;
+}
+
+.cover {
+  composes: photoMount from "../../shared/styles/compose.module.css";
+  grid-area: cover;
+  aspect-ratio: 1;
+}
+
+.tile .cover {
+  justify-self: center;
+  inline-size: clamp(6rem, 9vw, 9rem);
+}
+
+.identity {
+  grid-area: identity;
+}
+
+.identity h3 {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-heading);
+}
+
+.vendor {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.facts {
+  grid-area: facts;
+  min-inline-size: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.offer {
+  grid-area: offer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-12);
+}
+
+.row .offer {
+  justify-content: end;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+@media (max-width: 63.99rem) {
+  .row {
+    grid-template-columns: var(--space-48) minmax(0, 1fr);
+    grid-template-areas: "cover identity" "cover offer" "cover facts";
+    align-items: start;
+    gap: 0 var(--space-8);
+  }
+  .row .offer {
+    justify-content: start;
+  }
+  .row .vendor {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .identity h3 {
+    font-size: var(--font-size-body-sm);
+  }
+  .tile .cover {
+    inline-size: min(var(--space-80), 100%);
+  }
+}

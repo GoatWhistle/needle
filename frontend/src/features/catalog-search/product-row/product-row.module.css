@@ -1,56 +1,7 @@
-.row.row {
+.facts {
   display: grid;
-  grid-template-columns:
-    var(--space-64) minmax(0, 1fr) minmax(calc(var(--space-64) * 3), max-content)
-    calc(var(--space-64) * 3);
-  grid-template-areas: "thumb identity price actions";
-  align-items: center;
-  column-gap: var(--space-24);
-  padding: var(--space-12);
-  border: 0;
-  border-block-end: var(--hairline) solid var(--border-subtle);
-  border-radius: 0;
-  background: transparent;
-  overflow-wrap: anywhere;
-}
-.thumb {
-  composes: photoMount from "../../../shared/styles/compose.module.css";
-  grid-area: thumb;
-  aspect-ratio: 1;
-}
-.identity,
-.price,
-.actions {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  min-inline-size: 0;
   gap: var(--space-4);
 }
-.identity {
-  grid-area: identity;
-}
-.price {
-  grid-area: price;
-  justify-items: end;
-  text-align: end;
-}
-.price > span {
-  justify-content: end;
-}
-.stock {
-  color: var(--text-secondary);
-  font-size: var(--font-size-caption);
-}
-.actions {
-  grid-area: actions;
-  gap: 0;
-}
-.actions button {
-  padding-inline: 0;
-  color: var(--text-secondary);
-}
-.title,
 .line,
 .chips {
   display: flex;
@@ -58,19 +9,7 @@
   align-items: center;
   gap: var(--space-4) var(--space-8);
 }
-.title {
-  align-items: baseline;
-}
-.title h3 {
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-heading);
-}
-.vendor {
-  color: var(--text-secondary);
-  font-size: var(--font-size-caption);
-}
 .position {
-  composes: secondaryText from "../../../shared/styles/compose.module.css";
   max-inline-size: 100%;
 }
 .position,
@@ -112,51 +51,14 @@
 .mismatch {
   color: var(--text-primary);
 }
-.row[data-compact="true"] {
-  padding-block: var(--space-8);
-}
+
 @media (max-width: 63.99rem) {
-  .row.row {
-    grid-template-columns: var(--space-48) minmax(0, 1fr);
-    grid-template-areas:
-      "thumb identity"
-      "thumb price"
-      "thumb actions";
-    align-items: start;
-    column-gap: var(--space-12);
-    row-gap: 0;
-    padding-inline: 0;
-  }
-  .title h3 {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-  .vendor,
-  .stock {
+  .facts .position,
+  .facts .chips {
     display: none;
   }
-  .price {
-    justify-items: start;
-    margin-block-start: var(--space-4);
-    text-align: start;
-  }
-  .price > span {
-    justify-content: start;
-  }
-  .price strong {
-    flex-basis: auto;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: var(--space-16);
-  }
 }
-@media (hover: hover) and (pointer: fine) {
-  .row:has(.actions a:hover) {
-    background-color: var(--surface-raised-hover);
-  }
+
+.stock {
+  composes: secondaryText from "../../../shared/styles/compose.module.css";
 }

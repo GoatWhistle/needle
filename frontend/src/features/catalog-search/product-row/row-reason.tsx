@@ -52,7 +52,7 @@ export function RowReason({
         <span className={styles.compatible} key={field}>
           {dimensions[field as keyof typeof dimensions]
             ? t(dimensions[field as keyof typeof dimensions])
-            : field}
+            : t("search:compatPlatform")}
           : <span lang="ru">{format.list(values)}</span>
         </span>
       ))}

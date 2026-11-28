@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from "react-router"
 import type { SearchResult } from "@/entities/catalog"
 import { useTranslation } from "@/shared/i18n"
+import { groupLabelKey } from "./group-labels"
 import styles from "./understanding.module.css"
 
 const corrections = {
@@ -14,6 +15,16 @@ export function Understanding({ result }: { readonly result: SearchResult }) {
   const [params] = useSearchParams()
   const correction = result.corrected_query
   const constraints = result.intent.constraints
+  const scope = result.absence?.scope ?? result.groups[0]?.label
+  const category = scope && scope !== "results" ? groupLabelKey(scope) : undefined
+  if (
+    !correction &&
+    !category &&
+    !constraints?.capacity?.length &&
+    !constraints?.purchase?.some((purchase) => purchase.source) &&
+    !result.ambiguous
+  )
+    return null
   const literal = new URLSearchParams(params)
   literal.set("q", result.query)
   literal.set("literal", "1")
@@ -21,9 +32,15 @@ export function Understanding({ result }: { readonly result: SearchResult }) {
     <div className={styles.understanding}>
       <span id="understood">{t("search:understood.label")}</span>
       <ul aria-labelledby="understood">
-        <li lang="ru">
-          <strong>{correction?.text ?? result.intent.normalized}</strong>
-        </li>
+        {correction ? (
+          <li lang="ru">
+            <strong>{correction.text}</strong>
+          </li>
+        ) : category ? (
+          <li>
+            <strong>{t(category)}</strong>
+          </li>
+        ) : null}
         {(constraints?.capacity ?? []).map(({ minimum, unit }) => (
           <li key={unit}>{t(`search:capacity.${unit}`, { count: minimum })}</li>
         ))}

@@ -5,7 +5,7 @@
 }
 
 .choice {
-  composes: labelText from "../../../styles/compose.module.css";
+  composes: labelText choiceControl from "../../../styles/compose.module.css";
   display: grid;
   grid-template-columns: auto 1fr;
   align-content: start;
@@ -14,8 +14,6 @@
   padding: var(--space-12);
   min-block-size: var(--target-min);
   border: var(--hairline) solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  cursor: pointer;
 }
 
 .choice:has(:checked) {

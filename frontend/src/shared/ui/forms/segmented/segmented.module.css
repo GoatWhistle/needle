@@ -19,7 +19,7 @@
 }
 
 .option {
-  composes: controlText pressable from "../../../styles/compose.module.css";
+  composes: controlText pressable choiceControl from "../../../styles/compose.module.css";
   position: relative;
   z-index: var(--layer-raised);
   display: inline-flex;
@@ -29,10 +29,8 @@
   min-inline-size: var(--target-min);
   min-block-size: var(--control-height-compact);
   padding-inline: var(--space-12);
-  border-radius: var(--radius-md);
   color: var(--text-secondary);
   background-color: var(--surface-sunken);
-  cursor: pointer;
 }
 
 .option::before {

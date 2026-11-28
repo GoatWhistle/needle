@@ -3,19 +3,11 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(12rem, 12vw, 14rem)), 1fr));
   gap: var(--space-24) var(--space-20);
 }
-.card,
-.placeholder {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  align-content: start;
-  gap: var(--space-8);
+.card {
   min-inline-size: 0;
-  block-size: 100%;
-  border-block-end: var(--hairline) solid var(--border-subtle);
-  padding-block-end: var(--space-16);
 }
 .placeholder {
+  display: grid;
   gap: var(--space-12);
 }
 .placeholder .priceBone {
@@ -23,125 +15,50 @@
   margin-block-start: var(--space-8);
 }
 .art {
-  display: grid;
-  place-content: center;
-  min-inline-size: 0;
   block-size: clamp(7rem, 9vw, 9rem);
 }
-.art > span {
-  inline-size: auto;
-  block-size: clamp(7rem, 9vw, 9rem);
-  aspect-ratio: 1;
-  overflow: clip;
-  border-radius: var(--radius-sm);
-}
-.art img {
-  inline-size: 94%;
-  block-size: 94%;
-}
+.placeholder .coverBone,
 .placeholder .coverBone > span {
   block-size: 100%;
   border-radius: var(--radius-sm);
 }
-.details {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-}
-.vendor,
-.category {
-  color: var(--text-secondary);
-  font-size: var(--font-size-caption);
-}
-.details h3 {
-  margin-block: var(--space-4);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-label);
-  font-weight: var(--weight-medium);
-}
-.details a {
+.title {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
   color: inherit;
   text-decoration: none;
 }
-.details a::after {
+.title::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: var(--radius-sm);
 }
-.details a:focus-visible {
+.title:focus-visible {
   outline: none;
 }
-.details a:focus-visible::after {
+.title:focus-visible::after {
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
-.offer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-8);
-  font-variant-numeric: var(--font-numeric);
-  overflow-wrap: anywhere;
-}
-.offer strong {
-  font-size: var(--font-size-body);
-  font-weight: var(--weight-semibold);
-}
-.arrow {
-  color: var(--text-accent);
-  margin-inline-start: auto;
-}
 .supplier {
   display: inline-flex;
-  align-items: center;
   gap: var(--space-4);
-  color: var(--text-accent);
+  color: var(--text-secondary);
   font-size: var(--font-size-caption);
 }
 @media (hover: hover) and (pointer: fine) {
-  .arrow {
-    opacity: 0;
-  }
-  .card:has(a:hover, a:focus-visible) .arrow {
-    opacity: 1;
-  }
   .card:has(a:hover) h3 {
     color: var(--text-accent);
     text-decoration: underline;
     text-underline-offset: var(--space-4);
   }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .art > span,
-  .arrow {
-    transition:
-      transform var(--dur-fast) var(--ease-out),
-      opacity var(--dur-fast) var(--ease-out);
-  }
-  .card:has(a:hover) .art > span {
-    transform: translateY(calc(-1 * var(--shift-anchor)));
-  }
-  .arrow {
-    transform: translateX(calc(-1 * var(--shift-anchor)));
-  }
-  .card:has(a:hover) .arrow,
-  .card:has(a:focus-visible) .arrow {
-    transform: none;
-  }
-  .card:has(a:focus-visible) .arrow {
-    transition: none;
-  }
-  .card:has(a:active:not(:focus-visible)) .art > span {
-    transform: scale(var(--press-scale));
-  }
-}
 @media (max-width: 47.99rem) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-20) var(--space-16);
-  }
-  .details h3 {
-    font-size: var(--font-size-body-sm);
   }
 }

@@ -127,14 +127,13 @@ test.describe("voice-enabled search", () => {
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme)
         await expect(page.locator("html")).toHaveAttribute("lang", locale)
 
-        const header = page.getByRole("banner")
-        const mic = header.getByRole("button", { name: copy.voice.label })
-        const input = header.getByRole("combobox", { name: copy.label })
+        const mic = page.getByRole("button", { name: copy.voice.label })
+        const input = page.getByRole("combobox", { name: copy.label })
         await expect(mic).toHaveCount(1)
         await expect(input).toHaveCount(1)
         if (view === "results") {
           await expect(page.locator("#search-query")).toHaveText(INITIAL_QUERY, { timeout: 90_000 })
-          await expect(header.getByRole("button", { name: copy.clear })).toBeVisible()
+          await expect(page.getByRole("button", { name: copy.clear })).toBeVisible()
         }
 
         const requests: Request[] = []
@@ -184,7 +183,7 @@ test.describe("voice-enabled search", () => {
         expect(requests).toHaveLength(1)
 
         const typedSearch = page.waitForResponse((response) => isSearch(response.request()))
-        await header.getByRole("button", { name: copy.clear }).click()
+        await page.getByRole("button", { name: copy.clear }).click()
         await input.fill(clip.text)
         await input.press("Enter")
         const typed = await typedSearch
@@ -214,7 +213,7 @@ test("with voice disabled the microphone stays hidden and typed search still run
     model: null,
     max_seconds: 15,
   })
-  const header = page.getByRole("banner")
+  const header = page.getByRole("main")
   const input = header.getByRole("combobox", { name: en.label })
   await expect(input).toBeVisible()
   await expect(header.getByRole("button", { name: en.voice.label })).toHaveCount(0)

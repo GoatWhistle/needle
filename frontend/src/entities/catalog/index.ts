@@ -55,6 +55,15 @@ export function recordClick(searchId: string, familyId: number) {
   )
 }
 
+export function storePreview(query: string, customerId: number | null, signal: AbortSignal) {
+  return unwrap(
+    api.GET("/api/v1/store/preview", {
+      params: { query: { q: query, customer_id: customerId } },
+      signal,
+    }),
+  )
+}
+
 export function previewSearch(
   query: string,
   customerId: number | null,
@@ -123,4 +132,13 @@ export function browseCatalog(
 
 export function modelStatus(signal: AbortSignal) {
   return unwrap(api.GET("/api/v1/model-status", { signal }))
+}
+
+export function searchAlternatives(q: string, customerId: number | null, signal: AbortSignal) {
+  return unwrap(
+    api.GET("/api/v1/search/alternatives", {
+      params: { query: { q, ...(customerId === null ? {} : { customer_id: customerId }) } },
+      signal,
+    }),
+  )
 }

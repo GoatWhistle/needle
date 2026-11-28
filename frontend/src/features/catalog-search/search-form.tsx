@@ -2,8 +2,9 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { type ReactNode, type Ref, useState } from "react"
 import { suggest } from "@/entities/catalog"
 import { CatalogCover } from "@/entities/catalog/catalog-cover"
+import { useStorefrontPrice } from "@/entities/catalog/storefront-price"
 import { useDebouncedValue } from "@/shared/hooks"
-import { useErrorText, useFormatters, useTranslation } from "@/shared/i18n"
+import { useErrorText, useTranslation } from "@/shared/i18n"
 import { ErrorState } from "@/shared/ui"
 import {
   SearchCombobox,
@@ -19,11 +20,14 @@ interface Props {
   onChange: (value: string) => void
   onSearch: (value: string) => void
   pending: boolean
+  readonly placeholder: string
+  readonly size?: "regular" | "large"
 }
 
-export function SearchForm({ value, onChange, onSearch, pending, endSlot, ref }: Props) {
+export function SearchForm(props: Props) {
+  const { value, onChange, onSearch, pending, endSlot, ref, placeholder, size = "regular" } = props
   const { t } = useTranslation()
-  const format = useFormatters()
+  const price = useStorefrontPrice()
   const errorText = useErrorText()
   const [open, setOpen] = useState(false)
   const term = value.trim()
@@ -57,7 +61,8 @@ export function SearchForm({ value, onChange, onSearch, pending, endSlot, ref }:
         ref={ref}
         endSlot={endSlot}
         label={t("search:label")}
-        placeholder={t("search:placeholder")}
+        placeholder={placeholder}
+        size={size}
         listLabel={t("search:suggestions")}
         submitLabel={t("search:submit")}
         clearLabel={t("search:clear")}
@@ -74,8 +79,11 @@ export function SearchForm({ value, onChange, onSearch, pending, endSlot, ref }:
           name: p.name,
           vendor: p.vendor,
           media: <CatalogCover url={p.picture_url} vendor={p.vendor} />,
-          detail:
-            p.price_kopecks > 0 ? format.money(p.price_kopecks / 100, "RUB") : t("search:quote"),
+          detail: price({
+            available: p.available ?? p.price_kopecks > 0,
+            price_kopecks: p.price_kopecks,
+            price_varies: false,
+          }),
         }))}
       />
     </search>

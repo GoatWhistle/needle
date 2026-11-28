@@ -25,6 +25,7 @@ function nextOption(key: string, active: number, count: number) {
 
 export interface SearchComboboxHandle {
   readonly submitQuery: (query: string) => void
+  readonly restoreFocus: () => void
 }
 
 interface Props {
@@ -44,6 +45,7 @@ interface Props {
   onSearch: (query: string) => void
   options: readonly Suggestion[]
   notice?: ReactNode
+  readonly size?: "regular" | "large"
 }
 export function SearchCombobox({
   value,
@@ -62,6 +64,7 @@ export function SearchCombobox({
   endSlot,
   ref,
   notice,
+  size = "regular",
 }: Props) {
   const id = useId()
   const formRef = useRef<HTMLFormElement>(null)
@@ -119,6 +122,10 @@ export function SearchCombobox({
   }
   useImperativeHandle(ref, () => ({
     submitQuery: (query) => submit(query.trim().slice(0, maxLength), true),
+    restoreFocus: () => {
+      inputRef.current?.focus({ preventScroll: true })
+      closeOptions()
+    },
   }))
   function navigate(event: KeyboardEvent<HTMLInputElement>) {
     if (event.nativeEvent.isComposing) return
@@ -142,6 +149,7 @@ export function SearchCombobox({
       ref={formRef}
       className={styles.form}
       data-instant={instant}
+      data-size={size}
       onKeyDownCapture={input.onKeyDown}
       onFocusCapture={(event) => closeOptionsForSlot(event.target)}
       onPointerDownCapture={(event) => {

@@ -7,7 +7,7 @@
 }
 
 .table td {
-  padding: var(--space-4) var(--space-12);
+  padding-inline: var(--space-12);
 }
 
 .table small {
@@ -30,12 +30,11 @@
 }
 
 .link {
+  composes: tableLink from "../../../shared/styles/compose.module.css";
   display: flex;
   align-items: center;
   gap: var(--space-8);
-  min-block-size: var(--target-min);
-  padding: var(--space-4) var(--space-12);
-  color: var(--text-accent);
+  padding-inline: var(--space-12);
 }
 
 .link svg {
@@ -44,4 +43,10 @@
 
 .link:focus-visible {
   outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration: underline;
+  }
 }

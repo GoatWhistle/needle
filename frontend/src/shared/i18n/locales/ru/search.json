@@ -1,25 +1,31 @@
 {
   "start": {
-    "title": "Программы и оборудование",
     "catalogue": "Весь каталог",
     "selection": "Товары каталога",
     "catalogButton": "Каталог",
     "requestPrice": "Запрос цены",
-    "tryNeedle": "Примеры запросов",
-    "store": "Softline Store"
+    "tryNeedle": "Как поиск понимает запрос",
+    "store": "Softline Store",
+    "headline": "Пишите как помните",
+    "lede": "Название на слух, задачу или количество мест. Раскладку и опечатки поиск исправит сам.",
+    "placeholder": "Программа или задача"
   },
   "lab": {
     "labels": {
-      "layout": "Раскладка",
-      "capacity": "Количество",
+      "layout": "Не та раскладка",
+      "capacity": "Количество мест",
       "server": "Два смысла",
-      "edition": "Версия"
+      "edition": "Версия",
+      "name": "Название на слух",
+      "task": "Задача"
     },
     "queries": {
       "layout": "rfcgthcrbq",
       "capacity": "антивирус для 50 компьютеров",
       "server": "сервер",
-      "edition": "астра линукс воронеж"
+      "edition": "астра линукс воронеж",
+      "name": "касперский смолл офис",
+      "task": "программа для видеозвонков"
     }
   },
   "title": "Поиск по каталогу",
@@ -49,7 +55,6 @@
   "clarify": "Уточните, что вы ищете",
   "all": "Все группы",
   "empty": "Товары не найдены",
-  "emptyHint": "Попробуйте название вендора или уберите часть условий.",
   "promotion": "Акционные предложения",
   "complements": "Дополняет решение",
   "serverTerm": "сервер",
@@ -188,18 +193,6 @@
   "variantNumber": "Предложение {{id, number}}",
   "lowestPriceFirst": "Сначала дешевле",
   "familyStart": "Варианты от {{price}}",
-  "campaign": {
-    "office": {
-      "title": "Чем заменить Microsoft Office",
-      "action": "Найти замену",
-      "query": "замена microsoft office"
-    },
-    "astra": {
-      "title": "Astra Linux «Воронеж»",
-      "action": "Выбрать лицензию",
-      "query": "астра линукс воронеж"
-    }
-  },
   "purchaseModes": {
     "new": "Новая лицензия",
     "renewal": "Продление",
@@ -281,5 +274,38 @@
   "renewalOnly": "Доступно только продление",
   "unavailableTerms": "Нет предложения на указанных условиях",
   "missingFamily": "«{{name}}» отсутствует в фиде каталога",
-  "noMatchingLicense": "Для «{{name}}» нет подтверждённой лицензии на этих условиях"
+  "noMatchingLicense": "Для «{{name}}» нет подтверждённой лицензии на этих условиях",
+  "ledger": {
+    "typed": "Вы пишете",
+    "read": "Needle понимает",
+    "found": "Находит первым",
+    "byTask": "подобрали по задаче",
+    "byCapacity": "учли количество"
+  },
+  "recovery": {
+    "categories": "Ближайшие категории",
+    "examples": "Примеры запросов",
+    "try": "Убрать условие и искать «{{query}}» ({{count}})",
+    "error": "Не удалось проверить варианты запроса"
+  },
+  "scopeNames": {
+    "endpoint": "Защита рабочих станций",
+    "office": "Офисные пакеты",
+    "accounting": "Бухгалтерский учёт",
+    "vpn": "VPN",
+    "mail": "Корпоративная почта",
+    "cad": "Проектирование",
+    "meetings": "Видеовстречи",
+    "remote": "Удалённая поддержка",
+    "signature": "Электронная подпись",
+    "backup": "Резервное копирование",
+    "laser_printer": "Лазерная печать",
+    "operating_systems": "Операционные системы",
+    "linux_os": "Дистрибутивы Linux",
+    "databases": "Системы управления базами данных",
+    "virtualization": "Платформы виртуализации",
+    "vulnerability_scanning": "Сканирование уязвимостей"
+  },
+  "variantsAction": "Варианты",
+  "variantsFrom": "{{variants}} от {{price}}"
 }

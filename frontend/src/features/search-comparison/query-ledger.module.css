@@ -1,0 +1,116 @@
+.ledger {
+  display: grid;
+  gap: var(--space-12);
+  min-inline-size: 0;
+}
+.ledger h2 {
+  font-size: var(--font-size-subheading);
+}
+.head,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.5fr) var(--icon-sm);
+  column-gap: var(--space-24);
+  align-items: center;
+}
+.head {
+  padding-inline: var(--space-12);
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+.rows {
+  list-style: none;
+  border-block-start: var(--hairline) solid var(--border-control);
+}
+.rows > li {
+  min-inline-size: 0;
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+.row {
+  composes: tableLink from "../../shared/styles/compose.module.css";
+  min-block-size: var(--space-80);
+  padding: var(--space-12);
+  overflow-wrap: anywhere;
+}
+.typed,
+.read {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+.typed strong {
+  font-size: var(--font-size-subheading);
+  line-height: var(--line-height-subheading);
+  letter-spacing: var(--tracking-tight);
+}
+.note {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+.found {
+  display: grid;
+  grid-template-columns: var(--space-48) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-12);
+  min-inline-size: 0;
+}
+.thumb {
+  composes: photoMount from "../../shared/styles/compose.module.css";
+  aspect-ratio: 1;
+}
+.price {
+  font-variant-numeric: var(--font-numeric);
+  white-space: nowrap;
+}
+.go {
+  color: var(--text-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    background: var(--surface-sunken);
+  }
+  .go {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .row:hover .go {
+    transform: translateX(var(--shift-anchor));
+  }
+}
+@media (max-width: 63.99rem) {
+  .head {
+    display: none;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) var(--icon-sm);
+    row-gap: var(--space-4);
+    padding: var(--space-8) 0;
+  }
+  .typed {
+    gap: 0;
+  }
+  .typed,
+  .read,
+  .found {
+    grid-column: 1;
+  }
+  .go {
+    grid-area: 1 / 2;
+  }
+  .typed strong {
+    font-size: var(--font-size-body);
+  }
+  .read {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-8);
+    font-size: var(--font-size-label);
+  }
+  .found {
+    grid-template-columns: minmax(0, 1fr) auto;
+    font-size: var(--font-size-label);
+  }
+  .thumb {
+    display: none;
+  }
+}

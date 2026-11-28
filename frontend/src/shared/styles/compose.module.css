@@ -86,12 +86,9 @@
   border: var(--hairline) solid var(--border-subtle);
   border-radius: var(--radius-sm);
 }
-.imageFill {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
+.choiceControl {
+  border-radius: var(--radius-md);
+  cursor: pointer;
 }
 .fieldFrame {
   border: var(--hairline) solid var(--border-control);
@@ -131,4 +128,10 @@
   .anchoredPopup {
     transition: none;
   }
+}
+
+.tableLink {
+  min-block-size: var(--target-min);
+  color: var(--text-primary);
+  text-decoration: none;
 }

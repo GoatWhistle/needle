@@ -2,7 +2,7 @@ import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query"
 import { clsx } from "clsx"
 import { useState } from "react"
 import { familyPositions } from "@/entities/catalog"
-import { useErrorText, useTranslation } from "@/shared/i18n"
+import { useErrorText, useFormatters, useTranslation } from "@/shared/i18n"
 import { Button, ErrorState, Select, Sheet, Spinner } from "@/shared/ui"
 import styles from "./family-variants.module.css"
 import { VariantRow } from "./variant-row"
@@ -11,23 +11,29 @@ interface Props {
   readonly familyId: number
   readonly familyName: string
   readonly count: number
+  readonly from?: number | null
   readonly onClick: (id: number) => void
 }
 
-export function FamilyVariants({ familyId, familyName, count, onClick }: Props) {
+export function FamilyVariants({ familyId, familyName, count, from, onClick }: Props) {
   const { t } = useTranslation()
+  const { money } = useFormatters()
   const [open, setOpen] = useState(false)
   return (
     <>
       <Button
         variant="ghost"
-        size="compact"
         icon="layers"
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
-        {t("search:variants", { count })}
+        {from
+          ? t("search:variantsFrom", {
+              variants: t("search:variants", { count }),
+              price: money(from / 100, "RUB"),
+            })
+          : t("search:variantsAction")}
       </Button>
       <Sheet
         open={open}
