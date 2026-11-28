@@ -234,5 +234,7 @@
   },
   "licenseUnknown": "Needs confirmation",
   "noVerifiedOffers": "No verified licences found",
-  "unverifiedOffers": "Offers that need confirmation"
+  "unverifiedOffers": "Offers that need confirmation",
+  "suggestEmpty": "No suggestions. Press Enter to search the whole catalogue.",
+  "suggestLoading": "Looking for suggestions"
 }

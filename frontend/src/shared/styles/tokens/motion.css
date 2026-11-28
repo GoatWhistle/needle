@@ -29,6 +29,7 @@
   --route-enter-offset: var(--space-12);
   --route-exit-offset: calc(-1 * var(--shift-anchor));
 
+  --delay-debounce: 160ms;
   --delay-skeleton: 200ms;
   --hold-skeleton: 300ms;
   --delay-spinner: 400ms;

@@ -1,9 +1,13 @@
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useState } from "react"
 import { suggest } from "@/entities/catalog"
+import { CatalogCover } from "@/entities/catalog/catalog-cover"
+import { useDebouncedValue } from "@/shared/hooks"
 import { useErrorText, useFormatters, useTranslation } from "@/shared/i18n"
 import { ErrorState } from "@/shared/ui"
 import { SearchCombobox } from "@/shared/ui/forms/search-combobox/search-combobox"
+
+const minimumLength = 2
 
 interface Props {
   value: string
@@ -18,12 +22,30 @@ export function SearchForm({ value, onChange, onSearch, pending }: Props) {
   const errorText = useErrorText()
   const [open, setOpen] = useState(false)
   const term = value.trim()
+  const settled = useDebouncedValue(term, "--delay-debounce")
+  const ready = open && term.length >= minimumLength
   const hints = useQuery({
-    queryKey: ["catalog-suggestions", term],
-    queryFn: ({ signal }) => suggest(term, signal),
-    enabled: open && term.length >= 2,
+    queryKey: ["catalog-suggestions", settled],
+    queryFn: ({ signal }) => suggest(settled, signal),
+    enabled: ready && settled.length >= minimumLength,
+    placeholderData: keepPreviousData,
     retry: false,
   })
+  const found = ready && !hints.isError ? (hints.data ?? []) : []
+  const answered = settled === term && !hints.isPlaceholderData && hints.data !== undefined
+  function notice() {
+    if (!ready) return null
+    if (hints.isError)
+      return (
+        <ErrorState
+          title={t("search:suggestError")}
+          description={errorText(hints.error)}
+          onRetry={() => void hints.refetch()}
+        />
+      )
+    if (found.length) return null
+    return <p role="status">{t(answered ? "search:suggestEmpty" : "search:suggestLoading")}</p>
+  }
   return (
     <search>
       <SearchCombobox
@@ -39,21 +61,16 @@ export function SearchForm({ value, onChange, onSearch, pending }: Props) {
         onOpen={setOpen}
         onChange={onChange}
         onSearch={onSearch}
-        options={(hints.data ?? []).map((p) => ({
+        notice={notice()}
+        options={found.map((p) => ({
           id: p.family_id,
           name: p.name,
           vendor: p.vendor,
+          media: <CatalogCover url={p.picture_url} vendor={p.vendor} />,
           detail:
             p.price_kopecks > 0 ? format.money(p.price_kopecks / 100, "RUB") : t("search:quote"),
         }))}
       />
-      {open && hints.isError && (
-        <ErrorState
-          title={t("search:suggestError")}
-          description={errorText(hints.error)}
-          onRetry={() => void hints.refetch()}
-        />
-      )}
     </search>
   )
 }

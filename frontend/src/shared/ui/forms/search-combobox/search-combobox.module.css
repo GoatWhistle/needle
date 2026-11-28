@@ -55,7 +55,7 @@
     outline: var(--focus-ring-width) solid Highlight;
   }
 }
-.options {
+.panel {
   composes: fieldFrame popupSurface anchoredPopup from "../../../styles/compose.module.css";
   position: absolute;
   inset-inline: 0;
@@ -68,15 +68,24 @@
   overscroll-behavior-block: contain;
   transform-origin: top left;
 }
+.notice {
+  composes: secondaryText from "../../../styles/compose.module.css";
+  padding: var(--space-12) var(--space-8);
+}
 .options [role="option"] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: var(--target-min) minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-12);
   padding: var(--space-8);
   min-height: var(--target-min);
   border-radius: var(--radius-sm);
   cursor: pointer;
+}
+.media {
+  composes: photoMount from "../../../styles/compose.module.css";
+  display: block;
+  aspect-ratio: 1;
 }
 .identity {
   display: grid;
@@ -103,7 +112,7 @@
   .form {
     position: static;
   }
-  .options {
+  .panel {
     transform-origin: top center;
   }
 }

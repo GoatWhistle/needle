@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router"
-import { afterEach, expect, it, vi } from "vitest"
+import { afterEach, expect, it } from "vitest"
 import { StoreMenu } from "@/app/app-header/store-menu"
 import { setDemoLayer, useDemoRequest } from "@/shared/demo-layer"
 import { createI18n, LocaleProvider } from "@/shared/i18n"
@@ -12,7 +12,6 @@ import { ThemeProvider } from "@/shared/theme"
 
 afterEach(() => {
   setDemoLayer(false)
-  vi.unstubAllGlobals()
 })
 
 function Probe({ requested = null }: { requested?: string | null }) {
@@ -21,12 +20,6 @@ function Probe({ requested = null }: { requested?: string | null }) {
 }
 
 function view(requested: string | null = null) {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (input: Request) =>
-      Response.json(input.url.includes("model-status") ? { mode: "rules" } : []),
-    ),
-  )
   return render(
     <MemoryRouter>
       <QueryClientProvider client={new QueryClient()}>
