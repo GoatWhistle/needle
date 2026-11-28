@@ -83,7 +83,7 @@ export function FailureTable({
                   />
                 </td>
               )}
-              <th scope="row">
+              <th scope="row" className={styles.term}>
                 <Link
                   className={styles.query}
                   to={`/search?${new URLSearchParams({ q: cluster.query })}`}
@@ -92,10 +92,10 @@ export function FailureTable({
                 </Link>
               </th>
               <td className={styles.count}>{integer(cluster.count)}</td>
-              <td data-demand={cluster.absent}>
+              <td className={styles.reason} data-demand={cluster.absent}>
                 {t(reasons[failureReason(cluster, metrics.failures)])}
               </td>
-              <td>
+              <td className={styles.state}>
                 <StatusBadge tone={tone}>{t(label)}</StatusBadge>
               </td>
             </tr>

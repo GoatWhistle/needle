@@ -1,5 +1,6 @@
 .results {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-16);
 }
 .heading {
@@ -31,8 +32,10 @@
 }
 .section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .section h2,
 .clarify h3 {

@@ -49,14 +49,14 @@
 .count {
   font-variant-numeric: var(--font-numeric);
 }
-.table td[data-demand="true"] {
+.table .reason[data-demand="true"] {
   color: var(--text-warning);
 }
 @media (max-width: 47.99rem) {
   .table thead tr,
   .table tbody tr {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: var(--space-48) minmax(0, 1fr) auto;
     align-items: center;
   }
   .table thead th:nth-last-child(-n + 3) {
@@ -69,10 +69,21 @@
     border: 0;
   }
   .table .pick {
-    grid-row: span 2;
+    grid-area: 1 / 1 / span 2;
     inline-size: auto;
   }
-  .table tbody :is(th, td):nth-last-child(-n + 2) {
-    grid-column: span 1;
+  .term {
+    grid-area: 1 / 2;
+  }
+  .count {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+  .reason {
+    grid-area: 2 / 2;
+  }
+  .state {
+    grid-area: 2 / 3;
+    justify-self: end;
   }
 }
