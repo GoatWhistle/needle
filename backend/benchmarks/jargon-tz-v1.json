@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-28",
+  "source": "brief/sources/ИИкузница_—_Умный поиск на сайте.pdf, p. 3; objective",
+  "cases": [
+    {
+      "id": "TZ01",
+      "query": "винда",
+      "families": [286676, 310176],
+      "evidence": "Feed category 445047: Windows 11 Home and Pro are the priced desktop Windows products."
+    },
+    {
+      "id": "TZ02",
+      "query": "мдаемон",
+      "families": [16940, 394683],
+      "evidence": "G2 mail/server evidence: the MDaemon server lines. BatPost 65933 and Tegu 354934 are server analogues."
+    },
+    {
+      "id": "TZ03",
+      "query": "офис",
+      "families": [391338, 391335, 165034, 283494, 222227, 222293, 344604, 316177, 422088, 422091],
+      "evidence": "G2 office/suite evidence: documents, spreadsheets and presentations."
+    },
+    {
+      "id": "TZ04",
+      "query": "антивирь",
+      "families": [4069, 3761, 4052, 325675, 329406, 193420],
+      "evidence": "G2 endpoint evidence: workstation or home-device protection."
+    },
+    {
+      "id": "TZ05",
+      "query": "1с",
+      "families": [257258, 52263],
+      "absence": true,
+      "evidence": "Feed category 387959 has zero offers. Scope analogues in 12792 address accounting for entrepreneurs or housing managers and have no priced offers."
+    },
+    {
+      "id": "TZ06",
+      "query": "программа для видеозвонков",
+      "families": [337262, 447242, 447243, 414326, 50590, 340554, 336766, 336767, 346573],
+      "evidence": "G2 meetings evidence and feed categories 7437 and 7388, limited to products for video meetings."
+    },
+    {
+      "id": "TZ07",
+      "query": "Astra Linux",
+      "families": [121231],
+      "evidence": "Organizer worksheet A2:B2 names Astra Linux Special Edition as first choice."
+    }
+  ]
+}
