@@ -18,6 +18,7 @@ from app.usecase.dto import (
 )
 from app.usecase.interface.catalog_view import CatalogView
 from app.usecase.interface.enrichment import EnrichmentRepository
+from app.usecase.refinement_record import RecentSearch, RefinementClaim
 
 
 class Feed(Protocol):
@@ -54,6 +55,25 @@ class CustomerRepository(Protocol):
 
 
 class JournalRepository(Protocol):
+    async def start_refinement(
+        self,
+        id_: UUID,
+        session: UUID,
+        snapshot: JsonSchema,
+        ids: list[int],
+        state: str,
+        deadline: datetime,
+    ) -> None: ...
+    async def claim_refinement(
+        self, id_: UUID, session: UUID, now: datetime
+    ) -> RefinementClaim | None: ...
+    async def finish_refinement(
+        self, record: SearchRecord, snapshot: JsonSchema, state: str
+    ) -> bool: ...
+    async def interaction_revision(
+        self, id_: UUID, family_id: int, ordered: bool, revision: int
+    ) -> bool: ...
+    async def recent(self, offset: int, limit: int) -> list[RecentSearch]: ...
     async def append(self, record: SearchRecord) -> None: ...
     async def get(self, id_: UUID) -> SearchRecord | None: ...
     async def since(self, start: datetime) -> list[SearchRecord]: ...

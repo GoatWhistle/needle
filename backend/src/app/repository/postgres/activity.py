@@ -6,6 +6,7 @@ from psycopg.rows import class_row
 from psycopg.types.json import Jsonb
 
 from app.domain.inference import JsonSchema
+from app.repository.postgres.refinements import PostgresRefinements
 from app.usecase.dto import ModelAnswer, Recommendation, SearchRecord, StoredProposal
 
 LOG_COLUMNS = """
@@ -40,7 +41,7 @@ VALUES (%s,%s,%s,%s,%s,%s) ON CONFLICT (task, input_key, model) DO NOTHING
 """
 
 
-class PostgresJournal:
+class PostgresJournal(PostgresRefinements):
     def __init__(self, conn: AsyncConnection[tuple[object, ...]]) -> None:
         self.conn = conn
 
