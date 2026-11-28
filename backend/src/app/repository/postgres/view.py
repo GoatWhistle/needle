@@ -66,8 +66,14 @@ class PostgresView:
             await cur.execute(
                 """
                 SELECT DISTINCT ON (family_id) family_id, price AS price_kopecks,
-                       (available AND price > 0) AS available, picture_url, url
+                       (available AND price > 0) AS available, picture_url, url,
+                       coalesce(
+                           min(price) FILTER (WHERE available AND price > 0) OVER family
+                           <> max(price) FILTER (WHERE available AND price > 0) OVER family,
+                           false
+                       ) AS price_varies
                 FROM position
+                WINDOW family AS (PARTITION BY family_id)
                 ORDER BY family_id, (available AND price > 0) DESC, price, id
                 """
             )

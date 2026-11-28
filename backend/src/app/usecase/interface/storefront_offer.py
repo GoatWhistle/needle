@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True, slots=True)
@@ -8,3 +8,4 @@ class StorefrontOffer:
     available: bool
     picture_url: str | None
     url: str
+    price_varies: bool = field(default=False, kw_only=True)

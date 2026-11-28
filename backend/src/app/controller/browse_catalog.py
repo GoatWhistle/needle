@@ -17,6 +17,7 @@ class CatalogCardSchema(BaseModel):
     available: bool
     picture_url: str | None
     url: str
+    price_varies: bool = False
 
 
 class BrowsePageSchema(BaseModel):

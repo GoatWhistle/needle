@@ -12,6 +12,7 @@ from app.controller.search.schema import (
     ProductSchema,
     ProfileSchema,
     QueryCountSchema,
+    SearchAlternativeSchema,
     SearchInput,
     SearchResponse,
     ShopperMetricsResponse,
@@ -19,6 +20,7 @@ from app.controller.search.schema import (
 from app.domain.inference import JsonSchema
 from app.usecase.activity import SearchActivity
 from app.usecase.search import Search
+from app.usecase.search_alternatives import SearchAlternatives
 
 router = APIRouter(tags=["catalog"], responses={503: {"model": ErrorResponse}})
 
@@ -53,6 +55,18 @@ async def search(body: SearchInput, request: Request) -> SearchResponse:
     return SearchResponse.model_validate(result)
 
 
+@router.get("/store/preview", responses={404: {"model": ErrorResponse}})
+async def store_preview(
+    request: Request,
+    q: Annotated[str, Query(min_length=1, max_length=256, pattern=r"\S")],
+    customer_id: Annotated[int | None, Query(gt=0)] = None,
+) -> SearchResponse:
+    result = await search_service(request).execute(
+        q, uuid4(), customer_id=customer_id, log=False, use_model=False
+    )
+    return SearchResponse.model_validate(result)
+
+
 @router.post("/evaluation/search", responses={404: {"model": ErrorResponse}})
 async def evaluate(body: SearchInput, request: Request) -> DiagnosticSearchResponse:
     result = await search_service(request).execute(
@@ -65,6 +79,19 @@ async def evaluate(body: SearchInput, request: Request) -> DiagnosticSearchRespo
         literal=body.literal,
     )
     return DiagnosticSearchResponse.model_validate(result)
+
+
+@router.get("/search/alternatives", responses={404: {"model": ErrorResponse}})
+async def alternatives(
+    request: Request,
+    q: Annotated[str, Query(min_length=1, max_length=256, pattern=r"\S")],
+    customer_id: Annotated[int | None, Query(gt=0)] = None,
+) -> list[SearchAlternativeSchema]:
+    service = SearchAlternatives(search_service(request))
+    return [
+        SearchAlternativeSchema.model_validate(item)
+        for item in await service.execute(q, customer_id)
+    ]
 
 
 @router.get("/suggest")

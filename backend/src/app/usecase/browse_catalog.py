@@ -43,10 +43,12 @@ class BrowseCatalog:
                 f.name,
                 f.vendor_name,
                 f.category,
+                price_varies=o.price_varies,
             )
             for o in offers
             if (f := families.get(o.family_id))
         ]
+        self.by_family = {card.family_id: card for card in cards}
         cards.sort(key=lambda c: (-families[c.family_id].available_count, c.family_id))
         counts: Counter[str] = Counter()
         vendor_round = {}

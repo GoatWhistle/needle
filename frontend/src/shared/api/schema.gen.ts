@@ -106,6 +106,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/store/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Store Preview */
+        get: operations["store_preview_api_v1_store_preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/evaluation/search": {
         parameters: {
             query?: never;
@@ -117,6 +134,23 @@ export interface paths {
         put?: never;
         /** Evaluate */
         post: operations["evaluate_api_v1_evaluation_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/search/alternatives": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Alternatives */
+        get: operations["alternatives_api_v1_search_alternatives_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -445,6 +479,11 @@ export interface components {
             picture_url: string | null;
             /** Url */
             url: string;
+            /**
+             * Price Varies
+             * @default false
+             */
+            price_varies: boolean;
         };
         /** @enum {string} */
         CheckState: "verified" | "unknown" | "mismatch";
@@ -843,6 +882,18 @@ export interface components {
              */
             decision: "accept" | "reject";
         };
+        /** SearchAlternativeSchema */
+        SearchAlternativeSchema: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "purchase" | "capacity" | "category" | "example";
+            /** Query */
+            query: string;
+            /** Count */
+            count: number | null;
+        };
         /** SearchInput */
         SearchInput: {
             /** Query */
@@ -1224,6 +1275,56 @@ export interface operations {
             };
         };
     };
+    store_preview_api_v1_store_preview_get: {
+        parameters: {
+            query: {
+                q: string;
+                customer_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     evaluate_api_v1_evaluation_search_post: {
         parameters: {
             query?: never;
@@ -1244,6 +1345,56 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DiagnosticSearchResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    alternatives_api_v1_search_alternatives_get: {
+        parameters: {
+            query: {
+                q: string;
+                customer_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchAlternativeSchema"][];
                 };
             };
             /** @description Not Found */

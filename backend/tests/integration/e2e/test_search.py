@@ -50,6 +50,13 @@ def test_catalog_search_click_and_metrics(search_database_url: str) -> None:
         assert server["ambiguous"]
         assert {g["label"] for g in server["groups"]} >= {"hardware", "software"}
         assert all(g["shortfall"] == 0 for g in server["groups"])
+        preview = client.get("/api/v1/store/preview", params={"q": "астра линукс воронеж"})
+        assert preview.status_code == 200
+        assert preview.json()["groups"][0]["products"][0]["family_id"] == 121231
+        assert "trace" not in preview.json()
+        choices = client.get("/api/v1/search/alternatives", params={"q": "касперский"})
+        assert choices.status_code == 200
+        assert any(choice["kind"] == "example" for choice in choices.json())
         assert client.get("/api/v1/metrics").json()["searches"] == 1
         absent = client.post(
             "/api/v1/evaluation/search", json={"query": "Astra Linux Special Edition 99.99"}

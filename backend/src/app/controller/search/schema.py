@@ -214,3 +214,9 @@ class MetricsResponse(ResultSchema):
     orders: int
     top_queries: list[QueryCountSchema]
     failures: list[FailureSchema]
+
+
+class SearchAlternativeSchema(ResultSchema):
+    kind: Literal["purchase", "capacity", "category", "example"]
+    query: str
+    count: int | None
