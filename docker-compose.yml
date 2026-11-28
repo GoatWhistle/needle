@@ -153,8 +153,6 @@ services:
       OPENBLAS_NUM_THREADS: ${SPEECH_THREADS:-2}
     volumes:
       - "${SPEECH_MODEL_CACHE:-speech-models}:/var/cache/needle/speech:ro"
-    ports:
-      - "127.0.0.1:${SPEECH_PORT:-8001}:8000"
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=16m,mode=1777
     security_opt:
