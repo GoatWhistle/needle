@@ -10,7 +10,7 @@ from fastapi import FastAPI
 
 from app.adapter.decision.lexical import LexicalDecisionModel
 from app.adapter.decision.system_one import SystemOneModel
-from app.adapter.llm.openai_compatible import OpenAICompatibleModel
+from app.adapter.llm.openai_compatible import JsonMode, OpenAICompatibleModel
 from app.adapter.log.stdlib import StdlibLogger
 from app.adapter.speech.gigaam_http import GigaAMHttpRecognizer
 from app.adapter.speech.unavailable import UnavailableSpeechRecognizer
@@ -105,6 +105,21 @@ def build_language_model(settings: Settings) -> ConfiguredLanguageModel | None:
     match settings.language_provider:
         case LanguageProvider.NONE:
             return None
+        case LanguageProvider.OPENAI:
+            if not settings.openai_api_key:
+                raise ConfigError("LANGUAGE_MODEL=openai needs OPENAI_API_KEY")
+            return OpenAICompatibleModel(
+                base_url="https://api.openai.com/v1",
+                models={
+                    Tier.FAST: settings.openai_model,
+                    Tier.SMART: settings.openai_model_smart or settings.openai_model,
+                },
+                api_key=settings.openai_api_key,
+                timeout_s=settings.language_timeout_s,
+                json_mode=JsonMode.SCHEMA,
+                extra_body={"store": False},
+                temperature=None,
+            )
         case LanguageProvider.OPENAI_COMPATIBLE:
             return build_openai_compatible(settings)
         case LanguageProvider.AUTO if settings.llm_configured:
@@ -195,9 +210,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     )
                 yield
         finally:
-            await providers.aclose()
-            if isinstance(language, OpenAICompatibleModel):
-                await language.aclose()
+            try:
+                await providers.aclose()
+            finally:
+                if isinstance(language, OpenAICompatibleModel):
+                    await language.aclose()
 
     app = FastAPI(title="app", lifespan=lifespan)
     ErrorHandlers(logger).register(app)

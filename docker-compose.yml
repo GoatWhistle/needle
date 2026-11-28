@@ -77,6 +77,8 @@ services:
       CODEX_HOME: /run/model-session
       LANGUAGE_MODEL: ${LANGUAGE_MODEL:-codex}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_MODEL_SMART: ${OPENAI_MODEL_SMART:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       CODEX_MODEL: ${CODEX_MODEL:-gpt-6.2-sol}
       REFINEMENT_DEADLINE_S: ${REFINEMENT_DEADLINE_S:-8}
@@ -120,9 +122,8 @@ services:
       args:
         SITE_URL: ${SITE_URL:-}
     image: ${COMPOSE_PROJECT_NAME:-needle}-frontend:${TAG:-latest}
-    env_file:
-      - path: .env
-        required: false
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:-http://backend:8000}
     ports:
       - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
     healthcheck:

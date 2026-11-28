@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 import os
+from contextlib import AsyncExitStack
 from pathlib import Path
 
 from psycopg import AsyncConnection
@@ -8,6 +9,7 @@ from psycopg_pool import AsyncConnectionPool
 
 from app.adapter.embeddings.snapshot import checksum
 from app.adapter.enrichment.snapshot import FILENAME, write_snapshot
+from app.adapter.llm.openai_compatible import OpenAICompatibleModel
 from app.domain.offer_compatibility import explicit_compatibility
 from app.main import build_language_model
 from app.repository.postgres.uow import PostgresUnitOfWork
@@ -23,7 +25,7 @@ async def export(data: Path, settings: Settings, batch_size: int, concurrency: i
     pool: AsyncConnectionPool[AsyncConnection[tuple[object, ...]]] = AsyncConnectionPool(
         settings.database_url, min_size=1, max_size=concurrency, open=False
     )
-    async with pool:
+    async with pool, AsyncExitStack() as resources:
 
         def transaction() -> PostgresUnitOfWork:
             return PostgresUnitOfWork(pool)
@@ -31,8 +33,11 @@ async def export(data: Path, settings: Settings, batch_size: int, concurrency: i
         async with transaction() as tx:
             if await tx.catalog.reserve("catalog", digest):
                 raise ValueError("Seed catalog before enriching families")
+        language = build_language_model(settings)
+        if isinstance(language, OpenAICompatibleModel):
+            resources.push_async_callback(language.aclose)
         tasks = build_tasks(
-            build_language_model(settings),
+            language,
             transaction,
             settings.language_timeout_s,
             settings.language_cache_only,

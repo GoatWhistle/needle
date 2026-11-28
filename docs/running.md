@@ -52,16 +52,31 @@ DATABASE_URL=postgresql://needle:needle_local@localhost:55432/needle backend/scr
 данных. Передайте этот каталог флагом `--data` в `backend/scripts/import_feed` и установите
 полученный для него снимок векторов командой `backend/scripts/embed --data` для той же базы.
 При запуске Compose положите обновлённый набор данных в `backend/data`, включая соответствующие
-снимок обогащения и области задач. Пересоберите контейнер, чтобы бэкенд перечитал индексы. Провайдер задаётся в `.env`.
-Для `LANGUAGE_MODEL=codex` используйте `OPENAI_API_KEY`. Для `LANGUAGE_MODEL=claude` используйте
-`ANTHROPIC_API_KEY`. Значение `none` оставляет правила. Примените изменения командой
-`docker compose up -d --build --wait`.
-[Вход в Codex с ключом](https://developers.openai.com/codex/auth/)
-· [Вход в Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/quickstart)
+снимок обогащения и области задач. Пересоберите контейнер, чтобы бэкенд перечитал индексы.
+
+### OpenAI по API-ключу
+
+Задайте в серверном `.env`:
+
+```dotenv
+LANGUAGE_MODEL=openai
+LLM=false
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4.1-mini
+```
+
+Вставьте ключ проекта OpenAI в `OPENAI_API_KEY`. При необходимости задайте
+`OPENAI_MODEL_SMART` для задач уровня SMART. Иначе используется `OPENAI_MODEL`.
+Выбирайте модели с поддержкой Chat Completions и структурированного вывода.
+Бэкенд отправляет ключ в заголовке `Authorization` только на официальный API OpenAI.
+[Документация OpenAI](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+
+Примените настройки командой `docker compose up -d --build --wait`.
+Для режима правил задайте `LANGUAGE_MODEL=none`. Для `LANGUAGE_MODEL=claude`
+используйте `ANTHROPIC_API_KEY`.
 
 На локальной машине можно запустить модель через существующий вход. Контейнер получает только
-файл входа в закрытом каталоге в оперативной памяти. На сервере оставьте `NEEDLE_LOGIN_DIR`
-пустым и используйте свой API-ключ.
+файл входа в закрытом каталоге в оперативной памяти.
 
 ```bash
 NEEDLE_LOGIN_DIR="$HOME/.codex" LANGUAGE_MODEL=codex docker compose up -d --build --wait
@@ -146,14 +161,16 @@ uv run uvicorn app.main:create_app --factory --reload
 | `DECISION_MODEL_API_KEY` | пусто | Ключ для `system_one`; без него заголовок `Authorization` не отправляется |
 | `DECISION_MODEL_TIMEOUT_S` | `10` | Таймаут запроса к модели, секунды |
 | `LANGUAGE_MODEL` | `codex` | Провайдер модели или `none` для правил |
-| `OPENAI_API_KEY` | пусто | Ключ проекта OpenAI для сервера с `LANGUAGE_MODEL=codex` |
+| `OPENAI_API_KEY` | пусто | Ключ проекта OpenAI. Обязателен в режиме `openai` |
+| `OPENAI_MODEL` | `gpt-4.1-mini` | Модель OpenAI для задач уровня FAST |
+| `OPENAI_MODEL_SMART` | значение `OPENAI_MODEL` | Модель OpenAI для задач уровня SMART |
 | `ANTHROPIC_API_KEY` | пусто | Ключ Claude для сервера с `LANGUAGE_MODEL=claude` |
 | `LANGUAGE_MODEL_CACHE_ONLY` | `false` | При `true` задачи читают сохранённые ответы выбранной модели. При промахе кэша работают доменные правила. Обращений к провайдеру нет |
 | `LANGUAGE_MODEL_CACHE_NAMESPACE` | пусто | Отдельное пространство кэша для измерения без удаления сохранённых ответов |
 | `LANGUAGE_MODEL_TIMEOUT_S` | `30` с | Предел ожидания вызова модели |
 | `MODEL_SEARCH_DEADLINE_S` | `45` с | Общий бюджет модельной части поиска. Если истекает, возвращается результат правил |
 | `BACKEND_PORT` | `8000` | Порт бэкенда на хосте в Compose |
-| `LLM` | `true` в Compose | Включает SDK языковых провайдеров при сборке образа |
+| `LLM` | `true` в Compose | Включает SDK для режимов `codex` и `claude` при сборке образа |
 | `TAG` | `latest` | Тег образов Compose и bake |
 
 Неизвестное значение останавливает запуск с ошибкой, где названа переменная и допустимые значения.

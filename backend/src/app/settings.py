@@ -8,6 +8,8 @@ from typing import Any
 from app.adapter.decision.system_one import TYPESAFE_URL
 from app.adapter.llm.openai_compatible import JsonMode
 
+DEFAULT_OPENAI_MODEL = "gpt-4.1-mini"
+
 
 class DecisionProvider(StrEnum):
     LEXICAL = "lexical"
@@ -19,6 +21,7 @@ class LanguageProvider(StrEnum):
     AUTO = "auto"
     CLAUDE = "claude"
     CODEX = "codex"
+    OPENAI = "openai"
     OPENAI_COMPATIBLE = "openai_compatible"
 
 
@@ -35,6 +38,8 @@ class ConfigError(Exception):
 class Settings:
     codex_model: str = "gpt-6.2-sol"
     openai_api_key: str | None = field(default=None, repr=False)
+    openai_model: str = DEFAULT_OPENAI_MODEL
+    openai_model_smart: str | None = None
     database_url: str | None = None
     decision_provider: DecisionProvider = DecisionProvider.LEXICAL
     decision_url: str = TYPESAFE_URL
@@ -46,7 +51,7 @@ class Settings:
     language_cache_only: bool = False
     language_cache_namespace: str = ""
     llm_base_url: str | None = None
-    llm_api_key: str | None = None
+    llm_api_key: str | None = field(default=None, repr=False)
     llm_model: str | None = None
     llm_model_smart: str | None = None
     llm_json_mode: JsonMode | None = None
@@ -67,7 +72,9 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         raise ConfigError("LANGUAGE_MODEL_CACHE_ONLY must be true or false")
     return Settings(
         codex_model=env.get("CODEX_MODEL") or "gpt-6.2-sol",
-        openai_api_key=env.get("OPENAI_API_KEY") or None,
+        openai_api_key=env.get("OPENAI_API_KEY", "").strip() or None,
+        openai_model=env.get("OPENAI_MODEL", "").strip() or DEFAULT_OPENAI_MODEL,
+        openai_model_smart=env.get("OPENAI_MODEL_SMART", "").strip() or None,
         database_url=env.get("DATABASE_URL") or None,
         decision_provider=_choice(
             env, "DECISION_MODEL", DecisionProvider, DecisionProvider.LEXICAL

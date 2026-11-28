@@ -11,7 +11,6 @@ from app.domain.errors import ModelFailure
 from app.domain.inference import Completion, StructuredRequest, Tier, Usage
 
 ENDPOINT = "chat/completions"
-ERROR_BODY_LIMIT = 300
 _THINKING = re.compile(r"<think>.*?</think>", re.DOTALL)
 _FENCE = re.compile(r"^```(?:json)?\s*|\s*```$")
 
@@ -37,12 +36,15 @@ class OpenAICompatibleModel:
         price_usd_per_mtok: tuple[float, float] | None = None,
         extra_body: Mapping[str, Any] | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
+        *,
+        temperature: float | None = 0.0,
     ) -> None:
         self._models = dict(models)
         self._mode = json_mode
         self._fixed_mode = json_mode is not None
         self._price = price_usd_per_mtok
         self._extra = dict(extra_body or {})
+        self._temperature = temperature
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self._client = httpx.AsyncClient(
             base_url=api_root(base_url), headers=headers, timeout=timeout_s, transport=transport
@@ -78,10 +80,10 @@ class OpenAICompatibleModel:
         try:
             response = await self._client.post(ENDPOINT, json=self._body(model, request, mode))
         except httpx.HTTPError as exc:
-            raise ModelFailure(f"Language model failed: {exc!r}") from exc
+            raise ModelFailure(f"Language model failed: {type(exc).__name__}") from None
         duration_ms = round((perf_counter() - started) * 1000)
-        if response.is_error:
-            detail = f"HTTP {response.status_code} {response.text[:ERROR_BODY_LIMIT]}"
+        if not response.is_success:
+            detail = f"HTTP {response.status_code}"
             if response.status_code in (400, 422) and not self._fixed_mode:
                 raise _ModeRejected(f"{mode.value}: {detail}")
             raise ModelFailure(f"Language model failed: {detail}")
@@ -119,9 +121,10 @@ class OpenAICompatibleModel:
                 {"role": "system", "content": system},
                 {"role": "user", "content": request.prompt},
             ],
-            "temperature": 0,
             "stream": False,
         }
+        if self._temperature is not None:
+            body["temperature"] = self._temperature
         if mode is JsonMode.SCHEMA:
             body["response_format"] = {
                 "type": "json_schema",
