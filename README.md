@@ -143,12 +143,11 @@ docker compose up -d --build --wait
 ### Голосовой поиск
 
 В поисковой строке появляется микрофон, когда локальная GigaAM готова. Нажмите
-его, произнесите запрос и нажмите ещё раз. Витрина заполнит строку распознанным
-текстом и запустит поиск. Откройте витрину на `localhost` или через HTTPS.
+его и произнесите запрос. Во время записи в строке появляются распознанные слова.
+Повторное нажатие отправляет итоговый текст в обычный поиск с настроенной моделью. Откройте витрину на `localhost` или через HTTPS.
 
 ```bash
-mkdir -p .local/empty-login
-NEEDLE_LOGIN_DIR=./.local/empty-login LANGUAGE_MODEL=none SPEECH_RECOGNIZER=gigaam \
+SPEECH_RECOGNIZER=gigaam \
   docker compose --profile voice up -d --build --wait
 ```
 

@@ -10,7 +10,9 @@ function setup() {
     .fn<(audio: Blob, signal: AbortSignal) => Promise<string>>()
     .mockResolvedValue("kaspersky")
   const onTranscript = vi.fn()
-  const hook = renderHook(() => useVoiceRecorder({ maxSeconds: 15, transcribe, onTranscript }))
+  const hook = renderHook(() =>
+    useVoiceRecorder({ maxSeconds: 15, transcribe, onTranscript, onPreview: vi.fn() }),
+  )
   return { ...hook, ...media, transcribe, onTranscript }
 }
 

@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query"
-import { useEffect, useId } from "react"
+import { type Ref, useEffect, useId, useImperativeHandle } from "react"
 import { useErrorText, useTranslation } from "@/shared/i18n"
 import { Banner, Button, Icon } from "@/shared/ui"
 import { supportsVoiceRecording, useVoiceRecorder, type VoiceState } from "../use-voice-recorder"
@@ -7,13 +7,19 @@ import { speechStatus, transcribeSpeech } from "../voice-input.queries"
 import { RecordingIndicator } from "./recording-indicator"
 import styles from "./voice-button.module.css"
 
+export interface VoiceButtonHandle {
+  readonly cancel: () => void
+}
+
 interface VoiceButtonProps {
+  readonly ref?: Ref<VoiceButtonHandle> | undefined
   readonly onTranscript: (query: string) => void
+  readonly onPreview: (query: string | null) => void
 }
 
 const SPEECH_HEALTH_INTERVAL = 10_000
 
-export function VoiceButton({ onTranscript }: VoiceButtonProps) {
+export function VoiceButton({ ref, onTranscript, onPreview }: VoiceButtonProps) {
   const supported = supportsVoiceRecording()
   const status = useQuery({
     queryKey: ["speech-status"],
@@ -24,7 +30,14 @@ export function VoiceButton({ onTranscript }: VoiceButtonProps) {
     refetchInterval: SPEECH_HEALTH_INTERVAL,
   })
   if (!supported || status.isError || !status.data?.available) return null
-  return <VoiceControl onTranscript={onTranscript} maxSeconds={status.data.max_seconds} />
+  return (
+    <VoiceControl
+      ref={ref}
+      onTranscript={onTranscript}
+      onPreview={onPreview}
+      maxSeconds={status.data.max_seconds}
+    />
+  )
 }
 
 function useVoiceFeedback(state: VoiceState) {
@@ -76,6 +89,8 @@ function idleAnnouncement(
 function VoiceControl({
   maxSeconds,
   onTranscript,
+  onPreview,
+  ref,
 }: VoiceButtonProps & { readonly maxSeconds: number }) {
   const { t } = useTranslation()
   const description = useId()
@@ -88,6 +103,7 @@ function VoiceControl({
   const { state, toggle, cancel } = useVoiceRecorder({
     maxSeconds,
     onTranscript,
+    onPreview,
     transcribe: async (audio, signal) => {
       try {
         return await recognizer.mutateAsync({ audio, signal })
@@ -99,8 +115,9 @@ function VoiceControl({
   const recording = state.phase === "recording"
   const pending = state.phase === "asking" || state.phase === "transcribing"
   const feedback = useVoiceFeedback(state)
+  useImperativeHandle(ref, () => ({ cancel }), [cancel])
   useEffect(() => {
-    if (state.phase !== "recording" && state.phase !== "asking") return
+    if (!recording && !pending) return
     function cancelOnEscape(event: KeyboardEvent) {
       if (event.key !== "Escape") return
       event.preventDefault()
@@ -108,12 +125,13 @@ function VoiceControl({
     }
     document.addEventListener("keydown", cancelOnEscape)
     return () => document.removeEventListener("keydown", cancelOnEscape)
-  }, [cancel, state.phase])
+  }, [cancel, pending, recording])
 
   return (
     <div className={styles.control} data-voice-state={state.phase}>
       <Button
         className={styles.button}
+        type="button"
         variant="ghost"
         aria-label={t("search:voice.label")}
         aria-pressed={recording}
