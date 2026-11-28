@@ -9,7 +9,7 @@ from openai_codex.types import ReasoningEffort, TurnStatus
 from app.domain.errors import ModelFailure
 from app.domain.inference import Completion, StructuredRequest, Tier, Usage
 
-DEFAULT_MODELS = {Tier.FAST: "gpt-6.1-terra", Tier.SMART: "gpt-6.2-sol"}
+DEFAULT_MODELS = {Tier.FAST: "gpt-6.2-sol", Tier.SMART: "gpt-6.2-sol"}
 ISOLATION_OVERRIDES = (
     "features.shell_tool=false",
     "features.unified_exec=false",
@@ -43,10 +43,13 @@ class CodexAgentModel:
                 ephemeral=True,
                 model=self._models[request.tier],
                 sandbox=Sandbox.read_only,
+                service_tier="priority",
             )
             return await thread.run(
                 request.prompt,
-                effort=ReasoningEffort(request.effort.value) if request.effort else None,
+                effort=ReasoningEffort(request.effort.value)
+                if request.effort
+                else ReasoningEffort.medium,
                 output_schema=request.schema,
             )
 

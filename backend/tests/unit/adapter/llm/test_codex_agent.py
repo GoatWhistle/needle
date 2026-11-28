@@ -100,6 +100,7 @@ async def test_returns_structured_output_and_usage(monkeypatch: pytest.MonkeyPat
     assert "project_doc_max_bytes=0" in calls["config"].config_overrides
     start = calls["thread_start"]
     assert start["approval_mode"] == ApprovalMode.deny_all
+    assert start["service_tier"] == "priority"
     assert start["sandbox"] == Sandbox.read_only
     assert start["ephemeral"] is True
     assert start["base_instructions"] == "Answer briefly"

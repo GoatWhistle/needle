@@ -38,5 +38,5 @@ class LlmQueryReader:
             self.instruction, SCHEMA, {"query": query, "catalog": asdict(catalog)}, decode
         )
         return await self.executor.execute(
-            "intent", replace(structured, effort=Effort.LOW), checked
+            "intent", replace(structured, effort=Effort.MEDIUM), checked
         )

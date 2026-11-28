@@ -36,4 +36,6 @@ class LlmCandidateSelector:
             },
             decode,
         )
-        return await self.executor.execute("judge", replace(structured, effort=Effort.LOW), checked)
+        return await self.executor.execute(
+            "judge", replace(structured, effort=Effort.MEDIUM), checked
+        )

@@ -8,7 +8,7 @@ import pytest
 from tests.unit.usecase.test_online_search import card
 
 from app.domain.errors import ModelFailure
-from app.domain.inference import Completion, JsonSchema, StructuredRequest, Tier, Usage
+from app.domain.inference import Completion, Effort, JsonSchema, StructuredRequest, Tier, Usage
 from app.domain.normalization import normalize
 from app.domain.search import Hit, Intent, PlannedResults, RankedFamily, ResultGroup, SearchCatalog
 from app.repository.memory.uow import MemoryStore
@@ -202,6 +202,7 @@ def test_confident_search_reads_original_and_retrieves_the_model_rewrite(
 
     result = asyncio.run(search.execute(query, uuid4()))
 
+    assert all(call.effort == Effort.MEDIUM for call in model.calls)
     assert model.calls[0].system == model.calls[1].system
     read, select = (json.loads(request.prompt) for request in model.calls)
     assert read["query"] == select["query"] == query

@@ -24,8 +24,7 @@ FILES = {
     "discovery": ("eval-set-unseen-v4.json", "queries"),
     "original": ("eval-set-v1.json", "cases"),
 }
-INPUT_RATE = 1.0
-OUTPUT_RATE = 5.0
+TOKEN_RATES = {"gpt-6.1-terra": (1.0, 5.0), "gpt-6.2-sol": (2.0, 10.0)}
 
 
 def score(suite: str, label: JsonSchema, result: JsonSchema) -> JsonSchema:
@@ -56,7 +55,7 @@ def score(suite: str, label: JsonSchema, result: JsonSchema) -> JsonSchema:
     }
 
 
-def request(client: httpx.Client, label: JsonSchema, mode: str) -> JsonSchema:
+def request(client: httpx.Client, label: JsonSchema, mode: str, model: str) -> JsonSchema:
     start = perf_counter()
     result = (
         client.post(
@@ -92,7 +91,7 @@ def request(client: httpx.Client, label: JsonSchema, mode: str) -> JsonSchema:
         for p in slots
     ):
         raise ValueError(f"Unchecked offers in buyable slots: {label['id']}")
-    if any(s.get("model") not in (None, "gpt-6.1-terra") for s in charged):
+    if any(s.get("model") not in (None, model) for s in charged):
         raise ValueError(f"Unregistered model: {label['id']}")
     return {
         "mode": mode,
@@ -111,7 +110,7 @@ def request(client: httpx.Client, label: JsonSchema, mode: str) -> JsonSchema:
     }
 
 
-def summarize(samples: list[JsonSchema]) -> JsonSchema:
+def summarize(samples: list[JsonSchema], model: str) -> JsonSchema:
     count = len(samples)
     measured = {
         k: sum(s[k] for s in samples)
@@ -124,8 +123,9 @@ def summarize(samples: list[JsonSchema]) -> JsonSchema:
             "unmetered_calls",
         )
     }
+    input_rate, output_rate = TOKEN_RATES[model]
     cost = (
-        (measured["input_tokens"] * INPUT_RATE + measured["output_tokens"] * OUTPUT_RATE)
+        (measured["input_tokens"] * input_rate + measured["output_tokens"] * output_rate)
         / 1000
         / count
     )
@@ -165,7 +165,7 @@ def run(args: argparse.Namespace) -> None:
         for i, label in enumerate(labels, 1):
             samples = []
             for mode in modes:
-                sample = request(client, label, mode)
+                sample = request(client, label, mode, args.model)
                 sample["score"] = score(args.suite, label, sample["response"])
                 samples.append(sample)
             row = {"id": label["id"], "query": label["query"], "passes": samples}
@@ -179,13 +179,15 @@ def run(args: argparse.Namespace) -> None:
                 flush=True,
             )
     summary = {
-        mode: summarize([row["passes"][index] for row in rows]) for index, mode in enumerate(modes)
+        mode: summarize([row["passes"][index] for row in rows], args.model)
+        for index, mode in enumerate(modes)
     }
     report = {
         "date": date.today().isoformat(),
         "suite": "goal-controls" if args.controls else args.suite,
         "label_sha256": hashlib.sha256(label_bytes).hexdigest(),
         "namespace": args.namespace,
+        "model": args.model,
         "build": args.build,
         "summary": summary,
         "cases": rows,
@@ -202,6 +204,7 @@ def main() -> None:
     parser.add_argument("--api", default="http://127.0.0.1:18200/api/v1/")
     parser.add_argument("--output", required=True)
     parser.add_argument("--namespace", required=True)
+    parser.add_argument("--model", choices=TOKEN_RATES, default="gpt-6.2-sol")
     parser.add_argument("--build", required=True)
     parser.add_argument("--controls", action="store_true")
     parser.add_argument("--labels", type=Path)
