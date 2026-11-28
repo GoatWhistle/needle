@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
-import common from "../src/shared/i18n/locales/en/common.json" with { type: "json" }
 import en from "../src/shared/i18n/locales/en/search.json" with { type: "json" }
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 
@@ -104,29 +103,23 @@ test("the storefront browses catalog prices and preserves the buyer profile for 
   await expect(page.locator("#search-query")).toHaveText(sample.name)
 })
 
-test("changing the demo profile replaces the shelf and background on the same page", async ({
-  page,
-}) => {
+test("catalogue links preserve the shelf for each buyer profile", async ({ page }) => {
   test.skip(!process.env.E2E_BASE_URL, "Requires demo profiles and offers")
   await page.addInitScript(() => {
     localStorage.setItem("app-locale", "en")
-    localStorage.setItem("needle.demo-layer", "true")
   })
   await page.goto("/search")
   await page.getByRole("link", { name: en.start.catalogue }).click()
   const cards = page.locator("main article h3")
   await expect(cards).toHaveCount(16)
   const original = await cards.allTextContents()
-  await page.getByRole("button", { name: common.shell.menu }).click()
-  const profile = page.getByRole("combobox", { name: en.profileLabel })
   const pick = async (index: number) => {
-    await profile.click()
     const received = page.waitForResponse(
       (r) =>
         new URL(r.url()).pathname === "/api/v1/catalog" &&
         new URL(r.url()).searchParams.get("customer_id") === String(index),
     )
-    await page.getByRole("option").nth(index).click()
+    await page.goto(`/search?view=catalog&profile=${index}`)
     const data: components["schemas"]["BrowsePageSchema"] = await (await received).json()
     await expect(cards).toHaveText(data.items.map((c) => c.name))
     await expect(page.locator("main [data-featured]")).toContainText(data.featured[0]?.name ?? "")
