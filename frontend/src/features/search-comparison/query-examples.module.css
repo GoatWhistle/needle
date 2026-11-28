@@ -39,29 +39,6 @@
   color: var(--text-secondary);
   font-size: var(--font-size-caption);
 }
-.understood {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-8);
-  padding-block: var(--space-8);
-  border-block: var(--hairline) solid var(--border-subtle);
-  font-size: var(--font-size-label);
-}
-.understood > span {
-  color: var(--text-secondary);
-}
-.first {
-  display: grid;
-  grid-template-columns: var(--target-min) minmax(0, 1fr);
-  align-items: center;
-  column-gap: var(--space-12);
-  font-size: var(--font-size-label);
-}
-.thumb {
-  composes: photoMount from "../../shared/styles/compose.module.css";
-  grid-row: span 2;
-  aspect-ratio: 1;
-}
 @media (hover: hover) and (pointer: fine) {
   .query:hover strong {
     text-decoration: underline;

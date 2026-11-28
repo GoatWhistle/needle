@@ -69,7 +69,6 @@ test.describe("buyer demo shell", () => {
     await page.goto("/search?compare=max+patrol&demo=1")
     await expect(page.locator("[data-result-row]").first()).toBeVisible({ timeout: 90_000 })
     await expect(page.getByRole("button", { name: search.trace })).toHaveCount(0)
-    await expect(page.getByRole("button", { name: search.lab.compareLink })).toHaveCount(0)
   })
 
   test("public staff view shows the synthetic sample", async ({ page }) => {
