@@ -102,6 +102,8 @@ def candidates(
         }
         functional_words = {w for w in functional_words if not w.isdigit()}
     os_names = {"ос", "os", "linux", "windows", "unix"}
+    server_words = {"server", "сервер"}
+    server_primary = primary is not None and bool(server_words.intersection(lex.names[primary.id]))
     ids = set(retrieved) | category_ids | related | task_ids | vendor_ids
     for word in words:
         ids.update(lex.words.get(word, ()))
@@ -135,6 +137,8 @@ def candidates(
                 and bool(os_names.intersection(name))
             )
             if primary.product_type != f.product_type or addon_mismatch(primary, f):
+                continue
+            if server_primary and not (f.server_edition or server_words.intersection(name)):
                 continue
             if not (
                 shared_name
