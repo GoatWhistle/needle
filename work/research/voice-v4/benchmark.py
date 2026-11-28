@@ -1,15 +1,24 @@
 import argparse
 import json
+import platform
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from datetime import datetime
+from functools import partial
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
 from api import Response, search, transcribe
-from resources import counters, machine
+from resources import (
+    ResourceCounters,
+    counters,
+    machine,
+    native_counters,
+    native_machine,
+)
 from scoring import SpeechScore, compare_search, latency, missed_brands, score
 
 DIRECTORY = Path(__file__).resolve().parent
@@ -56,20 +65,20 @@ class Observation:
     missed_brands: list[str]
     speech_cpu_ms: float
     speech_rss_kib: int
-    speech_peak_rss_kib: int
-    cgroup_memory_bytes: int
+    speech_peak_rss_kib: int | None
+    cgroup_memory_bytes: int | None
 
 
 def measure(
     client: httpx.Client,
     query: Query,
     clip: Path,
-    container: str,
+    read_counters: Callable[[], ResourceCounters],
     brands: dict[str, dict[str, list[str]]],
 ) -> Observation:
-    before = counters(container)
+    before = read_counters()
     response = transcribe(client, clip)
-    after = counters(container)
+    after = read_counters()
     cpu_delta = after.cpu_us - before.cpu_us
     if cpu_delta < 0:
         raise RuntimeError("Speech CPU counters reset during the evaluation")
@@ -92,7 +101,7 @@ def measure(
         if valid and isinstance(raw, str)
         else [],
         speech_cpu_ms=cpu_delta / 1_000,
-        speech_rss_kib=after.rss_kib,
+        speech_rss_kib=max(before.rss_kib, after.rss_kib),
         speech_peak_rss_kib=after.peak_rss_kib,
         cgroup_memory_bytes=after.cgroup_memory_bytes,
     )
@@ -133,9 +142,23 @@ def summarize(observations: list[Observation]) -> dict[str, object]:
         ),
         "asr_client_ms": latency([row.recognition.client_ms for row in recognized]),
         "speech_cpu_ms": latency([row.speech_cpu_ms for row in recognized]),
-        "max_rss_kib": max(row.speech_rss_kib for row in observations),
-        "peak_rss_kib": max(row.speech_peak_rss_kib for row in observations),
-        "max_cgroup_memory_bytes": max(row.cgroup_memory_bytes for row in observations),
+        "max_sampled_rss_kib": max(row.speech_rss_kib for row in observations),
+        "peak_rss_kib": max(
+            (
+                row.speech_peak_rss_kib
+                for row in observations
+                if row.speech_peak_rss_kib is not None
+            ),
+            default=None,
+        ),
+        "max_cgroup_memory_bytes": max(
+            (
+                row.cgroup_memory_bytes
+                for row in observations
+                if row.cgroup_memory_bytes is not None
+            ),
+            default=None,
+        ),
     }
 
 
@@ -144,7 +167,10 @@ def main() -> None:
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--sample", choices=["synthetic", "human"], required=True)
     parser.add_argument("--stand", choices=["provisional", "canonical"], required=True)
-    parser.add_argument("--speech-container", required=True)
+    speech = parser.add_mutually_exclusive_group(required=True)
+    speech.add_argument("--speech-container")
+    speech.add_argument("--speech-pid", type=int)
+    parser.add_argument("--native-threads", type=int, default=2)
     parser.add_argument("--clips", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -155,6 +181,14 @@ def main() -> None:
         or base.username
     ):
         parser.error("--base-url must be an HTTP loopback origin")
+    if args.speech_pid is not None and (
+        platform.system() != "Darwin"
+        or args.stand != "provisional"
+        or min(args.speech_pid, args.native_threads) <= 0
+    ):
+        parser.error(
+            "--speech-pid requires a positive PID and thread count on a provisional macOS stand"
+        )
     cases = queries()
     clips = [args.clips / f"{case.id}.webm" for case in cases]
     missing = [clip.name for clip in clips if not clip.is_file()]
@@ -162,7 +196,13 @@ def main() -> None:
         parser.error(f"Missing voice inputs {', '.join(missing)}")
 
     brands = brand_spellings()
-    metadata = machine(args.speech_container)
+    read_counters: Callable[[], ResourceCounters]
+    if args.speech_pid is None:
+        metadata = machine(args.speech_container)
+        read_counters = partial(counters, args.speech_container)
+    else:
+        metadata = native_machine(args.speech_pid, args.native_threads)
+        read_counters = partial(native_counters, args.speech_pid)
     timestamp = datetime.now().astimezone().isoformat()
     with httpx.Client(base_url=args.base_url, timeout=15, trust_env=False) as client:
         warmup = transcribe(client, FIXTURE, "audio/wav")
@@ -171,7 +211,7 @@ def main() -> None:
                 f"Speech warmup failed with {warmup.status} {warmup.code}"
             )
         observations = [
-            measure(client, case, clip, args.speech_container, brands)
+            measure(client, case, clip, read_counters, brands)
             for case, clip in zip(cases, clips, strict=True)
         ]
     result = {

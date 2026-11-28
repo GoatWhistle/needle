@@ -4,6 +4,9 @@ Run from the repository root with a voice-ready loopback stand. The protocol is 
 [validation-plan.md](../../../docs/validation-plan.md#голосовой-поиск-прогон-v4).
 The commands require the speech Python dev environment, the frontend Playwright dependencies,
 Chromium and FFmpeg. Use `canonical` as the stand label when running the built release image.
+For a provisional native macOS run use `--speech-pid <uvicorn-pid> --native-threads 2`
+in place of `--speech-container` and set the stand label to `provisional`. The native runner
+uses `ps` cumulative CPU and sampled RSS. It leaves kernel peak RSS and cgroup memory unset.
 
 ## Original microphone files
 

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import httpx
 from api import search, transcribe
-from resources import ResourceCounters, parse_counters
+from resources import ResourceCounters, parse_counters, parse_native_counters
 from scoring import SearchResult
 
 
@@ -65,3 +65,19 @@ class ApiEvaluationTests(unittest.TestCase):
             "VmRSS:\t155672 kB\n400000001\n"
         )
         self.assertEqual(counters, ResourceCounters(150212, 155672, 190878, 400000001))
+
+    def test_native_ps_counters_measure_cumulative_cpu_and_only_current_rss(
+        self,
+    ) -> None:
+        self.assertEqual(
+            parse_native_counters(" 0:12.34  155672"),
+            ResourceCounters(12_340_000, 155672, None, None),
+        )
+        self.assertEqual(
+            parse_native_counters("1:02:03.45 70"),
+            ResourceCounters(3_723_450_000, 70, None, None),
+        )
+
+    def test_invalid_native_process_counters_fail_clearly(self) -> None:
+        with self.assertRaisesRegex(ValueError, "macOS speech process counters"):
+            parse_native_counters("")
