@@ -7,7 +7,7 @@
 .form .controls {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) repeat(3, auto);
   align-items: center;
   background: var(--surface-raised);
   border-color: var(--brand-accent);
@@ -27,12 +27,7 @@
 .inputBox.inputBox:focus-within {
   outline: none;
 }
-.controls:has(.clear) input {
-  padding-inline-end: var(--target-min);
-}
 .controls .clear {
-  position: absolute;
-  inset-inline-end: var(--target-min);
   inline-size: var(--target-min);
   min-block-size: var(--target-min);
   padding: 0;

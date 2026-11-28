@@ -1,18 +1,23 @@
 import { useQuery } from "@tanstack/react-query"
-import { useState } from "react"
+import { type ReactNode, type Ref, useState } from "react"
 import { suggest } from "@/entities/catalog"
 import { useErrorText, useFormatters, useTranslation } from "@/shared/i18n"
 import { ErrorState } from "@/shared/ui"
-import { SearchCombobox } from "@/shared/ui/forms/search-combobox/search-combobox"
+import {
+  SearchCombobox,
+  type SearchComboboxHandle,
+} from "@/shared/ui/forms/search-combobox/search-combobox"
 
 interface Props {
+  readonly endSlot?: ReactNode
+  readonly ref?: Ref<SearchComboboxHandle> | undefined
   value: string
   onChange: (value: string) => void
   onSearch: (value: string) => void
   pending: boolean
 }
 
-export function SearchForm({ value, onChange, onSearch, pending }: Props) {
+export function SearchForm({ value, onChange, onSearch, pending, endSlot, ref }: Props) {
   const { t } = useTranslation()
   const format = useFormatters()
   const errorText = useErrorText()
@@ -27,6 +32,8 @@ export function SearchForm({ value, onChange, onSearch, pending }: Props) {
   return (
     <search>
       <SearchCombobox
+        ref={ref}
+        endSlot={endSlot}
         label={t("search:label")}
         placeholder={t("search:placeholder")}
         listLabel={t("search:suggestions")}

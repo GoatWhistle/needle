@@ -1,15 +1,27 @@
 import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { expect, it, vi } from "vitest"
 import copy from "@/shared/i18n/locales/en/search.json"
-import { SearchCombobox } from "@/shared/ui/forms/search-combobox/search-combobox"
+import {
+  SearchCombobox,
+  type SearchComboboxHandle,
+} from "@/shared/ui/forms/search-combobox/search-combobox"
 
-function Probe({ submit }: { submit: (value: string) => void }) {
+function Probe({ submit, voice = false }: { submit: (value: string) => void; voice?: boolean }) {
+  const handle = useRef<SearchComboboxHandle>(null)
   const [open, setOpen] = useState(false)
   const [value, setValue] = useState("ast")
   return (
     <SearchCombobox
+      ref={handle}
+      endSlot={
+        voice && (
+          <button type="button" onClick={() => handle.current?.submitQuery("astra linux")}>
+            {copy.voice.label}
+          </button>
+        )
+      }
       label={copy.label}
       placeholder={copy.placeholder}
       submitLabel={copy.submit}
@@ -57,4 +69,16 @@ it("includes the vendor and price with each suggestion", async () => {
   const suggestion = within(screen.getByRole("option", { name: /Astra A/ }))
   expect(suggestion.getByText("Astra Group")).toBeTruthy()
   expect(suggestion.getByText("100")).toBeTruthy()
+})
+
+it("submits text from the end slot and returns focus to the field with suggestions closed", async () => {
+  const submit = vi.fn()
+  render(<Probe submit={submit} voice />)
+  const field = screen.getByRole("combobox")
+  await userEvent.click(screen.getByRole("button", { name: copy.voice.label }))
+
+  expect(submit).toHaveBeenCalledExactlyOnceWith("astra linux")
+  expect((field as HTMLInputElement).value).toBe("astra linux")
+  expect(document.activeElement).toBe(field)
+  expect(screen.queryByRole("listbox")).toBeNull()
 })

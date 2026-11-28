@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { Link, useLocation, useOutletContext, useSearchParams } from "react-router"
 import { search } from "@/entities/catalog"
@@ -8,10 +8,12 @@ import { CatalogShortcuts } from "@/features/catalog-browse/catalog-shortcuts"
 import { buyerProfileId } from "@/features/catalog-search/buyer-profile"
 import { Results } from "@/features/catalog-search/results"
 import { SearchForm } from "@/features/catalog-search/search-form"
+import { VoiceButton } from "@/features/voice-input"
 import { useDocumentTitle, useErrorText, useTranslation } from "@/shared/i18n"
 import { useModelPreference } from "@/shared/model-preference"
 import { prefersReducedMotion, useLoadingIndicator } from "@/shared/motion"
 import { ErrorState, Icon, ProgressBar, Skeleton } from "@/shared/ui"
+import type { SearchComboboxHandle } from "@/shared/ui/forms/search-combobox/search-combobox"
 import styles from "./search-page.module.css"
 import { SearchStart } from "./search-start"
 
@@ -21,6 +23,7 @@ export function SearchPage() {
   const [params, setParams] = useSearchParams()
   const location = useLocation()
   const searchHost = useOutletContext<HTMLDivElement | null>()
+  const queryControl = useRef<SearchComboboxHandle>(null)
   const term = (params.get("q") ?? "").trim()
   const comparison = (params.get("compare") ?? "").trim().slice(0, 256)
   const literal = params.get("literal") === "1"
@@ -65,7 +68,14 @@ export function SearchPage() {
     })
   }
   const form = (
-    <SearchForm value={value} onChange={setValue} onSearch={submit} pending={result.isFetching} />
+    <SearchForm
+      ref={queryControl}
+      value={value}
+      onChange={setValue}
+      onSearch={submit}
+      pending={result.isFetching}
+      endSlot={<VoiceButton onTranscript={(query) => queryControl.current?.submitQuery(query)} />}
+    />
   )
   const masthead = (
     <div className={styles.panel}>

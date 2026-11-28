@@ -1,4 +1,13 @@
-import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react"
+import {
+  type KeyboardEvent,
+  type ReactNode,
+  type Ref,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react"
 import { useInputModality, useLatched, usePresence, useReducedMotion } from "../../../motion"
 import { Button } from "../../primitives/button/button"
 import { Icon } from "../../primitives/icon/icon"
@@ -13,7 +22,13 @@ function nextOption(key: string, active: number, count: number) {
   return null
 }
 
+export interface SearchComboboxHandle {
+  readonly submitQuery: (query: string) => void
+}
+
 interface Props {
+  readonly endSlot?: ReactNode
+  readonly ref?: Ref<SearchComboboxHandle> | undefined
   value: string
   label: string
   placeholder: string
@@ -42,11 +57,14 @@ export function SearchCombobox({
   onChange,
   onSearch,
   options,
+  endSlot,
+  ref,
 }: Props) {
   const id = useId()
   const formRef = useRef<HTMLFormElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
+  const slotRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(-1)
   const visible = open && options.length > 0
   const input = useInputModality()
@@ -74,16 +92,29 @@ export function SearchCombobox({
     if (bounds.bottom > panel.bottom) list.scrollTop += bounds.bottom - panel.bottom
     if (bounds.top < panel.top) list.scrollTop -= panel.top - bounds.top
   }, [visible, active])
-  function submit(query: string) {
-    if (pending) return
+  function closeOptions() {
+    onOpen(false)
+    setActive(-1)
+  }
+  function closeOptionsForSlot(target: EventTarget) {
+    if (target instanceof Node && slotRef.current?.contains(target)) closeOptions()
+  }
+  function submit(query: string, fromSlot = false) {
+    if (pending && !fromSlot) return
     if (!query.trim()) {
       inputRef.current?.focus()
       return
     }
-    onOpen(false)
-    setActive(-1)
+    if (fromSlot) {
+      onChange(query.trim())
+      inputRef.current?.focus({ preventScroll: true })
+    }
+    closeOptions()
     onSearch(query.trim())
   }
+  useImperativeHandle(ref, () => ({
+    submitQuery: (query) => submit(query.trim().slice(0, maxLength), true),
+  }))
   function navigate(event: KeyboardEvent<HTMLInputElement>) {
     if (event.nativeEvent.isComposing) return
     if (event.key === "Escape" && open) {
@@ -107,7 +138,11 @@ export function SearchCombobox({
       className={styles.form}
       data-instant={instant}
       onKeyDownCapture={input.onKeyDown}
-      onPointerDownCapture={input.onPointerDown}
+      onFocusCapture={(event) => closeOptionsForSlot(event.target)}
+      onPointerDownCapture={(event) => {
+        input.onPointerDown()
+        closeOptionsForSlot(event.target)
+      }}
       onSubmit={(event) => {
         event.preventDefault()
         submit((visible && options[active]?.name) || value)
@@ -158,6 +193,7 @@ export function SearchCombobox({
             <Icon name="close" size="sm" />
           </Button>
         )}
+        {endSlot && <div ref={slotRef}>{endSlot}</div>}
         <Button type="submit" aria-label={submitLabel} pending={pending} className={styles.submit}>
           <Icon name="search" size="sm" />
         </Button>

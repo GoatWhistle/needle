@@ -234,5 +234,16 @@
   },
   "licenseUnknown": "Needs confirmation",
   "noVerifiedOffers": "No verified licences found",
-  "unverifiedOffers": "Offers that need confirmation"
+  "unverifiedOffers": "Offers that need confirmation",
+  "voice": {
+    "label": "Voice search",
+    "asking": "Allow microphone access in your browser.",
+    "started": "Recording started. Press again to stop or press Escape to cancel.",
+    "stop": "Stop recording",
+    "transcribing": "Recording finished. Recognizing speech.",
+    "recognized": "Recognized: {{query}}",
+    "cancelled": "Recording canceled.",
+    "retry": "Record again",
+    "timer": "{{seconds, number}} s"
+  }
 }
