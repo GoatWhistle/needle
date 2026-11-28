@@ -14,6 +14,14 @@ class PostgresLexicon:
     def __init__(self, conn: AsyncConnection[tuple[object, ...]]) -> None:
         self.conn = conn
 
+    async def occupied_keys(self, keys: list[str]) -> set[str]:
+        if not keys:
+            return set()
+        cur = await self.conn.execute(
+            "SELECT normalized FROM synonym WHERE normalized = ANY(%s)", (keys,)
+        )
+        return {str(row[0]) for row in await cur.fetchall()}
+
     async def lock_review(self) -> None:
         await self.conn.execute("SELECT pg_advisory_xact_lock(hashtext('needle.proposal.review'))")
 

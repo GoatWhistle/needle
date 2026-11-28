@@ -144,6 +144,8 @@ work/plan-v5.md - в конце файла промт, восприми как �
 
 ## Current state
 
+- `feat/smart-search` (base `fb0c9db`): analyst review now scopes pending status to a single proposal and checks for occupied dictionary keys before revalidation. Deployed locally; no test runs or review decisions during rollout.
+
 - Exact-name recall and Astra compatibility merged into `feat/smart-search` at `c9726d0` (not pushed). Brands 1с/dr.web/maxpatrol/vmware/kaspersky fixed; vendor check 628→640/661; organizer 10/10, original 54/58, no lost queries; tasks still 13/24. Astra Linux shows «Совместимо по данным вендора» with 6 astra.ru protocols. Cross-sell 37→31 rules. Pilot plan in `docs/pilot.md`. Ruff, mypy, 446 unit, 11 integration, 374 frontend tests passed; stand on 8080 rebuilt and checked in browser. Open: clean 852 non-synthetic `search_log` rows before demo (needs user confirmation); acronis/cisco/veeam absent from feed.
 - Branch inventory at `feat/smart-search` (`ba7aed2`), verified against all four live `origin` heads. Commits absent from every remote branch: `main` 0, `feat/smart-search` 3, `feat/for-server` 8, `feat/cross-sell-rules` 2, `fix/exact-name-recall` 8 and `chore/blind-review` 5. The last two have no branch on `origin`. The current worktree also has uncommitted changes. No follow-up needed.
 

@@ -59,6 +59,9 @@
     "delta": "{{value}} pp"
   },
   "proposals": {
+    "occupied": "This phrase is already in the dictionary",
+    "applying": "Checking the synonym before applying it…",
+    "rejecting": "Saving the decision…",
     "title": "Analyst proposals",
     "observations": "Failed searches in this group: {{count, number}}",
     "cluster": "Queries with target",
