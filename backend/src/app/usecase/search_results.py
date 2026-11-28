@@ -46,6 +46,7 @@ class Product:
     min_price_kopecks: int | None = None
     in_stock: bool | None = None
     role: FillRole | None = None
+    renewal_only: bool = False
     compatibility: CompatibilityProof | None = None
     constraint_checks: tuple[ConstraintCheck, ...] = ()
 

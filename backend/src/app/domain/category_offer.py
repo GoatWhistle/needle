@@ -13,6 +13,8 @@ def offer_serves_scope(match: ScopeMatch, title: str, roles: set[str]) -> bool:
     if match.role is None or len(roles) < 2:
         return True
     markers = {
+        "desktop": {"рабочий", "desktop", "рабочая"},
+        "education": {"образование", "education"},
         "client": {"клиент", "клиентский", "client"},
         "server": {"сервер", "серверный", "server"},
         "gateway": {"шлюз", "gateway"},

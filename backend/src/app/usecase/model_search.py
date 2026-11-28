@@ -91,6 +91,7 @@ class ModelSearch:
                 if id_ in self.catalog.families and self.catalog.families[id_].vendor == vendor
             )
         ids = chain(
+            (intent.family_id,) if intent.family_id and not intent.explicit_replacement else (),
             rule_families[:8],
             scope_ids,
             islice(extras, 16) if not guarded else (),
@@ -119,6 +120,8 @@ class ModelSearch:
         picks = tuple(id_ for id_ in grounded.ids if id_ in eligible)
         if not picks:
             return ModelPlan(rules, fallback="ungrounded")
+        if intent.family_id in rule_families and not intent.explicit_replacement:
+            picks = tuple(dict.fromkeys((intent.family_id, *picks)))
         planned = prioritize(
             candidate_plan,
             picks,

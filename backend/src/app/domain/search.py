@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from app.domain.category_scope import CategoryScope, ScopeMatch
+from app.domain.jargon import JargonDictionary
 from app.domain.license_constraints import LicenseConstraints
 
 type ProductTask = Literal[
@@ -90,6 +91,7 @@ class Intent:
     attributes: tuple[str, ...] = ()
     confidence: float = 0.0
     corrected_query: CorrectedQuery | None = None
+    dictionary_form: str | None = None
     constraints: LicenseConstraints = field(default_factory=LicenseConstraints)
 
 
@@ -115,6 +117,8 @@ class ResultGroup:
     vendor_fallback: VendorFallback | None = None
     candidates: tuple[RankedFamily, ...] = ()
     named_vendor: str | None = None
+    unpriced: tuple[RankedFamily, ...] = ()
+    fill_same_supplier: bool = False
     prefer_three: bool = False
     model_ordered: bool = False
 
@@ -136,3 +140,4 @@ class SearchCatalog:
     categories: dict[int, SearchCategory]
     terms: dict[str, Term] = field(default_factory=dict)
     scopes: tuple[CategoryScope, ...] = ()
+    jargon: JargonDictionary = field(default_factory=JargonDictionary)

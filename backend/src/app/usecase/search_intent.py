@@ -40,6 +40,7 @@ async def resolve_intent(
         normalized=intent.normalized,
         confidence=intent.confidence,
         alias_family=alias_id,
+        dictionary_form=intent.dictionary_form,
         corrections=[asdict(edit) for edit in intent.correction_decisions],
     )
     return intent, correction

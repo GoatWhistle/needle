@@ -187,7 +187,7 @@ class Search:
                 order=buyer.order,
             )
             products = {p.family_id: p for g in groups for p in g.products}
-            count = sum(p.available for p in products.values())
+            count = sum(p.available and p.role != "requested" for p in products.values())
             trace("assembly", available=count, blocks=len(blocks))
             history = {
                 "customer_id": customer_id,
@@ -212,7 +212,9 @@ class Search:
                 engine=engine,
                 intent=intent,
                 corrected_query=correction,
-                absence=scope_absence(intent, count),
+                absence=scope_absence(
+                    intent, count, has_exact=any(p.role == "exact" for p in products.values())
+                ),
                 ambiguous=planned.ambiguous,
                 first_category=planned.first_category,
                 category_vendor=planned.category_vendor,

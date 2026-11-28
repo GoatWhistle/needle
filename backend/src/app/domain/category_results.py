@@ -1,4 +1,7 @@
+from dataclasses import replace
+
 from app.domain.category_intent import capable_families
+from app.domain.category_scope import ScopeMatch
 from app.domain.search import Hit, Intent, PlannedResults, RankedFamily, ResultGroup, SearchCatalog
 from app.domain.supplier_selection import ranked_group
 
@@ -8,6 +11,9 @@ def category_results(intent: Intent, hits: list[Hit], catalog: SearchCatalog) ->
     groups: list[ResultGroup] = []
     for match in intent.scopes:
         ids = capable_families(match, catalog, replacement=intent.explicit_replacement)
+        if match.line is not None:
+            groups.append(line_results(intent, match, ids, scores, catalog))
+            continue
         ranked = [
             RankedFamily(
                 id=i,
@@ -26,7 +32,7 @@ def category_results(intent: Intent, hits: list[Hit], catalog: SearchCatalog) ->
             )
         )
         stocked = [r for r in ranked if catalog.families[r.id].available_count]
-        label = match.id if len(intent.scopes) > 1 else "results"
+        label = match.id if len(intent.scopes) > 1 or intent.dictionary_form else "results"
         if match.missing_name:
             label = "requested_name_absent"
         elif not stocked:
@@ -39,3 +45,39 @@ def category_results(intent: Intent, hits: list[Hit], catalog: SearchCatalog) ->
         requested_family_id=intent.family_id,
         explicit_replacement=intent.explicit_replacement,
     )
+
+
+def line_results(
+    intent: Intent,
+    match: ScopeMatch,
+    ids: tuple[int, ...],
+    scores: dict[int, float],
+    catalog: SearchCatalog,
+) -> ResultGroup:
+    line = match.line
+    assert line is not None
+    preferred = intent.family_id or next(iter(line.family_ids), None)
+    ranked = [
+        RankedFamily(
+            id=fid,
+            verdict="exact" if fid in line.family_ids else "substitute",
+            score=scores.get(fid, 0.0),
+        )
+        for fid in ids
+    ]
+    ranked.sort(
+        key=lambda r: (
+            r.verdict != "exact",
+            r.id != preferred,
+            -r.score,
+            -catalog.families[r.id].popularity,
+            r.id,
+        )
+    )
+    stocked = [r for r in ranked if catalog.families[r.id].available_count]
+    unpriced = tuple(r for r in ranked if not catalog.families[r.id].available_count)[:4]
+    owner = catalog.families[line.family_ids[0]].vendor if line.family_ids else None
+    group = ranked_group(
+        stocked, catalog, owner, label=match.id, fallback=unpriced, fill_same_supplier=True
+    )
+    return replace(group, unpriced=unpriced)

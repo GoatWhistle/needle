@@ -79,7 +79,13 @@ def prioritize(
         ]
         picked = {row.id for row in ranked}
         ranked.extend(row for id_, row in rules.items() if id_ not in picked and id_ in fill_ids)
-        top = select_suppliers(ranked, catalog, group.named_vendor, prefer_three=group.prefer_three)
+        top = select_suppliers(
+            ranked,
+            catalog,
+            group.named_vendor,
+            prefer_three=group.prefer_three,
+            fill_same_supplier=group.fill_same_supplier,
+        )
         groups.append(
             replace(
                 group,

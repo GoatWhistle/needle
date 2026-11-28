@@ -65,6 +65,13 @@
           "source_url": "https://store.softline.ru/drweb/lhw-bk-12m-1-a3-231538/",
           "excerpt": "Dr.Web Security Space (лицензия Комплексная защита на 1 год), 1 ПК",
           "domestic": false
+        },
+        {
+          "family_id": 437421,
+          "role": "workstation",
+          "source_url": "https://ptsecurity.com/products/epp/",
+          "excerpt": "Платформа предотвращения угроз на конечных устройствах.",
+          "domestic": true
         }
       ]
     },
@@ -387,6 +394,20 @@
           "source_url": "https://ascon.ru/products/kompas-3d/",
           "excerpt": "КОМПАС-3D — это российская импортонезависимая система трехмерного проектирования",
           "domestic": true
+        },
+        {
+          "family_id": 189942,
+          "role": "drafting",
+          "source_url": "https://www.autodesk.com/products/autocad/overview.htm",
+          "excerpt": "AutoCAD поддерживает двухмерное черчение и пространственное моделирование.",
+          "domestic": false
+        },
+        {
+          "family_id": 189942,
+          "role": "modeling",
+          "source_url": "https://www.autodesk.com/products/autocad/overview.htm",
+          "excerpt": "AutoCAD поддерживает пространственное моделирование.",
+          "domestic": false
         }
       ]
     },
@@ -477,6 +498,13 @@
           "source_url": "https://store.softline.ru/safib/-535437/",
           "excerpt": "Система удаленного мониторинга и управления версия 7",
           "domestic": false
+        },
+        {
+          "family_id": 46113,
+          "role": "support",
+          "source_url": "https://www.litemanager.ru/",
+          "excerpt": "LiteManager управляет удалённым рабочим столом и используется для техподдержки.",
+          "domestic": true
         }
       ]
     },
@@ -543,6 +571,357 @@
           "source_url": "https://kb.cyberprotect.ru/articles/133",
           "excerpt": "Для восстановления файлов через Проводник Windows на компьютере должна быть установлена программа Кибер Бэкап Старт.",
           "domestic": false
+        },
+        {
+          "family_id": 173615,
+          "role": "backup",
+          "source_url": "https://kb.cyberprotect.ru/backup",
+          "excerpt": "Расширенная редакция резервного копирования и восстановления.",
+          "domestic": true
+        },
+        {
+          "family_id": 442025,
+          "role": "cloud",
+          "source_url": "https://store.softline.ru/cyberprotect/spdbam1-536459/",
+          "excerpt": "Облачное резервное копирование.",
+          "domestic": true
+        }
+      ]
+    },
+    {
+      "id": "operating_systems",
+      "aliases": {
+        "ru": [
+          "операционная система",
+          "настольная ОС",
+          "серверная ОС"
+        ],
+        "en": [
+          "operating system",
+          "desktop OS",
+          "server OS"
+        ]
+      },
+      "category_ids": [
+        2052,
+        2050,
+        445047,
+        5184,
+        222320
+      ],
+      "include_descendants": true,
+      "capabilities": [
+        {
+          "family_id": 286676,
+          "role": "desktop",
+          "source_url": "https://www.microsoft.com/en-us/windows/compare-windows-11-home-vs-pro-versions",
+          "excerpt": "Windows 11 Pro для персональных компьютеров.",
+          "domestic": false
+        },
+        {
+          "family_id": 310176,
+          "role": "desktop",
+          "source_url": "https://www.microsoft.com/en-us/windows/compare-windows-11-home-vs-pro-versions",
+          "excerpt": "Windows 11 Home для персональных компьютеров.",
+          "domestic": false
+        },
+        {
+          "family_id": 121231,
+          "role": "desktop",
+          "source_url": "https://dev.astra.ru/products/astra-linux",
+          "excerpt": "Выпускается для рабочих станций.",
+          "domestic": true
+        },
+        {
+          "family_id": 121231,
+          "role": "server",
+          "source_url": "https://dev.astra.ru/products/astra-linux",
+          "excerpt": "Выпускается для серверов.",
+          "domestic": true
+        },
+        {
+          "family_id": 165644,
+          "role": "desktop",
+          "source_url": "https://redos.red-soft.ru/product/red-os/",
+          "excerpt": "Конфигурация для рабочих станций.",
+          "domestic": true
+        },
+        {
+          "family_id": 165644,
+          "role": "server",
+          "source_url": "https://redos.red-soft.ru/product/red-os/",
+          "excerpt": "Серверная конфигурация.",
+          "domestic": true
+        },
+        {
+          "family_id": 407730,
+          "role": "desktop",
+          "source_url": "https://www.basealt.ru/knowledge_base/Alt_Workstation_functional_p11.html",
+          "excerpt": "Комплект приложений для настольных компьютеров.",
+          "domestic": true
+        },
+        {
+          "family_id": 408335,
+          "role": "server",
+          "source_url": "https://www.basealt.ru/alt-server",
+          "excerpt": "Серверная операционная система.",
+          "domestic": true
+        },
+        {
+          "family_id": 403713,
+          "role": "desktop",
+          "source_url": "https://store.softline.ru/ubitech/ubl-com-ulic-ent-reg-l1-bas-1y-488938/",
+          "excerpt": "Лицензия UBLinux Desktop Enterprise.",
+          "domestic": true
+        },
+        {
+          "family_id": 403731,
+          "role": "server",
+          "source_url": "https://store.softline.ru/ubitech/ubl-com-ulic-srv-reg-l1-bas-1y-488951/",
+          "excerpt": "Лицензия UBLinux Server.",
+          "domestic": true
+        },
+        {
+          "family_id": 403754,
+          "role": "education",
+          "source_url": "https://store.softline.ru/ubitech/ubl-edus-ulic-edu-reg-l1-bas-1y-488967/",
+          "excerpt": "Лицензия UBLinux Education для образовательных организаций.",
+          "domestic": true
+        }
+      ]
+    },
+    {
+      "id": "linux_os",
+      "aliases": {
+        "ru": [
+          "дистрибутив Linux"
+        ],
+        "en": [
+          "Linux distribution"
+        ]
+      },
+      "category_ids": [
+        5184,
+        222320
+      ],
+      "include_descendants": true,
+      "capabilities": [
+        {
+          "family_id": 121231,
+          "role": "desktop",
+          "source_url": "https://dev.astra.ru/products/astra-linux",
+          "excerpt": "Выпускается для рабочих станций.",
+          "domestic": true
+        },
+        {
+          "family_id": 121231,
+          "role": "server",
+          "source_url": "https://dev.astra.ru/products/astra-linux",
+          "excerpt": "Выпускается для серверов.",
+          "domestic": true
+        },
+        {
+          "family_id": 165644,
+          "role": "desktop",
+          "source_url": "https://redos.red-soft.ru/product/red-os/",
+          "excerpt": "Конфигурация для рабочих станций.",
+          "domestic": true
+        },
+        {
+          "family_id": 165644,
+          "role": "server",
+          "source_url": "https://redos.red-soft.ru/product/red-os/",
+          "excerpt": "Серверная конфигурация.",
+          "domestic": true
+        },
+        {
+          "family_id": 407730,
+          "role": "desktop",
+          "source_url": "https://www.basealt.ru/knowledge_base/Alt_Workstation_functional_p11.html",
+          "excerpt": "Комплект приложений для настольных компьютеров.",
+          "domestic": true
+        },
+        {
+          "family_id": 408335,
+          "role": "server",
+          "source_url": "https://www.basealt.ru/alt-server",
+          "excerpt": "Серверная операционная система.",
+          "domestic": true
+        },
+        {
+          "family_id": 403713,
+          "role": "desktop",
+          "source_url": "https://store.softline.ru/ubitech/ubl-com-ulic-ent-reg-l1-bas-1y-488938/",
+          "excerpt": "Лицензия UBLinux Desktop Enterprise.",
+          "domestic": true
+        },
+        {
+          "family_id": 403731,
+          "role": "server",
+          "source_url": "https://store.softline.ru/ubitech/ubl-com-ulic-srv-reg-l1-bas-1y-488951/",
+          "excerpt": "Лицензия UBLinux Server.",
+          "domestic": true
+        },
+        {
+          "family_id": 403754,
+          "role": "education",
+          "source_url": "https://store.softline.ru/ubitech/ubl-edus-ulic-edu-reg-l1-bas-1y-488967/",
+          "excerpt": "Лицензия UBLinux Education для образовательных организаций.",
+          "domestic": true
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "aliases": {
+        "ru": [
+          "система управления базами данных"
+        ],
+        "en": [
+          "database management system"
+        ]
+      },
+      "category_ids": [
+        233020,
+        402838
+      ],
+      "include_descendants": true,
+      "capabilities": [
+        {
+          "family_id": 69420,
+          "role": "dbms",
+          "source_url": "https://postgrespro.ru/about/license",
+          "excerpt": "Postgres Pro Enterprise указан как СУБД.",
+          "domestic": true
+        },
+        {
+          "family_id": 69434,
+          "role": "dbms",
+          "source_url": "https://postgrespro.ru/about/license",
+          "excerpt": "Postgres Pro Standard указан как СУБД.",
+          "domestic": true
+        },
+        {
+          "family_id": 115966,
+          "role": "dbms",
+          "source_url": "https://relex.ru/ru/dbms/",
+          "excerpt": "Линтер Бастион управляет реляционными базами данных.",
+          "domestic": true
+        },
+        {
+          "family_id": 116355,
+          "role": "dbms",
+          "source_url": "https://rdb.red-soft.ru/product/subd/",
+          "excerpt": "СУБД общего назначения на основе PostgreSQL.",
+          "domestic": true
+        },
+        {
+          "family_id": 342351,
+          "role": "dbms",
+          "source_url": "https://docs.tantorlabs.ru/tdb/ru/18_4/se/release_18_4_0.html",
+          "excerpt": "Tantor SE является СУБД.",
+          "domestic": true
+        }
+      ]
+    },
+    {
+      "id": "virtualization",
+      "aliases": {
+        "ru": [
+          "платформа виртуализации",
+          "программа для виртуализации"
+        ],
+        "en": [
+          "virtualization platform",
+          "virtualization software"
+        ]
+      },
+      "category_ids": [
+        2500,
+        222321
+      ],
+      "include_descendants": true,
+      "capabilities": [
+        {
+          "family_id": 286855,
+          "role": "platform",
+          "source_url": "https://redvirt.red-soft.ru/base/chasto-zadavaemye-voprosy-faq/obshchie-voprosy/",
+          "excerpt": "Платформа серверной виртуализации.",
+          "domestic": true
+        },
+        {
+          "family_id": 65555,
+          "role": "platform",
+          "source_url": "https://rosa.ru/rosa-virtualization/",
+          "excerpt": "Управление виртуальными машинами и вычислительными узлами.",
+          "domestic": true
+        },
+        {
+          "family_id": 304890,
+          "role": "platform",
+          "source_url": "https://astra.ru/software-services/application-software-astra-group/vm-manager/",
+          "excerpt": "Организация и управление виртуальной инфраструктурой.",
+          "domestic": true
+        },
+        {
+          "family_id": 409875,
+          "role": "platform",
+          "source_url": "https://www.basealt.ru/alt-virtualization",
+          "excerpt": "Редакция PVE для управления виртуальными машинами и контейнерами.",
+          "domestic": true
+        },
+        {
+          "family_id": 234987,
+          "role": "platform",
+          "source_url": "https://wiki.orionsoft.ru/zvirt/3.2/product-guide/",
+          "excerpt": "Управление виртуальной инфраструктурой.",
+          "domestic": true
+        }
+      ]
+    },
+    {
+      "id": "vulnerability_scanning",
+      "aliases": {
+        "ru": [
+          "сканер уязвимостей"
+        ],
+        "en": [
+          "vulnerability scanner"
+        ]
+      },
+      "category_ids": [
+        3656,
+        687
+      ],
+      "include_descendants": true,
+      "capabilities": [
+        {
+          "family_id": 46421,
+          "role": "scanner",
+          "source_url": "https://store.softline.ru/npo-echelon/eshelon-skaner-vs/",
+          "excerpt": "Средство анализа защищённости сетевой инфраструктуры.",
+          "domestic": true
+        },
+        {
+          "family_id": 39170,
+          "role": "scanner",
+          "source_url": "https://prp.su/files/support/rseti/rseti3.0_rukovodstvo_po_ustanovke_i_ekspluatatsii.pdf",
+          "excerpt": "Средство обнаружения уязвимостей сетевых устройств и программ.",
+          "domestic": true
+        },
+        {
+          "family_id": 28574,
+          "role": "scanner",
+          "source_url": "https://ptsecurity.com/products/xspider/",
+          "excerpt": "Сканер уязвимостей сетевых ресурсов.",
+          "domestic": true
+        },
+        {
+          "family_id": 428013,
+          "role": "scanner",
+          "source_url": "https://ptsecurity.com/products/xspider-pro/",
+          "excerpt": "Сканер уязвимостей ИТ-инфраструктуры.",
+          "domestic": true
         }
       ]
     }
