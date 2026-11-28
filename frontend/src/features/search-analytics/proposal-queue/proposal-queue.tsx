@@ -8,7 +8,7 @@ import {
 } from "@/entities/search-analytics"
 import { useAnalysisAttempts } from "@/entities/search-analytics/analysis-attempts"
 import { useErrorText, useTranslation } from "@/shared/i18n"
-import { Button, Disclosure } from "@/shared/ui"
+import { Button, Disclosure, ProgressBar } from "@/shared/ui"
 import { ReportContent } from "../report-content/report-content"
 import { SectionToolbar } from "../section-toolbar/section-toolbar"
 import { AnalysisSteps } from "./analysis-steps"
@@ -51,7 +51,7 @@ export function ProposalQueue({ synthetic, days, filters }: ProposalQueueProps) 
             if (selected.length > 0) selectedAnalysis.mutate(selected)
             else queue.mutate()
           }}
-          disabled={analysis.isPending}
+          pending={analysis.isPending}
         >
           {t(analysis.isPending ? "staff:proposals.analyzing" : "staff:proposals.analyze")}
         </Button>
@@ -62,6 +62,7 @@ export function ProposalQueue({ synthetic, days, filters }: ProposalQueueProps) 
       {selected.length > 0 && (
         <p>{t("staff:failures.selectedForAnalyst", { count: selected.length })}</p>
       )}
+      {analysis.isPending && <ProgressBar label={t("staff:proposals.analyzing")} />}
       <p aria-live="polite" className={styles.feedback}>
         {analysis.isError && errorText(analysis.error)}
         {analysis.isSuccess &&
@@ -84,7 +85,10 @@ export function ProposalQueue({ synthetic, days, filters }: ProposalQueueProps) 
       )}
       {history.isError && <p role="status">{errorText(history.error)}</p>}
       {reviewed?.status === "accepted" && reviewed.synonym_text && (
-        <Link to={`/search?${new URLSearchParams({ q: reviewed.synonym_text })}`}>
+        <Link
+          className={styles.check}
+          to={`/search?${new URLSearchParams({ q: reviewed.synonym_text })}`}
+        >
           {t("staff:proposals.checkQuery", { query: reviewed.synonym_text })}
         </Link>
       )}

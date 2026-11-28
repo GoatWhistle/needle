@@ -81,3 +81,10 @@
   grid-auto-flow: row dense;
   align-items: stretch;
 }
+.check {
+  composes: sectionLink from "../../../shared/styles/compose.module.css";
+  justify-self: start;
+  padding-inline: 0;
+  color: var(--text-accent);
+  text-decoration: underline;
+}

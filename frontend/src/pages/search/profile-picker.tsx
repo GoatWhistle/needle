@@ -14,7 +14,9 @@ export function ProfilePicker() {
   }
   return (
     <div className={styles.profile}>
-      <span className={styles.caption} aria-hidden="true">{t("search:profileLabel")}</span>
+      <span className={styles.caption} aria-hidden="true">
+        {t("search:profileLabel")}
+      </span>
       <BuyerProfile value={buyerProfileId(params)} onChange={change} hideLabel />
     </div>
   )
