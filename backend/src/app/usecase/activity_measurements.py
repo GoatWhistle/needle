@@ -33,7 +33,8 @@ def measurements(
 ) -> ActivityMeasurements:
     def absent(record: SearchRecord) -> bool:
         return (
-            record.synthetic and absent_cases.get(record.trace.get("traffic_case", "")) == record.query
+            record.synthetic
+            and absent_cases.get(record.trace.get("traffic_case", "")) == record.query
         )
 
     times = latency(r.trace.get("duration_ms") for r in records)

@@ -93,7 +93,9 @@ class SearchResult:
             customer_id=self.trace.get("customer_id"),
             engine=self.engine,
             query=self.query,
-            normalized=catalog_key(self.query) if self.intent.constraints.explicit else self.intent.normalized,
+            normalized=catalog_key(self.query)
+            if self.intent.constraints.explicit
+            else self.intent.normalized,
             intent=asdict(self.intent),
             shown_family_ids=list(shown),
             available_count=self.available_count,

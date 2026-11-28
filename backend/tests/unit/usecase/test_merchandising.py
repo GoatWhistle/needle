@@ -167,9 +167,18 @@ class PromotionView(MemoryView):
 def test_matching_promoted_offer_replaces_the_card_and_keeps_the_family_out_of_promotions() -> None:
     cheapest = offer(1, 1, {"Версия": ["Орёл"], "Тип лицензии": ["Полная версия"]}, price=100)
     matched = replace(
-        offer(1, 2, {"Версия": ["Воронеж"], "Тип лицензии": ["Полная версия"]}, price=200, name="Voronezh"), old_price=300
+        offer(
+            1,
+            2,
+            {"Версия": ["Воронеж"], "Тип лицензии": ["Полная версия"]},
+            price=200,
+            name="Voronezh",
+        ),
+        old_price=300,
     )
-    unavailable = offer(1, 3, {"Версия": ["Воронеж"], "Тип лицензии": ["Полная версия"]}, price=50, stock=False)
+    unavailable = offer(
+        1, 3, {"Версия": ["Воронеж"], "Тип лицензии": ["Полная версия"]}, price=50, stock=False
+    )
     other = replace(offer(9, 1, {}, price=150), old_price=250)
     display, view = fixture([cheapest, matched, unavailable, other])
     groups, blocks = asyncio.run(

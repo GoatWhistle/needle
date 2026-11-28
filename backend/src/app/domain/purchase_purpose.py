@@ -147,7 +147,10 @@ def purpose_results(purpose: PurchasePurpose, catalog: SearchCatalog) -> Planned
         )
     ordered.sort(key=lambda r: -r.score)
     group = ranked_group(
-        ordered, catalog, purpose.vendor,
-        vendor_fallback=fallback, prefer_three=purpose.kind == "server",
+        ordered,
+        catalog,
+        purpose.vendor,
+        vendor_fallback=fallback,
+        prefer_three=purpose.kind == "server",
     )
     return PlannedResults(purpose_scoped=True, groups=(group,))
