@@ -118,7 +118,13 @@ Use the existing shared search box (Recommended)
 
 забей, я уверен, что все работает. это не тестируй
 
+work/plan-for-server.md уйди в отдельное ворктри и там делай
+
 ## Current state
+
+- 28.11: Commercial search on `feat/for-server` in `../needle-for-server`. Last product change `00014bf`.
+  S5 completed with 7/7 brief queries and 2/2 controls after cached replay. Stand on port 8280.
+  [S5 results and limitations](../docs/evidence.md#коммерческий-поиск-ранжирует-товары-каталога).
 
 - 28.11: UX audit screenshots and work index committed at `52259c8` on `feat/smart-search`. The owner requested pushing the branch and fast-forwarding `main` to include it. No new product checks were run for the merge.
 
