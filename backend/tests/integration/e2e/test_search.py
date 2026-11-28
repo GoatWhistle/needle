@@ -120,7 +120,8 @@ def test_configured_search_reuses_postgres_task_cache(
         result = first.json()
         assert first_trace["model_selected_ids"]
         assert not result["ambiguous"]
-        assert result["intent"]["scopes"][0]["id"] == "office"
+        scopes = [step for step in first_trace["steps"] if step["name"] == "category_scope"]
+        assert scopes[-1]["matches"][0]["id"] == "office"
         assert result["groups"][0]["products"][0]["product_type"] == "software"
         assert client.get(f"/api/v1/search/{first.json()['search_id']}/trace").status_code == 404
         buyer = client.post("/api/v1/search", json=query)
