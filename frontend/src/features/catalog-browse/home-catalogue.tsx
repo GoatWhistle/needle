@@ -36,9 +36,6 @@ export function HomeCatalogue({
     <section className={styles.section} aria-labelledby="home-catalogue">
       <div className={styles.heading}>
         <SectionHeader id="home-catalogue" title={t("search:start.selection")} />
-        <Link className={styles.catalogLink} to={catalogUrl} viewTransition>
-          {t("search:start.catalogue")} <Icon name="arrow-right" size="sm" />
-        </Link>
       </div>
       {waiting && (
         <ul className={styles.list} data-loading={loading} aria-hidden="true">
@@ -82,6 +79,9 @@ export function HomeCatalogue({
       {!waiting && page && !products.length && (
         <EmptyState title={t("search:catalogEmpty")} icon="empty" />
       )}
+      <Link className={styles.catalogLink} to={catalogUrl} viewTransition>
+        {t("search:start.catalogue")} <Icon name="arrow-right" size="sm" />
+      </Link>
     </section>
   )
 }

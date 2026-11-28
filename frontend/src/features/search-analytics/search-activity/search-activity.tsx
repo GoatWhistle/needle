@@ -66,6 +66,7 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
             <ActivityReport
               filters={{ days, synthetic, engine }}
               metrics={data}
+              takenAt={metrics.dataUpdatedAt}
               comparison={synthetic && <SyntheticComparison days={days} />}
             />
           )}

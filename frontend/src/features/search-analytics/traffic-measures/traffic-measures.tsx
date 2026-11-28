@@ -20,11 +20,13 @@ function difference(metrics: SearchMetrics, baseline: SearchMetrics | undefined)
 interface Props {
   readonly metrics: SearchMetrics
   readonly baseline: SearchMetrics | undefined
+  readonly days: number
+  readonly takenAt: number
 }
 
-export function TrafficMeasures({ metrics: m, baseline: b }: Props) {
+export function TrafficMeasures({ metrics: m, baseline: b, days, takenAt }: Props) {
   const { t } = useTranslation()
-  const { percent, number, money } = useFormatters()
+  const { percent, number, money, date } = useFormatters()
   const obs = m.measurements
   const missing = t("staff:notMeasured")
   const failures = fraction(m.failed, m.failures_measured)
@@ -40,60 +42,74 @@ export function TrafficMeasures({ metrics: m, baseline: b }: Props) {
         : t(delta < 0 ? "staff:quality.lower" : "staff:quality.higher", {
             points: number(Math.abs(delta), 1),
           })
-  const measures = [
-    [
-      t("staff:traffic.failed"),
-      failures === null ? missing : percent(failures, 1),
-      t("staff:quality.observed", { count: m.failures_measured }),
+  const sample = (count: number) => t("staff:kpi.sample", { count, days, date: date(takenAt) })
+  const headline = [
+    {
+      label: t("staff:traffic.failed"),
+      value: failures === null ? missing : percent(failures, 1),
+      detail: sample(m.failures_measured),
       change,
-    ],
-    [
-      t("staff:activity.empty"),
-      empty === null ? missing : percent(empty, 1),
-      t("staff:quality.observed", { count: m.searches }),
-    ],
-    [
-      t("staff:evaluation.fourAvailable"),
-      four === null ? missing : percent(four, 1),
-      t("staff:quality.observed", { count: m.shortfalls_measured }),
-    ],
-    [
-      t("staff:quality.latency"),
-      obs.p50_ms === null || obs.p95_ms === null
-        ? missing
-        : t("staff:quality.milliseconds", {
-            p50: number(obs.p50_ms, 0),
-            p95: number(obs.p95_ms, 0),
-          }),
-      t("staff:quality.latencySample", { count: obs.latency_measured }),
-    ],
-    [
-      t("staff:quality.modelShare"),
-      model === null ? missing : percent(model, 1),
-      t("staff:quality.observed", { count: obs.model_measured }),
-    ],
-    [
-      t("staff:quality.cost"),
-      obs.cost_per_thousand_rub === null ? missing : money(obs.cost_per_thousand_rub, "RUB"),
-      t("staff:quality.costSample", { count: obs.cost_measured }),
-    ],
+    },
+    {
+      label: t("staff:activity.empty"),
+      value: empty === null ? missing : percent(empty, 1),
+      detail: sample(m.searches),
+    },
+    {
+      label: t("staff:kpi.enough"),
+      value: four === null ? missing : percent(four, 1),
+      detail: sample(m.shortfalls_measured),
+    },
+    {
+      label: t("staff:kpi.speed"),
+      value:
+        obs.p95_ms === null
+          ? missing
+          : t("staff:kpi.milliseconds", { value: number(obs.p95_ms, 0) }),
+      detail: sample(obs.latency_measured),
+      change: null,
+      note: obs.p50_ms === null ? null : t("staff:kpi.speedNote", { value: number(obs.p50_ms, 0) }),
+    },
   ]
   return (
-    <dl className={styles.grid}>
-      {measures.map(([label, value, detail, comparison]) => (
-        <div key={label} className={styles.metric}>
-          <dt>{label}</dt>
+    <div className={styles.measures}>
+      <dl className={styles.grid}>
+        {headline.map((measure) => (
+          <div key={measure.label} className={styles.metric}>
+            <dt>{measure.label}</dt>
+            <dd>
+              <strong>{measure.value}</strong>
+              {measure.change && (
+                <b data-direction={delta === 0 ? "neutral" : (delta ?? 0) < 0 ? "better" : "worse"}>
+                  {measure.change}
+                </b>
+              )}
+              {measure.note && <span>{measure.note}</span>}
+              <small>{measure.detail}</small>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <dl className={styles.secondary}>
+        <div>
+          <dt>{t("staff:quality.modelShare")}</dt>
           <dd>
-            <strong>{value}</strong>
-            <small>{detail}</small>
-            {comparison && (
-              <b data-direction={delta === 0 ? "neutral" : (delta ?? 0) < 0 ? "better" : "worse"}>
-                {comparison}
-              </b>
-            )}
+            <strong>{model === null ? missing : percent(model, 1)}</strong>
+            <small>{t("staff:quality.observed", { count: obs.model_measured })}</small>
           </dd>
         </div>
-      ))}
-    </dl>
+        <div>
+          <dt>{t("staff:quality.cost")}</dt>
+          <dd>
+            <strong>
+              {obs.cost_per_thousand_rub === null
+                ? missing
+                : money(obs.cost_per_thousand_rub, "RUB")}
+            </strong>
+            <small>{t("staff:quality.costSample", { count: obs.cost_measured })}</small>
+          </dd>
+        </div>
+      </dl>
+    </div>
   )
 }

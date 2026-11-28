@@ -15,7 +15,7 @@ for (const width of [390, 1440]) {
     })
     await page.goto("/search?q=microsoft%20office")
     const field = page.getByRole("combobox", { name: ru.label })
-    const articles = page.getByRole("article")
+    const articles = page.locator("[data-result-row]")
     const first = articles.first()
     await expect(first).toBeVisible()
     const store = first.getByRole("link", { name: ru.store })
@@ -32,11 +32,13 @@ for (const width of [390, 1440]) {
     expect(new Set(cards.map((card) => card.y)).size).toBe(4)
     const cover = await first.locator("img").boundingBox()
     const title = await first.getByRole("heading").boundingBox()
-    expect(cover?.width).toBeGreaterThan(40)
+    expect(cover?.width).toBeGreaterThan(width === 390 ? 32 : 40)
     expect(cover && cover.x + cover.width).toBeLessThan(title?.x ?? 0)
     if (width === 1440) {
       const priceColumns = await articles.evaluateAll((items) =>
-        items.slice(0, 4).map((item) => item.querySelector("strong")?.getBoundingClientRect().x),
+        items
+          .slice(0, 4)
+          .map((item) => item.querySelector("strong")?.getBoundingClientRect().right),
       )
       expect(new Set(priceColumns).size).toBe(1)
     }
@@ -63,7 +65,7 @@ test("an unavailable named product stays ahead of four visible alternatives", as
     localStorage.setItem("needle.use-model", "false")
   })
   await page.goto("/search?q=autocad")
-  const cards = page.getByRole("article")
+  const cards = page.locator("[data-result-row]")
   await expect(cards.first().getByText(ru.outStock, { exact: true })).toBeVisible()
   await expect(cards.nth(4)).toBeVisible()
   const positions = await cards.evaluateAll((items) =>

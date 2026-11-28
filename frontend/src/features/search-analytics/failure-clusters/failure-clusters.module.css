@@ -2,39 +2,88 @@
   display: grid;
   align-content: start;
   gap: var(--space-12);
+  min-inline-size: 0;
 }
-.clusters {
-  list-style: none;
-  padding: 0;
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-12);
 }
-.clusters li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+.action {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-8);
-  padding-block: var(--space-12);
-  border-block-start: var(--hairline) solid var(--border-subtle);
+  gap: var(--space-12);
 }
-.clusters a {
-  color: var(--text-accent);
-  overflow-wrap: anywhere;
+.selected {
+  composes: secondaryText from "../../../shared/styles/compose.module.css";
 }
-.clusters small {
-  display: block;
+.feedback:empty {
+  display: none;
+}
+.table {
+  composes: table ruled from "../report-content/report-content.module.css";
+}
+.table :is(th, td) {
+  padding: var(--space-4) var(--space-8);
+}
+.table thead th {
   color: var(--text-secondary);
+  background: var(--surface-sunken);
 }
-.clusters .demand {
+.table .pick {
+  inline-size: var(--space-64);
+}
+.pick label {
+  justify-content: center;
+  min-inline-size: var(--target-min);
+}
+.query {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  color: var(--text-accent);
+}
+.count {
+  font-variant-numeric: var(--font-numeric);
+}
+.table .reason[data-demand="true"] {
   color: var(--text-warning);
 }
-.feedback {
-  grid-column: 1 / -1;
-}
-.feedback a {
-  display: block;
-}
-@media (max-width: 30rem) {
-  .clusters li {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
+@media (max-width: 47.99rem) {
+  .table thead tr,
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: var(--space-48) minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .table thead th:nth-last-child(-n + 3) {
+    display: none;
+  }
+  .table tbody tr {
+    border-block-end: var(--hairline) solid var(--border-subtle);
+  }
+  .table tbody :is(th, td) {
+    border: 0;
+  }
+  .table .pick {
+    grid-area: 1 / 1 / span 2;
+    inline-size: auto;
+  }
+  .term {
+    grid-area: 1 / 2;
+  }
+  .count {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+  .reason {
+    grid-area: 2 / 2;
+  }
+  .state {
+    grid-area: 2 / 3;
+    justify-self: end;
   }
 }

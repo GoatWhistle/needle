@@ -67,7 +67,7 @@ it("uses comparable synthetic samples for the BM25 delta and preserves unmeasure
   const instance = createI18n("en")
   const subject = (baseline: SearchMetrics) => (
     <LocaleProvider instance={instance}>
-      <TrafficMeasures metrics={base} baseline={baseline} />
+      <TrafficMeasures metrics={base} baseline={baseline} days={7} takenAt={0} />
     </LocaleProvider>
   )
   const rendered = render(subject({ ...base, failed: 5 }))
@@ -75,4 +75,43 @@ it("uses comparable synthetic samples for the BM25 delta and preserves unmeasure
   expect(screen.getByText("No measurement")).toBeTruthy()
   rendered.rerender(subject({ ...base, searches: 12, failed: 5 }))
   expect(screen.queryByText(/percentage points/)).toBeNull()
+})
+
+it("leads with four headline numbers, each carrying its own sample", () => {
+  render(
+    <LocaleProvider instance={createI18n("en")}>
+      <TrafficMeasures
+        metrics={{
+          searches: 72,
+          empty: 11,
+          shortfalls: 40,
+          shortfalls_measured: 72,
+          failures_measured: 72,
+          failed: 19,
+          reformulations: 0,
+          abandoned_failures: 0,
+          orders: 0,
+          top_queries: [],
+          failures: [],
+          measurements: {
+            p50_ms: 125,
+            p95_ms: 443,
+            latency_measured: 70,
+            model_searches: 0,
+            model_measured: 72,
+            cost_per_thousand_rub: 0,
+            cost_measured: 72,
+            absent_searches: 4,
+            clusters: [],
+          },
+        }}
+        baseline={undefined}
+        days={7}
+        takenAt={Date.UTC(2026, 10, 28, 12)}
+      />
+    </LocaleProvider>,
+  )
+  expect(screen.getByText("26.4%")).toBeTruthy()
+  expect(screen.getByText("443 ms")).toBeTruthy()
+  expect(screen.getByText("Searches: 70. Days: 7. Taken: 28 November 2026")).toBeTruthy()
 })

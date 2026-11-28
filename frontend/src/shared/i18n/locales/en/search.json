@@ -1,37 +1,26 @@
 {
   "start": {
     "title": "Software and hardware",
-    "store": "Softline Store",
     "catalogue": "Full catalogue",
     "selection": "Products from the catalogue",
     "catalogButton": "Catalogue",
     "requestPrice": "Request a quote",
-    "business": "Business customers",
-    "contacts": "Contact Softline",
-    "delivery": "Payment and delivery",
-    "tryNeedle": "How search reads your query"
+    "tryNeedle": "How search reads your query",
+    "store": "Softline Store"
   },
   "lab": {
-    "title": "Query breakdown",
-    "example": "Select a query type",
     "labels": {
       "layout": "Keyboard layout",
+      "capacity": "Seat count",
       "server": "Two meanings",
-      "edition": "Edition",
-      "custom": "My query"
+      "edition": "Edition"
     },
     "queries": {
       "layout": "rfcgthcrbq",
+      "capacity": "antivirus for 50 computers",
       "server": "server",
-      "edition": "Astra Linux Voronezh"
+      "edition": "astra linux voronezh"
     },
-    "baseline": "Keyword search (BM25)",
-    "smart": "Needle smart search",
-    "open": "Open full results",
-    "input": "Original query",
-    "recognized": "Corrected to",
-    "replay": "Replay keyboard correction",
-    "interpreted": "First result in",
     "compareLink": "Compare with BM25"
   },
   "title": "Catalogue search",
@@ -49,9 +38,6 @@
   "suggestError": "Suggestions could not load",
   "searchError": "Search could not finish",
   "clickError": "The store visit could not be recorded",
-  "exact": "Exact match",
-  "substitute": "Alternative",
-  "alternative": "Alternative",
   "inStock": "In stock",
   "outStock": "Out of stock",
   "store": "Open in Softline",
@@ -63,7 +49,6 @@
   "synthetic": "Popularity and margin are synthetic ranking inputs. Prices and availability come from the catalogue.",
   "clarify": "Narrow your results",
   "all": "All groups",
-  "shortfall": "Missing priced matches or substitutes to reach four: {{count, number}}.",
   "empty": "No products found",
   "emptyHint": "Try a vendor name or remove one of your requirements.",
   "promotion": "Special offers",
@@ -85,7 +70,6 @@
   "available": "Available: {{count, number}}",
   "blocks": "Recommendation blocks: {{count, number}}",
   "candidates": "Candidates: {{count, number}}",
-  "complementRole": "Compatible addition",
   "compatOs": "Operating system",
   "compatPlatform": "Platform",
   "compatVersion": "Version",
@@ -136,11 +120,6 @@
   "catalogScope": "Software, licences and hardware",
   "personalOrder": "Categories and vendors from this profile’s purchases are shown first.",
   "personalPrice": "Prices are sorted across the catalogue. Ties favour categories and vendors from this profile’s purchases.",
-  "backToCatalog": "Back to catalogue",
-  "correctedHeading": "Showing results for “{{query}}”",
-  "correctLayout": "Keyboard layout corrected",
-  "correctTransliteration": "Transliteration recognised",
-  "correctSpelling": "Spelling corrected",
   "searchLiteral": "Search for “{{query}}”",
   "unavailableReplacements": "{{name}} is currently unavailable. Closest alternatives include {{alternatives}}.",
   "unavailableSought": "{{name}} is currently unavailable.",
@@ -158,7 +137,6 @@
   "exactMatches_other": "{{count, number}} exact matches",
   "alternateMatches_one": "{{count, number}} alternative",
   "alternateMatches_other": "{{count, number}} alternatives",
-  "resultsSummary": "{{total}}, including {{matches}}",
   "offerFactKeys": {
     "edition": "Edition,Version,Protection level,Support level",
     "term": "Term,Duration,Validity period",
@@ -193,11 +171,6 @@
   "moreVariants": "Show more",
   "variantNumber": "Offer {{id, number}}",
   "lowestPriceFirst": "Lowest price first",
-  "offerColumns": {
-    "product": "Product",
-    "offer": "Catalogue offer",
-    "price": "Price"
-  },
   "familyStart": "Variants from {{price}}",
   "campaign": {
     "office": {
@@ -211,8 +184,6 @@
       "query": "Astra Linux Voronezh"
     }
   },
-  "licenseConditions": "Licence requirements",
-  "defaultPurchase": "New standalone licence by default",
   "purchaseModes": {
     "new": "New licence",
     "renewal": "Renewal",
@@ -222,19 +193,58 @@
     "support": "Technical support"
   },
   "capacity": {
-    "device_one": "At least {{count}} device",
-    "device_other": "At least {{count}} devices",
-    "user_one": "At least {{count}} user",
-    "user_other": "At least {{count}} users"
+    "device_one": "at least {{count}} device",
+    "device_other": "at least {{count}} devices",
+    "user_one": "at least {{count}} user",
+    "user_other": "at least {{count}} users"
   },
   "licenseFields": {
     "purchase": "Licence type",
     "device": "Device count",
     "user": "User count"
   },
-  "licenseUnknown": "Needs confirmation",
   "noVerifiedOffers": "No verified licences found",
-  "unverifiedOffers": "Offers that need confirmation",
+  "unverifiedOffers": "To be confirmed",
+  "suggestEmpty": "No suggestions. Press Enter to search the whole catalogue.",
+  "suggestLoading": "Looking for suggestions",
+  "reason": {
+    "exact": "Fits your query",
+    "replacement": "Alternative product",
+    "replacementFor": "Alternative to {{name}}",
+    "alternative": "Similar option",
+    "complement": "Complements it"
+  },
+  "understood": {
+    "label": "Read as",
+    "layout": "keyboard layout fixed",
+    "transliteration": "transliteration read",
+    "spelling": "typo fixed",
+    "ambiguous": "two meanings, pick a group below",
+    "meanings": "two meanings"
+  },
+  "found": {
+    "one": "Found {{matches}}.",
+    "both": "Found {{exact}} and {{alternatives}}.",
+    "similarBelow": "Similar options are below."
+  },
+  "conditionsUnknown": "terms to be confirmed",
+  "conditionsMismatch": "Does not match: {{fields}}",
+  "unverifiedCount": "To be confirmed ({{count, number}})",
+  "split": {
+    "title": "Engine comparison",
+    "engine": "Engine",
+    "smart": "Needle",
+    "baseline": "BM25",
+    "method": "Both engines answer without the language model and the query is not logged.",
+    "corrected": "Corrected to “{{query}}”",
+    "count_one": "{{count, number}} product",
+    "count_other": "{{count, number}} products"
+  },
+  "traceLicence": "Licence condition check",
+  "traceOther": "Additional step",
+  "verifiedChecks": "Conditions confirmed: {{count, number}}",
+  "unknownChecks": "Conditions without data: {{count, number}}",
+  "mismatchChecks": "Conditions not met: {{count, number}}",
   "voice": {
     "label": "Voice search",
     "asking": "Allow microphone access in your browser.",

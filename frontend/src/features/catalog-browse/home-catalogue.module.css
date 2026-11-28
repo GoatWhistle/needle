@@ -17,7 +17,7 @@
 }
 .catalogLink {
   composes: sectionLink from "../../shared/styles/compose.module.css";
-  flex-shrink: 0;
+  justify-self: center;
   padding-inline: var(--space-4);
   font-size: var(--font-size-label);
   color: var(--text-accent);

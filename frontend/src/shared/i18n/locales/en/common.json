@@ -10,8 +10,9 @@
   "shell": {
     "skip": "Skip to content",
     "staff": "Store workspace",
-    "demo": "Menu",
-    "buyer": "Back to store"
+    "buyer": "Back to store",
+    "menu": "Menu",
+    "sections": "Site sections"
   },
   "action": {
     "retry": "Try again",
@@ -55,5 +56,17 @@
     "unavailable": "Rules only on this server",
     "checking": "Checking connection",
     "statusError": "Status unavailable"
+  },
+  "demo": {
+    "label": "How search works",
+    "hint": "Show the trace, comparison and controls"
+  },
+  "footer": {
+    "categories": "Categories",
+    "business": "For businesses",
+    "delivery": "Payment and delivery",
+    "contacts": "Contact Softline",
+    "quote": "Request a quote",
+    "about": "Needle searches the Softline Store catalogue: software, licences and hardware. Orders are placed on the supplier site."
   }
 }

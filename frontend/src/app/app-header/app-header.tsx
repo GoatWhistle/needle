@@ -1,13 +1,11 @@
 import type { Ref } from "react"
 import { Link, useMatch, useSearchParams } from "react-router"
 import { buyerProfileId } from "@/features/catalog-search/buyer-profile"
-import { LocaleSwitch } from "@/features/locale-switch"
-import { ThemeSwitch } from "@/features/theme-switch"
 import { useTranslation } from "@/shared/i18n"
 import { useTheme } from "@/shared/theme"
 import { Icon } from "@/shared/ui"
 import styles from "./app-header.module.css"
-import { DemoMenu } from "./demo-menu"
+import { StoreMenu } from "./store-menu"
 
 export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElement> }) {
   const { t } = useTranslation()
@@ -53,15 +51,18 @@ export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElemen
           >
             {t("search:start.requestPrice")} <Icon name="external-link" size="sm" />
           </a>
-          <DemoMenu />
+          <Link to="/staff" className={styles.staff} viewTransition>
+            <Icon name="activity-chart" size="sm" />
+            {t("common:shell.staff")}
+          </Link>
+          <StoreMenu catalog={catalog} />
         </>
       ) : (
         <div className={styles.controls}>
           <Link to={home} className={styles.utility}>
             <Icon name="search" size="sm" /> {t("common:shell.buyer")}
           </Link>
-          <LocaleSwitch compact />
-          <ThemeSwitch compact />
+          <StoreMenu catalog={null} />
         </div>
       )}
     </header>

@@ -13,6 +13,7 @@ import { Button } from "../../primitives/button/button"
 import { Icon } from "../../primitives/icon/icon"
 import { TextField } from "../text-field/text-field"
 import styles from "./search-combobox.module.css"
+import { type Suggestion, SuggestionList } from "./suggestion-list"
 
 function nextOption(key: string, active: number, count: number) {
   if (key === "Home") return 0
@@ -41,7 +42,8 @@ interface Props {
   onOpen: (value: boolean) => void
   onChange: (value: string) => void
   onSearch: (query: string) => void
-  options: readonly { id: number; name: string; vendor: string; detail: string }[]
+  options: readonly Suggestion[]
+  notice?: ReactNode
 }
 export function SearchCombobox({
   value,
@@ -59,6 +61,7 @@ export function SearchCombobox({
   options,
   endSlot,
   ref,
+  notice,
 }: Props) {
   const id = useId()
   const formRef = useRef<HTMLFormElement>(null)
@@ -66,11 +69,13 @@ export function SearchCombobox({
   const listRef = useRef<HTMLDivElement>(null)
   const slotRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(-1)
-  const visible = open && options.length > 0
+  const expanded = open && options.length > 0
+  const visible = expanded || (open && Boolean(notice))
   const input = useInputModality()
-  const instant = useReducedMotion() || input.instant || (open && !options.length)
+  const instant = useReducedMotion() || input.instant
   const presence = usePresence(visible, "--dur-fast-exit", instant)
   const shown = useLatched(options, visible)
+  const shownNotice = useLatched(notice, visible)
   useEffect(() => {
     if (!open) return
     function dismiss(event: PointerEvent) {
@@ -85,7 +90,7 @@ export function SearchCombobox({
   }, [open, onOpen, input.onPointerDown])
   useEffect(() => {
     const list = listRef.current
-    const item = list?.children[active]
+    const item = list?.querySelectorAll('[role="option"]')[active]
     if (!visible || !list || !item) return
     const bounds = item.getBoundingClientRect()
     const panel = list.getBoundingClientRect()
@@ -125,7 +130,7 @@ export function SearchCombobox({
     }
     const arrow = ["ArrowDown", "ArrowUp"].includes(event.key)
     if (!open && arrow) onOpen(true)
-    if (!options.length || (!visible && !arrow)) return
+    if (!options.length || (!expanded && !arrow)) return
     const next = nextOption(event.key, active, options.length)
     if (next !== null) {
       event.preventDefault()
@@ -145,7 +150,7 @@ export function SearchCombobox({
       }}
       onSubmit={(event) => {
         event.preventDefault()
-        submit((visible && options[active]?.name) || value)
+        submit((expanded && options[active]?.name) || value)
       }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -164,9 +169,9 @@ export function SearchCombobox({
           role="combobox"
           autoComplete="off"
           aria-autocomplete="list"
-          aria-expanded={visible}
+          aria-expanded={expanded}
           aria-controls={id}
-          aria-activedescendant={visible && options[active] ? id + active : undefined}
+          aria-activedescendant={expanded && options[active] ? id + active : undefined}
           value={value}
           maxLength={maxLength}
           onFocus={() => onOpen(true)}
@@ -200,38 +205,22 @@ export function SearchCombobox({
       </div>
       <div
         ref={listRef}
-        id={id}
-        role="listbox"
-        aria-label={listLabel}
         hidden={!presence.mounted}
         inert={!visible}
         aria-hidden={!visible}
         data-state={presence.state}
         data-instant={instant}
         onTransitionEnd={presence.onTransitionEnd}
-        className={styles.options}
+        className={styles.panel}
       >
-        {presence.mounted &&
-          shown.map((p, i) => (
-            <div
-              tabIndex={-1}
-              role="option"
-              id={id + i}
-              aria-selected={i === active}
-              key={p.id}
-              onMouseDown={(event) => event.preventDefault()}
-              onClick={() => submit(p.name)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") submit(p.name)
-              }}
-            >
-              <span className={styles.identity} lang="ru">
-                <span>{p.name}</span>
-                {p.vendor && <span className={styles.vendor}>{p.vendor}</span>}
-              </span>
-              <strong>{p.detail}</strong>
-            </div>
-          ))}
+        <SuggestionList
+          id={id}
+          label={listLabel}
+          options={presence.mounted ? shown : []}
+          active={active}
+          onChoose={submit}
+        />
+        {presence.mounted && shownNotice && <div className={styles.notice}>{shownNotice}</div>}
       </div>
     </form>
   )

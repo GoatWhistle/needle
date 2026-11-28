@@ -60,13 +60,13 @@ The header uses two quiet 44 px targets for the alternate language and theme. Di
 
 ## Search and selection
 
-The production catalogue gives the cover, publisher and family name priority. Each family links to its supplier. Search results use a shared three-column layout for product identity, the selected catalogue position and its price. Keep the price of that position prominent. A lower family price belongs on a separate labelled line. At phone widths, keep the same reading order within each product and place its supplier action beside its price.
+The production catalogue gives the cover, publisher and family name priority. Each family links to its supplier. Search results are rows: cover, name with the selected catalogue position, the reason it is shown and up to three confirmed facts, then price and supplier action. Unconfirmed terms collapse into one muted mark; the unconfirmed group starts closed; complements form a horizontal strip. At phone widths the price and actions sit under the facts.
 
-Buyers can open a comparison for their current result from the search bar. The comparison keeps the query and buyer profile in the URL. The wrong-layout example uses a decorative WebP illustration of a bilingual keyboard with a burgundy return key. Other examples use the supplier cover from the actual first result. A text caption always shows the original input.
+With the demo layer on, "Compare with BM25" splits the current results page: Needle on the left, BM25 on the right from 64rem, a segmented switch below. Both columns come from the evaluation endpoint with the language model off.
 
-The buyer header keeps one search field in the first row at every width. The field expands between the brand and the store actions. Input focus marks the shared field perimeter. Categories, two photographic campaigns and the catalogue shelf share the page gutters. The campaigns open catalogue searches for an Office replacement and Astra Linux. The Needle strip opens an explicit comparison. The store menu contains staff access, buyer and model settings, language and theme.
+The buyer header keeps one search field in the first row at every width. The field expands between the brand and the store actions. Input focus marks the shared field perimeter. Categories, two photographic campaigns and the catalogue shelf share the page gutters. The campaigns open catalogue searches for an Office replacement and Astra Linux. A block of four example queries shows the typed text, how it was read and the first product; a click runs the real search. The header links to the store workspace. The menu holds language, theme and the demo switch; the model setting and buyer profile appear only while the switch is on.
 
-Use additional desktop width for more product columns. Each tile stacks the upright supplier image, publisher, family and price. The home shelf draws up to sixteen distinct families from the current catalogue response, prioritising recommendations for personalised buyers. Phones show two columns and three labelled examples beside each other. [Storefront reference](https://store.softline.ru/)
+Use additional desktop width for more product columns. Each tile stacks the upright supplier image, publisher, family and price. The home shelf draws up to sixteen distinct families from the current catalogue response, prioritising recommendations for personalised buyers. Phones show two columns. [Storefront reference](https://store.softline.ru/)
 
 The operating-system field, catalogue sorting and comparison use the same select control. A check identifies the current value. Licence choices show the publisher and cover. Keyboard navigation previews choices before Enter commits one. Escape dismisses the list inside the comparison dialog.
 
@@ -82,7 +82,7 @@ Page navigation keeps the header fixed and follows the direction of browser hist
 
 On the buyer home the photos open from the product edge on the first visit. The whole banner activates its search. The first catalogue response reveals upright covers with a capped stagger. Returning to a cached shelf keeps it settled. Suggestions and store settings open from their trigger in 160 ms and close in 110 ms. Closing immediately removes their controls from keyboard navigation. Clearing a query keeps the cursor in the field.
 
-Home, catalogue, comparison and results share the same route. Navigation between these views keeps the search field in position. A slow search shows the submitted words and an indeterminate bar. The layout example pairs the original characters with the correction returned by the API. Letters roll in 200 ms with up to 80 ms between the first and last starts. The replay button only replays the typography. Reduced motion shows the corrected word immediately.
+Home, catalogue and results share the same route. Navigation between these views keeps the search field in position. A slow search shows the submitted words and an indeterminate bar. Result rows and comparison columns rise with a capped stagger.
 The guide cover demonstrates Needle’s identity printed on an optical installation disc. The local canvas renderer draws on input, resize and assembly changes. A still photograph occupies the same space if rendering is unavailable.
 The shape chapter lets the reader change the crop radius against a real field and card.
 

@@ -1,17 +1,5 @@
-.viewport {
-  max-block-size: 22rem;
-  border-block-end: var(--hairline) solid var(--border-subtle);
-}
-
 .table {
-  composes: table from "../report-content/report-content.module.css";
-}
-
-.table th,
-.table td {
-  text-align: start;
-  border-block-end: var(--hairline) solid var(--border-subtle);
-  overflow-wrap: anywhere;
+  composes: table ruled from "../report-content/report-content.module.css";
 }
 
 .table th {
@@ -19,7 +7,7 @@
 }
 
 .table td {
-  padding: var(--space-8) var(--space-12);
+  padding: var(--space-4) var(--space-12);
 }
 
 .table small {
@@ -29,9 +17,6 @@
 }
 
 .table thead {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: var(--layer-sticky);
   background: var(--surface-sunken);
 }
 
@@ -49,7 +34,7 @@
   align-items: center;
   gap: var(--space-8);
   min-block-size: var(--target-min);
-  padding: var(--space-8) var(--space-12);
+  padding: var(--space-4) var(--space-12);
   color: var(--text-accent);
 }
 
