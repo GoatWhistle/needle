@@ -11,7 +11,6 @@ for (const width of [390, 1440]) {
     await page.emulateMedia({ reducedMotion: "reduce" })
     await page.addInitScript(() => {
       localStorage.setItem("app-locale", "ru")
-      localStorage.setItem("needle.use-model", "false")
     })
     await page.goto("/search?q=microsoft%20office")
     const field = page.getByRole("combobox", { name: ru.label })
@@ -62,7 +61,6 @@ test("an unavailable named product stays ahead of four visible alternatives", as
   await page.setViewportSize({ width: 1440, height: 800 })
   await page.addInitScript(() => {
     localStorage.setItem("app-locale", "ru")
-    localStorage.setItem("needle.use-model", "false")
   })
   await page.goto("/search?q=autocad")
   const cards = page.locator("[data-result-row]")

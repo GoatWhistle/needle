@@ -52,7 +52,25 @@ function unavailable(): Response {
   })
 }
 
-export const api = createClient<paths>({ credentials: "same-origin" })
+type ModelDefaultPath = "/api/v1/search" | "/api/v1/analysis"
+
+type WithModelDefault<
+  Operation extends { requestBody: { content: { "application/json": object } } },
+> = Omit<Operation, "requestBody"> & {
+  requestBody: {
+    content: {
+      "application/json": Omit<Operation["requestBody"]["content"]["application/json"], "use_model">
+    }
+  }
+}
+
+type ClientPaths = Omit<paths, ModelDefaultPath> & {
+  [Path in ModelDefaultPath]: Omit<paths[Path], "post"> & {
+    post: WithModelDefault<paths[Path]["post"]>
+  }
+}
+
+export const api = createClient<ClientPaths>({ credentials: "same-origin" })
 
 api.use({
   onResponse({ response }) {

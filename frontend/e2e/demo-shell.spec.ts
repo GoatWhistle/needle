@@ -14,26 +14,20 @@ test.describe("buyer demo shell", () => {
 
   test("demo keeps optional controls out of the storefront until opened", async ({ page }) => {
     await page.goto("/search?profile=2")
-    const model = page.getByRole("switch", { name: common.model.label })
-    await expect(model).toBeHidden()
     const demo = page.getByRole("button", { name: common.shell.menu })
     await demo.focus()
     await demo.press("Enter")
-    await expect(model).toBeHidden()
     await page.getByRole("switch", { name: common.demo.label }).press("Space")
-    await expect(model).toBeVisible()
+    await expect(page.getByRole("switch")).toHaveCount(1)
     await expect(page.getByRole("combobox", { name: search.profileLabel })).toBeVisible()
-    await model.press("Escape")
-    await expect(model).toBeHidden()
+    await page.keyboard.press("Escape")
     await expect(demo).toBeFocused()
     await expect(page.getByRole("contentinfo")).toBeVisible()
     await expect(
       page.getByRole("banner").getByRole("combobox", { name: search.label }),
     ).toBeVisible()
     await page.getByRole("link", { name: common.shell.staff }).click()
-    await expect(
-      page.getByRole("main").getByRole("switch", { name: common.model.label }),
-    ).toBeVisible()
+    await expect(page.getByRole("main").getByRole("switch")).toHaveCount(0)
   })
 
   test("landing category chips and query examples submit real searches with the buyer profile", async ({
@@ -48,6 +42,7 @@ test.describe("buyer demo shell", () => {
     const response = await homeSearch
     expect(response.ok()).toBe(true)
     expect(response.request().postDataJSON()).toMatchObject({ customer_id: 2 })
+    expect(response.request().postDataJSON()).not.toHaveProperty("use_model")
     await expect(page.getByRole("article").first()).toBeVisible()
     await expect(page).toHaveURL(/profile=2/)
     await page.goBack()

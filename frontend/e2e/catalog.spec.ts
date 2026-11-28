@@ -32,7 +32,6 @@ test.describe("live catalog", () => {
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded Compose catalog")
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
-      localStorage.setItem("needle.use-model", "false")
       localStorage.setItem("needle.demo-layer", "true")
     })
   })

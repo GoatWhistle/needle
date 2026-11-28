@@ -33,13 +33,12 @@ function view(requested: string | null = null) {
   )
 }
 
-it("keeps model and buyer controls out of the shopper menu until the demo layer is on", async () => {
+it("shows only the buyer profile when the demo layer is on", async () => {
   view()
   await userEvent.click(screen.getByRole("button", { name: common.shell.menu }))
-  expect(screen.queryByRole("switch", { name: common.model.label })).toBeNull()
   expect(screen.queryByText(search.profileLabel)).toBeNull()
   await userEvent.click(screen.getByRole("switch", { name: common.demo.label }))
-  expect(await screen.findByRole("switch", { name: common.model.label })).toBeTruthy()
+  expect(screen.getAllByRole("switch")).toHaveLength(1)
   expect(screen.getByText(search.profileLabel)).toBeTruthy()
   expect(localStorage.getItem("needle.demo-layer")).toBe("true")
 })
