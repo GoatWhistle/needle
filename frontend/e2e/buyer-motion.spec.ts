@@ -7,7 +7,6 @@ test.describe("buyer motion", () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem("app-locale", "en")
-      localStorage.setItem("needle.use-model", "false")
     })
   })
 

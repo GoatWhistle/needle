@@ -71,7 +71,6 @@ async function stopRecording({ mic, user }: Awaited<ReturnType<typeof setup>>) {
 beforeEach(() => {
   fakeMedia()
   vi.mocked(previewAudio).mockResolvedValue(undefined)
-  localStorage.setItem("needle.use-model", "false")
   vi.mocked(speechStatus).mockResolvedValue({ available: true, model: "v4_ctc", max_seconds: 15 })
   vi.mocked(suggest).mockResolvedValue([])
   findProducts.mockReturnValue(pending<Awaited<ReturnType<typeof search>>>().promise)
@@ -99,7 +98,7 @@ it("shows provisional words without searching and submits the full recording onc
     await delayedPreview
   })
   expect(input.value).toBe(query)
-  expect(findProducts).toHaveBeenCalledExactlyOnceWith(query, 7, false, false)
+  expect(findProducts).toHaveBeenCalledExactlyOnceWith(query, 7, false)
 })
 
 it("restores the typed draft when dictation is cancelled after a preview", async () => {
@@ -159,7 +158,7 @@ it("searches once for the transcript with the current profile and mode, then acc
 
   await stopRecording(view)
   await act(async () => recognition.resolve(` ${query} `))
-  await waitFor(() => expect(findProducts).toHaveBeenCalledExactlyOnceWith(query, 7, false, false))
+  await waitFor(() => expect(findProducts).toHaveBeenCalledExactlyOnceWith(query, 7, false))
   expect(new URLSearchParams(router.state.location.search).get("q")).toBe(query)
   expect(input.value).toBe(query)
   expect(document.activeElement).toBe(input)
@@ -168,7 +167,7 @@ it("searches once for the transcript with the current profile and mode, then acc
 
   await user.type(input, " 20{Enter}")
   await waitFor(() => expect(findProducts).toHaveBeenCalledTimes(2))
-  expect(findProducts).toHaveBeenLastCalledWith(`${query} 20`, 7, false, false)
+  expect(findProducts).toHaveBeenLastCalledWith(`${query} 20`, 7, false)
 })
 
 it("cancels on Escape while recording without changing the field or searching", async () => {

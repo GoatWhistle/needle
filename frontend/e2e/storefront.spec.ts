@@ -10,7 +10,6 @@ test("a wide storefront adds product columns and its campaigns search the buyer 
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded catalogue")
   await page.addInitScript(() => {
     localStorage.setItem("app-locale", "en")
-    localStorage.setItem("needle.use-model", "false")
   })
   let logged = 0
   page.on("request", (request) => {
@@ -65,7 +64,6 @@ test("the storefront browses catalog prices and preserves the buyer profile for 
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded catalogue")
   await page.addInitScript(() => {
     localStorage.setItem("app-locale", "en")
-    localStorage.setItem("needle.use-model", "false")
   })
   const first = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/v1/catalog")
   await page.goto("/search?profile=2")

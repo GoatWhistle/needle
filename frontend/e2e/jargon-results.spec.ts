@@ -28,7 +28,6 @@ for (const width of [375, 1440]) {
           ({ language, chosenTheme }) => {
             localStorage.setItem("app-locale", language)
             localStorage.setItem("app-theme", chosenTheme)
-            localStorage.setItem("needle.use-model", "false")
           },
           { language: locale, chosenTheme: theme },
         )

@@ -36,7 +36,6 @@ async function loadSearch(page: Page, route: string, theme = "light", locale = "
     ({ theme, locale }) => {
       localStorage.setItem("app-theme", theme)
       localStorage.setItem("app-locale", locale)
-      localStorage.setItem("needle.use-model", "false")
     },
     { theme, locale },
   )

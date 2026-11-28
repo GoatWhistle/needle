@@ -6,7 +6,6 @@ import { Results } from "@/features/catalog-search/results"
 import { ComparisonSplit } from "@/features/search-comparison/comparison-split"
 import { useDemoLayer } from "@/shared/demo-layer"
 import { useErrorText, useTranslation } from "@/shared/i18n"
-import { useModelPreference } from "@/shared/model-preference"
 import { useLoadingIndicator } from "@/shared/motion"
 import { ErrorState, ProgressBar, Skeleton } from "@/shared/ui"
 import styles from "./search-page.module.css"
@@ -15,11 +14,10 @@ import { SearchTools } from "./search-tools"
 export function useAnswer(term: string, customerId: number | null, literal: boolean) {
   const location = useLocation()
   const client = useQueryClient()
-  const useModel = useModelPreference()
   return useQuery({
-    queryKey: ["buyer-search", location.key, term, customerId, useModel, literal],
+    queryKey: ["buyer-search", location.key, term, customerId, literal],
     queryFn: async () => {
-      const response = await search(term, customerId, useModel, literal)
+      const response = await search(term, customerId, literal)
       void client.invalidateQueries({ queryKey: ["search-metrics"] })
       return response
     },
