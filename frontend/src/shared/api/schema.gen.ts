@@ -123,6 +123,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/search/alternatives": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Alternatives */
+        get: operations["alternatives_api_v1_search_alternatives_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/suggest": {
         parameters: {
             query?: never;
@@ -555,7 +572,7 @@ export interface components {
              * Field
              * @enum {string}
              */
-            field: "purchase" | "device" | "user";
+            field: "purchase" | "device" | "user" | "platform";
             state: components["schemas"]["CheckState"];
             /** Evidence */
             evidence?: string | null;
@@ -782,6 +799,8 @@ export interface components {
             attributes: string[];
             /** Confidence */
             confidence: number;
+            /** Platform */
+            platform?: string | null;
             constraints?: components["schemas"]["LicenseConstraintsSchema"];
         };
         /** InteractionInput */
@@ -987,6 +1006,18 @@ export interface components {
              * @enum {string}
              */
             decision: "accept" | "reject";
+        };
+        /** SearchAlternativeSchema */
+        SearchAlternativeSchema: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "platform" | "purchase" | "capacity" | "category" | "example";
+            /** Query */
+            query: string;
+            /** Count */
+            count: number | null;
         };
         /** SearchInput */
         SearchInput: {
@@ -1443,6 +1474,56 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SearchResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    alternatives_api_v1_search_alternatives_get: {
+        parameters: {
+            query: {
+                q: string;
+                customer_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchAlternativeSchema"][];
                 };
             };
             /** @description Not Found */

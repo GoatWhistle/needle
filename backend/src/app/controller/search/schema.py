@@ -47,7 +47,7 @@ class CompatibilitySchema(ResultSchema):
 
 
 class ConstraintCheckSchema(ResultSchema):
-    field: Literal["purchase", "device", "user"]
+    field: Literal["purchase", "device", "user", "platform"]
     state: CheckState
     evidence: str | None = None
     source: Literal["feed", "title"] | None = None
@@ -125,6 +125,7 @@ class IntentSchema(ResultSchema):
     category_id: int | None
     attributes: tuple[str, ...]
     confidence: float
+    platform: str | None = None
     constraints: LicenseConstraintsSchema = Field(default_factory=LicenseConstraintsSchema)
 
 
@@ -159,6 +160,12 @@ class SearchResponse(ResultSchema):
     blocks: list[BlockSchema]
     available_count: int
     trace: JsonSchema
+
+
+class SearchAlternativeSchema(ResultSchema):
+    kind: Literal["platform", "purchase", "capacity", "category", "example"]
+    query: str
+    count: int | None
 
 
 class RefineInput(BaseModel):

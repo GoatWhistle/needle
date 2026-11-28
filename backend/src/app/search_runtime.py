@@ -3,6 +3,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, replace
 from pathlib import Path
+from uuid import uuid4
 
 from psycopg import AsyncConnection
 from psycopg_pool import AsyncConnectionPool
@@ -99,6 +100,9 @@ async def open_search(
                 tasks=tasks,
                 cache_only=cache_only,
                 refinement_deadline_s=refinement_deadline_s,
+            )
+            await engine.execute(
+                "антивирус для 50 компьютеров", uuid4(), log=False, use_model=False
             )
             cases = load_evaluation_cases(
                 Path(__file__).resolve().parents[2] / "benchmarks" / "eval-set-v1.json"

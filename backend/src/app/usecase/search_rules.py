@@ -128,7 +128,7 @@ class SearchRules:
                 if preview_alias and preview_alias.key == key:
                     alias_id = preview_alias.family_id
                 intent = alias_intent(intent, alias_id, self.catalog)
-            model_enabled = model_enabled and intent.dictionary_form is None
+            model_enabled = model_enabled and intent.dictionary_form is None and not intent.platform
             trace(
                 "intent",
                 normalized=intent.normalized,
@@ -163,11 +163,15 @@ class SearchRules:
         buyer = BuyerContext(customer, self.catalog)
         async with self.uow() as tx:
             if smart:
-                needs_license_check = any(
-                    self.catalog.families[family.id].product_type == "software"
-                    for group in planned.groups
-                    for family in (group.candidates or group.families)
-                ) or bool(constraints.purchase)
+                needs_license_check = (
+                    any(
+                        self.catalog.families[family.id].product_type == "software"
+                        for group in planned.groups
+                        for family in (group.candidates or group.families)
+                    )
+                    or bool(constraints.purchase)
+                    or intent.platform is not None
+                )
                 prepared = None
                 if needs_license_check:
                     constraints = constraints.for_software()
@@ -182,6 +186,7 @@ class SearchRules:
                         trace,
                         diagnostic,
                         intent.scopes,
+                        platform=intent.platform,
                     )
                 intent = replace(intent, constraints=constraints, corrected_query=correction)
                 groups, blocks = await self.display.fill(

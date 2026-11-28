@@ -10,6 +10,7 @@ from app.controller.search.schema import (
     InteractionInput,
     MetricsResponse,
     ProfileSchema,
+    SearchAlternativeSchema,
     SearchInput,
     SearchResponse,
     SuggestionSchema,
@@ -17,6 +18,7 @@ from app.controller.search.schema import (
 from app.domain.inference import JsonSchema
 from app.usecase.activity import SearchActivity
 from app.usecase.search import Search
+from app.usecase.search_alternatives import SearchAlternatives
 
 router = APIRouter(tags=["catalog"], responses={503: {"model": ErrorResponse}})
 
@@ -65,6 +67,19 @@ async def evaluate(body: SearchInput, request: Request) -> SearchResponse:
         delivery=body.delivery,
     )
     return SearchResponse.model_validate(result)
+
+
+@router.get("/search/alternatives", responses={404: {"model": ErrorResponse}})
+async def alternatives(
+    request: Request,
+    q: Annotated[str, Query(min_length=1, max_length=256, pattern=r"\S")],
+    customer_id: Annotated[int | None, Query(gt=0)] = None,
+) -> list[SearchAlternativeSchema]:
+    service = SearchAlternatives(search_service(request))
+    return [
+        SearchAlternativeSchema.model_validate(item)
+        for item in await service.execute(q, customer_id)
+    ]
 
 
 @router.get("/suggest")

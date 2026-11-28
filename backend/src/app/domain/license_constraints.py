@@ -109,7 +109,7 @@ class LicenseConstraints:
 
 @dataclass(frozen=True, slots=True)
 class ConstraintCheck:
-    field: Literal["purchase", "device", "user"]
+    field: Literal["purchase", "device", "user", "platform"]
     state: CheckState
     evidence: str | None = None
     source: Literal["feed", "title"] | None = None

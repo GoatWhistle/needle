@@ -92,6 +92,7 @@ class Intent:
     confidence: float = 0.0
     corrected_query: CorrectedQuery | None = None
     dictionary_form: str | None = None
+    platform: str | None = None
     constraints: LicenseConstraints = field(default_factory=LicenseConstraints)
 
 

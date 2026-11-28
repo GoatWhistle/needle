@@ -1,0 +1,40 @@
+.recovery {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-12);
+  padding-block: var(--space-16);
+  border-block: var(--hairline) solid var(--border-subtle);
+}
+
+.recovery p {
+  color: var(--text-secondary);
+}
+
+.recovery h4 {
+  font-weight: var(--weight-semibold);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-12);
+  padding: 0;
+  list-style: none;
+}
+
+.link,
+.relax {
+  composes: sectionLink from "../../shared/styles/compose.module.css";
+  padding-inline: var(--space-8);
+  overflow-wrap: anywhere;
+}
+
+.link {
+  text-decoration: underline;
+  color: var(--text-primary);
+}
+
+.relax {
+  background-color: var(--action-primary);
+  color: var(--action-primary-text);
+}

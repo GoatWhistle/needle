@@ -4,6 +4,15 @@ export type Product = components["schemas"]["ProductSchema"]
 export type SearchResult = components["schemas"]["SearchResponse"]
 export type ResultGroup = components["schemas"]["GroupSchema"]
 
+export function searchAlternatives(q: string, customerId: number | null, signal: AbortSignal) {
+  return unwrap(
+    api.GET("/api/v1/search/alternatives", {
+      params: { query: { q, ...(customerId === null ? {} : { customer_id: customerId }) } },
+      signal,
+    }),
+  )
+}
+
 export function suggest(q: string, signal: AbortSignal) {
   return unwrap(api.GET("/api/v1/suggest", { params: { query: { q, limit: 5 } }, signal }))
 }

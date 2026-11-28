@@ -10,6 +10,7 @@ from app.domain.license_constraints import (
     LicenseConstraints,
     check_license,
 )
+from app.domain.platform_intent import linux_platform_evidence
 from app.domain.search import ResultGroup
 from app.domain.supplier_selection import select_suppliers
 from app.usecase.buyer_context import BuyerContext
@@ -34,6 +35,8 @@ async def license_groups(
     trace: Trace,
     diagnostics: bool,
     scopes: tuple[ScopeMatch, ...] = (),
+    *,
+    platform: str | None = None,
 ) -> tuple[list[Group], list[Block]]:
     catalog = display.catalog
     pools = [group.candidates or group.families for group in planned]
@@ -48,14 +51,20 @@ async def license_groups(
                 roles[cap.family_id].add(cap.role)
             for fid, family_roles in roles.items():
                 scope_offers[fid].append((match, family_roles))
-    verified, unknown, counts = await _check_positions(view, software, constraints, scope_offers)
+    verified, unknown, counts = await _check_positions(
+        view, software, constraints, scope_offers, platform
+    )
     selected = []
     for group, pool in zip(planned, pools, strict=True):
-        checked = any(candidate.id in software for candidate in pool) or constraints.explicit
+        checked = (
+            any(candidate.id in software for candidate in pool)
+            or constraints.explicit
+            or platform is not None
+        )
         legacy = tuple(
             candidate
             for candidate in group.families
-            if not constraints.explicit and candidate.id not in software
+            if not constraints.explicit and platform is None and candidate.id not in software
         )
         ranked = tuple(
             candidate for candidate in pool if candidate.id in verified or candidate in legacy
@@ -100,7 +109,7 @@ async def license_groups(
                 cards.append(
                     replace(card, constraint_checks=proofs[chosen.id][1]) if proofs else card
                 )
-        if not cards and group.unpriced and not constraints.explicit:
+        if not cards and group.unpriced and not constraints.explicit and platform is None:
             fallback = await display.products(
                 view,
                 [r.id for r in group.unpriced],
@@ -145,11 +154,17 @@ async def _check_positions(
     ids: list[int],
     constraints: LicenseConstraints,
     scopes: dict[int, list[tuple[ScopeMatch, set[str]]]],
+    platform: str | None,
 ) -> tuple[dict[int, Checks], dict[int, Checks], Counter[str]]:
     verified: dict[int, Checks] = defaultdict(dict)
     unknown: dict[int, Checks] = defaultdict(dict)
     counts: Counter[str] = Counter()
     requirements = constraints.for_software()
+    attributes = (
+        {position.id: position.attributes for position in await view.positions(ids)}
+        if platform and ids
+        else {}
+    )
     for offer in await view.license_offers(ids) if ids else ():
         scoped = scopes.get(offer.family_id, [])
         if scoped and not any(
@@ -158,6 +173,17 @@ async def _check_positions(
             counts["scope_mismatch"] += 1
             continue
         checks = check_license(requirements, offer.name, offer.attributes)
+        if platform:
+            evidence, documented = linux_platform_evidence(platform, attributes.get(offer.id, {}))
+            checks = (
+                *checks,
+                ConstraintCheck(
+                    "platform",
+                    "verified" if evidence else "mismatch" if documented else "unknown",
+                    evidence,
+                    "feed" if evidence else None,
+                ),
+            )
         states = {check.state for check in checks}
         state: CheckState = (
             "mismatch" if "mismatch" in states else "unknown" if "unknown" in states else "verified"

@@ -201,7 +201,8 @@
   "licenseFields": {
     "purchase": "Licence type",
     "device": "Device count",
-    "user": "User count"
+    "user": "User count",
+    "platform": "Platform compatibility"
   },
   "noVerifiedOffers": "No verified licences found",
   "unverifiedOffers": "To be confirmed",
@@ -275,5 +276,13 @@
     "vulnerability_scanning": "Vulnerability scanning"
   },
   "namedScopeAbsent": "The catalog has no confirmed {{name}} offering for this task",
-  "scopeUnavailable": "No offer with verified purchase conditions was found for this task"
+  "scopeUnavailable": "No offer with verified purchase conditions was found for this task",
+  "recovery": {
+    "categories": "Related categories",
+    "examples": "Example searches",
+    "try": "Remove a condition and search “{{query}}” ({{count}})",
+    "shortfall": "Fewer than four verified offers",
+    "platformReason": "The catalog has fewer than four available licenses with verified support for {{platform}}.",
+    "error": "Could not check alternative searches"
+  }
 }
