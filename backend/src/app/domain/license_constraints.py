@@ -51,6 +51,7 @@ _TYPES: dict[str, PurchaseMode] = {
 _STANDALONE_TITLE = re.compile(
     r"\b(?:подписка|лицензия в месяц при покупке на год)\b", re.IGNORECASE
 )
+_CERTIFIED_MEDIA_PACK = re.compile(r"\bKaspersky\b.*\b(Certified\s+Media\s+Pack)\b", re.IGNORECASE)
 _RETAIL_WINDOWS = re.compile(
     r"^Microsoft Windows 11 (?:Pro (FQC-10572)|Home(?: \(Домашняя\))? (KW9-00664)),? "
     r"электронный ключ\b",
@@ -150,6 +151,8 @@ def _feed_key(value: str) -> str:
 def purchase_fact(
     title: str, attributes: dict[str, list[str]]
 ) -> tuple[PurchaseMode | None, str | None, Literal["feed", "title"] | None]:
+    if media := _CERTIFIED_MEDIA_PACK.search(title):
+        return "addon", media[1], "title"
     raw = {
         value: _TYPES[_feed_key(value)]
         for key, values in attributes.items()

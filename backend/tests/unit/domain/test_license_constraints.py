@@ -114,3 +114,14 @@ def test_identified_retail_windows_activation_keys_are_standalone(title: str, pa
     assert unverified[0].state == "unknown"
     conflict = check_license(rules, title + " продление", facts)
     assert conflict[0].state == "mismatch"
+
+
+def test_certified_media_pack_cannot_satisfy_a_new_corporate_licence() -> None:
+    title = "Kaspersky Standard Certified Media Pack Media Pack - Установочный комплект"
+    attributes = {"Тип лицензии": ["Полная версия"]}
+    (check,) = check_license(parse_constraints("Kaspersky").for_software(), title, attributes)
+    assert (check.state, check.evidence, check.source) == (
+        "mismatch",
+        "Certified Media Pack",
+        "title",
+    )

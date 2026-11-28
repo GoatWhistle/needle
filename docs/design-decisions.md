@@ -135,3 +135,9 @@ API аналитики не отдаёт причину группы, поэто
 название позиции и признак ESD совпадают с фидом. Оба артикула указаны как розничные ключи
 активации. Указание продления в названии сохраняет проверку продления.
 [Раздел Windows 11 PKL ESD у Ingram Micro](https://emea.ingrammicro.com/Ingram/media/EMEA-Spain/ES-ES/M/Microsoft/Lista-precios-MS-3-3-2025-completa.pdf)
+
+Название позиции Kaspersky Certified Media Pack указывает на комплект для установки и подтверждения
+сертификации. Для самостоятельной лицензии такой комплект не проходит проверку, даже когда поле
+«Тип лицензии» фида говорит «Полная версия».
+[Карточка KL8067RMZZZ](https://store.softline.ru/kaspersky/kl8067rmzzz-4925/)
+· [Описание покупки у производителя](https://www.kaspersky.ru/small-to-medium-business-security/certified-version)
