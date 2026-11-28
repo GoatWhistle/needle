@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import os
+import subprocess
+from dataclasses import asdict
+from datetime import UTC, datetime
+from pathlib import Path
+from time import perf_counter
+from uuid import uuid4
+
+import httpx
+from cost_archives import background, g3_reference
+from cost_stand import compose, monitor, validate_stand
+from jargon_cases import PATHS, digest, load_labels
+
+from app.domain.inference import JsonSchema
+from app.domain.model_cost import rate_card
+from app.domain.model_usage import SearchObservation, aggregate, from_trace
+
+
+def request(client: httpx.Client, label: JsonSchema) -> SearchObservation:
+    session = str(uuid4())
+    body = {
+        "query": label["query"],
+        "session_id": session,
+        "use_model": True,
+        "engine": "smart",
+        "delivery": "final",
+        "literal": False,
+    }
+    started = perf_counter()
+    result = client.post("evaluation/search", json=body).raise_for_status().json()
+    elapsed = round((perf_counter() - started) * 1000, 2)
+    if (result["query"], result["session_id"], result["engine"]) != (
+        label["query"],
+        session,
+        "smart",
+    ):
+        raise ValueError(f"Response identity mismatch for {label['id']}")
+    return from_trace(label["id"], label["query"], result["trace"], client_ms=elapsed)
+
+
+def write(path: Path, report: JsonSchema) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def collect_suite(
+    path: Path,
+    client: httpx.Client,
+    suite: str,
+    label_rows: list[JsonSchema],
+    payload: JsonSchema,
+    output: Path,
+    provider: str,
+) -> None:
+    namespace = f"needle-cost-{payload['run_id']}-{suite}"
+    compose(
+        path,
+        "up",
+        "-d",
+        "--wait",
+        "--no-deps",
+        "backend",
+        env={
+            **os.environ,
+            "LANGUAGE_MODEL": provider,
+            "LANGUAGE_MODEL_CACHE_NAMESPACE": namespace,
+            "LANGUAGE_MODEL_CACHE_ONLY": "false",
+            "SPEECH_RECOGNIZER": "gigaam",
+        },
+    )
+    settings = validate_stand(path, client)
+    if settings["LANGUAGE_MODEL_CACHE_NAMESPACE"] != namespace:
+        raise ValueError("Measured backend did not pick up the suite's fresh cache namespace")
+    measured: JsonSchema = {
+        "settings": settings,
+        "started_at": datetime.now(UTC).isoformat(),
+        "label_sha256": digest(path / "backend/benchmarks" / PATHS[suite].name),
+        "backend_image": subprocess.check_output(
+            ["docker", "inspect", "--format", "{{.Image}}", compose(path, "ps", "-q", "backend")],
+            text=True,
+            timeout=10,
+        ).strip(),
+        "cold": [],
+        "repeat": [],
+    }
+    payload["sets"][suite] = measured
+    cold: list[SearchObservation] = []
+    repeat: list[SearchObservation] = []
+    with monitor(path) as resources:
+        measured["resources"] = resources
+        for key, phase in (("cold", cold), ("repeat", repeat)):
+            for label in label_rows:
+                row = request(client, label)
+                phase.append(row)
+                measured[key].append(asdict(row))
+                write(output, payload)
+    measured["summary"] = aggregate(cold, repeat)
+    measured["finished_at"] = datetime.now(UTC).isoformat()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Measure operating costs on the registered search sets."
+    )
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--api")
+    parser.add_argument("--reference-only", action="store_true")
+    args = parser.parse_args()
+    if not args.reference_only and not args.api:
+        parser.error("--api is required for live collection")
+    if args.output.exists():
+        parser.error(f"Archive already exists: {args.output}")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    root = args.root.resolve()
+    payload: JsonSchema = {
+        "version": 1,
+        "run_id": uuid4().hex,
+        "date": datetime.now(UTC).date().isoformat(),
+        "commit": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=root, text=True
+        ).strip(),
+        "status": "reference_only" if args.reference_only else "in_progress",
+        "rates": rate_card(),
+        "background": background(root),
+        "g3_reference": g3_reference(root),
+        "sets": {},
+    }
+    write(args.output, payload)
+    if args.reference_only:
+        return
+    with httpx.Client(base_url=args.api.rstrip("/") + "/", timeout=90) as client:
+        payload["api"] = args.api
+        provider = validate_stand(root, client)["LANGUAGE_MODEL"]
+        for suite in PATHS:
+            collect_suite(
+                root, client, suite, load_labels(suite, root), payload, args.output, provider
+            )
+            write(args.output, payload)
+    payload["status"] = "complete"
+    write(args.output, payload)
+
+
+if __name__ == "__main__":
+    main()

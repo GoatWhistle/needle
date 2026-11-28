@@ -1,60 +1,23 @@
 #!/usr/bin/env python3
 import argparse
-import json
 from collections import Counter
 from datetime import UTC, datetime
-from hashlib import sha256
 from pathlib import Path
 from random import Random
 
 import httpx
+from jargon_cases import ORGANIZER, PATHS, digest, load_labels, source
 from v4_http import legacy_score, request_search
 from v4_scoring import (
     is_priced,
     score_search,
     shows_absence,
-    validate_labels,
     write_run,
 )
 
 from app.domain.inference import JsonSchema
 
-BENCHMARKS = Path(__file__).resolve().parent
-PATHS = {
-    "tz": BENCHMARKS / "jargon-tz-v1.json",
-    "organizer": BENCHMARKS / "eval-set-v1.json",
-    "discovery": BENCHMARKS / "eval-set-unseen-v4.json",
-    "original": BENCHMARKS / "eval-set-v1.json",
-}
-EXPECTED = {"tz": 7, "organizer": 10, "discovery": 46, "original": 64}
-ORGANIZER = BENCHMARKS.parent.parent / "brief/sources/Выборка поисковых запросов.xlsx"
 WARM_UP = "подобрать оборудование для переговорной зоны"
-
-
-def source(path: Path) -> JsonSchema:
-    return json.loads(path.read_text())
-
-
-def digest(path: Path) -> str:
-    return sha256(path.read_bytes()).hexdigest()
-
-
-def load_labels(suite: str) -> list[JsonSchema]:
-    data = source(PATHS[suite])
-    if suite == "discovery":
-        manifest = source(BENCHMARKS.parent / "data/evaluation/v4-before/manifest.json")
-        if digest(PATHS[suite]) != manifest["label_sha256"]["discovery"]:
-            raise ValueError("Discovery labels differ from the approved v4 manifest")
-        labels = validate_labels(data)
-    elif suite == "organizer":
-        if digest(ORGANIZER) != data["sources"]["organizer"]["sha256"]:
-            raise ValueError("Organizer source differs from the labelled worksheet")
-        labels = [case for case in data["cases"] if case["stratum"] == "organizer"]
-    else:
-        labels = data["cases"]
-    if len(labels) != EXPECTED[suite]:
-        raise ValueError(f"Unexpected {suite} label count")
-    return labels
 
 
 def measure(suite: str, label: JsonSchema, response: JsonSchema) -> JsonSchema:
