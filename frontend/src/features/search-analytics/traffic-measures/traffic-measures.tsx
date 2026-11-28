@@ -105,7 +105,10 @@ export function TrafficMeasures({
           <dt>{t("staff:quality.modelShare")}</dt>
           <dd>
             <strong>{model === null ? missing : percent(model, 1)}</strong>
-            <small>{t("staff:quality.observed", { count: obs.model_measured })}</small>
+            <small>
+              {samplePrefix}
+              {t("staff:quality.observed", { count: obs.model_measured })}
+            </small>
           </dd>
         </div>
         <div>
@@ -116,7 +119,10 @@ export function TrafficMeasures({
                 ? missing
                 : money(obs.cost_per_thousand_rub, "RUB")}
             </strong>
-            <small>{t("staff:quality.costSample", { count: obs.cost_measured })}</small>
+            <small>
+              {samplePrefix}
+              {t("staff:quality.costSample", { count: obs.cost_measured })}
+            </small>
           </dd>
         </div>
       </dl>

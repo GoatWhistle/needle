@@ -85,6 +85,7 @@ export function SearchTrace({ trace }: { trace: SearchResult["trace"] }) {
       <Button
         variant="secondary"
         size="compact"
+        icon="info"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
