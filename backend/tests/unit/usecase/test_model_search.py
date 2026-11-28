@@ -209,3 +209,7 @@ def test_confident_search_reads_original_and_retrieves_the_model_rewrite(
     assert [call.args[0] for call in lexical.search.call_args_list] == [query, normalize(rewrite)]
     assert {1, 7} <= {card["id"] for card in select["candidates"]}
     assert result.trace["model_calls"] == 2
+    if family_id is not None:
+        assert result.groups[0].products[0].family_id == family_id
+        assert result.trace["model_selected_ids"] == [3]
+        assert family_id in result.trace["model_fill_ids"]
