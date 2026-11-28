@@ -1,0 +1,3696 @@
+{
+  "inputs": {
+    "date_msk": "2026-11-28",
+    "sha256": {
+      "discovery": "af0ebfa56f22fba14777cd348028cae9cbada5fc8aad999289e50524ba101ebb",
+      "owner": "1b83be36377f3773c4d414d5d3a1dcf52782373a423231e7e3ab55fa44888f16",
+      "combined": "4b43d988d9d024a5211d9f5294a5b3ad98ae5cb69010cb932a81e508652ebad2",
+      "g0_discovery_archive": "79fe54fc896d59061cf4657da82074b802a6f6447aa39961a3038f1ecb562989"
+    },
+    "order": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P35",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41",
+      "P42",
+      "P43",
+      "P44",
+      "P45",
+      "P46",
+      "G3-owner-01"
+    ],
+    "preregistration_commit": "baf799895ce93bffb7ca841b22569bd237b677b7",
+    "rerun_protocol_commit": "b57dc3dc177f73304662425791885dcdad77ccc8",
+    "collector_sources_sha256": {
+      "g3_collect.py": "72573f38e5a7ca4c0fc7561af98d4027c09c17fd742d40c81e75f70b4666f85f",
+      "g3_stand.py": "17331b658d0167a29f090e41598ee5a4527f0270ffb7e00e7c3a09d941ad15fa"
+    },
+    "build_source_commit": "3c439f7d034b94c4660328861cbc93540bca1fcf"
+  },
+  "runs": {
+    "A": {
+      "parameters": "A.json.gz",
+      "responses": 47,
+      "journal_before": 144,
+      "journal_after": 144,
+      "sha256": "d3c791ff59cc696a63f6c94265a2bfbe7e3602f3e12479d9eaeb77265ee933ec"
+    },
+    "B": {
+      "parameters": "B.json.gz",
+      "responses": 47,
+      "journal_before": 144,
+      "journal_after": 144,
+      "sha256": "0b71a57cd0cd6365e1ca5d71a610103b9f08bbe4289ceee15016ec9040e86384"
+    }
+  },
+  "summary": {
+    "discovery_cases": 46,
+    "owner_cases": 1,
+    "first_result": {
+      "A": {
+        "first_role_and_license_correct": 19,
+        "first_family_relevant": 22
+      },
+      "B": {
+        "first_role_and_license_correct": 19,
+        "first_family_relevant": 22
+      }
+    },
+    "admitted": [
+      "P07",
+      "P12",
+      "P16",
+      "P20",
+      "P21",
+      "P25",
+      "P34",
+      "P35"
+    ],
+    "strict_improvements": [],
+    "accepted": [],
+    "retained_after_admit": [
+      "P07",
+      "P12",
+      "P16",
+      "P20",
+      "P21",
+      "P25",
+      "P34",
+      "P35"
+    ],
+    "skipped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P13",
+      "P14",
+      "P15",
+      "P17",
+      "P18",
+      "P19",
+      "P22",
+      "P23",
+      "P24",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41",
+      "P42",
+      "P43",
+      "P44",
+      "P45",
+      "P46"
+    ],
+    "accepted_regressions": [],
+    "timeouts": [
+      "P07"
+    ],
+    "provider": {
+      "A": {
+        "discovery": {
+          "calls": 0,
+          "models": {},
+          "cache_hits": 0,
+          "input_tokens": {
+            "known_total": 0,
+            "calls_with_known_tokens": 0,
+            "calls_with_unknown_tokens": 0
+          },
+          "output_tokens": {
+            "known_total": 0,
+            "calls_with_known_tokens": 0,
+            "calls_with_unknown_tokens": 0
+          }
+        },
+        "owner": {
+          "calls": 0,
+          "models": {},
+          "cache_hits": 0,
+          "input_tokens": {
+            "known_total": 0,
+            "calls_with_known_tokens": 0,
+            "calls_with_unknown_tokens": 0
+          },
+          "output_tokens": {
+            "known_total": 0,
+            "calls_with_known_tokens": 0,
+            "calls_with_unknown_tokens": 0
+          }
+        },
+        "all": {
+          "calls": 0,
+          "models": {},
+          "cache_hits": 0,
+          "input_tokens": {
+            "known_total": 0,
+            "calls_with_known_tokens": 0,
+            "calls_with_unknown_tokens": 0
+          },
+          "output_tokens": {
+            "known_total": 0,
+            "calls_with_known_tokens": 0,
+            "calls_with_unknown_tokens": 0
+          }
+        }
+      },
+      "B": {
+        "discovery": {
+          "calls": 8,
+          "models": {
+            "gpt-6.1-terra": 8
+          },
+          "cache_hits": 0,
+          "input_tokens": {
+            "known_total": 56632,
+            "calls_with_known_tokens": 7,
+            "calls_with_unknown_tokens": 1
+          },
+          "output_tokens": {
+            "known_total": 450,
+            "calls_with_known_tokens": 7,
+            "calls_with_unknown_tokens": 1
+          }
+        },
+        "owner": {
+          "calls": 0,
+          "models": {},
+          "cache_hits": 0,
+          "input_tokens": {
+            "known_total": 0,
+            "calls_with_known_tokens": 0,
+            "calls_with_unknown_tokens": 0
+          },
+          "output_tokens": {
+            "known_total": 0,
+            "calls_with_known_tokens": 0,
+            "calls_with_unknown_tokens": 0
+          }
+        },
+        "all": {
+          "calls": 8,
+          "models": {
+            "gpt-6.1-terra": 8
+          },
+          "cache_hits": 0,
+          "input_tokens": {
+            "known_total": 56632,
+            "calls_with_known_tokens": 7,
+            "calls_with_unknown_tokens": 1
+          },
+          "output_tokens": {
+            "known_total": 450,
+            "calls_with_known_tokens": 7,
+            "calls_with_unknown_tokens": 1
+          }
+        }
+      }
+    },
+    "repair_latency_ms": {
+      "discovery": {
+        "median": 6726.1,
+        "p95": 8023.01,
+        "sample_size": 8
+      },
+      "owner": {
+        "median": null,
+        "p95": null,
+        "sample_size": 0
+      },
+      "all": {
+        "median": 6726.1,
+        "p95": 8023.01,
+        "sample_size": 8
+      }
+    },
+    "quality_decision": "synchronous_repair",
+    "latency_argument_for_progressive": true
+  },
+  "protected": [
+    {
+      "id": "P15",
+      "G0": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      }
+    },
+    {
+      "id": "P19",
+      "G0": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      }
+    },
+    {
+      "id": "P24",
+      "G0": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      }
+    },
+    {
+      "id": "P27",
+      "G0": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": false
+      },
+      "B": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": false
+      }
+    },
+    {
+      "id": "P29",
+      "G0": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      }
+    },
+    {
+      "id": "P31",
+      "G0": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      }
+    },
+    {
+      "id": "P33",
+      "G0": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      }
+    },
+    {
+      "id": "P37",
+      "G0": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      }
+    },
+    {
+      "id": "P39",
+      "G0": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      }
+    },
+    {
+      "id": "P41",
+      "G0": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": false
+      },
+      "B": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": false
+      }
+    },
+    {
+      "id": "P43",
+      "G0": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      }
+    },
+    {
+      "id": "P44",
+      "G0": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      }
+    },
+    {
+      "id": "P45",
+      "G0": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": true,
+        "first_family_relevant": true
+      }
+    },
+    {
+      "id": "P46",
+      "G0": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      },
+      "A": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      },
+      "B": {
+        "first_role_and_license_correct": false,
+        "first_family_relevant": true
+      }
+    }
+  ],
+  "owner": {
+    "A": {
+      "pass": false,
+      "checks": {
+        "first_family": false,
+        "first_available": true,
+        "first_product_license": false,
+        "unavailable_labelled": true,
+        "unavailable_secondary": true,
+        "no_forbidden_items": false
+      },
+      "violations": {
+        "forbidden": [
+          {
+            "family_id": -498152,
+            "position_id": 498152,
+            "kinds": [
+              "hardware"
+            ]
+          },
+          {
+            "family_id": -474351,
+            "position_id": 474351,
+            "kinds": [
+              "hardware"
+            ]
+          },
+          {
+            "family_id": -539400,
+            "position_id": 539400,
+            "kinds": [
+              "hardware"
+            ]
+          },
+          {
+            "family_id": -539692,
+            "position_id": 539692,
+            "kinds": [
+              "hardware"
+            ]
+          }
+        ],
+        "unlabelled": [],
+        "secondary": []
+      },
+      "first_four": [
+        {
+          "family_id": -498152,
+          "position_id": 498152,
+          "rank": 1,
+          "name": "Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый)",
+          "position_name": "Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый)",
+          "product_type": "hardware",
+          "category": "Ноутбуки",
+          "available": true,
+          "priced": true,
+          "role": "replacement",
+          "license": {
+            "mode": null,
+            "evidence": null,
+            "source": null
+          },
+          "forbidden_kinds": [
+            "hardware"
+          ]
+        },
+        {
+          "family_id": -474351,
+          "position_id": 474351,
+          "rank": 2,
+          "name": "Моноблок MSI 14M 9S6-AF8322-804 512 ΓБ",
+          "position_name": "Моноблок MSI 14M 9S6-AF8322-804 512 ΓБ",
+          "product_type": "hardware",
+          "category": "Моноблоки",
+          "available": true,
+          "priced": true,
+          "role": "replacement",
+          "license": {
+            "mode": null,
+            "evidence": null,
+            "source": null
+          },
+          "forbidden_kinds": [
+            "hardware"
+          ]
+        },
+        {
+          "family_id": -539400,
+          "position_id": 539400,
+          "rank": 3,
+          "name": "Ноутбук Гравитон Н14И-ТП Intel Core i5-1135G7 (черный)",
+          "position_name": "Ноутбук Гравитон Н14И-ТП Intel Core i5-1135G7 (черный)",
+          "product_type": "hardware",
+          "category": "Ноутбуки",
+          "available": true,
+          "priced": true,
+          "role": "replacement",
+          "license": {
+            "mode": null,
+            "evidence": null,
+            "source": null
+          },
+          "forbidden_kinds": [
+            "hardware"
+          ]
+        },
+        {
+          "family_id": -539692,
+          "position_id": 539692,
+          "rank": 4,
+          "name": "Ноутбук ASUS VivoBook 15 X1504VA-BQ4056 Intel Core 5 120U (серебристый)",
+          "position_name": "Ноутбук ASUS VivoBook 15 X1504VA-BQ4056 Intel Core 5 120U (серебристый)",
+          "product_type": "hardware",
+          "category": "Ноутбуки",
+          "available": true,
+          "priced": true,
+          "role": "replacement",
+          "license": {
+            "mode": null,
+            "evidence": null,
+            "source": null
+          },
+          "forbidden_kinds": [
+            "hardware"
+          ]
+        }
+      ]
+    },
+    "B": {
+      "pass": false,
+      "checks": {
+        "first_family": false,
+        "first_available": true,
+        "first_product_license": false,
+        "unavailable_labelled": true,
+        "unavailable_secondary": true,
+        "no_forbidden_items": false
+      },
+      "violations": {
+        "forbidden": [
+          {
+            "family_id": -498152,
+            "position_id": 498152,
+            "kinds": [
+              "hardware"
+            ]
+          },
+          {
+            "family_id": -474351,
+            "position_id": 474351,
+            "kinds": [
+              "hardware"
+            ]
+          },
+          {
+            "family_id": -539400,
+            "position_id": 539400,
+            "kinds": [
+              "hardware"
+            ]
+          },
+          {
+            "family_id": -539692,
+            "position_id": 539692,
+            "kinds": [
+              "hardware"
+            ]
+          }
+        ],
+        "unlabelled": [],
+        "secondary": []
+      },
+      "first_four": [
+        {
+          "family_id": -498152,
+          "position_id": 498152,
+          "rank": 1,
+          "name": "Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый)",
+          "position_name": "Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый)",
+          "product_type": "hardware",
+          "category": "Ноутбуки",
+          "available": true,
+          "priced": true,
+          "role": "replacement",
+          "license": {
+            "mode": null,
+            "evidence": null,
+            "source": null
+          },
+          "forbidden_kinds": [
+            "hardware"
+          ]
+        },
+        {
+          "family_id": -474351,
+          "position_id": 474351,
+          "rank": 2,
+          "name": "Моноблок MSI 14M 9S6-AF8322-804 512 ΓБ",
+          "position_name": "Моноблок MSI 14M 9S6-AF8322-804 512 ΓБ",
+          "product_type": "hardware",
+          "category": "Моноблоки",
+          "available": true,
+          "priced": true,
+          "role": "replacement",
+          "license": {
+            "mode": null,
+            "evidence": null,
+            "source": null
+          },
+          "forbidden_kinds": [
+            "hardware"
+          ]
+        },
+        {
+          "family_id": -539400,
+          "position_id": 539400,
+          "rank": 3,
+          "name": "Ноутбук Гравитон Н14И-ТП Intel Core i5-1135G7 (черный)",
+          "position_name": "Ноутбук Гравитон Н14И-ТП Intel Core i5-1135G7 (черный)",
+          "product_type": "hardware",
+          "category": "Ноутбуки",
+          "available": true,
+          "priced": true,
+          "role": "replacement",
+          "license": {
+            "mode": null,
+            "evidence": null,
+            "source": null
+          },
+          "forbidden_kinds": [
+            "hardware"
+          ]
+        },
+        {
+          "family_id": -539692,
+          "position_id": 539692,
+          "rank": 4,
+          "name": "Ноутбук ASUS VivoBook 15 X1504VA-BQ4056 Intel Core 5 120U (серебристый)",
+          "position_name": "Ноутбук ASUS VivoBook 15 X1504VA-BQ4056 Intel Core 5 120U (серебристый)",
+          "product_type": "hardware",
+          "category": "Ноутбуки",
+          "available": true,
+          "priced": true,
+          "role": "replacement",
+          "license": {
+            "mode": null,
+            "evidence": null,
+            "source": null
+          },
+          "forbidden_kinds": [
+            "hardware"
+          ]
+        }
+      ]
+    },
+    "lost_conditions": [],
+    "new_violations": {
+      "forbidden": [],
+      "unlabelled": [],
+      "secondary": []
+    },
+    "worse": false,
+    "telemetry": {
+      "id": "G3-owner-01",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "blocked_edit_unresolved",
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 117.48,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "blocked_edit_unresolved,disabled,no_reviewed_scope",
+        "metrics": {
+          "pass": false,
+          "checks": {
+            "first_family": false,
+            "first_available": true,
+            "first_product_license": false,
+            "unavailable_labelled": true,
+            "unavailable_secondary": true,
+            "no_forbidden_items": false
+          },
+          "violations": {
+            "forbidden": [
+              {
+                "family_id": -498152,
+                "position_id": 498152,
+                "kinds": [
+                  "hardware"
+                ]
+              },
+              {
+                "family_id": -474351,
+                "position_id": 474351,
+                "kinds": [
+                  "hardware"
+                ]
+              },
+              {
+                "family_id": -539400,
+                "position_id": 539400,
+                "kinds": [
+                  "hardware"
+                ]
+              },
+              {
+                "family_id": -539692,
+                "position_id": 539692,
+                "kinds": [
+                  "hardware"
+                ]
+              }
+            ],
+            "unlabelled": [],
+            "secondary": []
+          },
+          "first_four": [
+            {
+              "family_id": -498152,
+              "position_id": 498152,
+              "rank": 1,
+              "name": "Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый)",
+              "position_name": "Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый)",
+              "product_type": "hardware",
+              "category": "Ноутбуки",
+              "available": true,
+              "priced": true,
+              "role": "replacement",
+              "license": {
+                "mode": null,
+                "evidence": null,
+                "source": null
+              },
+              "forbidden_kinds": [
+                "hardware"
+              ]
+            },
+            {
+              "family_id": -474351,
+              "position_id": 474351,
+              "rank": 2,
+              "name": "Моноблок MSI 14M 9S6-AF8322-804 512 ΓБ",
+              "position_name": "Моноблок MSI 14M 9S6-AF8322-804 512 ΓБ",
+              "product_type": "hardware",
+              "category": "Моноблоки",
+              "available": true,
+              "priced": true,
+              "role": "replacement",
+              "license": {
+                "mode": null,
+                "evidence": null,
+                "source": null
+              },
+              "forbidden_kinds": [
+                "hardware"
+              ]
+            },
+            {
+              "family_id": -539400,
+              "position_id": 539400,
+              "rank": 3,
+              "name": "Ноутбук Гравитон Н14И-ТП Intel Core i5-1135G7 (черный)",
+              "position_name": "Ноутбук Гравитон Н14И-ТП Intel Core i5-1135G7 (черный)",
+              "product_type": "hardware",
+              "category": "Ноутбуки",
+              "available": true,
+              "priced": true,
+              "role": "replacement",
+              "license": {
+                "mode": null,
+                "evidence": null,
+                "source": null
+              },
+              "forbidden_kinds": [
+                "hardware"
+              ]
+            },
+            {
+              "family_id": -539692,
+              "position_id": 539692,
+              "rank": 4,
+              "name": "Ноутбук ASUS VivoBook 15 X1504VA-BQ4056 Intel Core 5 120U (серебристый)",
+              "position_name": "Ноутбук ASUS VivoBook 15 X1504VA-BQ4056 Intel Core 5 120U (серебристый)",
+              "product_type": "hardware",
+              "category": "Ноутбуки",
+              "available": true,
+              "priced": true,
+              "role": "replacement",
+              "license": {
+                "mode": null,
+                "evidence": null,
+                "source": null
+              },
+              "forbidden_kinds": [
+                "hardware"
+              ]
+            }
+          ]
+        },
+        "first_family_id": -498152
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "blocked_edit_unresolved",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 128.92,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "blocked_edit_unresolved,no_reviewed_scope",
+        "metrics": {
+          "pass": false,
+          "checks": {
+            "first_family": false,
+            "first_available": true,
+            "first_product_license": false,
+            "unavailable_labelled": true,
+            "unavailable_secondary": true,
+            "no_forbidden_items": false
+          },
+          "violations": {
+            "forbidden": [
+              {
+                "family_id": -498152,
+                "position_id": 498152,
+                "kinds": [
+                  "hardware"
+                ]
+              },
+              {
+                "family_id": -474351,
+                "position_id": 474351,
+                "kinds": [
+                  "hardware"
+                ]
+              },
+              {
+                "family_id": -539400,
+                "position_id": 539400,
+                "kinds": [
+                  "hardware"
+                ]
+              },
+              {
+                "family_id": -539692,
+                "position_id": 539692,
+                "kinds": [
+                  "hardware"
+                ]
+              }
+            ],
+            "unlabelled": [],
+            "secondary": []
+          },
+          "first_four": [
+            {
+              "family_id": -498152,
+              "position_id": 498152,
+              "rank": 1,
+              "name": "Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый)",
+              "position_name": "Ноутбук ASUS G16 G614P AMD Ryzen 9 8940HX (серый)",
+              "product_type": "hardware",
+              "category": "Ноутбуки",
+              "available": true,
+              "priced": true,
+              "role": "replacement",
+              "license": {
+                "mode": null,
+                "evidence": null,
+                "source": null
+              },
+              "forbidden_kinds": [
+                "hardware"
+              ]
+            },
+            {
+              "family_id": -474351,
+              "position_id": 474351,
+              "rank": 2,
+              "name": "Моноблок MSI 14M 9S6-AF8322-804 512 ΓБ",
+              "position_name": "Моноблок MSI 14M 9S6-AF8322-804 512 ΓБ",
+              "product_type": "hardware",
+              "category": "Моноблоки",
+              "available": true,
+              "priced": true,
+              "role": "replacement",
+              "license": {
+                "mode": null,
+                "evidence": null,
+                "source": null
+              },
+              "forbidden_kinds": [
+                "hardware"
+              ]
+            },
+            {
+              "family_id": -539400,
+              "position_id": 539400,
+              "rank": 3,
+              "name": "Ноутбук Гравитон Н14И-ТП Intel Core i5-1135G7 (черный)",
+              "position_name": "Ноутбук Гравитон Н14И-ТП Intel Core i5-1135G7 (черный)",
+              "product_type": "hardware",
+              "category": "Ноутбуки",
+              "available": true,
+              "priced": true,
+              "role": "replacement",
+              "license": {
+                "mode": null,
+                "evidence": null,
+                "source": null
+              },
+              "forbidden_kinds": [
+                "hardware"
+              ]
+            },
+            {
+              "family_id": -539692,
+              "position_id": 539692,
+              "rank": 4,
+              "name": "Ноутбук ASUS VivoBook 15 X1504VA-BQ4056 Intel Core 5 120U (серебристый)",
+              "position_name": "Ноутбук ASUS VivoBook 15 X1504VA-BQ4056 Intel Core 5 120U (серебристый)",
+              "product_type": "hardware",
+              "category": "Ноутбуки",
+              "available": true,
+              "priced": true,
+              "role": "replacement",
+              "license": {
+                "mode": null,
+                "evidence": null,
+                "source": null
+              },
+              "forbidden_kinds": [
+                "hardware"
+              ]
+            }
+          ]
+        },
+        "first_family_id": -498152
+      }
+    }
+  },
+  "discovery": [
+    {
+      "id": "P01",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 1276.58,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 4069
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 3349.04,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 4069
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P02",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 119.67,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 391335
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 119.02,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 391335
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P03",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 105.38,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 108.6,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P04",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 109.58,
+        "before": [
+          true,
+          2
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 61018
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 120.1,
+        "before": [
+          true,
+          2
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 61018
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P05",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 106.83,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 422088
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 119.41,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 422088
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P06",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 115.45,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 354934
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 119.58,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 354934
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P07",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "blocked_edit_unresolved",
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 111.83,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,blocked_edit_unresolved,disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": true,
+        "gate_reasons": [
+          "empty",
+          "blocked_edit_unresolved"
+        ],
+        "provider_calls": 1,
+        "model": "gpt-6.1-terra",
+        "cached": false,
+        "input_tokens": null,
+        "output_tokens": null,
+        "repair_ms": 8023.01,
+        "client_ms": 8134.38,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "timeout",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P08",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 109.92,
+        "before": [
+          true,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 167234
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 126.97,
+        "before": [
+          true,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 167234
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P09",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 109.6,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 445510
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "no_trigger"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 107.81,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "no_trigger",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 445510
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P10",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 106.09,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 112.36,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P11",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 117.4,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 22268
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 115.14,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 22268
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P12",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "blocked_edit_unresolved",
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 104.64,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "blocked_edit_unresolved,disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": -539400
+      },
+      "B": {
+        "admitted": true,
+        "gate_reasons": [
+          "blocked_edit_unresolved"
+        ],
+        "provider_calls": 1,
+        "model": "gpt-6.1-terra",
+        "cached": false,
+        "input_tokens": 8018,
+        "output_tokens": 62,
+        "repair_ms": 6327.01,
+        "client_ms": 6432.0,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "ungrounded",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": -539400
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P13",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 93.38,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 99.67,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P14",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 100.58,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 283494
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 104.53,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 283494
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P15",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 100.0,
+        "before": [
+          true,
+          3
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 354934
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 105.5,
+        "before": [
+          true,
+          3
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 354934
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P16",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 105.51,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": true,
+        "gate_reasons": [
+          "empty"
+        ],
+        "provider_calls": 1,
+        "model": "gpt-6.1-terra",
+        "cached": false,
+        "input_tokens": 8260,
+        "output_tokens": 62,
+        "repair_ms": 5120.63,
+        "client_ms": 5232.01,
+        "before": [
+          false,
+          0
+        ],
+        "after": [
+          false,
+          0
+        ],
+        "verdict": "retained",
+        "reason": "no_improvement",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P17",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 105.5,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 104.16,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P18",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 104.43,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 101.63,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P19",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 119.56,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 173614
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 118.21,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 173614
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P20",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 112.11,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": true,
+        "gate_reasons": [
+          "empty"
+        ],
+        "provider_calls": 1,
+        "model": "gpt-6.1-terra",
+        "cached": false,
+        "input_tokens": 8619,
+        "output_tokens": 68,
+        "repair_ms": 7575.79,
+        "client_ms": 7684.04,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "abstained",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P21",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 110.5,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": true,
+        "gate_reasons": [
+          "empty"
+        ],
+        "provider_calls": 1,
+        "model": "gpt-6.1-terra",
+        "cached": false,
+        "input_tokens": 7942,
+        "output_tokens": 62,
+        "repair_ms": 7491.14,
+        "client_ms": 7616.85,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "ungrounded",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P22",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 122.92,
+        "before": [
+          true,
+          3
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 404996
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 133.89,
+        "before": [
+          true,
+          3
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 404996
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P23",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 112.15,
+        "before": [
+          true,
+          2
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 120894
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 108.03,
+        "before": [
+          true,
+          2
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 120894
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P24",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 94.77,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": true
+        },
+        "first_family_id": -496397
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 95.27,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": true
+        },
+        "first_family_id": -496397
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P25",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "blocked_edit_unresolved",
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 104.86,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,blocked_edit_unresolved,disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": true,
+        "gate_reasons": [
+          "empty",
+          "blocked_edit_unresolved"
+        ],
+        "provider_calls": 1,
+        "model": "gpt-6.1-terra",
+        "cached": false,
+        "input_tokens": 8095,
+        "output_tokens": 65,
+        "repair_ms": 5861.45,
+        "client_ms": 5964.26,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "abstained",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P26",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "blocked_edit_unresolved",
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 117.54,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "blocked_edit_unresolved,disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 48089
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "blocked_edit_unresolved",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 124.1,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "blocked_edit_unresolved,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 48089
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P27",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 90.77,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 173617
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 86.82,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 173617
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P28",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 267.98,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": -493292
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 254.29,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": -493292
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P29",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 246.14,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 4052
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 233.79,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 4052
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P30",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 329.45,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 4069
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 331.87,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 4069
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P31",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 192.25,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": true
+        },
+        "first_family_id": 121231
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "no_trigger"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 191.11,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "no_trigger",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": true
+        },
+        "first_family_id": 121231
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P32",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled",
+          "all_planned_unavailable"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 107.93,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled,all_planned_unavailable",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "all_planned_unavailable"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 106.07,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,all_planned_unavailable",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P33",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 111.16,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 22268
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 111.12,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 22268
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P34",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 109.83,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": true,
+        "gate_reasons": [
+          "empty"
+        ],
+        "provider_calls": 1,
+        "model": "gpt-6.1-terra",
+        "cached": false,
+        "input_tokens": 7893,
+        "output_tokens": 66,
+        "repair_ms": 7125.19,
+        "client_ms": 7233.51,
+        "before": [
+          false,
+          0
+        ],
+        "after": [
+          false,
+          0
+        ],
+        "verdict": "retained",
+        "reason": "no_improvement",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P35",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "blocked_edit_unresolved",
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 103.27,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,blocked_edit_unresolved,disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": true,
+        "gate_reasons": [
+          "empty",
+          "blocked_edit_unresolved"
+        ],
+        "provider_calls": 1,
+        "model": "gpt-6.1-terra",
+        "cached": false,
+        "input_tokens": 7805,
+        "output_tokens": 65,
+        "repair_ms": 5272.11,
+        "client_ms": 5374.92,
+        "before": [
+          false,
+          0
+        ],
+        "after": [
+          false,
+          0
+        ],
+        "verdict": "retained",
+        "reason": "no_improvement",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P36",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 492.38,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 325675
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 513.73,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 325675
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P37",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 110.2,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 175664
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 110.53,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 175664
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P38",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 110.72,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 107.22,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P39",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 108.23,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 327084
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 106.04,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 327084
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P40",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 112.19,
+        "before": [
+          true,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 65631
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 112.77,
+        "before": [
+          true,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 65631
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P41",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 104.43,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 444764
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 104.97,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": 444764
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P42",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "disabled",
+          "all_planned_unavailable"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 104.0,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,disabled,all_planned_unavailable",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "empty",
+          "all_planned_unavailable"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 102.95,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "empty,all_planned_unavailable",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": false
+        },
+        "first_family_id": null
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P43",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 131.97,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 277036
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "supported_lead"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 131.01,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "supported_lead",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": 277036
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P44",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 107.16,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": -501535
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 101.67,
+        "before": [
+          true,
+          4
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": -501535
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P45",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 109.05,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": -438239
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 99.54,
+        "before": [
+          true,
+          1
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": true,
+          "first_family_relevant": true
+        },
+        "first_family_id": -438239
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    },
+    {
+      "id": "P46",
+      "A": {
+        "admitted": false,
+        "gate_reasons": [
+          "disabled",
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 185.57,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "disabled,no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": true
+        },
+        "first_family_id": 165644
+      },
+      "B": {
+        "admitted": false,
+        "gate_reasons": [
+          "no_reviewed_scope"
+        ],
+        "provider_calls": 0,
+        "model": null,
+        "cached": false,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "repair_ms": 0.0,
+        "client_ms": 185.1,
+        "before": [
+          false,
+          0
+        ],
+        "after": null,
+        "verdict": "retained",
+        "reason": "no_reviewed_scope",
+        "metrics": {
+          "first_role_and_license_correct": false,
+          "first_family_relevant": true
+        },
+        "first_family_id": 165644
+      },
+      "strict_improved": false,
+      "lost_metrics": [],
+      "accepted_regression": false
+    }
+  ]
+}

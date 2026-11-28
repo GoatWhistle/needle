@@ -1,0 +1,8 @@
+postgres-1  | 2026-11-28 01:44:24.913 UTC [4503] ERROR:  new row for relation "llm_cache" violates check constraint "llm_cache_task_check"
+postgres-1  | 2026-11-28 01:44:31.112 UTC [4503] ERROR:  new row for relation "llm_cache" violates check constraint "llm_cache_task_check"
+postgres-1  | 2026-11-28 01:44:37.368 UTC [4503] ERROR:  new row for relation "llm_cache" violates check constraint "llm_cache_task_check"
+postgres-1  | 2026-11-28 01:44:43.438 UTC [4503] ERROR:  new row for relation "llm_cache" violates check constraint "llm_cache_task_check"
+postgres-1  | 2026-11-28 01:44:48.724 UTC [4503] ERROR:  new row for relation "llm_cache" violates check constraint "llm_cache_task_check"
+postgres-1  | 2026-11-28 01:44:56.317 UTC [4503] ERROR:  new row for relation "llm_cache" violates check constraint "llm_cache_task_check"
+postgres-1  | 2026-11-28 01:45:03.037 UTC [4503] ERROR:  new row for relation "llm_cache" violates check constraint "llm_cache_task_check"
+postgres-1  | 2026-11-28 01:45:08.811 UTC [4503] ERROR:  new row for relation "llm_cache" violates check constraint "llm_cache_task_check"
