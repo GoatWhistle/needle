@@ -221,8 +221,11 @@ def named_catalog_phrase(
         version_blocked = False
         for start in range(len(words) - size + 1):
             end = start + size
+            part = words[start:end]
+            if not vendor_seen and len(part) > 1 and all(w.isascii() and w.isalpha() for w in part):
+                vendors.update(index.vendors.get(("".join(part),), ()))
             has_version = _unmatched_version(words[end:])
-            for reading in _readings(words[start:end], corrected):
+            for reading in _readings(part, corrected):
                 if not family_seen:
                     exact = index.families.get(reading, ())
                     partial = index.prefixes.get(reading, ())

@@ -96,3 +96,24 @@ def test_scoped_sku_must_deliver_the_requested_vpn_role() -> None:
     assert not offer_serves_scope(match, "Лицензия для серверных решений", {"client", "server"})
     assert not offer_serves_scope(match, "Лицензия VPN", {"client", "server"})
     assert not offer_serves_scope(match, "Генератор сертификатов VPN", {"client"})
+
+
+def test_compact_supplier_and_workstation_role_require_a_reviewed_capability() -> None:
+    data = replace(
+        catalog(
+            family(1, "Desk Shield", vendor="nordlab"), family(2, "Workstation", vendor="devices")
+        ),
+        scopes=(scope("endpoint", "защита рабочих станций", (1, "workstation", False)),),
+    )
+    result = infer("nord lab для рабочих станций", data)
+    assert result.vendor == "nordlab"
+    assert [match.id for match in result.scopes] == ["endpoint"]
+    assert [r.id for r in assemble(result, [], data).groups[0].families] == [1]
+
+
+def test_compound_accounting_term_uses_the_same_approved_scope() -> None:
+    data = replace(
+        catalog(family(1, "Ledger")),
+        scopes=(scope("accounting", "бухгалтерский учет", (1, "accounting", False)),),
+    )
+    assert [m.id for m in infer("ведение бухучета", data).scopes] == ["accounting"]

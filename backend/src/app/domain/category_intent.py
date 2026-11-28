@@ -55,7 +55,10 @@ def resolve_category_intent(
 ) -> tuple[ScopeMatch, ...]:
     if not catalog.scopes:
         return ()
-    reading = normalize(raw)
+    reading = " ".join(
+        normalize("бухгалтерский учёт") if w.replace("ё", "е") == "бухучет" else w
+        for w in normalize(raw).split()
+    )
     words = set(reading.split())
     if words & {"принтер", "мфу", "printer"} and words & {"лазерный", "laser"}:
         return (ScopeMatch("laser_printer", None, source, None, "laser", vendor),)
@@ -64,10 +67,18 @@ def resolve_category_intent(
     for scope in catalog.scopes:
         aliases = [a for a in _aliases(scope) if contains(reading, a) or contains(guarded, a)]
         named = source is not None and any(c.family_id == source for c in scope.capabilities)
-        if not (aliases or named and replacement):
+        role = _role(scope.id, reading)
+        supplier_role = (
+            vendor
+            and role
+            and any(
+                c.role == role and catalog.families[c.family_id].vendor == vendor
+                for c in scope.capabilities
+            )
+        )
+        if not (aliases or named and replacement or supplier_role):
             continue
         phrase = max(aliases, key=lambda a: (len(a.split()), len(a)), default="")
-        role = _role(scope.id, reading)
         missing = next(
             (
                 word
@@ -89,7 +100,7 @@ def resolve_category_intent(
             role,
             source,
             "domestic" if domestic else None,
-            phrase or (catalog.families[source].name if source is not None else ""),
+            phrase or (catalog.families[source].name if source is not None else role or ""),
             vendor,
             missing,
         )

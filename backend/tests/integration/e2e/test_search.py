@@ -179,3 +179,20 @@ def test_buyer_and_evaluation_routes_can_repeat_literal_query(search_database_ur
             if route == "/api/v1/search":
                 trace = client.get(f"/api/v1/search/{literal['search_id']}/trace").json()
                 assert trace["literal"]
+
+
+def test_buyer_and_evaluation_use_the_same_reviewed_scope(search_database_url: str) -> None:
+    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
+        query = {"query": "корпоративные почтовые ящики", "use_model": False}
+        responses = [
+            client.post(path, json=query)
+            for path in ("/api/v1/search", "/api/v1/evaluation/search")
+        ]
+        for response in responses:
+            response.raise_for_status()
+        buyer, evaluation = [r.json() for r in responses]
+        assert buyer["groups"] == evaluation["groups"]
+        for row in (buyer, evaluation):
+            scope = next(s for s in row["trace"]["steps"] if s["name"] == "category_scope")
+            assert [m["id"] for m in scope["matches"]] == ["mail"]
+            assert row["groups"][0]["products"]

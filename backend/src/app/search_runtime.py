@@ -1,7 +1,7 @@
 import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from psycopg import AsyncConnection
@@ -9,6 +9,7 @@ from psycopg_pool import AsyncConnectionPool
 
 from app.adapter.embeddings.bge_m3 import BgeM3
 from app.adapter.embeddings.snapshot import MODEL, REVISION
+from app.adapter.feed.category_intents import read_category_intents
 from app.domain.assembly import assemble
 from app.domain.intent import infer
 from app.domain.normalization import normalize
@@ -64,6 +65,10 @@ async def open_search(
             rows = await tx.view.vectors(f"{MODEL}@{REVISION}")
         if not catalog.families or len(rows) != len(catalog.families) + len(catalog.categories):
             raise RuntimeError("Search catalog incomplete. Run the migration and seed services.")
+        scopes = read_category_intents(
+            Path(__file__).resolve().parents[2] / "data/search/category-intents-v1.json", catalog
+        )
+        catalog = replace(catalog, scopes=scopes)
         vectors = await asyncio.to_thread(FaissIndex, rows)
         del rows
         lexical = await asyncio.to_thread(Bm25Index, catalog, normalize)
