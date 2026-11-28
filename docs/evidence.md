@@ -1319,3 +1319,12 @@ UBLinux Server после подтверждения назначения у п�
 В P29 позицию 4925 с установочным комплектом сменила позиция 413710 «Kaspersky Endpoint Security для бизнеса Стандартный базовая лицензия на 1 год. Количество узлов». Строгая оценка остаётся ниже из-за роли замены. [Источник причины](design-decisions.md#модель-ранжирует-семейства-из-каталога)
 
 [ТЗ](../backend/data/evaluation/for-server/tz-replay.json.gz) · [Контроли](../backend/data/evaluation/for-server/goal-controls-replay.json.gz) · [Discovery](../backend/data/evaluation/for-server/discovery-replay.json.gz) · [Исходный набор](../backend/data/evaluation/for-server/original-replay.json.gz)
+
+### Голосовой запрос проходит через модельный поиск
+
+**Проверено в Chromium 28 ноября 2026 года.** На стенде `feat/for-server` восемь сценариев
+воспроизвели синтетическую фразу «касперский для бизнеса» через виртуальный микрофон. GigaAM
+показывала промежуточный текст в строке. После остановки браузер отправлял один `POST /api/v1/search`
+с тем же текстом, профилем и `use_model: true`, что и при вводе с клавиатуры. Во всех голосовых
+ответах зафиксирован шаг `model_read`. Поиск для этого прогона был в режиме `cache_only`.
+[Сценарии Chromium](../frontend/e2e/voice-search.spec.ts) · [Аудиозапись](../speech/tests/fixtures/kaspersky-milena.wav)

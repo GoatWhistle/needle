@@ -122,9 +122,14 @@ work/plan-for-server.md уйди в отдельное ворктри и там 
 
 В остальных случаях Codex получает исходный запрос и краткую карту каталога. Если модель предложила другую формулировку, бэкенд ищет и по ней; сделай так для всех запросов брат
 
+а теперь короче прикол в том, что добавился еще голосовой ввод. его сюда перенеси также. просто голосовой ввод теперь еще есть (просто такой инпут будет) и все потом в кодекса напрямую короче идет
+
 ## Current state
 
-- 28.11: Commercial search on `feat/for-server` in `../needle-for-server`. Product commit `f270e12` reads every
+- 28.11: Voice dictation ported to `feat/for-server` at `cb16dad`. Finalized text uses the model-enabled search route.
+  Local GigaAM and live model are configured on port 8280. Frontend verify and 8 Chromium voice cases passed.
+
+- 28.11: Commercial search on `feat/for-server` in `../needle-for-server`. Search change `f270e12` reads every
   hybrid query with the configured model and retrieves distinct rewrites. Stand healthy in live mode.
   Earlier S5 completed with 7/7 brief queries and 2/2 controls after cached replay. Stand on port 8280.
   [S5 results and limitations](../docs/evidence.md#коммерческий-поиск-ранжирует-товары-каталога).
