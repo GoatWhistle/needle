@@ -4,19 +4,19 @@
 
 ## Витрина
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="storefront.dark.png"><img src="storefront.light.png" width="880" alt="Витрина Needle с поиском, переходами к подбору лицензии и карточками из фида Softline."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="storefront.dark.png"><img src="storefront.light.png" width="880" alt="Витрина Needle: поисковая строка, таблица «Как поиск понимает запрос» и категории каталога."></picture>
 
-<sub>Стартовая страница покупателя. Под баннерами можно выбрать один из трёх запросов для сравнения поисковиков.</sub>
+<sub>Стартовая страница покупателя. Четыре строки таблицы показывают неверную раскладку, название на слух, задачу и количество мест, каждая ведёт к полной выдаче.</sub>
 
-[Светлая тема](storefront.light.png) · [Тёмная тема](storefront.dark.png)
+[Компьютер, светлая](storefront.light.png) · [Компьютер, тёмная](storefront.dark.png) · [Телефон, светлая](storefront-mobile.light.png) · [Телефон, тёмная](storefront-mobile.dark.png)
 
-## Сравнение с BM25
+## Выдача с совместимостью от вендора
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="compare-mobile.dark.png"><source media="(max-width: 600px)" srcset="compare-mobile.light.png"><source media="(prefers-color-scheme: dark)" srcset="compare.dark.png"><img src="compare.light.png" width="880" alt="Сравнение одного запроса. BM25 ничего не нашёл, Needle исправил раскладку и нашёл Kaspersky Standard."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="results.dark.png"><img src="results.light.png" width="880" alt="Выдача по запросу astra linux: четыре дистрибутива и блок «Совместимо по данным вендора» с шестью продуктами и ссылками на протоколы испытаний."></picture>
 
-<sub>Верхняя часть страницы после выбора «Раскладка». Оба ответа получены через оценочный API. По ссылке «Открыть полную выдачу» можно продолжить покупку.</sub>
+<sub>Запрос «astra linux». Под каждой карточкой блока вендора ссылка на протокол совместных испытаний на astra.ru.</sub>
 
-[Компьютер, светлая](compare.light.png) · [Компьютер, тёмная](compare.dark.png) · [Телефон, светлая](compare-mobile.light.png) · [Телефон, тёмная](compare-mobile.dark.png)
+[Светлая тема](results.light.png) · [Тёмная тема](results.dark.png)
 
 ## Выбор лицензии
 
