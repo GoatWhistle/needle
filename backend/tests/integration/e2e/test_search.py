@@ -79,6 +79,32 @@ def test_catalog_search_click_and_metrics(search_database_url: str) -> None:
         assert any(p["available"] and p["price_kopecks"] > 0 for p in suggested.json())
 
 
+def test_model_rule_appears_in_supplements(search_database_url: str) -> None:
+    with connect(search_database_url) as conn:
+        rule = conn.execute(
+            """
+            SELECT reason, origin FROM upsell_rule
+            WHERE category_id = 222320 AND needed_category_id = 222323
+            """
+        ).fetchone()
+    assert rule is not None and rule[1] == "model"
+
+    with TestClient(create_app(Settings(database_url=search_database_url))) as client:
+        response = client.post(
+            "/api/v1/search", json={"query": "астра линукс воронеж", "use_model": False}
+        )
+        response.raise_for_status()
+        result = response.json()
+
+    (block,) = [b for b in result["blocks"] if b["reason_code"] == "222320_222323"]
+    assert block["kind"] == "complements" and block["reason"] == rule[0]
+    assert block["products"]
+    assert all(p["available"] and p["category_id"] == 222323 for p in block["products"])
+    top_four = [p for g in result["groups"] for p in g["products"][:4]]
+    assert {p["family_id"] for p in block["products"]}.isdisjoint(p["family_id"] for p in top_four)
+    assert all(p["compatibility"] for p in top_four if p["role"] == "complement")
+
+
 class CatalogOnlyModel:
     models: ClassVar[dict[Tier, str]] = {tier: "fixture" for tier in Tier}
 

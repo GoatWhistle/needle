@@ -72,7 +72,10 @@ class MemoryUpsell:
     rules: list[UpsellRule] = field(default_factory=list)
 
     async def save(self, rules: Iterable[UpsellRule]) -> None:
-        self.rules = list(rules)
+        existing = {(rule.category_id, rule.needed_category_id): rule for rule in self.rules}
+        for rule in rules:
+            existing.setdefault((rule.category_id, rule.needed_category_id), rule)
+        self.rules = list(existing.values())
 
 
 @dataclass(slots=True)
