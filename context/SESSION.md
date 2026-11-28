@@ -120,10 +120,13 @@ Use the existing shared search box (Recommended)
 
 work/plan-for-server.md уйди в отдельное ворктри и там делай
 
+В остальных случаях Codex получает исходный запрос и краткую карту каталога. Если модель предложила другую формулировку, бэкенд ищет и по ней; сделай так для всех запросов брат
+
 ## Current state
 
-- 28.11: Commercial search on `feat/for-server` in `../needle-for-server`. Last product change `00014bf`.
-  S5 completed with 7/7 brief queries and 2/2 controls after cached replay. Stand on port 8280.
+- 28.11: Commercial search on `feat/for-server` in `../needle-for-server`. Product commit `f270e12` reads every
+  hybrid query with the configured model and retrieves distinct rewrites. Stand healthy in live mode.
+  Earlier S5 completed with 7/7 brief queries and 2/2 controls after cached replay. Stand on port 8280.
   [S5 results and limitations](../docs/evidence.md#коммерческий-поиск-ранжирует-товары-каталога).
 
 - 28.11: UX audit screenshots and work index committed at `52259c8` on `feat/smart-search`. The owner requested pushing the branch and fast-forwarding `main` to include it. No new product checks were run for the merge.
