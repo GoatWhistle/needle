@@ -10,6 +10,8 @@ import ru from "@/shared/i18n/locales/ru/search.json"
 it("shows the corrected words and a literal search link retaining the buyer profile", () => {
   const result = {
     query: "rfcgthcrbq",
+    revision: 1,
+    refinement_state: "unavailable",
     search_id: "result",
     session_id: "buyer",
     engine: "smart",

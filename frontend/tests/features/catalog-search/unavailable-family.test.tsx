@@ -34,6 +34,8 @@ it("identifies the unavailable product and lists its available replacements", ()
   const result = {
     query: "autocad",
     corrected_query: null,
+    revision: 1,
+    refinement_state: "unavailable",
     search_id: "search",
     session_id: "buyer",
     engine: "smart",

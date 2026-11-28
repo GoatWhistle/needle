@@ -6,8 +6,8 @@ from typing import Literal
 from uuid import NAMESPACE_URL, UUID, uuid5
 
 from app.domain.journal import failure, reformulations
-from app.usecase.activity import search_outcome
 from app.usecase.dto import SearchRecord
+from app.usecase.failure_observations import search_outcome
 from app.usecase.interface.storage import JournalRepository, UnitOfWorkFactory
 from app.usecase.search import Search
 from app.usecase.search_results import SearchResult

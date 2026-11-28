@@ -192,6 +192,7 @@ class FailureClusterSchema(ResultSchema):
     query: str
     count: int
     absent: bool
+    outcome: Literal["present", "absent_in_feed", "insufficient_data"] | None = None
 
 
 class ActivityMeasurementsSchema(ResultSchema):

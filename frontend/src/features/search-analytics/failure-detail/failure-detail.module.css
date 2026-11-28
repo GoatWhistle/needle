@@ -1,0 +1,47 @@
+.evidence,
+.saved,
+.form {
+  display: grid;
+  gap: var(--space-8);
+  overflow-wrap: anywhere;
+}
+
+.form {
+  margin-block-start: var(--space-16);
+  padding-block-start: var(--space-16);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.row,
+.followup {
+  display: grid;
+  padding-block: var(--space-4);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+
+.row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-8);
+}
+
+.followup {
+  gap: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.actions p:empty {
+  display: none;
+}

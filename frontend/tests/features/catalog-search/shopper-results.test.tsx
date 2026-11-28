@@ -45,6 +45,8 @@ const unsure = product(2, "Unsure Shield", {
 const result: SearchResult = {
   query: "antivirus",
   corrected_query: null,
+  revision: 1,
+  refinement_state: "unavailable",
   search_id: "search",
   session_id: "buyer",
   engine: "smart",

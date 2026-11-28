@@ -22,6 +22,8 @@ from app.repository.postgres.uow import PostgresUnitOfWork
 from app.task_runtime import build_tasks
 from app.usecase.activity import SearchActivity
 from app.usecase.analysis import RunAnalysis
+from app.usecase.assortment import ReviewAssortment
+from app.usecase.assortment_catalog import AssortmentCatalog
 from app.usecase.check_proposal import CheckProposal
 from app.usecase.interface.model import ConfiguredLanguageModel
 from app.usecase.interface.tasks import TaskProviders
@@ -36,6 +38,7 @@ class SearchRuntime:
     tasks: TaskProviders | None
     analysis: RunAnalysis
     review: ReviewProposal
+    assortment: ReviewAssortment
 
 
 @asynccontextmanager
@@ -101,13 +104,9 @@ async def open_search(
                 Path(__file__).resolve().parents[2] / "benchmarks" / "eval-set-v1.json"
             )
             gate = CheckProposal(engine, cases)
-            absent = {c.id: c.query for c in cases.cases if c.reference.kind == "missing"}
             yield SearchRuntime(
                 engine,
-                SearchActivity(
-                    transaction,
-                    absent,
-                ),
+                SearchActivity(transaction),
                 tasks,
                 RunAnalysis(
                     transaction,
@@ -115,9 +114,9 @@ async def open_search(
                     gate,
                     tasks.analyst if tasks else None,
                     probe=gate.batch,
-                    absent_cases=absent,
                 ),
                 ReviewProposal(transaction, gate, catalog),
+                ReviewAssortment(transaction, AssortmentCatalog(engine)),
             )
         finally:
             await encoder.aclose()
