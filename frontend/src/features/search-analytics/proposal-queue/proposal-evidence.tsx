@@ -17,6 +17,33 @@ export function ProposalEvidence({ evidence }: { evidence: Proposal["evidence"] 
   const preview = evidence.preview
   return (
     <>
+      {typeof preview === "object" &&
+        preview !== null &&
+        "query" in preview &&
+        typeof preview.query === "string" && (
+          <section>
+            <strong>{t("staff:proof.preview", { query: preview.query })}</strong>
+            <div className={styles.preview}>
+              {(["before", "after"] as const).map((side) => {
+                const names = list(Reflect.get(preview, side))
+                return (
+                  <div key={side}>
+                    <b>{t(`staff:proof.${side}`)}</b>
+                    {names.length ? (
+                      <ol>
+                        {names.map((name) => (
+                          <li key={name}>{name}</li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <p>{t("staff:proof.noProducts")}</p>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
       <table className={styles.scores}>
         <caption>{t("staff:proof.independent")}</caption>
         <thead>
@@ -60,33 +87,6 @@ export function ProposalEvidence({ evidence }: { evidence: Proposal["evidence"] 
       {Array.isArray(evidence.regressions) && (
         <p>{t("staff:proof.regressions", { count: evidence.regressions.length })}</p>
       )}
-      {typeof preview === "object" &&
-        preview !== null &&
-        "query" in preview &&
-        typeof preview.query === "string" && (
-          <section>
-            <strong>{t("staff:proof.preview", { query: preview.query })}</strong>
-            <div className={styles.preview}>
-              {(["before", "after"] as const).map((side) => {
-                const names = list(Reflect.get(preview, side))
-                return (
-                  <div key={side}>
-                    <b>{t(`staff:proof.${side}`)}</b>
-                    {names.length ? (
-                      <ol>
-                        {names.map((name) => (
-                          <li key={name}>{name}</li>
-                        ))}
-                      </ol>
-                    ) : (
-                      <p>{t("staff:proof.noProducts")}</p>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          </section>
-        )}
     </>
   )
 }

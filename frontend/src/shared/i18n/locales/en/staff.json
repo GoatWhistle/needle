@@ -229,5 +229,12 @@
   },
   "intents": {
     "variants": "Query variants ({{count, number}})"
+  },
+  "card": {
+    "gain": "Finds the product, no regressions",
+    "regressions": "Regressions: {{count, number}}",
+    "same": "Results unchanged",
+    "more": "Details",
+    "less": "Collapse"
   }
 }
