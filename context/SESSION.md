@@ -124,9 +124,18 @@ work/plan-for-server.md уйди в отдельное ворктри и там 
 
 а теперь короче прикол в том, что добавился еще голосовой ввод. его сюда перенеси также. просто голосовой ввод теперь еще есть (просто такой инпут будет) и все потом в кодекса напрямую короче идет
 
+да. суть этой ветки в том, что мы всегда через codex прохожим. остальное сюда перенеси, но именно суть в том, что тут все запросы идут через кодекса
+
+а может G3 вообще тут не нужен? подумай брат
+
+а материалы по жаргону тоже нужны?) подумай прям
+
+ну вот. жду! давай брат , без лишнего
+
 ## Current state
 
 - 28.11: Voice dictation ported to `feat/for-server` at `cb16dad`. Finalized text uses the model-enabled search route.
+  Portability and voice defaults are at `a15bd7a`. G3 and jargon research stay on `feat/smart-search`.
   Local GigaAM and live model are configured on port 8280. Frontend verify and 8 Chromium voice cases passed.
 
 - 28.11: Commercial search on `feat/for-server` in `../needle-for-server`. Search change `f270e12` reads every
