@@ -5,6 +5,7 @@ import { useTranslation } from "@/shared/i18n"
 import { useTheme } from "@/shared/theme"
 import { Icon } from "@/shared/ui"
 import styles from "./app-header.module.css"
+import { HeaderPreferences } from "./header-preferences"
 import { StoreMenu } from "./store-menu"
 
 export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElement> }) {
@@ -55,6 +56,7 @@ export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElemen
             <Icon name="activity-chart" size="sm" />
             {t("common:shell.staff")}
           </Link>
+          <HeaderPreferences />
           <StoreMenu catalog={catalog} />
         </>
       ) : (
@@ -62,7 +64,7 @@ export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElemen
           <Link to={home} className={styles.utility}>
             <Icon name="search" size="sm" /> {t("common:shell.buyer")}
           </Link>
-          <StoreMenu catalog={null} />
+          <HeaderPreferences />
         </div>
       )}
     </header>

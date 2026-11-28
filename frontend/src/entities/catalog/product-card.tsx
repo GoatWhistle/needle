@@ -3,13 +3,14 @@ import { type ReactNode, useId } from "react"
 import { SectionHeader } from "@/shared/ui"
 import { CatalogCover } from "./catalog-cover"
 import styles from "./product-card.module.css"
+import { type ProductDestination, ProductLink } from "./product-link"
 
 interface ProductCardProps {
   readonly density: "row" | "tile"
   readonly name: string
   readonly vendor: string
   readonly pictureUrl?: string | null | undefined
-  readonly title?: ReactNode
+  readonly destination?: ProductDestination | undefined
   readonly facts?: ReactNode
   readonly price: ReactNode
   readonly actions?: ReactNode
@@ -21,13 +22,14 @@ export function ProductCard({
   name,
   vendor,
   pictureUrl,
-  title,
+  destination,
   facts,
   price,
   actions,
   className,
 }: ProductCardProps) {
   const heading = useId()
+  const title = <span lang="ru">{name}</span>
   return (
     <article
       className={clsx(density === "row" ? styles.row : styles.tile, className)}
@@ -41,7 +43,11 @@ export function ProductCard({
         <span className={styles.vendor} lang="ru">
           {vendor}
         </span>
-        <SectionHeader id={heading} as="h3" title={title ?? <span lang="ru">{name}</span>} />
+        <SectionHeader
+          id={heading}
+          as="h3"
+          title={destination ? <ProductLink destination={destination}>{name}</ProductLink> : title}
+        />
       </div>
       {facts && <div className={styles.facts}>{facts}</div>}
       <div className={styles.offer}>

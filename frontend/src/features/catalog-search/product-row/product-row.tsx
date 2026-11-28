@@ -36,6 +36,7 @@ export function ProductRow({
       name={product.name}
       vendor={product.vendor}
       pictureUrl={product.picture_url}
+      destination={{ to: product.url, onOpen: () => onClick(product.family_id) }}
       facts={
         <div className={styles.facts}>
           {position && position !== product.name && (

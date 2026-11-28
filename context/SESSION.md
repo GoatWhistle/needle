@@ -164,9 +164,11 @@ Implement the plan.
 
 не гоняй тесты!
 
+подтяни еще раз новый с 8080))) ну я прям меняю и меняю его
+
 ## Current state
 
-- Shopper storefront on `feat/for-server` at `088d331`, follow-up design notes at `9e407b8`. Port 8280 serves the new search home, four catalogue previews, updated product cards and empty-result choices. Public preview responses are cached per query/profile for ten minutes. Public API changes are in `f6cc12a`. Verified frontend build and 372 tests, backend Ruff, mypy and 426 unit tests, public buyer search, report and main page at both widths in RU/EN and light/dark.
+- Shopper storefront on `feat/for-server` refreshed from `feat/smart-search` at `a59aef7` after shopper baseline `a1c792b`. Header language and theme controls and full-card supplier links are deployed on 8280. Production build only for this refresh, by user request. Port 8280 serves the new search home, four catalogue previews, updated product cards and empty-result choices. Public preview responses are cached per query/profile for ten minutes. Public API changes are in `f6cc12a`. Verified frontend build and 372 tests, backend Ruff, mypy and 426 unit tests, public buyer search, report and main page at both widths in RU/EN and light/dark.
 - Use a frontend-only three-way merge for further refreshes. The user stopped additional test runs. Local Git ref `refs/needle-sync/frontend-8080` stores the working-tree snapshot of the donor, including its uncommitted frontend files. Compare trees including new donor files using an isolated index. Resolve the shopper API, model-enabled submit and synthetic staff report on the receiver. No push requested.
 
 

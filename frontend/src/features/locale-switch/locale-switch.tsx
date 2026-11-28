@@ -2,7 +2,12 @@ import { LOCALES, type Locale, useLocale, useTranslation } from "@/shared/i18n"
 import { usePreferenceTransition } from "@/shared/motion"
 import { Button, Segmented, type SegmentedOption } from "@/shared/ui"
 
-export function LocaleSwitch({ compact = false }: { readonly compact?: boolean }) {
+interface LocaleSwitchProps {
+  readonly compact?: boolean
+  readonly labelled?: boolean
+}
+
+export function LocaleSwitch({ compact = false, labelled = false }: LocaleSwitchProps) {
   const { t } = useTranslation()
   const { locale, setLocale } = useLocale()
   const transition = usePreferenceTransition("locale")
@@ -19,7 +24,7 @@ export function LocaleSwitch({ compact = false }: { readonly compact?: boolean }
         onKeyDownCapture={transition.onKeyDownCapture}
         onClick={() => transition.run(() => setLocale(next))}
       >
-        <span lang={next}>{t(`common:language.short.${next}`)}</span>
+        {labelled ? action : <span lang={next}>{t(`common:language.short.${next}`)}</span>}
       </Button>
     )
   }

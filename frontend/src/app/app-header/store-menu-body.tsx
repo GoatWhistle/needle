@@ -28,8 +28,8 @@ export function StoreMenuBody({
         </nav>
       )}
       <div className={styles.preferences}>
-        <LocaleSwitch compact />
-        <ThemeSwitch compact />
+        <LocaleSwitch compact labelled />
+        <ThemeSwitch compact labelled />
       </div>
     </>
   )

@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react"
+import { MemoryRouter } from "react-router"
 import { expect, it } from "vitest"
 import type { Product } from "@/entities/catalog"
 import { ProductRow } from "@/features/catalog-search/product-row/product-row"
@@ -29,9 +30,11 @@ const offer = {
 
 it("shows the family starting price alongside the selected offer price", () => {
   render(
-    <LocaleProvider instance={createI18n("en")}>
-      <ProductRow product={offer} showVerdict onClick={() => {}} />
-    </LocaleProvider>,
+    <MemoryRouter>
+      <LocaleProvider instance={createI18n("en")}>
+        <ProductRow product={offer} showVerdict onClick={() => {}} />
+      </LocaleProvider>
+    </MemoryRouter>,
   )
   expect(screen.getByText(/from .*20,000/i)).toBeTruthy()
   expect(screen.getByText(/35,000/)).toBeTruthy()
@@ -50,9 +53,11 @@ it("shows only the relevant offer facts and keeps the full offer name available"
     variant_count: 1,
   }
   render(
-    <LocaleProvider instance={createI18n("en")}>
-      <ProductRow product={featured} showVerdict onClick={() => {}} matched={["Pro"]} />
-    </LocaleProvider>,
+    <MemoryRouter>
+      <LocaleProvider instance={createI18n("en")}>
+        <ProductRow product={featured} showVerdict onClick={() => {}} matched={["Pro"]} />
+      </LocaleProvider>
+    </MemoryRouter>,
   )
   expect(screen.getByTitle(featured.position_name)).toBeTruthy()
   expect(screen.getByText(/matched.*pro/i)).toBeTruthy()

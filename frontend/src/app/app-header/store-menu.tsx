@@ -43,6 +43,7 @@ export function StoreMenu({ catalog }: { readonly catalog: string | null }) {
   return (
     <div
       className={styles.menu}
+      data-store-menu
       ref={container}
       data-instant={instant}
       onKeyDownCapture={input.onKeyDown}

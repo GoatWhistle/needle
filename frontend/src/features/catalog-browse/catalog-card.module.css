@@ -22,39 +22,11 @@
   block-size: 100%;
   border-radius: var(--radius-sm);
 }
-.title {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--target-min);
-  min-inline-size: var(--target-min);
-  color: inherit;
-  text-decoration: none;
-}
-.title::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-sm);
-}
-.title:focus-visible {
-  outline: none;
-}
-.title:focus-visible::after {
-  outline: var(--focus-ring-width) solid var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-}
 .supplier {
   display: inline-flex;
   gap: var(--space-4);
   color: var(--text-secondary);
   font-size: var(--font-size-caption);
-}
-@media (hover: hover) and (pointer: fine) {
-  .card:has(a:hover) h3 {
-    color: var(--text-accent);
-    text-decoration: underline;
-    text-underline-offset: var(--space-4);
-  }
 }
 @media (max-width: 47.99rem) {
   .grid {

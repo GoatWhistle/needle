@@ -1,4 +1,3 @@
-import { Link } from "react-router"
 import type { CatalogCard as CatalogItem } from "@/entities/catalog"
 import { ProductCard } from "@/entities/catalog/product-card"
 import { useStorefrontPrice } from "@/entities/catalog/storefront-price"
@@ -25,20 +24,7 @@ export function CatalogCard({
       name={item.name}
       vendor={item.vendor}
       pictureUrl={item.picture_url}
-      title={
-        destination ? (
-          <Link
-            className={styles.title}
-            to={destination}
-            viewTransition={Boolean(searchTo)}
-            target={external ? "_blank" : undefined}
-            rel={external ? "noreferrer" : undefined}
-            lang="ru"
-          >
-            {item.name}
-          </Link>
-        ) : undefined
-      }
+      destination={destination ? { to: destination } : undefined}
       facts={!searchTo && <span lang="ru">{item.category}</span>}
       price={<strong>{price(item)}</strong>}
       actions={

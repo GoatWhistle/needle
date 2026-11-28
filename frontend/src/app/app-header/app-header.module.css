@@ -53,6 +53,9 @@
   align-items: center;
   gap: var(--space-4);
 }
+.header [data-store-menu] {
+  display: none;
+}
 .utility {
   composes: sectionLink from "../../shared/styles/compose.module.css";
   color: var(--text-primary);
@@ -62,7 +65,7 @@
     margin-inline: var(--space-page-wide);
   }
 }
-@media (max-width: 63.99rem) {
+@media (max-width: 74.99rem) {
   .header .quote {
     display: none;
   }
@@ -90,7 +93,11 @@
   .header .searchSlot:empty {
     display: none;
   }
-  .header[data-buyer="true"] > :last-child {
+  .header[data-buyer="true"] [data-preferences] {
+    display: none;
+  }
+  .header[data-buyer="true"] [data-store-menu] {
+    display: block;
     grid-area: menu;
   }
   .header[data-buyer="true"] .brand img {
