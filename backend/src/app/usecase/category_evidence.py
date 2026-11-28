@@ -15,10 +15,21 @@ class SearchAbsence:
     name: str | None = None
 
 
-def scope_absence(intent: Intent, available_count: int) -> SearchAbsence | None:
-    if len(intent.scopes) != 1 or available_count:
+def scope_absence(
+    intent: Intent, available_count: int, *, has_exact: bool = False
+) -> SearchAbsence | None:
+    if len(intent.scopes) != 1:
         return None
     match = intent.scopes[0]
+    if match.line:
+        if not match.line.family_ids:
+            return SearchAbsence("absent", "named_product_not_offered", match.id, match.line.name)
+        if not has_exact and not intent.explicit_replacement:
+            return SearchAbsence(
+                "unavailable", "no_verified_offer_for_line", match.id, match.line.name
+            )
+    if available_count:
+        return None
     if match.missing_name:
         return SearchAbsence("absent", "named_product_outside_scope", match.id, match.missing_name)
     return SearchAbsence("unavailable", "no_verified_offer_in_scope", match.id)
@@ -47,6 +58,8 @@ def suggestion_ids(
     prefix: str, intent: Intent, catalog: SearchCatalog, ids: list[int]
 ) -> list[int]:
     if len(intent.scopes) == 1:
+        if line := intent.scopes[0].line:
+            return [fid for fid in line.family_ids if catalog.families[fid].available_count]
         ids = [
             i
             for i in capable_families(intent.scopes[0], catalog)

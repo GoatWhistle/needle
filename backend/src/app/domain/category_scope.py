@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from app.domain.jargon import ProductLine
+
 
 @dataclass(frozen=True, slots=True)
 class Capability:
@@ -28,3 +30,4 @@ class ScopeMatch:
     evidence: str
     vendor: str | None = None
     missing_name: str | None = None
+    line: ProductLine | None = None

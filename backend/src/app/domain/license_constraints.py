@@ -48,9 +48,19 @@ _TYPES: dict[str, PurchaseMode] = {
     "техподдержка": "support",
     "техническая поддержка": "support",
 }
+_BUNDLED_UPDATES = re.compile(r"\bподписк\w* на обновлени\w*\b", re.IGNORECASE)
 _STANDALONE_TITLE = re.compile(
     r"\b(?:подписка|лицензия в месяц при покупке на год)\b", re.IGNORECASE
 )
+_WINDOWS_DESKTOP_KEY = re.compile(
+    r"Microsoft Windows 11 (?:Home|Pro) (?:\(Домашняя\) )?[A-Z0-9-]+, электронный ключ",
+    re.IGNORECASE,
+)
+_DIGITAL_PERPETUAL = {
+    "тип лицензии": "esd",
+    "тип поставки": "электронная",
+    "срок действия": "бессрочная",
+}
 _MODE_NAMES: dict[str, PurchaseMode] = {
     "new": "new",
     "renewal": "renewal",
@@ -154,11 +164,18 @@ def purchase_fact(
     }
     marks = {
         _MODE_NAMES[match.lastgroup]: match[0]
-        for match in _MODES.finditer(title)
+        for match in _MODES.finditer(_BUNDLED_UPDATES.sub("", title))
         if match.lastgroup is not None
     }
     if not raw and not marks and (standalone := _STANDALONE_TITLE.search(title)):
         return "new", standalone[0], "title"
+    if not raw and not marks and _WINDOWS_DESKTOP_KEY.fullmatch(title):
+        facts = {
+            _feed_key(key): {_feed_key(value) for value in values}
+            for key, values in attributes.items()
+        }
+        if all(facts.get(key) == {value} for key, value in _DIGITAL_PERPETUAL.items()):
+            return "new", "электронный ключ", "title"
     if len(set(raw.values()) | marks.keys()) != 1:
         return None, None, None
     if raw:

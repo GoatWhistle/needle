@@ -11,7 +11,15 @@ if TYPE_CHECKING:
     from app.domain.search import SearchCatalog, SearchFamily
 
 
+_OS_ROLES = {
+    "desktop": ("настольная ОС", "настольная операционная система", "desktop OS"),
+    "server": ("серверная ОС", "серверная операционная система", "server OS"),
+    "education": ("для образования", "education"),
+}
+
 _ROLE_TERMS: dict[str, dict[str, tuple[str, ...]]] = {
+    "operating_systems": _OS_ROLES,
+    "linux_os": _OS_ROLES,
     "cad": {"modeling": ("трехмерный", "3d", "3д", "трех измерениях")},
     "accounting": {"housing": ("жкх", "управляющая компания")},
     "mail": {
@@ -40,7 +48,7 @@ def _aliases(scope: CategoryScope) -> tuple[str, ...]:
     return tuple(dict.fromkeys(normalize(alias) for alias in scope.aliases))
 
 
-def _role(scope: str, reading: str) -> str | None:
+def scope_role(scope: str, reading: str) -> str | None:
     for role, phrases in _ROLE_TERMS.get(scope, {}).items():
         if any(contains(reading, normalize(phrase)) for phrase in phrases):
             return role
@@ -70,7 +78,7 @@ def resolve_category_intent(
     for scope in catalog.scopes:
         aliases = [a for a in _aliases(scope) if contains(reading, a) or contains(guarded, a)]
         named = source is not None and any(c.family_id == source for c in scope.capabilities)
-        role = _role(scope.id, reading)
+        role = scope_role(scope.id, reading)
         supplier_role = (
             vendor
             and role
@@ -139,7 +147,10 @@ def capable_families(
             if (match.role is None or c.role == match.role)
             and (match.origin_filter is None or c.domestic)
             and not (match.id == "endpoint" and match.role is None and c.role == "home")
-            and not (match.id == "accounting" and match.role is None and c.role == "housing")
+            and not (
+                match.line is None and match.id == "accounting"
+                and match.role is None and c.role == "housing"
+            )
             and not (match.id == "mail" and match.role is None and c.role == "client")
         )
     return tuple(
@@ -147,6 +158,7 @@ def capable_families(
             i
             for i in ids
             if (not replacement or i != match.source_family_id)
+            and (not replacement or match.line is None or i not in match.line.family_ids)
             and (not match.vendor or (catalog.families[i].vendor == match.vendor) != replacement)
         )
     )

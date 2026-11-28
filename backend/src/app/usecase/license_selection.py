@@ -61,7 +61,13 @@ async def license_groups(
             candidate for candidate in pool if candidate.id in verified or candidate in legacy
         )
         families = (
-            select_suppliers(ranked, catalog, group.named_vendor, prefer_three=group.prefer_three)
+            select_suppliers(
+                ranked,
+                catalog,
+                group.named_vendor,
+                prefer_three=group.prefer_three,
+                fill_same_supplier=group.fill_same_supplier,
+            )
             if checked
             else legacy
         )
@@ -94,6 +100,16 @@ async def license_groups(
                 cards.append(
                     replace(card, constraint_checks=proofs[chosen.id][1]) if proofs else card
                 )
+        if not cards and group.unpriced and not constraints.explicit:
+            fallback = await display.products(
+                view,
+                [r.id for r in group.unpriced],
+                attrs,
+                verdicts={r.id: r.verdict for r in group.unpriced},
+                buyer=buyer,
+            )
+            cards = [product for product in fallback.values() if not product.available]
+            group = replace(group, families=group.unpriced)
         groups.append(
             Group(
                 label=group.label,

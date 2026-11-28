@@ -128,11 +128,13 @@ class SearchRules:
                 if preview_alias and preview_alias.key == key:
                     alias_id = preview_alias.family_id
                 intent = alias_intent(intent, alias_id, self.catalog)
+            model_enabled = model_enabled and intent.dictionary_form is None
             trace(
                 "intent",
                 normalized=intent.normalized,
                 confidence=intent.confidence,
                 alias_family=alias_id,
+                dictionary_form=intent.dictionary_form,
                 corrections=[asdict(edit) for edit in intent.correction_decisions],
             )
             hits = await self._retrieve(intent, query, trace)
@@ -218,7 +220,9 @@ class SearchRules:
                 engine=engine,
                 intent=intent,
                 corrected_query=correction,
-                absence=scope_absence(intent, count),
+                absence=scope_absence(
+                    intent, count, has_exact=any(p.role == "exact" for p in products.values())
+                ),
                 ambiguous=planned.ambiguous,
                 first_category=planned.first_category,
                 category_vendor=planned.category_vendor,
