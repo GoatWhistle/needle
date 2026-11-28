@@ -1,0 +1,242 @@
+[
+  {
+    "id": "organizer-01",
+    "query": "astra linux",
+    "family": [
+      121231
+    ],
+    "category": [],
+    "type": "software",
+    "source": "https://store.softline.ru/astralinux/astra-linux-special-edition/",
+    "paraphrase": "купить Astra Linux Special Edition"
+  },
+  {
+    "id": "organizer-02",
+    "query": "Microsoft Office для дома и бизнеса",
+    "family": [
+      391338
+    ],
+    "category": [],
+    "type": "software",
+    "source": "https://store.softline.ru/microsoft/microsoft-office-dlya-doma-i-biznesa-2024/",
+    "paraphrase": "офис Microsoft для дома и бизнеса 2024"
+  },
+  {
+    "id": "organizer-03",
+    "query": "kaspersky small office security",
+    "family": [
+      3761
+    ],
+    "category": [],
+    "type": "software",
+    "source": "https://store.softline.ru/kaspersky/kaspersky-small-office-security/",
+    "paraphrase": "касперский small office security"
+  },
+  {
+    "id": "organizer-04",
+    "query": "крипто про csp 5.0",
+    "family": [
+      22268
+    ],
+    "category": [],
+    "type": "software",
+    "source": "https://store.softline.ru/kripto-pro/cryptopro-csp/",
+    "paraphrase": "криптопро цсп версия 5"
+  },
+  {
+    "id": "organizer-05",
+    "query": "anydesk",
+    "family": [
+      306539
+    ],
+    "category": [],
+    "type": "software",
+    "source": "https://store.softline.ru/anydesk/anydesk/",
+    "paraphrase": "ищу AnyDesk"
+  },
+  {
+    "id": "organizer-06",
+    "query": "кибер бэкап",
+    "family": [
+      173614,
+      173615,
+      442025,
+      444870
+    ],
+    "category": [
+      1033
+    ],
+    "type": "software",
+    "source": "https://store.softline.ru/cyberprotect/?filter%5Bcategory%5D%5B%5D=1033",
+    "paraphrase": "резервное копирование Кибер Бэкап"
+  },
+  {
+    "id": "organizer-07",
+    "query": "сканер-вс",
+    "family": [
+      46421
+    ],
+    "category": [],
+    "type": "software",
+    "source": "https://store.softline.ru/npo-echelon/eshelon-skaner-vs/",
+    "paraphrase": "Эшелон сканер ВС"
+  },
+  {
+    "id": "organizer-08",
+    "query": "мтс",
+    "family": [
+      414326,
+      447242,
+      447243
+    ],
+    "category": [],
+    "type": "software",
+    "source": "https://store.softline.ru/webinar/",
+    "vendor": "webinar",
+    "paraphrase": "платформа встреч МТС Линк"
+  },
+  {
+    "id": "organizer-09",
+    "query": "max patrol",
+    "family": [
+      437421
+    ],
+    "category": [],
+    "type": "software",
+    "source": "https://store.softline.ru/positive-technologies/maxpatrol-endpoint-protection-platform/",
+    "paraphrase": "MaxPatrol для защиты конечных точек"
+  },
+  {
+    "id": "organizer-10",
+    "query": "365",
+    "family": [
+      165034
+    ],
+    "category": [],
+    "type": "software",
+    "source": "https://store.softline.ru/microsoft/microsoft-365-for-family/",
+    "paraphrase": "Microsoft 365 семейный"
+  },
+  {
+    "id": "S01",
+    "query": "сервер",
+    "family": [],
+    "category": [
+      86563,
+      87268
+    ],
+    "type": "hardware",
+    "paraphrase": "стоечный сервер для офиса"
+  },
+  {
+    "id": "S02",
+    "query": "ПО для установки на сервер",
+    "family": [
+      403731
+    ],
+    "category": [
+      369
+    ],
+    "type": "software",
+    "paraphrase": "серверная операционная система"
+  },
+  {
+    "id": "S03",
+    "query": "антивирь",
+    "family": [
+      4052,
+      3935,
+      3953,
+      419620,
+      3761,
+      4062,
+      4069,
+      271197,
+      325675,
+      329406,
+      3971,
+      420044
+    ],
+    "category": [],
+    "paraphrase": "антивирус для компьютеров"
+  },
+  {
+    "id": "S04",
+    "query": "офис",
+    "family": [
+      391338,
+      391335,
+      165034,
+      283494,
+      222227,
+      222293,
+      344604,
+      316177,
+      422088,
+      422091,
+      422094,
+      422165,
+      397581
+    ],
+    "category": [],
+    "paraphrase": "пакет офисных программ"
+  },
+  {
+    "id": "S05",
+    "query": "винда",
+    "family": [
+      310176,
+      286676
+    ],
+    "category": [],
+    "paraphrase": "настольная Windows"
+  },
+  {
+    "id": "S06",
+    "query": "астра линукс",
+    "family": [
+      121231
+    ],
+    "category": [],
+    "exact": true,
+    "paraphrase": "нужна операционка Astra Linux"
+  },
+  {
+    "id": "S07",
+    "query": "мдаемон",
+    "family": [
+      394683,
+      16940
+    ],
+    "category": [],
+    "exact": true,
+    "paraphrase": "почтовый сервер MDaemon"
+  },
+  {
+    "id": "S08",
+    "query": "1с",
+    "family": [
+      312889,
+      175663,
+      312863,
+      175664,
+      312903,
+      312923,
+      176011,
+      175950
+    ],
+    "category": [],
+    "paraphrase": "купить программу 1С"
+  },
+  {
+    "id": "S09",
+    "query": "программа для видеозвонков",
+    "family": [
+      337262,
+      447242,
+      447243
+    ],
+    "category": [],
+    "paraphrase": "софт для видеоконференций"
+  }
+]

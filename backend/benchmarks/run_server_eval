@@ -18,6 +18,8 @@ from app.domain.inference import JsonSchema
 
 ROOT = Path(__file__).resolve().parent
 FILES = {
+    "acceptance": ("server-acceptance.json", "queries"),
+    "paraphrases": ("server-acceptance.json", "queries"),
     "tz": ("eval-set-server-tz.json", "queries"),
     "discovery": ("eval-set-unseen-v4.json", "queries"),
     "original": ("eval-set-v1.json", "cases"),
@@ -143,7 +145,11 @@ def summarize(samples: list[JsonSchema]) -> JsonSchema:
 def run(args: argparse.Namespace) -> None:
     filename, key = FILES[args.suite]
     label_bytes = (args.labels or ROOT / filename).read_bytes()
-    labels = json.loads(label_bytes)[key]
+    labels = json.loads(label_bytes)
+    if args.suite == "paraphrases":
+        labels = [{**row, "query": row["paraphrase"]} for row in labels]
+    elif args.suite != "acceptance":
+        labels = labels[key]
     if args.suite == "tz":
         labels = labels[7:] if args.controls else labels[:7]
     output = Path(args.output)
