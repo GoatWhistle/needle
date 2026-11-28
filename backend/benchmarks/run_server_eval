@@ -123,12 +123,15 @@ def summarize(samples: list[JsonSchema], model: str) -> JsonSchema:
             "unmetered_calls",
         )
     }
-    input_rate, output_rate = TOKEN_RATES[model]
-    cost = (
-        (measured["input_tokens"] * input_rate + measured["output_tokens"] * output_rate)
-        / 1000
-        / count
-    )
+    rates = TOKEN_RATES.get(model)
+    cost = None
+    if rates is not None:
+        cost = round(
+            (measured["input_tokens"] * rates[0] + measured["output_tokens"] * rates[1])
+            / 1000
+            / count,
+            4,
+        )
     return {
         "cases": count,
         "family_first": sum(s["score"]["first_family_relevant"] is True for s in samples),
@@ -137,7 +140,7 @@ def summarize(samples: list[JsonSchema], model: str) -> JsonSchema:
         "slots": dict(sorted(Counter(s["visible_slots"] for s in samples).items())),
         "fallback": dict(Counter(s["fallback"] for s in samples if s["fallback"])),
         "latency_ms": asdict(latency(s["client_ms"] for s in samples)),
-        "estimated_usd_per_1000": round(cost, 4),
+        "estimated_usd_per_1000": cost,
         **measured,
     }
 
@@ -204,7 +207,7 @@ def main() -> None:
     parser.add_argument("--api", default="http://127.0.0.1:18200/api/v1/")
     parser.add_argument("--output", required=True)
     parser.add_argument("--namespace", required=True)
-    parser.add_argument("--model", choices=TOKEN_RATES, default="gpt-6.2-sol")
+    parser.add_argument("--model", choices=[*TOKEN_RATES, "gpt-6.2-astra"], default="gpt-6.2-sol")
     parser.add_argument("--build", required=True)
     parser.add_argument("--controls", action="store_true")
     parser.add_argument("--labels", type=Path)
