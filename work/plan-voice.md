@@ -252,6 +252,9 @@ returns the text. `docker compose up` without the profile does not start `speech
 
 ### V4. Evaluation on the stand (stream A after V1, or whoever finishes first)
 
+On 28.11.2026 the owner waived the run on microphone recordings. The published Milena run remains
+the evidence for recognition quality and latency.
+
 - Freeze the method in `docs/validation-plan.md` before the run:
   - the set is the 30 human recordings from V0 (the synthetic set is reported apart);
   - metrics:
