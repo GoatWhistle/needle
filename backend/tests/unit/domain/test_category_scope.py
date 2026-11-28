@@ -105,7 +105,7 @@ def test_compact_supplier_and_workstation_role_require_a_reviewed_capability() -
         ),
         scopes=(scope("endpoint", "защита рабочих станций", (1, "workstation", False)),),
     )
-    result = infer("nord lab для рабочих станций", data)
+    result = infer("nord lab для рабочих компьютеров", data)
     assert result.vendor == "nordlab"
     assert [match.id for match in result.scopes] == ["endpoint"]
     assert [r.id for r in assemble(result, [], data).groups[0].families] == [1]

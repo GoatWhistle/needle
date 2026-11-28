@@ -240,6 +240,10 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
             explicit_replacement=replacement,
             confidence=0.98,
         )
-    if vendor is not None and base.family_id is None:
+    if (
+        vendor is not None
+        and base.family_id is None
+        and not any(w.isdecimal() for w in raw.split())
+    ):
         return replace(base, vendor=vendor)
     return base

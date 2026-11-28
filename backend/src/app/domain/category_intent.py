@@ -24,7 +24,10 @@ _ROLE_TERMS: dict[str, dict[str, tuple[str, ...]]] = {
         "gateway": ("шлюз", "gateway"),
         "server": ("сервер", "server"),
     },
-    "endpoint": {"home": ("домашний", "home"), "workstation": ("рабочая станция", "workstation")},
+    "endpoint": {
+        "home": ("домашний", "home"),
+        "workstation": ("рабочая станция", "рабочий компьютер", "workstation", "office pc"),
+    },
 }
 
 
