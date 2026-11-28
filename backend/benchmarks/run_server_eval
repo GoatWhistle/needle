@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+import argparse
+import gzip
+import hashlib
+import json
+from collections import Counter
+from dataclasses import asdict
+from datetime import date
+from pathlib import Path
+from time import perf_counter
+
+import httpx
+from v4_http import legacy_score
+from v4_scoring import score_search
+
+from app.domain.evaluation import latency
+from app.domain.inference import JsonSchema
+
+ROOT = Path(__file__).resolve().parent
+FILES = {
+    "tz": ("eval-set-server-tz.json", "queries"),
+    "discovery": ("eval-set-unseen-v4.json", "queries"),
+    "original": ("eval-set-v1.json", "cases"),
+}
+INPUT_RATE = 1.0
+OUTPUT_RATE = 5.0
+
+
+def score(suite: str, label: JsonSchema, result: JsonSchema) -> JsonSchema:
+    if suite == "discovery":
+        return score_search(label, result)
+    cards = [p for g in result["groups"] for p in g["products"]]
+    first = cards[0] if cards else {}
+    if suite == "original":
+        family = legacy_score(label, result)["first_correct"]
+    else:
+        family = bool(first) and (
+            first["family_id"] in label["family"]
+            or first["category_id"] in label["category"]
+            and first["product_type"] == label["type"]
+            or label.get("vendor") == first["vendor_slug"]
+        )
+    strict = family and bool(
+        first
+        and first["available"]
+        and first["price_kopecks"] > 0
+        and first["role"] in ({"exact"} if label.get("exact") else {"exact", "replacement"})
+        and all(c["state"] == "verified" for c in first["constraint_checks"])
+    )
+    return {
+        "first_family_id": first.get("family_id"),
+        "first_family_relevant": family,
+        "first_role_and_license_correct": strict,
+    }
+
+
+def request(client: httpx.Client, label: JsonSchema, mode: str) -> JsonSchema:
+    start = perf_counter()
+    result = (
+        client.post(
+            "evaluation/search",
+            json={
+                "query": label["query"],
+                "engine": "smart",
+                "use_model": mode != "rules",
+            },
+        )
+        .raise_for_status()
+        .json()
+    )
+    elapsed_ms = (perf_counter() - start) * 1000
+    if result["query"] != label["query"]:
+        raise ValueError(f"Response identity mismatch: {label['id']}")
+    trace = result["trace"]
+    steps = trace["steps"]
+    calls = trace["model_calls"]
+    if calls > (0 if mode == "rules" else 2):
+        raise ValueError(f"Unexpected call count: {label['id']}/{mode}/{calls}")
+    cards = [p for g in result["groups"] for p in g["products"]]
+    slots = [p for p in cards if p["role"] not in {"requested", "unpriced"}][:4]
+    model_steps = [s for s in steps if s["name"] in {"model_read", "model_select"}]
+    charged = [s for s in model_steps if s.get("model_calls")]
+    candidates = next((s["candidate_ids"] for s in steps if s["name"] == "model_candidates"), [])
+    selected = trace.get("model_selected_ids", [])
+    filled = trace.get("model_fill_ids", [])
+    if set(selected + filled) - set(candidates):
+        raise ValueError(f"Ungrounded family shown: {label['id']}")
+    if any(
+        p["available"] and any(c["state"] != "verified" for c in p["constraint_checks"])
+        for p in slots
+    ):
+        raise ValueError(f"Unchecked offers in buyable slots: {label['id']}")
+    if any(s.get("model") not in (None, "gpt-6.1-terra") for s in charged):
+        raise ValueError(f"Unregistered model: {label['id']}")
+    return {
+        "mode": mode,
+        "client_ms": round(elapsed_ms, 2),
+        "visible_slots": len({p["family_id"] for p in slots}),
+        "dropped_ids": sum(len(s.get("dropped", [])) for s in steps),
+        "calls": calls,
+        "cached_tasks": sum(s.get("cached") is True for s in model_steps),
+        "input_tokens": sum(s.get("input_tokens") or 0 for s in charged),
+        "output_tokens": sum(s.get("output_tokens") or 0 for s in charged),
+        "unmetered_calls": sum(
+            s.get("input_tokens") is None or s.get("output_tokens") is None for s in charged
+        ),
+        "fallback": trace.get("model_fallback"),
+        "response": result,
+    }
+
+
+def summarize(samples: list[JsonSchema]) -> JsonSchema:
+    count = len(samples)
+    measured = {
+        k: sum(s[k] for s in samples)
+        for k in (
+            "calls",
+            "cached_tasks",
+            "input_tokens",
+            "output_tokens",
+            "dropped_ids",
+            "unmetered_calls",
+        )
+    }
+    cost = (
+        (measured["input_tokens"] * INPUT_RATE + measured["output_tokens"] * OUTPUT_RATE)
+        / 1000
+        / count
+    )
+    return {
+        "cases": count,
+        "family_first": sum(s["score"]["first_family_relevant"] is True for s in samples),
+        "strict_first": sum(s["score"]["first_role_and_license_correct"] is True for s in samples),
+        "judged": sum(s["score"]["first_family_relevant"] is not None for s in samples),
+        "slots": dict(sorted(Counter(s["visible_slots"] for s in samples).items())),
+        "fallback": dict(Counter(s["fallback"] for s in samples if s["fallback"])),
+        "latency_ms": asdict(latency(s["client_ms"] for s in samples)),
+        "estimated_usd_per_1000": round(cost, 4),
+        **measured,
+    }
+
+
+def run(args: argparse.Namespace) -> None:
+    filename, key = FILES[args.suite]
+    label_bytes = (ROOT / filename).read_bytes()
+    labels = json.loads(label_bytes)[key]
+    if args.suite == "tz":
+        labels = labels[7:] if args.controls else labels[:7]
+    output = Path(args.output)
+    partial = output.with_suffix(".jsonl")
+    rows = []
+    if output.exists():
+        raise FileExistsError(output)
+    with httpx.Client(base_url=args.api, timeout=90) as client, partial.open("x") as log:
+        if client.get("model-status").raise_for_status().json()["mode"] != "live":
+            raise ValueError("The stand must have the live model enabled")
+        for i, label in enumerate(labels, 1):
+            samples = []
+            for mode in ("rules", "cold", "repeat"):
+                sample = request(client, label, mode)
+                sample["score"] = score(args.suite, label, sample["response"])
+                samples.append(sample)
+            row = {"id": label["id"], "query": label["query"], "passes": samples}
+            log.write(json.dumps(row, ensure_ascii=False) + "\n")
+            log.flush()
+            rows.append(row)
+            print(
+                i,
+                row["id"],
+                [(s["score"]["first_family_id"], s["fallback"]) for s in samples],
+                flush=True,
+            )
+    summary = {
+        mode: summarize([row["passes"][index] for row in rows])
+        for index, mode in enumerate(("rules", "cold", "repeat"))
+    }
+    report = {
+        "date": date.today().isoformat(),
+        "suite": "goal-controls" if args.controls else args.suite,
+        "label_sha256": hashlib.sha256(label_bytes).hexdigest(),
+        "namespace": args.namespace,
+        "build": args.build,
+        "summary": summary,
+        "cases": rows,
+    }
+    data = (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode()
+    with output.open("xb") as stream:
+        stream.write(gzip.compress(data, mtime=0))
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("suite", choices=FILES)
+    parser.add_argument("--api", default="http://127.0.0.1:18200/api/v1/")
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--namespace", required=True)
+    parser.add_argument("--build", required=True)
+    parser.add_argument("--controls", action="store_true")
+    args = parser.parse_args()
+    if args.controls and args.suite != "tz":
+        parser.error("--controls requires the tz suite")
+    run(args)
+
+
+if __name__ == "__main__":
+    main()
