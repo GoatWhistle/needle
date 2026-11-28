@@ -314,6 +314,20 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AbsenceSchema */
+        AbsenceSchema: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "absent" | "unavailable";
+            /** Reason */
+            reason: string;
+            /** Scope */
+            scope: string;
+            /** Name */
+            name?: string | null;
+        };
         /** ActivityMeasurementsSchema */
         ActivityMeasurementsSchema: {
             /** P50 Ms */
@@ -801,6 +815,7 @@ export interface components {
         };
         /** SearchResponse */
         SearchResponse: {
+            absence?: components["schemas"]["AbsenceSchema"] | null;
             corrected_query: components["schemas"]["CorrectedQuerySchema"] | null;
             /**
              * Search Id
