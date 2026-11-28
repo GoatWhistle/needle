@@ -68,7 +68,17 @@ class CorrectedQuery:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class CorrectionDecision:
+    original: str
+    proposed: str
+    kind: Literal["layout", "transliteration", "spelling"]
+    accepted: bool
+    reason: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Intent:
+    correction_decisions: tuple[CorrectionDecision, ...] = ()
     normalized: str
     task: ProductTask | None = None
     explicit_replacement: bool = False

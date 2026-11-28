@@ -8,7 +8,7 @@ from app.domain.lexicon import lookup
 from app.domain.normalization import normalize
 from app.domain.product_tasks import named_task_source, query_task, replacement_subject
 from app.domain.purchase_purpose import identify_purpose
-from app.domain.search import Intent, SearchCatalog, Term
+from app.domain.search import CorrectionDecision, Intent, SearchCatalog, Term
 
 _CATEGORY_NAMES = {
     "бэкап": "Программное обеспечение для резервного копирования",
@@ -55,7 +55,8 @@ def _resolved(term: Term, catalog: SearchCatalog) -> tuple[str | None, int | Non
 
 def infer(query: str, catalog: SearchCatalog) -> Intent:
     lex = lookup(catalog)
-    tokens, correction = interpret_words(query, lex)
+    decisions: list[CorrectionDecision] = []
+    tokens, correction = interpret_words(query, lex, decisions)
     text = " ".join(tokens)
     attrs = tuple(dict.fromkeys((*catalog_key(query).split(), *normalize(query).split(), *tokens)))
     subject = replacement_subject(normalize(query))
@@ -68,12 +69,20 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
                 attributes=attrs,
                 explicit_replacement=True,
                 confidence=0.98,
+                correction_decisions=tuple(decisions),
                 corrected_query=correction,
             )
     purpose = identify_purpose(normalize(query), lex)
     if purpose:
         return Intent(
-            normalized=normalize(query), attributes=attrs, vendor=purpose.vendor, confidence=0.95
+            normalized=normalize(query),
+            attributes=attrs,
+            vendor=purpose.vendor,
+            confidence=0.95,
+            correction_decisions=tuple(
+                replace(edit, accepted=False, reason="literal_purpose") if edit.accepted else edit
+                for edit in decisions
+            ),
         )
     task = query_task(normalize(query))
     if task:
@@ -82,6 +91,7 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
             attributes=attrs,
             task=task,
             confidence=0.85,
+            correction_decisions=tuple(decisions),
             corrected_query=correction,
         )
     if tokens and len(tokens) <= 4 and text not in {"сервер", "облако"}:
@@ -95,6 +105,7 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
                 category_id=source_family.category_id,
                 attributes=attrs,
                 confidence=0.98,
+                correction_decisions=tuple(decisions),
                 corrected_query=correction,
             )
     vendor = family_id = category_id = None
@@ -103,7 +114,11 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
         vendor, family_id, category_id = _resolved(term, catalog)
     if text in {"сервер", "облако"}:
         return Intent(
-            normalized=text, attributes=attrs, confidence=0.65, corrected_query=correction
+            normalized=text,
+            attributes=attrs,
+            confidence=0.65,
+            correction_decisions=tuple(decisions),
+            corrected_query=correction,
         )
     if family_id is None:
         for size in range(min(4, len(tokens)), 0, -1):
@@ -171,6 +186,7 @@ def infer(query: str, catalog: SearchCatalog) -> Intent:
     confidence = 0.98 if family_id or term else 0.85 if category_id or vendor else 0.35
     return Intent(
         normalized=text,
+        correction_decisions=tuple(decisions),
         corrected_query=correction,
         attributes=attrs,
         vendor=vendor,

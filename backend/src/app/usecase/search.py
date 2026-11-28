@@ -1,6 +1,6 @@
 import asyncio
 from collections.abc import Callable
-from dataclasses import replace
+from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from time import perf_counter
 from typing import Literal
@@ -134,6 +134,7 @@ class Search:
                 normalized=intent.normalized,
                 confidence=intent.confidence,
                 alias_family=alias_id,
+                corrections=[asdict(edit) for edit in intent.correction_decisions],
             )
             hits = await self._retrieve(intent, query, trace)
             if model_enabled and self.tasks is not None:
