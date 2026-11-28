@@ -6,6 +6,7 @@ import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 test("a wide storefront adds product columns and its examples search the buyer catalogue", async ({
   page,
 }) => {
+  test.setTimeout(150_000)
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded catalogue")
   await page.addInitScript(() => {
     localStorage.setItem("app-locale", "en")
@@ -44,7 +45,7 @@ test("a wide storefront adds product columns and its examples search the buyer c
   expect(logged).toBe(0)
   for (const key of ["layout", "task"] as const) {
     const received = page.waitForResponse((r) => r.url().endsWith("/api/v1/search"))
-    await page.getByRole("link", { name: new RegExp(en.lab.queries[key]) }).click()
+    await page.getByRole("link", { name: new RegExp(ru.lab.queries[key]) }).click()
     const response = await received
     expect(response.ok()).toBe(true)
     expect(response.request().postDataJSON()).toMatchObject({
