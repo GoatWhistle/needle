@@ -126,9 +126,10 @@ def test_configured_search_reuses_postgres_task_cache(
         assert client.get(f"/api/v1/search/{first.json()['search_id']}/trace").status_code == 404
         buyer = client.post("/api/v1/search", json=query)
         assert buyer.json()["groups"] == first.json()["groups"]
+        assert "trace" not in buyer.json()
         assert (
-            client.get(f"/api/v1/search/{buyer.json()['search_id']}/trace").json()
-            == buyer.json()["trace"]
+            client.get(f"/api/v1/search/{buyer.json()['search_id']}/trace").json()["model_calls"]
+            == 0
         )
         repeated = client.post("/api/v1/evaluation/search", json=query)
         assert repeated.status_code == 200
@@ -170,18 +171,19 @@ def test_buyer_profiles_and_search_context(search_database_url: str) -> None:
             )
             assert response.status_code == 200
             result = response.json()
-            assert result["trace"]["customer_id"] == by_segment["individual"]
-            assert result["trace"]["segment"] == "individual"
+            trace = (
+                result.get("trace")
+                or client.get(f"/api/v1/search/{result['search_id']}/trace").json()
+            )
+            assert trace["customer_id"] == by_segment["individual"]
+            assert trace["segment"] == "individual"
             with connect(search_database_url) as conn:
                 journal = conn.execute(
                     "SELECT customer_id FROM search_log WHERE id = %s", (result["search_id"],)
                 ).fetchone()
             assert journal == ((by_segment["individual"],) if route == "search" else None)
             if route == "search":
-                assert (
-                    client.get(f"/api/v1/search/{result['search_id']}/trace").json()
-                    == result["trace"]
-                )
+                assert "trace" not in result
         anon = client.post(
             "/api/v1/evaluation/search", json={"query": "Office", "customer_id": None}
         )
@@ -199,9 +201,13 @@ def test_buyer_and_evaluation_routes_can_repeat_literal_query(search_database_ur
             corrected = client.post(route, json={"query": "rfcgthcrbq"}).json()
             assert corrected["corrected_query"] == {"text": "касперский", "kind": "layout"}
             literal = client.post(route, json={"query": "rfcgthcrbq", "literal": True}).json()
-            assert literal["corrected_query"] is None and literal["trace"]["literal"]
+            trace = (
+                literal.get("trace")
+                or client.get(f"/api/v1/search/{literal['search_id']}/trace").json()
+            )
+            assert literal["corrected_query"] is None and trace["literal"]
             assert literal["intent"]["normalized"] == "rfcgthcrbq"
-            assert literal["available_count"] == literal["trace"]["model_calls"] == 0
+            assert literal["available_count"] == trace["model_calls"] == 0
             if route == "/api/v1/search":
                 trace = client.get(f"/api/v1/search/{literal['search_id']}/trace").json()
                 assert trace["literal"]
@@ -223,6 +229,9 @@ def test_buyer_and_evaluation_use_the_same_reviewed_scope(search_database_url: s
         buyer, evaluation = [r.json() for r in responses]
         assert buyer["groups"] == evaluation["groups"]
         for row in (buyer, evaluation):
-            scope = next(s for s in row["trace"]["steps"] if s["name"] == "category_scope")
+            trace = (
+                row.get("trace") or client.get(f"/api/v1/search/{row['search_id']}/trace").json()
+            )
+            scope = next(s for s in trace["steps"] if s["name"] == "category_scope")
             assert [m["id"] for m in scope["matches"]] == ["mail"]
             assert row["groups"][0]["products"]

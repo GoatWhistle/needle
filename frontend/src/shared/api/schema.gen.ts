@@ -191,6 +191,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/store/metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shopper Metrics */
+        get: operations["shopper_metrics_api_v1_store_metrics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/evaluation/runs": {
         parameters: {
             query?: never;
@@ -472,6 +489,39 @@ export interface components {
              */
             kind: "layout" | "transliteration" | "spelling";
         };
+        /** DiagnosticSearchResponse */
+        DiagnosticSearchResponse: {
+            absence?: components["schemas"]["AbsenceSchema"] | null;
+            corrected_query: components["schemas"]["CorrectedQuerySchema"] | null;
+            /**
+             * Search Id
+             * Format: uuid
+             */
+            search_id: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /** Query */
+            query: string;
+            /** Engine */
+            engine: string;
+            intent: components["schemas"]["IntentSchema"];
+            /** Ambiguous */
+            ambiguous: boolean;
+            /** First Category */
+            first_category: number | null;
+            /** Category Vendor */
+            category_vendor: string | null;
+            /** Groups */
+            groups: components["schemas"]["GroupSchema"][];
+            /** Blocks */
+            blocks: components["schemas"]["BlockSchema"][];
+            /** Available Count */
+            available_count: number;
+            trace: components["schemas"]["JsonSchema"];
+        };
         /** EngineMeasurement */
         EngineMeasurement: {
             /** Engine */
@@ -708,6 +758,11 @@ export interface components {
             in_stock?: boolean | null;
             /** Role */
             role?: ("exact" | "replacement" | "complement" | "unpriced" | "requested") | null;
+            /**
+             * Renewal Only
+             * @default false
+             */
+            renewal_only: boolean;
             compatibility?: components["schemas"]["CompatibilitySchema"] | null;
             /**
              * Constraint Checks
@@ -844,7 +899,24 @@ export interface components {
             blocks: components["schemas"]["BlockSchema"][];
             /** Available Count */
             available_count: number;
-            trace: components["schemas"]["JsonSchema"];
+        };
+        /** ShopperMetricsResponse */
+        ShopperMetricsResponse: {
+            /** Searches */
+            searches: number;
+            /** Failed */
+            failed: number;
+            /** Reformulations */
+            reformulations: number;
+            /** Reformulation Examples */
+            reformulation_examples: [
+                string,
+                string
+            ][];
+            /** Top Queries */
+            top_queries: components["schemas"]["QueryCountSchema"][];
+            /** Failed Queries */
+            failed_queries: components["schemas"]["QueryCountSchema"][];
         };
         /** SpeechStatusResponse */
         SpeechStatusResponse: {
@@ -1171,7 +1243,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SearchResponse"];
+                    "application/json": components["schemas"]["DiagnosticSearchResponse"];
                 };
             };
             /** @description Not Found */
@@ -1373,6 +1445,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    shopper_metrics_api_v1_store_metrics_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopperMetricsResponse"];
                 };
             };
             /** @description Service Unavailable */

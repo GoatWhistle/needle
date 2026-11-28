@@ -73,6 +73,7 @@ class ProductSchema(ResultSchema):
     min_price_kopecks: int | None = None
     in_stock: bool | None = None
     role: Literal["exact", "replacement", "complement", "unpriced", "requested"] | None = None
+    renewal_only: bool = False
     compatibility: CompatibilitySchema | None = None
     constraint_checks: tuple[ConstraintCheckSchema, ...] = ()
 
@@ -148,6 +149,9 @@ class SearchResponse(ResultSchema):
     groups: list[GroupSchema]
     blocks: list[BlockSchema]
     available_count: int
+
+
+class DiagnosticSearchResponse(SearchResponse):
     trace: JsonSchema
 
 
@@ -186,6 +190,15 @@ class ActivityMeasurementsSchema(ResultSchema):
     cost_measured: int
     absent_searches: int
     clusters: list[FailureClusterSchema]
+
+
+class ShopperMetricsResponse(ResultSchema):
+    searches: int
+    failed: int
+    reformulations: int
+    reformulation_examples: list[tuple[str, str]]
+    top_queries: list[QueryCountSchema]
+    failed_queries: list[QueryCountSchema]
 
 
 class MetricsResponse(ResultSchema):

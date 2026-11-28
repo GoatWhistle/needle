@@ -36,12 +36,20 @@ def shortfall(outcome: Outcome) -> bool | None:
     return outcome.priced_matches < 4
 
 
-def reformulations(outcomes: Sequence[Outcome]) -> int:
+def reformulation_pairs(outcomes: Sequence[Outcome]) -> list[tuple[str, str]]:
     last: dict[UUID, Outcome] = {}
-    count = 0
+    pairs = []
     for outcome in sorted(outcomes, key=lambda row: row.created_at):
         previous = last.get(outcome.session)
-        if previous is not None and previous.normalized != outcome.normalized:
-            count += (outcome.created_at - previous.created_at).total_seconds() <= 60
+        if (
+            previous is not None
+            and previous.normalized != outcome.normalized
+            and (outcome.created_at - previous.created_at).total_seconds() <= 60
+        ):
+            pairs.append((previous.query, outcome.query))
         last[outcome.session] = outcome
-    return count
+    return pairs
+
+
+def reformulations(outcomes: Sequence[Outcome]) -> int:
+    return len(reformulation_pairs(outcomes))

@@ -3,7 +3,7 @@ from datetime import datetime
 from uuid import UUID
 
 from app.domain.errors import DomainError
-from app.domain.journal import Outcome, failure, reformulations, shortfall
+from app.domain.journal import Outcome, failure, reformulation_pairs, shortfall
 from app.usecase.activity_measurements import measurements
 from app.usecase.dto import SearchRecord
 from app.usecase.interface.storage import UnitOfWorkFactory
@@ -65,6 +65,7 @@ class SearchActivity:
         failed = [(r, o) for r, o in zip(records, outcomes, strict=True) if failure(o)]
         shortages = [shortfall(outcome) for outcome in outcomes]
         top = Counter(o.query for o in outcomes)
+        pairs = reformulation_pairs(outcomes)
         return SearchMetrics(
             measurements=measurements(records, [row for row, _ in failed], self.absent_cases),
             searches=len(records),
@@ -73,7 +74,8 @@ class SearchActivity:
             shortfalls_measured=len(shortages) - shortages.count(None),
             failures_measured=sum(failure(o) is not None for o in outcomes),
             failed=len(failed),
-            reformulations=reformulations(outcomes),
+            reformulations=len(pairs),
+            reformulation_examples=list(dict.fromkeys(pairs))[:10],
             orders=sum(o.ordered for o in outcomes),
             abandoned_failures=sum(not o.clicked for _, o in failed),
             top_queries=[QueryCount(query, n) for query, n in top.most_common(20)],

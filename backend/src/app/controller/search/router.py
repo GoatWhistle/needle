@@ -6,12 +6,15 @@ from fastapi import APIRouter, HTTPException, Query, Request, Response
 
 from app.controller.errors import ErrorResponse
 from app.controller.search.schema import (
+    DiagnosticSearchResponse,
     InteractionInput,
     MetricsResponse,
     ProductSchema,
     ProfileSchema,
+    QueryCountSchema,
     SearchInput,
     SearchResponse,
+    ShopperMetricsResponse,
 )
 from app.domain.inference import JsonSchema
 from app.usecase.activity import SearchActivity
@@ -51,7 +54,7 @@ async def search(body: SearchInput, request: Request) -> SearchResponse:
 
 
 @router.post("/evaluation/search", responses={404: {"model": ErrorResponse}})
-async def evaluate(body: SearchInput, request: Request) -> SearchResponse:
+async def evaluate(body: SearchInput, request: Request) -> DiagnosticSearchResponse:
     result = await search_service(request).execute(
         body.query,
         body.session_id or uuid4(),
@@ -61,7 +64,7 @@ async def evaluate(body: SearchInput, request: Request) -> SearchResponse:
         use_model=body.use_model,
         literal=body.literal,
     )
-    return SearchResponse.model_validate(result)
+    return DiagnosticSearchResponse.model_validate(result)
 
 
 @router.get("/suggest")
@@ -99,3 +102,21 @@ async def metrics(
         datetime.now(UTC) - timedelta(days=days), synthetic, engine
     )
     return MetricsResponse.model_validate(result)
+
+
+@router.get("/store/metrics")
+async def shopper_metrics(request: Request) -> ShopperMetricsResponse:
+    result = await activity_service(request).metrics(
+        datetime.now(UTC) - timedelta(days=30), True, "smart"
+    )
+    return ShopperMetricsResponse(
+        searches=result.searches,
+        failed=result.failed,
+        reformulations=result.reformulations,
+        reformulation_examples=result.reformulation_examples,
+        top_queries=[QueryCountSchema.model_validate(q) for q in result.top_queries],
+        failed_queries=[
+            QueryCountSchema(query=c.query, count=c.count)
+            for c in result.measurements.clusters[:10]
+        ],
+    )

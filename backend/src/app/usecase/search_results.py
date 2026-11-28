@@ -130,6 +130,7 @@ class SearchMetrics:
     shortfalls_measured: int
     failures_measured: int
     failed: int
+    reformulation_examples: list[tuple[str, str]]
     reformulations: int
     abandoned_failures: int
     orders: int
