@@ -1,0 +1,78 @@
+{
+  "query": "антивирус для 50 компьютеров",
+  "method": "First evaluation/search POST after docker compose restart backend and the Compose health gate, curl time_total. Language model off.",
+  "samples": [
+    {
+      "stage": "before",
+      "at": "2026-11-28T07:29:46+03:00",
+      "http_seconds": 1.261218,
+      "server_ms": 1248.87,
+      "steps": [
+        {
+          "name": "intent",
+          "ms": 620.83
+        },
+        {
+          "name": "hybrid_retrieval",
+          "ms": 155.54
+        },
+        {
+          "name": "category_scope",
+          "ms": 0.08
+        },
+        {
+          "name": "ranking",
+          "ms": 0.26
+        },
+        {
+          "name": "license_verification",
+          "ms": 461.07
+        },
+        {
+          "name": "buyer_context",
+          "ms": 11.1
+        },
+        {
+          "name": "assembly",
+          "ms": 0.01
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "at": "2026-11-28T07:54:26+03:00",
+      "http_seconds": 0.507367,
+      "server_ms": 494.23,
+      "steps": [
+        {
+          "name": "intent",
+          "ms": 1.35
+        },
+        {
+          "name": "hybrid_retrieval",
+          "ms": 106.16
+        },
+        {
+          "name": "category_scope",
+          "ms": 0.07
+        },
+        {
+          "name": "ranking",
+          "ms": 0.23
+        },
+        {
+          "name": "license_verification",
+          "ms": 376.46
+        },
+        {
+          "name": "buyer_context",
+          "ms": 9.93
+        },
+        {
+          "name": "assembly",
+          "ms": 0.01
+        }
+      ]
+    }
+  ]
+}

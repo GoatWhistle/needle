@@ -1,0 +1,98 @@
+[
+  {
+    "name": "results-long",
+    "width": 375,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "results-long",
+    "width": 1440,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "comparison-long",
+    "width": 375,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "comparison-long",
+    "width": 1440,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "results-one",
+    "width": 375,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "results-one",
+    "width": 1440,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "results-empty",
+    "width": 375,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "results-empty",
+    "width": 1440,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "results-error",
+    "width": 375,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "results-error",
+    "width": 1440,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "staff-long",
+    "width": 375,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "staff-long",
+    "width": 1440,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "staff-empty",
+    "width": 375,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "staff-empty",
+    "width": 1440,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "staff-error",
+    "width": 375,
+    "overflow": 0,
+    "errors": ""
+  },
+  {
+    "name": "staff-error",
+    "width": 1440,
+    "overflow": 0,
+    "errors": ""
+  }
+]

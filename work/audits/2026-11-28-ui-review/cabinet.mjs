@@ -20,6 +20,13 @@ for (const [name, selector] of [
   await page.locator(selector).evaluate((heading) => heading.scrollIntoView({ block: "start" }))
   await page.screenshot({ path: `${folder}${name}-375-light.png` })
 }
+if (process.argv[2] === "after") {
+  await page.goto(`${base}/staff`)
+  const longQuery = page.locator("table[aria-labelledby=cluster-heading] bdi").filter({ hasText: "xspider" }).first()
+  await longQuery.waitFor()
+  await longQuery.scrollIntoViewIfNeeded()
+  await page.screenshot({ path: `${folder}xspider-375-light.png` })
+}
 await page.goto(`${base}/search?demo=1&${new URLSearchParams({ q: "антивирус для 50 компьютеров" })}`)
 await page.getByRole("button", { name: /BM25/ }).click()
 await page.getByText("Needle", { exact: true }).last().waitFor()

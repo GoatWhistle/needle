@@ -1,8 +1,8 @@
-import { mkdirSync } from "node:fs"
+import { mkdirSync, writeFileSync } from "node:fs"
 import { chromium } from "../../../frontend/node_modules/@playwright/test/index.mjs"
 
 const base = process.env.BASE_URL ?? "http://127.0.0.1:8081"
-const out = new URL("./break/", import.meta.url).pathname
+const out = new URL(`./${process.argv[2] ?? "break"}/`, import.meta.url).pathname
 mkdirSync(out, { recursive: true })
 const long = "Сверхдлинноеназваниепродуктабезпробелов".repeat(3)
 const words = "Enterprise Security Suite for Distributed Branch Offices ".repeat(4)
@@ -46,6 +46,11 @@ const cases = {
     { kind: "unverified", reason: words, products: [product(4)] },
     { kind: "complements", reason: long, products: [product(5), product(6)] },
   ]) },
+  "comparison-long": {
+    path: "/search?q=x&demo=1",
+    search: answer([product(1), product(2)]),
+    baseline: answer([product(3), product(4), product(5, { name: "王秀英", category: words })]),
+  },
   "results-one": { path: "/search?q=x", search: answer([product(1)]) },
   "results-empty": { path: "/search?q=x", search: answer([]) },
   "results-error": { path: "/search?q=x", fail: "**/api/v1/search" },
@@ -56,21 +61,26 @@ const cases = {
 const browser = await chromium.launch()
 const report = []
 for (const [name, spec] of Object.entries(cases)) {
-  for (const width of [390, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 900 }, reducedMotion: "reduce" })
+  for (const width of [375, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: width === 375 ? 812 : 900 }, reducedMotion: "reduce" })
     await page.addInitScript(() => {
       localStorage.setItem("app-locale", "ru")
-      localStorage.setItem("needle.use-model", "false")
+      localStorage.setItem("app-theme", "dark")
     })
     const errors = []
     page.on("pageerror", (e) => errors.push(e.message))
     if (spec.search) await page.route("**/api/v1/search", (r) => r.fulfill({ json: spec.search }))
+    if (spec.baseline) await page.route("**/api/v1/evaluation/search", (r) => r.fulfill({ json: spec.baseline }))
     if (spec.metrics) await page.route("**/api/v1/metrics?**", (r) => r.fulfill({ json: spec.metrics }))
     if (spec.fail) await page.route(spec.fail, (r) => r.fulfill({ status: 503, json: { code: "server_unavailable" } }))
     await page.goto(base + spec.path)
     await page.waitForTimeout(name.endsWith("error") ? 6000 : 1800)
     const toggle = page.getByRole("button", { name: /Нужно уточнить/ })
-    if (await toggle.count()) await toggle.click()
+    if ((await toggle.count()) && (await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click()
+    if (spec.baseline) {
+      await page.getByRole("button", { name: /Сравнить с BM25/ }).click()
+      await page.getByRole("heading", { name: "BM25", exact: true }).waitFor()
+    }
     await page.waitForTimeout(400)
     await page.screenshot({ path: `${out}${name}-${width}.png`, fullPage: true })
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -83,3 +93,4 @@ for (const [name, spec] of Object.entries(cases)) {
 }
 await browser.close()
 console.table(report)
+writeFileSync(`${out}geometry.json`, JSON.stringify(report, null, 2) + "\n")

@@ -1,0 +1,78 @@
+[
+  {
+    "defaults": {
+      "language": "ru",
+      "theme": "light"
+    }
+  },
+  {
+    "name": "home",
+    "rows": 0,
+    "overflow": 0,
+    "targets": [],
+    "text": []
+  },
+  {
+    "name": "suggestions",
+    "rows": 0,
+    "overflow": 0,
+    "targets": [],
+    "text": []
+  },
+  {
+    "name": "results",
+    "rows": 4,
+    "overflow": 0,
+    "targets": [],
+    "text": []
+  },
+  {
+    "name": "comparison",
+    "rows": 0,
+    "overflow": 0,
+    "targets": [],
+    "text": []
+  },
+  {
+    "name": "linux",
+    "rows": 0,
+    "overflow": 0,
+    "targets": [],
+    "text": []
+  },
+  {
+    "name": "staff",
+    "rows": 0,
+    "overflow": 0,
+    "targets": [],
+    "text": []
+  },
+  {
+    "name": "runs",
+    "rows": 0,
+    "overflow": 0,
+    "targets": [],
+    "text": []
+  },
+  {
+    "name": "demo",
+    "rows": 0,
+    "overflow": 0,
+    "targets": [],
+    "text": []
+  },
+  {
+    "name": "results-desktop",
+    "rows": 5,
+    "overflow": 0,
+    "targets": [],
+    "text": []
+  },
+  {
+    "name": "comparison-desktop",
+    "rows": 0,
+    "overflow": 0,
+    "targets": [],
+    "text": []
+  }
+]

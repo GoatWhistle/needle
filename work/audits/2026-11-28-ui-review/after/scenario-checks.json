@@ -1,0 +1,31 @@
+[
+  {
+    "width": 375,
+    "theme": "light",
+    "english": "no unmarked Cyrillic in antivirus results"
+  },
+  {
+    "width": 375,
+    "theme": "dark",
+    "english": "no unmarked Cyrillic in antivirus results"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "english": "no unmarked Cyrillic in antivirus results"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "english": "no unmarked Cyrillic in antivirus results"
+  },
+  {
+    "relaxed": "офис",
+    "availableFamilies": 4
+  },
+  {
+    "analyst": "selected raw key carried over",
+    "modelField": "omitted",
+    "analysis": "response stubbed to preserve the review queue"
+  }
+]

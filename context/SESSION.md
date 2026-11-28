@@ -134,28 +134,12 @@ implement it exactly. Use the separate stand on 8081/8001/55433 described there;
 main stand on 8080/8000/55432. Keep tests to the two listed in the plan and run checks once at the
 end. No push.
 
+work/plan-v5.md - в конце файла промт, восприми как цель! не пиши много тестов, сделай работу быстро брат
+
 ## Current state
 
-- Operating cost workbook complete on `chore/cost-sheet` after J4 was fast-forwarded into `feat/smart-search` (`bb6ca2f`). Evidence and workbook `d9f5366`, measured backend `3cdea23`. At 0/30/60% cache hits, 15,000 searches cost ₽3,010.92/2,382.82/1,754.73 monthly before VAT. Discovery P16 timed out and called the model again on repeat with unreported tokens. Ruff, mypy, 437 backend unit tests and 79 recalculated workbook formulas passed. Local stand restored to rules with GigaAM ready. [Evidence](../docs/evidence.md#сколько-стоит-эксплуатация-поиска).
-
-- Reviewed for-server 11df1df shopper-facing diagnostics and archived coverage. Proposed catalog-backed exact matches, truthful offer counts, and a provider-neutral shopper API. No product changes or new model calls.
-
-- Advised on non-search improvements for smart-search (e70eeb4) and for-server (11df1df): operating costs, verified assortment-gap workflow, pilot integration and branch-specific demo. No product changes or runtime checks.
-
-- Assessed committed feat/for-server at 11df1df against the six jury criteria. S5 cold archive predates f270e12 (read every query). Discovery strict 19→25/46, 19/46 with four priced slots, cold p95 15.22 s. No fresh model calls.
-
-- Reviewed the six official jury criteria at `feat/jargon-dictionary` / `e70eeb4` using saved runs, the demo and the actual workbook. The cost sheet excludes hosting and live traffic. No new product run.
-
-- Reviewed organizer originals, implementation and saved evaluation responses on `feat/smart-search` at `e70eeb4`. No new runtime checks. The organizer first-result miss was max patrol. AnyDesk and Кибер Бэкап returned fewer than four primary offers.
-
-- 28.11 consolidation: everything is on `feat/smart-search` except `feat/for-server` (separate commercial LLM-search idea, worktree `../needle-for-server`, own stand on 8280/18200/55434) and sealed `chore/blind-review`. Merged: G1, G2 backend, G3 synchronous single repair and its paired results, live dictation, jargon baseline J0 (`17e83d0`) and research `work/research/jargon-v1.md`. G2 frontend `7257d93` (absence notice, scope names) was written for the old layout and is not merged; patch, snapshot history bundle, progressive-delivery stash and worktree diffs are in `.local/archive/2026-11-28-g1-snapshot/`. Snapshot `../needle-g1-a05b4f8` deleted. Ruff, mypy, 400 backend unit, 9 integration tests and frontend verify (374 tests) passed.
-- Stand: http://127.0.0.1:8080/search, one port scheme 8080/8000/55432, one stand at a time. Start: `SPEECH_RECOGNIZER=gigaam docker compose --profile voice up -d --build --wait`; `speech` has no host port. Voice is switched in `.env` (`COMPOSE_PROFILES=voice`, `SPEECH_RECOGNIZER=gigaam`); images copy sources with fixed modes, so host umask no longer matters.
-- Search quality, model off: discovery first family 22/46, family+role+licence 19/46 (target 28, G0 8/46); organizer 9/10; original 45/58; TZ p.3 queries 4/7 (fail: винда, офис, 1с, мдаемон). G3: 8 admitted, 0 strict improvements, p95 +8.02 s; progressive delivery postponed. Review found the model's rewrites were sound in P12, P21, P34 but rejected by our grounding and verdict rules.
-- J1–J4 complete on `feat/jargon-dictionary` from `e70eeb4`. Measured product build `7df5e47`. The rerun on e70eeb4 matched archived result groups and scores. J4 strict controls 7/7, Discovery strict 19/46 → 20/46. No positive first-result losses. The 1С control has one unavailable profile result, and MaxPatrol EPP has priced renewals only in the feed. [Evidence](../docs/evidence.md#как-словарь-повлиял-на-поиск).
-- J4 checks passed including Ruff, mypy, 432 backend unit, 9 integration, frontend verify with 374 tests, and 11 browser tests. Model-off Compose is healthy at http://127.0.0.1:8080/search. Start with `LANGUAGE_MODEL=none LLM=false docker compose up -d --build --wait`. Next: owner scores the held-out set.
-- G0 complete, manifest `backend/data/evaluation/v4-before/manifest.json`; strict threshold 28/46 on first_role_and_license_correct.
-- Private `chore/blind-review` at `e137e3d`: owner-approved B labels and edge proposals, sealed until G6, key under ignored `.local/v4/`. A historical draft in main branch history contains the blind prompts; hand implementers a snapshot without it.
-- Open: `relation` graph table empty; broken campaign images on the home page; `.env.example` lacks `LLM_*`; pitch speech check reports stale slide hashes.
-
-- Assortment review on `feat/assortment-gaps`: feature `c49601b`, merged `feat/smart-search` at `bb6ca2f` in `5234b27`. Ruff, mypy, 433 backend unit tests, the new PostgreSQL integration test, 36 frontend rules, typecheck, lint, 374 frontend tests and build passed. Corrected Ruff imports and mypy typing, then resumed the stopped gates. Schema regeneration exposed stale search request defaults and fixture fields. Fixed the callers and fixtures, then resumed frontend verification at typecheck.
-- The isolated stand verified the three outcomes, the synonym queue, and identical CSV before and after a backend restart. The [walk and screenshots](../work/audits/assortment-gaps/README.md) show the two viewport widths, languages and themes. Local public assets needed readable modes for nginx in this worktree. The isolated stand is stopped with volumes retained. No required next actions.
+- V5 on `feat/smart-search`. Product commits `442a419`, `23f4152`, `cb1557e`, `6e3f72e`, `c316a36`. Compare the [before and after review](../work/audits/2026-11-28-ui-review/README.md) and the [paired measurements](../docs/evidence.md#как-проверена-выдача-v5). P0–P8 verified. The strict Discovery score is unchanged at 20/46. Separate tasks are 13/24 on both the start and V5 builds, below the older run 6.
+- The model switch removal is `2eec68b` on `refactor/model-switch`, merged into the main worktree in `2e300f7`. The separate worktree is `../needle-model-switch`. Its Vite check used 5173, with the existing API on 8000. The merge's saved working copy remains in stash `74ffc93`.
+- Main Compose is healthy at http://127.0.0.1:8080/search with the rules backend and GigaAM. Reproduce with `LANGUAGE_MODEL=none LLM=false SPEECH_RECOGNIZER=gigaam docker compose --profile voice up -d --build --wait`. Frontend verify has 372 tests. Ruff, mypy, 443 unit and 10 integration tests passed. Browser and layout results live in the review.
+- `feat/for-server` is a separate branch and worktree. The last handoff before V5 is preserved in `694232b:context/SESSION.md`. Private `chore/blind-review` at `e137e3d` stays sealed until G6. G0 threshold and artifacts are in `backend/data/evaluation/v4-before/manifest.json`.
+- Existing follow-ups outside V5: relation graph population, pitch speech hashes and the private held-out scoring remain separate. No further V5 action is pending.
