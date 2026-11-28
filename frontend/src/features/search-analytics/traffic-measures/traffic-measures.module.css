@@ -69,3 +69,6 @@
 .secondary small {
   font-size: var(--font-size-caption);
 }
+.sample {
+  composes: secondaryText from "../../../shared/styles/compose.module.css";
+}

@@ -54,18 +54,15 @@ export function TrafficMeasures({
     {
       label: t("staff:traffic.failed"),
       value: failures === null ? missing : percent(failures, 1),
-      detail: sample(m.failures_measured),
       change,
     },
     {
       label: t("staff:activity.empty"),
       value: empty === null ? missing : percent(empty, 1),
-      detail: sample(m.searches),
     },
     {
       label: t("staff:kpi.enough"),
       value: four === null ? missing : percent(four, 1),
-      detail: sample(m.shortfalls_measured),
     },
     {
       label: t("staff:kpi.speed"),
@@ -73,13 +70,16 @@ export function TrafficMeasures({
         obs.p95_ms === null
           ? missing
           : t("staff:kpi.milliseconds", { value: number(obs.p95_ms, 0) }),
-      detail: sample(obs.latency_measured),
       change: null,
       note: obs.p50_ms === null ? null : t("staff:kpi.speedNote", { value: number(obs.p50_ms, 0) }),
     },
   ]
   return (
     <div className={styles.measures}>
+      <p className={styles.sample}>
+        {samplePrefix}
+        {sample(m.searches)}
+      </p>
       <dl className={styles.grid}>
         {headline.map((measure) => (
           <div key={measure.label} className={styles.metric}>
@@ -92,10 +92,6 @@ export function TrafficMeasures({
                 </b>
               )}
               {measure.note && <span>{measure.note}</span>}
-              <small>
-                {samplePrefix}
-                {measure.detail}
-              </small>
             </dd>
           </div>
         ))}
@@ -105,10 +101,6 @@ export function TrafficMeasures({
           <dt>{t("staff:quality.modelShare")}</dt>
           <dd>
             <strong>{model === null ? missing : percent(model, 1)}</strong>
-            <small>
-              {samplePrefix}
-              {t("staff:quality.observed", { count: obs.model_measured })}
-            </small>
           </dd>
         </div>
         <div>
@@ -119,10 +111,6 @@ export function TrafficMeasures({
                 ? missing
                 : money(obs.cost_per_thousand_rub, "RUB")}
             </strong>
-            <small>
-              {samplePrefix}
-              {t("staff:quality.costSample", { count: obs.cost_measured })}
-            </small>
           </dd>
         </div>
       </dl>

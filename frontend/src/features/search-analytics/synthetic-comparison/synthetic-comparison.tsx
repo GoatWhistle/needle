@@ -1,6 +1,6 @@
 import { type SearchMetrics, useSearchMetrics } from "@/entities/search-analytics"
 import { useFormatters, useTranslation } from "@/shared/i18n"
-import { Icon, ScrollArea, SectionHeader } from "@/shared/ui"
+import { Disclosure, Icon, ScrollArea } from "@/shared/ui"
 import { MeasuredRatio } from "../measured-ratio/measured-ratio"
 import { ReportContent } from "../report-content/report-content"
 import styles from "./synthetic-comparison.module.css"
@@ -116,19 +116,20 @@ export function SyntheticComparison({ days }: { days: number }) {
   const smart = useSearchMetrics({ days, engine: "smart", synthetic: true })
   return (
     <div className={styles.comparison}>
-      <SectionHeader id="synthetic-comparison" as="h3" title={t("staff:traffic.title")} />
-      <ReportContent result={baseline}>
-        {(before) => (
-          <ReportContent result={smart}>
-            {(after) => (
-              <>
-                <TrafficTable before={before} after={after} />
-                <CompactTraffic before={before} after={after} />
-              </>
-            )}
-          </ReportContent>
-        )}
-      </ReportContent>
+      <Disclosure lazy appearance="row" label={t("staff:traffic.title")}>
+        <ReportContent result={baseline}>
+          {(before) => (
+            <ReportContent result={smart}>
+              {(after) => (
+                <>
+                  <TrafficTable before={before} after={after} />
+                  <CompactTraffic before={before} after={after} />
+                </>
+              )}
+            </ReportContent>
+          )}
+        </ReportContent>
+      </Disclosure>
     </div>
   )
 }

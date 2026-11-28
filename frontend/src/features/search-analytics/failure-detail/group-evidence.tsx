@@ -6,8 +6,13 @@ import styles from "./failure-detail.module.css"
 export function GroupEvidence({ detail }: { readonly detail: FailureGroup }) {
   const { t } = useTranslation()
   const { integer, dateTime } = useFormatters()
-  const suggestion = detail.suggestion
   const decision = detail.decision
+  const repeats = new Map<string, { followup: (typeof detail.followups)[number]; count: number }>()
+  for (const followup of detail.followups) {
+    const key = `${followup.from_query}/${followup.query}/${followup.clicked_family_id}`
+    repeats.set(key, { followup, count: (repeats.get(key)?.count ?? 0) + 1 })
+  }
+  const grouped = [...repeats.values()]
   return (
     <div className={styles.evidence}>
       <SectionHeader as="h3" id="failure-queries" title={t("staff:gaps.queries")} />
@@ -28,18 +33,16 @@ export function GroupEvidence({ detail }: { readonly detail: FailureGroup }) {
       />
       {detail.followups.length ? (
         <ul className={styles.list}>
-          {detail.followups.map((followup, index) => (
+          {grouped.map(({ followup, count }) => (
             <li
-              key={JSON.stringify([
-                followup.created_at,
-                followup.from_query,
-                followup.query,
-                index,
-              ])}
+              key={`${followup.from_query}/${followup.query}/${followup.clicked_family_id}`}
               className={styles.followup}
             >
               <span>{t("staff:gaps.followupFrom", { query: followup.from_query })}</span>
-              <bdi>{followup.query}</bdi>
+              <strong>
+                <bdi>{followup.query}</bdi>
+                {count > 1 && <span> ×{integer(count)}</span>}
+              </strong>
               <span>
                 {followup.clicked_family_id === null
                   ? t("staff:gaps.noClick")
@@ -53,15 +56,6 @@ export function GroupEvidence({ detail }: { readonly detail: FailureGroup }) {
       ) : (
         <p>{t("staff:gaps.noFollowups")}</p>
       )}
-      <Banner tone="neutral" title={t("staff:gaps.suggestion")}>
-        <strong>{t(`staff:gaps.outcomes.${suggestion.outcome}`)}</strong>
-        <p>
-          {t(`staff:gaps.reasons.${suggestion.reason}`, {
-            name: suggestion.name ?? "",
-            scope: suggestion.scope ?? "",
-          })}
-        </p>
-      </Banner>
       {decision && (
         <section className={styles.saved}>
           <SectionHeader as="h3" id="failure-current" title={t("staff:gaps.current")} />
@@ -73,5 +67,21 @@ export function GroupEvidence({ detail }: { readonly detail: FailureGroup }) {
         </section>
       )}
     </div>
+  )
+}
+
+export function GroupSuggestion({ detail }: { readonly detail: FailureGroup }) {
+  const { t } = useTranslation()
+  const suggestion = detail.suggestion
+  return (
+    <Banner tone="neutral" title={t("staff:gaps.suggestion")}>
+      <strong>{t(`staff:gaps.outcomes.${suggestion.outcome}`)}</strong>
+      <p>
+        {t(`staff:gaps.reasons.${suggestion.reason}`, {
+          name: suggestion.name ?? "",
+          scope: suggestion.scope ?? "",
+        })}
+      </p>
+    </Banner>
   )
 }
