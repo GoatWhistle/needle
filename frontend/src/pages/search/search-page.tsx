@@ -101,15 +101,6 @@ export function SearchPage() {
             {t("search:title")}
           </h1>
           <Link
-            viewTransition
-            to={catalogUrl}
-            className={styles.back}
-            aria-label={t("search:backToCatalog")}
-          >
-            <Icon name="layers" size="sm" />
-            <span>{t("search:backToCatalog")}</span>
-          </Link>
-          <Link
             className={styles.compare}
             viewTransition
             to={`/search?${compareParams}`}

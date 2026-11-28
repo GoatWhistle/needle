@@ -56,7 +56,7 @@ test.describe("buyer motion", () => {
     await expect(field).toBeFocused()
     await expect(field).toHaveValue("")
     await expect(page).toHaveURL(url)
-    const menu = page.getByRole("button", { name: common.shell.demo })
+    const menu = page.getByRole("button", { name: common.shell.menu })
     await menu.press("Enter")
     await expect(menu).toHaveAttribute("aria-expanded", "true")
     await menu.press("Escape")

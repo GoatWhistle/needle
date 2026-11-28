@@ -37,18 +37,12 @@
 .searchBar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: end;
   border-block-end: var(--hairline) solid var(--border-subtle);
 }
-.back,
 .compare {
   composes: sectionLink from "../../shared/styles/compose.module.css";
   padding-inline: var(--space-4);
-}
-.back {
-  color: var(--text-secondary);
-}
-.compare {
   color: var(--text-accent);
 }
 @media (max-width: 47.99rem) {

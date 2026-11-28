@@ -1,17 +1,12 @@
 import { useEffect, useId, useRef, useState } from "react"
-import { Link, useSearchParams } from "react-router"
-import { BuyerProfile, buyerProfileId } from "@/features/catalog-search/buyer-profile"
-import { LocaleSwitch } from "@/features/locale-switch"
-import { ModelModeSwitch } from "@/features/model-mode/model-mode-switch"
-import { ThemeSwitch } from "@/features/theme-switch"
 import { useTranslation } from "@/shared/i18n"
 import { useInputModality, usePresence, useReducedMotion } from "@/shared/motion"
-import { Button, Card, Icon, ScrollArea } from "@/shared/ui"
-import styles from "./app-header.module.css"
+import { Button, Card, ScrollArea } from "@/shared/ui"
+import styles from "./store-menu.module.css"
+import { StoreMenuBody } from "./store-menu-body"
 
-export function DemoMenu() {
+export function StoreMenu({ catalog }: { readonly catalog: string | null }) {
   const { t } = useTranslation()
-  const [params, setParams] = useSearchParams()
   const [open, setOpen] = useState(false)
   const input = useInputModality()
   const instant = useReducedMotion() || input.instant
@@ -45,16 +40,9 @@ export function DemoMenu() {
     }
   }, [open, input.onPointerDown, input.onKeyDown])
 
-  function changeProfile(id: number | null) {
-    const next = new URLSearchParams(params)
-    if (id === null) next.delete("profile")
-    else next.set("profile", String(id))
-    setParams(next)
-  }
-
   return (
     <div
-      className={styles.demo}
+      className={styles.menu}
       ref={container}
       data-instant={instant}
       onKeyDownCapture={input.onKeyDown}
@@ -63,17 +51,17 @@ export function DemoMenu() {
       <Button
         variant="ghost"
         icon={open ? "close" : "menu"}
-        className={styles.menuButton}
-        aria-label={t("common:shell.demo")}
+        className={styles.trigger}
+        aria-label={t("common:shell.menu")}
         ref={trigger}
         aria-expanded={open}
         aria-controls={panel}
         onClick={() => setOpen(!open)}
       >
-        {t("common:shell.demo")}
+        {t("common:shell.menu")}
       </Button>
       <div
-        className={styles.demoPanel}
+        className={styles.panel}
         id={panel}
         hidden={!presence.mounted}
         inert={!open}
@@ -83,21 +71,9 @@ export function DemoMenu() {
         onTransitionEnd={presence.onTransitionEnd}
       >
         {presence.mounted && (
-          <ScrollArea label={t("common:shell.demo")} className={styles.menuBody}>
+          <ScrollArea label={t("common:shell.menu")} className={styles.body}>
             <Card as="div">
-              <Link to="/staff" className={styles.staffLink} onClick={() => setOpen(false)}>
-                <Icon name="activity-chart" size="sm" />
-                {t("common:shell.staff")}
-                <Icon name="arrow-right" size="sm" />
-              </Link>
-              <BuyerProfile value={buyerProfileId(params)} onChange={changeProfile} />
-              <div className={styles.demoModel}>
-                <ModelModeSwitch />
-              </div>
-              <div className={styles.preferences}>
-                <LocaleSwitch compact />
-                <ThemeSwitch compact />
-              </div>
+              <StoreMenuBody catalog={catalog} onNavigate={() => setOpen(false)} />
             </Card>
           </ScrollArea>
         )}

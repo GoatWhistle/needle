@@ -16,7 +16,7 @@ test.describe("buyer demo shell", () => {
     await page.goto("/search?profile=2")
     const model = page.getByRole("switch", { name: common.model.label })
     await expect(model).toBeHidden()
-    const demo = page.getByRole("button", { name: common.shell.demo })
+    const demo = page.getByRole("button", { name: common.shell.menu })
     await demo.focus()
     await demo.press("Enter")
     await expect(model).toBeVisible()

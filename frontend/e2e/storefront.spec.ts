@@ -112,7 +112,7 @@ test("changing the demo profile replaces the shelf and background on the same pa
   const cards = page.locator("main article h3")
   await expect(cards).toHaveCount(16)
   const original = await cards.allTextContents()
-  await page.getByRole("button", { name: common.shell.demo }).click()
+  await page.getByRole("button", { name: common.shell.menu }).click()
   const profile = page.getByRole("combobox", { name: en.profileLabel })
   const pick = async (index: number) => {
     await profile.click()
