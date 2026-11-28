@@ -238,6 +238,31 @@
     "count_other": "{{count, number}} продукта"
   },
   "traceLicence": "Проверка условий лицензии",
+  "traceScope": "Выбор категорий",
+  "traceInitial": "Предварительная выдача",
+  "traceLiteral": "Поиск по исходной фразе",
+  "traceNamed": "Поиск по названию",
+  "traceSeconds": "{{value}} с",
+  "traceColumns": {
+    "stage": "Этап",
+    "details": "Данные этапа",
+    "time": "Время"
+  },
+  "traceMetrics": {
+    "lexical": "Лексический поиск",
+    "semantic": "Смысловой поиск",
+    "fused": "После объединения",
+    "groups": "Групп",
+    "candidates": "Кандидатов",
+    "verified": "Подтверждено",
+    "unknown": "Без данных",
+    "mismatch": "Не совпало",
+    "available": "В наличии",
+    "blocks": "Блоков рекомендаций",
+    "model_calls": "Внешних вызовов",
+    "input_tokens": "Входных токенов",
+    "output_tokens": "Выходных токенов"
+  },
   "traceOther": "Дополнительный этап",
   "verifiedChecks": "Условий подтверждено: {{count, number}}",
   "unknownChecks": "Условий без данных: {{count, number}}",
