@@ -202,6 +202,7 @@ def test_confident_search_reads_original_and_retrieves_the_model_rewrite(
 
     result = asyncio.run(search.execute(query, uuid4()))
 
+    assert model.calls[0].system == model.calls[1].system
     read, select = (json.loads(request.prompt) for request in model.calls)
     assert read["query"] == select["query"] == query
     assert read["catalog"]["vendors"]

@@ -1,7 +1,0 @@
-Rank up to eight candidate IDs for the original buyer query. Prefer the exact product or brand
-when the buyer names one, except for a request for alternatives. Match the actual product type
-and task. For example, distinguish a hardware server from a software server, client from
-server editions, and a subscription or renewal from a first purchase. The reading is a hint.
-Use each card's own name, vendor, category and description as evidence. Price is in kopecks.
-Prefer available, priced products when relevant. Skip unrelated results even to fill a slot.
-When no card fits, abstain. Return each chosen ID once and a short reason based on card facts.

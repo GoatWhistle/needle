@@ -44,11 +44,10 @@ def build_model_search(
 ) -> ModelSearch:
     executor = TaskExecutor(language, uow, language.models, timeout_s, cache_only, cache_namespace)
     data = Path(__file__).resolve().parents[2] / "data/model_search"
+    instruction = (data / "shopper-system.txt").read_text(encoding="utf-8")
     return ModelSearch(
-        LlmQueryReader(executor, (data / "read-query.txt").read_text(encoding="utf-8")),
-        LlmCandidateSelector(
-            executor, (data / "select-candidates.txt").read_text(encoding="utf-8")
-        ),
+        LlmQueryReader(executor, instruction),
+        LlmCandidateSelector(executor, instruction),
         catalog,
         catalog_map(catalog),
         uow,
