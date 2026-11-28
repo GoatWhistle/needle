@@ -1,0 +1,14 @@
+{
+  "id": "G3-owner-01",
+  "label_date": "2026-11-28",
+  "label_source": "owner, stand catalog",
+  "query": "программа чтобы видеть чем сотрудники заняты за компьютером",
+  "expected_task": "Employee activity monitoring software for workstations",
+  "absence": "none",
+  "acceptable_first_available": [426803, 68512, 68516, 47619, 47623, 265006, 407351, 370077, 370085, 370090, 370098, 401741],
+  "acceptable_unavailable_secondary_only": [60259, 221946, 256497, 272495],
+  "required_role": "Product licence",
+  "forbidden_roles": ["support", "service", "hardware", "remote access"],
+  "forbidden_family_ids": [366748, 63784],
+  "owner_observed_main_stand_model_off": "Laptops and all-in-ones; failure"
+}
