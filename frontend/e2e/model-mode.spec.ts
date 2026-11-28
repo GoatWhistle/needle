@@ -50,7 +50,6 @@ test("a buyer compares the same search on rules, with the provider and from cach
   await page.getByRole("button", { name: ru.trace }).click()
   await expect(page.getByText(ru.cacheHit).first()).toBeVisible()
   await page.keyboard.press("Escape")
-  await page.getByRole("button", { name: common.shell.menu }).click()
   await page.getByRole("link", { name: common.shell.staff }).click()
   await expect(toggle).toBeChecked()
   await toggle.focus()
