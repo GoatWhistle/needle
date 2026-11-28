@@ -147,16 +147,19 @@ docker compose up -d --build --wait
 остановки, и витрина запустит поиск по полной фразе. Откройте витрину на
 `localhost` или через HTTPS.
 
+Голос включается в `.env`. В `.env.example` уже стоят `COMPOSE_PROFILES=voice`
+и `SPEECH_RECOGNIZER=gigaam`, поэтому после копирования хватает обычного запуска:
+
 ```bash
-mkdir -p .local/empty-login
-NEEDLE_LOGIN_DIR=./.local/empty-login LANGUAGE_MODEL=none SPEECH_RECOGNIZER=gigaam \
-  docker compose --profile voice up -d --build --wait
+cp .env.example .env
+docker compose up -d --build --wait
 ```
 
 При первом запуске `speech-prepare` скачивает закреплённые веса в том `speech-models`.
-Дальше `speech` распознаёт речь локально на CPU. Обычный запуск без профиля `voice`
-использует `SPEECH_RECOGNIZER=none`. В этом режиме витрина скрывает микрофон,
-а API сообщает `available: false`. [Ограничения голосового ввода](docs/limitations.md#ограничения-голосового-ввода) · [Синтетический замер](docs/evidence.md#что-показал-синтетический-прогон-голосового-поиска)
+Дальше `speech` распознаёт речь локально на CPU. Чтобы выключить голос, поставьте
+`SPEECH_RECOGNIZER=none` и удалите строку `COMPOSE_PROFILES`. Без `.env` Compose тоже
+использует `none`. В этом режиме витрина скрывает микрофон, а API сообщает
+`available: false`. [Ограничения голосового ввода](docs/limitations.md#ограничения-голосового-ввода) · [Синтетический замер](docs/evidence.md#что-показал-синтетический-прогон-голосового-поиска)
 
 ## Устройство
 
