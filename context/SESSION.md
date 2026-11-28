@@ -154,7 +154,11 @@ Implement the plan.
 
 она будет просто быстрее
 
+а попробуй на terra low 6.1 fast, на sol 6.2 low fast и gpt 6.2 astra low fast и сравни все варианты. понял задачу?
+
 ## Current state
+
+- Compared Terra 6.1, Sol 6.2 and Astra 6.2 Low/Fast on 19 acceptance queries in an isolated instance on `feat/for-server`, baseline image 942a6999, benchmark runner `9fad119`. Medians 12.03, 13.26 and 13.83 s. Deployed Sol Medium/Fast was 11.50 s. All four scored 19 family first, 18 strict. One cold observation per query. [Report and raw traces](../docs/shopper-low-fast-comparison.md).
 
 - Shopper demo in `../needle-for-server` on `feat/for-server`. Search code and catalog data at `16b8c90`, storefront at `040b05d`, browser acceptance updates through `49daaa3`. Original branch snapshot `11df1df`, frozen acceptance queries and paraphrases at `91b696b`. The donor's dictionary and catalog grounding were ported without replacing the commercial query-reading path. Bare 1С is a broad ecosystem query. MaxPatrol distinguishes renewal-only from an explicitly requested renewal.
 - Shared shopper system prompt for both model tasks at `bb22cb5`. It is active on the stand. Branch commit `2ad057f` uses gpt-6.2-sol, medium reasoning and priority service. Both the query-reading and selection tasks reported the model in a live uncached search. Typed and voice searches use this branch.
