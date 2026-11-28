@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test"
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 
+test.use({ locale: "ru-RU" })
+
 test("storefront preserves buyer results without exposing team diagnostics", async ({
   page,
   request,
