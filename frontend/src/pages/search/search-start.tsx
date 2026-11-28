@@ -2,6 +2,7 @@ import { CatalogCategories } from "@/features/catalog-browse/catalog-shortcuts"
 import { HomeCatalogue } from "@/features/catalog-browse/home-catalogue"
 import { QueryLedger } from "@/features/search-comparison/query-ledger"
 import { useTranslation } from "@/shared/i18n"
+import { ProfilePicker } from "./profile-picker"
 import styles from "./search-start.module.css"
 
 export function SearchStart({
@@ -27,7 +28,7 @@ export function SearchStart({
       </div>
       <QueryLedger customerId={customerId} />
       <CatalogCategories inline onSearch={onSearch} />
-      <HomeCatalogue customerId={customerId} catalogUrl={catalogUrl} />
+      <HomeCatalogue customerId={customerId} catalogUrl={catalogUrl} tools={<ProfilePicker />} />
     </div>
   )
 }

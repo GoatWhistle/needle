@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
-import common from "../src/shared/i18n/locales/en/common.json" with { type: "json" }
 import en from "../src/shared/i18n/locales/en/search.json" with { type: "json" }
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 
@@ -45,7 +44,7 @@ test("a wide storefront adds product columns and its examples search the buyer c
   expect(logged).toBe(0)
   for (const key of ["layout", "task"] as const) {
     const received = page.waitForResponse((r) => r.url().endsWith("/api/v1/search"))
-    await page.getByRole("link", { name: new RegExp(en.lab.queries[key]) }).click()
+    await page.getByRole("link", { name: new RegExp(ru.lab.queries[key]) }).click()
     const response = await received
     expect(response.ok()).toBe(true)
     expect(response.request().postDataJSON()).toMatchObject({
@@ -107,14 +106,12 @@ test("changing the demo profile replaces the shelf and background on the same pa
   test.skip(!process.env.E2E_BASE_URL, "Requires demo profiles and offers")
   await page.addInitScript(() => {
     localStorage.setItem("app-locale", "en")
-    localStorage.setItem("needle.demo-layer", "true")
   })
   await page.goto("/search")
   await page.getByRole("link", { name: en.start.catalogue }).click()
   const cards = page.locator("main article h3")
   await expect(cards).toHaveCount(16)
   const original = await cards.allTextContents()
-  await page.getByRole("button", { name: common.demo.control }).click()
   const profile = page.getByRole("combobox", { name: en.profileLabel })
   const pick = async (index: number) => {
     await profile.click()

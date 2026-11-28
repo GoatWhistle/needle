@@ -1,7 +1,6 @@
 import { useState } from "react"
-import { Outlet, ScrollRestoration, useMatch, useSearchParams } from "react-router"
+import { Outlet, ScrollRestoration, useMatch } from "react-router"
 import { hasDemoStorefront } from "@/features/commerce-preview"
-import { useDemoRequest } from "@/shared/demo-layer"
 import { useTranslation } from "@/shared/i18n"
 import { AppHeader } from "../app-header/app-header"
 import { StoreFooter } from "../store-footer/store-footer"
@@ -14,8 +13,6 @@ export function RootLayout() {
   const storefront = useMatch("/demo")
   const buyer = useMatch("/search")
   const [searchHost, setSearchHost] = useState<HTMLDivElement | null>(null)
-  const [params] = useSearchParams()
-  useDemoRequest(params.get("demo"))
   useRouteFocus()
   useRouteMotion()
   return (

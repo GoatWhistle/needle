@@ -23,9 +23,7 @@
   font-size: var(--font-size-label);
 }
 .tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-8);
+  min-inline-size: 0;
 }
 .section {
   display: grid;
@@ -73,17 +71,6 @@
 
   .summary > p {
     margin-block: 0;
-  }
-
-  .tools {
-    flex-wrap: nowrap;
-    gap: var(--space-4);
-  }
-
-  .tools button {
-    min-block-size: var(--target-min);
-    padding-inline: var(--space-8);
-    font-size: var(--font-size-caption);
   }
 
   .section h2 {

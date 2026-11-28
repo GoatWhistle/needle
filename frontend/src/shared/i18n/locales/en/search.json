@@ -22,8 +22,7 @@
       "name": "kaspersky small office",
       "task": "video call software",
       "capacity": "antivirus for 50 computers"
-    },
-    "compareLink": "Compare with BM25"
+    }
   },
   "title": "Catalogue search",
   "label": "What are you looking for?",
@@ -46,7 +45,7 @@
   "results": "Product matches",
   "hardware": "Hardware",
   "software": "Software",
-  "trace": "How results were selected",
+  "trace": "Query trace",
   "synthetic": "Popularity and margin are synthetic ranking inputs. Prices and availability come from the catalogue.",
   "clarify": "Narrow your results",
   "all": "All groups",
@@ -126,7 +125,6 @@
   "sought": "You searched for",
   "vendorFallback": "No exact match. Available products from {{name}}.",
   "ecosystemFallback": "No exact match. Available products in the {{name}} ecosystem.",
-  "closeTrace": "Close trace",
   "traceTotal": "Total search time {{value}} ms",
   "matchedFact": "Matched: {{value}}",
   "variants_one": "{{count, number}} variant",
@@ -307,5 +305,11 @@
     "found": "First result",
     "byTask": "matched to the task",
     "byCapacity": "seat count applied"
+  },
+  "views": {
+    "label": "Result views",
+    "products": "Products",
+    "compare": "Compare with BM25",
+    "trace": "Trace"
   }
 }

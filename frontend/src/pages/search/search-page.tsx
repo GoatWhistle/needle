@@ -6,10 +6,10 @@ import { CatalogShortcuts } from "@/features/catalog-browse/catalog-shortcuts"
 import { buyerProfileId } from "@/features/catalog-search/buyer-profile"
 import { SearchForm } from "@/features/catalog-search/search-form"
 import { VoiceButton, type VoiceButtonHandle } from "@/features/voice-input"
-import { useDemoRequest } from "@/shared/demo-layer"
 import { useDocumentTitle, useTranslation } from "@/shared/i18n"
 import { prefersReducedMotion } from "@/shared/motion"
 import type { SearchComboboxHandle } from "@/shared/ui/forms/search-combobox/search-combobox"
+import { ProfilePicker } from "./profile-picker"
 import { SearchAnswer, useAnswer } from "./search-answer"
 import styles from "./search-page.module.css"
 import { SearchStart } from "./search-start"
@@ -33,7 +33,6 @@ export function SearchPage() {
   const [value, setValue] = useState(term)
   const [voicePreview, setVoicePreview] = useState<string | null>(null)
   useEffect(() => setValue(term), [term])
-  useDemoRequest(legacy ? "1" : null)
   const result = useAnswer(term, customerId, literal)
   const home = !term && !catalogue
   const [heroSlot, setHeroSlot] = useState<HTMLDivElement | null>(null)
@@ -50,6 +49,7 @@ export function SearchPage() {
     const next = new URLSearchParams(params)
     next.delete("literal")
     next.delete("compare")
+    next.delete("tab")
     next.set("q", query)
     setParams(next, {
       viewTransition:
@@ -82,6 +82,7 @@ export function SearchPage() {
         {t("search:landingTitle")}
       </h1>
       <p className={styles.scope}>{t("search:catalogScope")}</p>
+      <ProfilePicker />
     </div>
   )
   return (
@@ -107,12 +108,7 @@ export function SearchPage() {
           {t("search:title")}
         </h1>
       )}
-      <SearchAnswer
-        term={term}
-        customerId={customerId}
-        result={result}
-        comparedInitially={legacy || null}
-      />
+      <SearchAnswer term={term} customerId={customerId} result={result} />
     </div>
   )
 }

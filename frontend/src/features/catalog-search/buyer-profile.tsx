@@ -18,7 +18,9 @@ export function buyerProfileId(params: URLSearchParams): number | null {
 export function BuyerProfile({
   value,
   onChange,
+  hideLabel = false,
 }: {
+  hideLabel?: boolean
   value: number | null
   onChange: (id: number | null) => void
 }) {
@@ -50,6 +52,7 @@ export function BuyerProfile({
   ]
   return (
     <Select
+      hideLabel={hideLabel}
       label={t("search:profileLabel")}
       value={value === null ? "" : String(value)}
       onChange={(next) => onChange(next === "" ? null : Number(next))}

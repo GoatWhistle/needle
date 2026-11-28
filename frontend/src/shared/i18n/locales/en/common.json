@@ -48,11 +48,6 @@
     "description": "The address may contain a typo, or the page has moved.",
     "back": "Back to interface states"
   },
-  "demo": {
-    "label": "How search works",
-    "hint": "Show the trace, comparison and controls",
-    "control": "Demo"
-  },
   "footer": {
     "categories": "Categories",
     "business": "For businesses",

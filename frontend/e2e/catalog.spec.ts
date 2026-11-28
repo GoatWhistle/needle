@@ -30,12 +30,6 @@ async function openSearch(page: Page, query: string): Promise<Search> {
 
 test.describe("live catalog", () => {
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded Compose catalog")
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => {
-      localStorage.setItem("needle.demo-layer", "true")
-    })
-  })
-
   test("switching a demo profile resubmits the query in a separate buyer session", async ({
     page,
   }) => {
@@ -43,7 +37,6 @@ test.describe("live catalog", () => {
     const query = frozenQuery("organizer-01")
     const anonymous = await openSearch(page, query)
     expect(anonymous.trace.segment).toBe("smb")
-    await page.getByRole("button", { name: common.demo.control }).click()
     const buyer = page.getByRole("combobox", { name: ru.profileLabel })
     await buyer.click()
     const selected = nextSearch(page, query)

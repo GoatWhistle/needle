@@ -1,21 +1,21 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { useLocation } from "react-router"
+import { useLocation, useSearchParams } from "react-router"
 import { search } from "@/entities/catalog"
 import { Results } from "@/features/catalog-search/results"
+import { SearchTrace } from "@/features/catalog-search/search-trace"
 import { ComparisonSplit } from "@/features/search-comparison/comparison-split"
-import { useDemoLayer } from "@/shared/demo-layer"
 import { useErrorText, useTranslation } from "@/shared/i18n"
 import { useLoadingIndicator } from "@/shared/motion"
 import { ErrorState, ProgressBar, Skeleton } from "@/shared/ui"
+import { ResultTabs, resultView } from "./result-tabs"
+import { searchKeyOf } from "./search-key"
 import styles from "./search-page.module.css"
-import { SearchTools } from "./search-tools"
 
 export function useAnswer(term: string, customerId: number | null, literal: boolean) {
-  const location = useLocation()
+  const searchKey = searchKeyOf(useLocation())
   const client = useQueryClient()
   return useQuery({
-    queryKey: ["buyer-search", location.key, term, customerId, literal],
+    queryKey: ["buyer-search", searchKey, term, customerId, literal],
     queryFn: async () => {
       const response = await search(term, customerId, literal)
       void client.invalidateQueries({ queryKey: ["search-metrics"] })
@@ -33,16 +33,14 @@ interface SearchAnswerProps {
   readonly term: string
   readonly customerId: number | null
   readonly result: ReturnType<typeof useAnswer>
-  readonly comparedInitially: string | null
 }
 
-export function SearchAnswer({ term, customerId, result, comparedInitially }: SearchAnswerProps) {
+export function SearchAnswer({ term, customerId, result }: SearchAnswerProps) {
   const { t } = useTranslation()
   const errors = useErrorText()
-  const demo = useDemoLayer()
-  const [compared, setCompared] = useState(comparedInitially)
+  const [params] = useSearchParams()
+  const view = resultView(params)
   const loading = useLoadingIndicator({ pending: result.isFetching, hasData: !!result.data })
-  const comparing = compared === term
   return (
     <>
       {term && loading === "skeleton" && !result.data && !result.isError && (
@@ -70,18 +68,12 @@ export function SearchAnswer({ term, customerId, result, comparedInitially }: Se
           key={result.data.search_id}
           result={result.data}
           reveal={loading === "skeleton"}
-          tools={
-            demo && (
-              <SearchTools
-                trace={result.data.trace}
-                comparing={comparing}
-                onCompare={(next) => setCompared(next ? term : null)}
-              />
-            )
-          }
+          tools={<ResultTabs />}
           replacement={
-            demo && comparing ? (
+            view === "compare" ? (
               <ComparisonSplit result={result.data} customerId={customerId} />
+            ) : view === "trace" ? (
+              <SearchTrace trace={result.data.trace} />
             ) : undefined
           }
         />

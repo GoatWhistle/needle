@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test"
-import common from "../src/shared/i18n/locales/en/common.json" with { type: "json" }
 import search from "../src/shared/i18n/locales/en/search.json" with { type: "json" }
 import staff from "../src/shared/i18n/locales/en/staff.json" with { type: "json" }
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
@@ -11,22 +10,6 @@ test.describe("buyer demo shell", () => {
       localStorage.setItem("app-locale", "en")
       localStorage.setItem("needle.use-model", "false")
     })
-  })
-
-  test("demo keeps optional controls out of the storefront until opened", async ({ page }) => {
-    await page.goto("/search?profile=2")
-    const demo = page.getByRole("button", { name: common.demo.control })
-    await demo.focus()
-    await demo.press("Enter")
-    await page.getByRole("switch", { name: common.demo.label }).press("Space")
-    await expect(page.getByRole("switch")).toHaveCount(1)
-    await expect(page.getByRole("combobox", { name: search.profileLabel })).toBeVisible()
-    await page.keyboard.press("Escape")
-    await expect(demo).toBeFocused()
-    await expect(page.getByRole("contentinfo")).toBeVisible()
-    await expect(page.getByRole("main").getByRole("combobox", { name: search.label })).toBeVisible()
-    await page.getByRole("link", { name: common.shell.staff }).click()
-    await expect(page.getByRole("main").getByRole("switch")).toHaveCount(0)
   })
 
   test("landing category chips and query examples submit real searches with the buyer profile", async ({
@@ -71,42 +54,33 @@ test.describe("buyer demo shell", () => {
     expect((await typed).request().postDataJSON()).toMatchObject({ query: "rfcgthcrbq" })
   })
 
-  test("the demo layer compares both engines on the same results page", async ({ page }) => {
+  test("result views switch on the same search", async ({ page }) => {
     const query = "autocad"
-    await page.goto(`/search?q=${query}&profile=2&demo=1`)
+    let searches = 0
+    page.on("request", (request) => {
+      if (request.url().endsWith("/api/v1/search")) searches++
+    })
+    await page.goto(`/search?q=${query}&profile=2`)
     await expect(page.locator("[data-result-row]").first()).toBeVisible()
-    const url = page.url()
     const request = page.waitForResponse((response) => {
       if (!response.url().endsWith("/evaluation/search")) return false
       const body = response.request().postDataJSON()
       return body.engine === "baseline" && body.query === query
     })
-    const compare = page.getByRole("button", { name: search.lab.compareLink })
-    await compare.click()
+    const views = page.getByRole("navigation", { name: search.views.label })
+    await views.getByRole("link", { name: search.views.compare }).click()
     const response = await request
     expect(response.ok()).toBe(true)
     expect(response.request().postDataJSON()).toMatchObject({ customer_id: 2, use_model: false })
     const split = page.getByRole("region", { name: search.split.title })
     await expect(split.getByRole("heading", { name: search.split.smart })).toBeVisible()
     await expect(split.getByRole("heading", { name: search.split.baseline })).toBeVisible()
-    await expect(page).toHaveURL(url)
-    await compare.click()
+    await expect(page).toHaveURL(/tab=compare/)
+    await views.getByRole("link", { name: search.views.trace }).click()
+    await expect(page.getByRole("region", { name: search.trace })).toBeVisible()
+    await views.getByRole("link", { name: search.views.products }).click()
     await expect(page.locator("[data-result-row]").first()).toBeVisible()
-  })
-
-  test("turning the demo layer off keeps the same results without extra controls", async ({
-    page,
-  }) => {
-    await page.goto("/search?q=autocad")
-    const rows = page.locator("[data-result-row] h3")
-    await expect(rows.first()).toBeVisible()
-    const shopper = await rows.allTextContents()
-    await expect(page.getByRole("button", { name: search.trace })).toHaveCount(0)
-    await expect(page.getByRole("button", { name: search.lab.compareLink })).toHaveCount(0)
-    await page.getByRole("button", { name: common.demo.control }).click()
-    await page.getByRole("switch", { name: common.demo.label }).press("Space")
-    await expect(page.getByRole("button", { name: search.trace })).toBeVisible()
-    await expect(rows).toHaveText(shopper)
+    expect(searches).toBe(1)
   })
 })
 

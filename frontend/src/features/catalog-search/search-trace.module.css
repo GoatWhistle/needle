@@ -1,3 +1,11 @@
+.trace {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+.trace h3 {
+  font-size: var(--font-size-subheading);
+}
 .mode {
   margin-block: var(--space-12) var(--space-4);
   font-weight: var(--weight-semibold);

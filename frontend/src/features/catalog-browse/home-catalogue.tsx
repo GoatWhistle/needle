@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { type ReactNode, useState } from "react"
 import { Link } from "react-router"
 import { useBrowseCatalog } from "@/entities/catalog/use-browse-catalog"
 import { useErrorText, useTranslation } from "@/shared/i18n"
@@ -12,7 +12,9 @@ const placeholders = Array.from({ length: 16 }, (_, index) => `shelf-slot-${inde
 export function HomeCatalogue({
   customerId,
   catalogUrl,
+  tools,
 }: {
+  readonly tools?: ReactNode
   readonly customerId: number | null
   readonly catalogUrl: string
 }) {
@@ -36,6 +38,7 @@ export function HomeCatalogue({
     <section className={styles.section} aria-labelledby="home-catalogue">
       <div className={styles.heading}>
         <SectionHeader id="home-catalogue" title={t("search:start.selection")} />
+        {tools}
       </div>
       {waiting && (
         <ul className={styles.list} data-loading={loading} aria-hidden="true">

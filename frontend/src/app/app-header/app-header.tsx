@@ -56,7 +56,6 @@ export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElemen
             <Icon name="activity-chart" size="sm" />
             {t("common:shell.staff")}
           </Link>
-          <StoreMenu catalog={catalog} demo />
           <HeaderPreferences />
           <StoreMenu catalog={catalog} />
         </>
@@ -66,7 +65,6 @@ export function AppHeader({ searchRef }: { readonly searchRef: Ref<HTMLDivElemen
             <Icon name="search" size="sm" />
             <span>{t("common:shell.buyer")}</span>
           </Link>
-          <StoreMenu catalog={null} demo />
           <HeaderPreferences />
         </div>
       )}

@@ -2,19 +2,12 @@ import { useEffect, useId, useRef, useState } from "react"
 import { useTranslation } from "@/shared/i18n"
 import { useInputModality, usePresence, useReducedMotion } from "@/shared/motion"
 import { Button, Card, ScrollArea } from "@/shared/ui"
-import { DemoControls } from "./demo-controls"
 import styles from "./store-menu.module.css"
 import { StoreMenuBody } from "./store-menu-body"
 
-export function StoreMenu({
-  catalog,
-  demo = false,
-}: {
-  readonly catalog: string | null
-  readonly demo?: boolean
-}) {
+export function StoreMenu({ catalog }: { readonly catalog: string }) {
   const { t } = useTranslation()
-  const label = t(demo ? "common:demo.control" : "common:shell.menu")
+  const label = t("common:shell.menu")
   const [open, setOpen] = useState(false)
   const input = useInputModality()
   const instant = useReducedMotion() || input.instant
@@ -51,7 +44,7 @@ export function StoreMenu({
   return (
     <div
       className={styles.menu}
-      data-demo-menu={demo}
+      data-store-menu
       ref={container}
       data-instant={instant}
       onKeyDownCapture={input.onKeyDown}
@@ -59,7 +52,7 @@ export function StoreMenu({
     >
       <Button
         variant="ghost"
-        icon={open ? "close" : demo ? "compare" : "menu"}
+        icon={open ? "close" : "menu"}
         className={styles.trigger}
         aria-label={label}
         ref={trigger}
@@ -82,11 +75,7 @@ export function StoreMenu({
         {presence.mounted && (
           <ScrollArea label={label} className={styles.body}>
             <Card as="div">
-              {demo ? (
-                <DemoControls buyer={catalog !== null} />
-              ) : (
-                <StoreMenuBody catalog={catalog} onNavigate={() => setOpen(false)} />
-              )}
+              <StoreMenuBody catalog={catalog} onNavigate={() => setOpen(false)} />
             </Card>
           </ScrollArea>
         )}

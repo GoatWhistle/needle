@@ -1,7 +1,7 @@
-import { Link, useLocation } from "react-router"
+import { useLocation } from "react-router"
 import { SearchActivity } from "@/features/search-analytics"
 import { useDocumentTitle, useTranslation } from "@/shared/i18n"
-import { Icon, type IconName } from "@/shared/ui"
+import { type IconName, LinkTabs } from "@/shared/ui"
 import styles from "./staff-page.module.css"
 
 const sections = [
@@ -49,19 +49,17 @@ export function StaffPage() {
           <p>{t(current.description)}</p>
         </div>
       </header>
-      <nav className={styles.links} aria-label={t("staff:sections")}>
-        {sections.map((section) => (
-          <Link
-            className={styles.navItem}
-            key={section.id}
-            to={`/staff${section.id}`}
-            aria-current={section === current ? "page" : undefined}
-          >
-            <Icon name={section.icon} size="sm" />
-            {t(section.key)}
-          </Link>
-        ))}
-      </nav>
+      <div className={styles.links}>
+        <LinkTabs
+          label={t("staff:sections")}
+          tabs={sections.map((section) => ({
+            to: `/staff${section.id}`,
+            label: t(section.key),
+            icon: section.icon,
+            current: section === current,
+          }))}
+        />
+      </div>
       <SearchActivity section={current.id} />
     </div>
   )

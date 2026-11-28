@@ -1,0 +1,20 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-24);
+  min-inline-size: 0;
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+.profile {
+  display: flex;
+  justify-content: end;
+  flex: 1 1 var(--panel-min);
+  padding-block-end: var(--space-4);
+}
+@media (max-width: 47.99rem) {
+  .profile {
+    display: none;
+  }
+}
