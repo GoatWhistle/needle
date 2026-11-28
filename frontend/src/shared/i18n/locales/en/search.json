@@ -28,7 +28,7 @@
   "placeholder": "Search the catalogue",
   "submit": "Search",
   "clear": "Clear search",
-  "searching": "Searching the catalogue for “{{query}}”",
+  "searching": "Searching the catalog…",
   "completed": "Available products for “{{query}}”: {{count, number}}",
   "suggestions": "Suggested products",
   "try": "Try a search",
@@ -61,16 +61,10 @@
   "traceModelCandidates": "Catalog candidates for the model",
   "traceGround": "Check the selected IDs",
   "traceGroundedResults": "Check catalog offers",
-  "modelSelecting": "Language model is selecting products for {{query}}",
-  "modelRulesResult": "Catalog rules selected these results",
-  "modelSelectedResult": "Language model selected products from the catalog",
-  "modelDisabled": "The language model is turned off.",
   "modelInvalid": "The model returned an invalid response.",
   "modelAbstain": "The model could not make a selection.",
-  "modelNoCandidates": "The catalog had no candidates for the model to review.",
   "modelReadSkipped": "The query named a known product or vendor.",
   "modelDropped": "IDs rejected: {{count, number}}",
-  "modelRuleFill": "Added by rules",
   "traceIntent": "Query interpretation",
   "traceBaseline": "BM25 retrieval",
   "traceRetrieval": "Candidate retrieval",
@@ -270,5 +264,10 @@
     "cancelled": "Recording canceled.",
     "retry": "Record again",
     "timer": "{{seconds, number}} s"
-  }
+  },
+  "shopperReplacements": "Suitable alternatives",
+  "renewalOnly": "Renewals only",
+  "unavailableTerms": "No offer for the requested terms",
+  "missingFamily": "{{name}} is absent from the catalog feed",
+  "noMatchingLicense": "No verified license for {{name}} matches these terms"
 }

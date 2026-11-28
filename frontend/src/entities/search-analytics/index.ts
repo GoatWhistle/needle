@@ -6,6 +6,7 @@ export {
   type SearchMetrics,
   useEvaluationRuns,
   useSearchMetrics,
+  useShopperMetrics,
 } from "./analytics.queries"
 
 export {

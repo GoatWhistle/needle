@@ -1,5 +1,5 @@
 import { useState } from "react"
-import type { SearchResult } from "@/entities/catalog"
+import type { components } from "@/shared/api"
 import { useFormatters, useTranslation } from "@/shared/i18n"
 import { Button, Sheet } from "@/shared/ui"
 import styles from "./search-trace.module.css"
@@ -76,7 +76,11 @@ function isStep(value: unknown): value is Record<string, unknown> & { name: stri
   )
 }
 
-export function SearchTrace({ trace }: { trace: SearchResult["trace"] }) {
+export function SearchTrace({
+  trace,
+}: {
+  trace: components["schemas"]["DiagnosticSearchResponse"]["trace"]
+}) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const format = useFormatters()

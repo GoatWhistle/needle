@@ -21,9 +21,6 @@ export function ResultGroups({
 }) {
   const { t } = useTranslation()
   const [selected, setSelected] = useState<number | null>(null)
-  const fillIds: unknown[] = Array.isArray(result.trace.model_fill_ids)
-    ? result.trace.model_fill_ids
-    : []
   const analogOf = result.blocks.find((block) => block.kind === "requested")?.products.at(0)?.name
   function groupName(group: ResultGroup) {
     if (
@@ -65,6 +62,8 @@ export function ResultGroups({
       {result.groups.map((g, i) => {
         if (!g.products.length || (selected !== null && selected !== i)) return null
         const sought = g.products.find((p) => p.role === "requested")
+        const offers = g.products.filter((p) => p !== sought)
+        const split = offers.findLastIndex((p) => p.role !== "replacement") + 1
         const headed = result.ambiguous || result.first_category !== null || g.label !== "results"
         const title =
           g.label === "results" && result.first_category !== null
@@ -74,15 +73,30 @@ export function ResultGroups({
         return (
           <section className={styles.section} key={g.label + g.category_id}>
             {headed && <SectionHeader id={`group-${i}`} title={title} />}
-            <GroupAvailability group={g} />
+            {sought && <OfferList products={[sought]} onClick={onClick} showVerdict />}
+            {!sought && <GroupAvailability group={g} />}
             <OfferList
-              products={sought ? [sought, ...g.products.filter((p) => p !== sought)] : g.products}
+              products={offers.slice(0, split)}
               matched={result.intent.attributes}
-              analogOf={analogOf}
               onClick={onClick}
-              fillIds={fillIds}
               showVerdict
             />
+            {split < offers.length && (
+              <>
+                <SectionHeader
+                  id={`replacements-${i}`}
+                  as="h3"
+                  title={t("search:shopperReplacements")}
+                />
+                <OfferList
+                  products={offers.slice(split)}
+                  matched={result.intent.attributes}
+                  analogOf={sought?.name ?? analogOf}
+                  onClick={onClick}
+                  showVerdict
+                />
+              </>
+            )}
           </section>
         )
       })}

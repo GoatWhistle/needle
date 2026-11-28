@@ -5,6 +5,8 @@ import ru from "../src/shared/i18n/locales/ru/staff.json" with { type: "json" }
 type Proposal = components["schemas"]["ProposalResponse"]
 type Search = components["schemas"]["SearchResponse"]
 
+test.skip(process.env.E2E_TEAM_WORKSPACE !== "1", "Exercises the local team workspace")
+
 test("review applies a proven synonym immediately to the same search", async ({
   page,
   request,

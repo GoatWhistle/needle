@@ -27,7 +27,7 @@ it("shows the corrected words and a literal search link retaining the buyer prof
       confidence: 0.98,
       attributes: [],
     },
-    trace: {},
+
     available_count: 0,
   } satisfies SearchResult
   render(

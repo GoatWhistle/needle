@@ -17,6 +17,7 @@ const offer = {
   attributes: {},
   constraint_checks: [],
   price_kopecks: 3500000,
+  renewal_only: false,
   old_price_kopecks: 0,
   min_price_kopecks: 2000000,
   available: true,

@@ -142,6 +142,7 @@ it("searches once for the transcript with the current profile and mode, then acc
       attributes: {},
       constraint_checks: [],
       price_kopecks: 0,
+      renewal_only: false,
       old_price_kopecks: 0,
       available: true,
       url: "https://example.test/astra",

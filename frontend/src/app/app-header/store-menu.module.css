@@ -40,17 +40,6 @@
   min-block-size: var(--target-min);
   font-size: var(--font-size-caption);
 }
-.demo {
-  display: grid;
-  gap: var(--space-12);
-  border-block-start: var(--hairline) solid var(--border-subtle);
-  padding-block-start: var(--space-12);
-}
-.demoControls {
-  display: grid;
-  gap: var(--space-12);
-  justify-items: start;
-}
 @media (max-width: 47.99rem) {
   .narrowLinks {
     display: grid;

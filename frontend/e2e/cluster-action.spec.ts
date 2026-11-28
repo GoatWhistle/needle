@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test"
 import type { components } from "../src/shared/api/schema.gen"
 import ru from "../src/shared/i18n/locales/ru/staff.json" with { type: "json" }
 
+test.skip(process.env.E2E_TEAM_WORKSPACE !== "1", "Exercises the local team workspace")
+
 test("the overview sends only the selected failure cluster with the current scope", async ({
   page,
 }) => {

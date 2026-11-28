@@ -54,3 +54,19 @@
     color: var(--text-accent);
   }
 }
+
+.measures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-16);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+  padding-block: var(--space-16);
+}
+.measures dt {
+  color: var(--text-secondary);
+}
+.measures dd {
+  margin: 0;
+  font-size: var(--font-size-heading);
+  font-variant-numeric: tabular-nums;
+}

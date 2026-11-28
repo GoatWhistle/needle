@@ -28,7 +28,7 @@
   "placeholder": "Поиск по каталогу",
   "submit": "Найти",
   "clear": "Очистить запрос",
-  "searching": "Ищем в каталоге «{{query}}»",
+  "searching": "Ищем в каталоге…",
   "completed": "Доступные товары по запросу «{{query}}»: {{count, number}}",
   "suggestions": "Подходящие товары",
   "try": "Например",
@@ -61,16 +61,10 @@
   "traceModelCandidates": "Товары из каталога для модели",
   "traceGround": "Проверка выбранных ID",
   "traceGroundedResults": "Проверка предложений каталога",
-  "modelSelecting": "Языковая модель подбирает товары по запросу «{{query}}»",
-  "modelRulesResult": "Результаты подобраны по правилам каталога",
-  "modelSelectedResult": "Языковая модель подобрала товары из каталога",
-  "modelDisabled": "Языковая модель отключена.",
   "modelInvalid": "Модель вернула ответ в неверном формате.",
   "modelAbstain": "Модель не смогла сделать выбор.",
-  "modelNoCandidates": "В каталоге не нашлось товаров для проверки моделью.",
   "modelReadSkipped": "В запросе указан известный товар или поставщик.",
   "modelDropped": "Отклонено ID: {{count, number}}",
-  "modelRuleFill": "Добавлено по правилам",
   "traceIntent": "Разбор запроса",
   "traceBaseline": "Поиск BM25",
   "traceRetrieval": "Поиск кандидатов",
@@ -284,5 +278,10 @@
     "cancelled": "Запись отменена.",
     "retry": "Записать запрос снова",
     "timer": "{{seconds, number}} с"
-  }
+  },
+  "shopperReplacements": "Подходящие замены",
+  "renewalOnly": "Доступно только продление",
+  "unavailableTerms": "Нет предложения на указанных условиях",
+  "missingFamily": "«{{name}}» отсутствует в фиде каталога",
+  "noMatchingLicense": "Для «{{name}}» нет подтверждённой лицензии на этих условиях"
 }

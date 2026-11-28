@@ -1,41 +1,32 @@
 import { expect, test } from "@playwright/test"
-import type { components } from "../src/shared/api/schema.gen"
 import ru from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
-import { frozenQuery } from "./frozen-query"
 
-type SearchResult = components["schemas"]["SearchResponse"]
-
-test("the storefront reports the server's configured search mode", async ({ page, request }) => {
-  test.skip(!process.env.E2E_BASE_URL, "Requires a seeded stand")
-  const status = await request.get("/api/v1/model-status")
-  const { mode } = await status.json()
-  test.skip(mode === "live" && process.env.E2E_REVIEW_MODE !== "live", "Requires a live opt-in")
+test("storefront preserves buyer results without exposing team diagnostics", async ({
+  page,
+  request,
+}) => {
+  test.skip(
+    !process.env.E2E_BASE_URL || process.env.E2E_REVIEW_MODE !== "live",
+    "Requires the seeded live stand",
+  )
   test.setTimeout(120_000)
-  await page.addInitScript(() => {
-    localStorage.setItem("app-locale", "ru")
-    localStorage.setItem("needle.demo-layer", "true")
-  })
-  const search = () => page.waitForResponse((r) => r.url().endsWith("/api/v1/search"))
-  const submitted = search()
-  await page.goto(`/search?${new URLSearchParams({ q: frozenQuery("variant-02") })}`)
-  const response = await submitted
-  expect(response.request().postDataJSON().use_model).toBe(true)
-  const result: SearchResult = await response.json()
-  expect(result.trace.model_mode).toBe(mode)
-  const notice = result.trace.model_fallback ? ru.modelRulesResult : ru.modelSelectedResult
-  await expect(page.getByText(notice)).toBeVisible()
-  await page.getByRole("button", { name: ru.trace }).click()
-  await expect(
-    page.getByText(mode === "rules" ? ru.modeRules : mode === "live" ? ru.modeLive : ru.modeCache),
-  ).toBeVisible()
-  if (!result.trace.model_fallback) {
-    await expect(page.getByText(ru.traceModelSelect)).toBeVisible()
-    const repeated = search()
-    await page.reload()
-    const cached: SearchResult = await (await repeated).json()
-    expect(cached.trace.model_calls).toBe(0)
-    await page.getByRole("button", { name: ru.trace }).click()
-    await expect(page.getByText(ru.cacheHit).first()).toBeVisible()
+  const calls: string[] = []
+  page.on("request", (req) => calls.push(new URL(req.url()).pathname))
+  await page.goto("/search?q=max+patrol&demo=1&compare=max+patrol")
+  const first = page.getByRole("article").first()
+  await expect(first).toContainText(/MaxPatrol/i, { timeout: 90_000 })
+  await expect(first).toContainText(ru.renewalOnly)
+  expect(calls).not.toContain("/api/v1/model-status")
+  for (const path of [
+    "model-status",
+    "evaluation/runs",
+    "metrics",
+    "proposals",
+    "analysis/attempts",
+  ]) {
+    expect((await request.get("/api/v1/" + path)).status()).toBe(404)
   }
-  await page.keyboard.press("Escape")
+  const metrics = await request.get("/api/v1/store/metrics?synthetic=false")
+  expect(metrics.ok()).toBe(true)
+  expect(await metrics.json()).not.toHaveProperty("measurements")
 })

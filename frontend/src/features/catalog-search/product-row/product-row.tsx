@@ -18,7 +18,6 @@ interface ProductRowProps {
   readonly analogOf?: string | undefined
   readonly showVerdict: boolean
   readonly compact?: boolean
-  readonly ruleFill?: boolean
 }
 
 export function ProductRow({
@@ -28,7 +27,6 @@ export function ProductRow({
   analogOf,
   showVerdict,
   compact = false,
-  ruleFill = false,
 }: ProductRowProps) {
   const { t } = useTranslation()
   const heading = useId()
@@ -65,13 +63,19 @@ export function ProductRow({
             matched={facts.matched}
             showVerdict={showVerdict}
           />
-          {ruleFill && <StatusBadge>{t("search:modelRuleFill")}</StatusBadge>}
+          {p.role === "requested" && (
+            <StatusBadge>
+              {t(p.renewal_only ? "search:renewalOnly" : "search:unavailableTerms")}
+            </StatusBadge>
+          )}
           <RowFacts facts={facts} />
         </div>
       </div>
       <div className={styles.price}>
-        <OfferPrice product={p} size={compact ? "compact" : "row"} />
-        {inStock && <span className={styles.stock}>{t("search:inStock")}</span>}
+        {p.role !== "requested" && <OfferPrice product={p} size={compact ? "compact" : "row"} />}
+        {inStock && p.role !== "requested" && (
+          <span className={styles.stock}>{t("search:inStock")}</span>
+        )}
       </div>
       <div className={styles.actions}>
         <StoreLink url={p.url} onClick={() => onClick(p.family_id)} />

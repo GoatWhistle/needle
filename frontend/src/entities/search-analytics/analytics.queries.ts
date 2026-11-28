@@ -27,3 +27,10 @@ export function useEvaluationRuns() {
     queryFn: ({ signal }) => unwrap(api.GET(evaluationPath, { signal })),
   })
 }
+
+export function useShopperMetrics() {
+  return useQuery({
+    queryKey: ["store-metrics"],
+    queryFn: ({ signal }) => unwrap(api.GET("/api/v1/store/metrics", { signal })),
+  })
+}

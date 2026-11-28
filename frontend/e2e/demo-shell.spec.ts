@@ -11,14 +11,12 @@ test.describe("buyer demo shell", () => {
     })
   })
 
-  test("demo keeps optional controls out of the storefront until opened", async ({ page }) => {
+  test("storefront menu exposes shopper controls", async ({ page }) => {
     await page.goto("/search?profile=2")
     const demo = page.getByRole("button", { name: common.shell.menu })
     await demo.focus()
     await demo.press("Enter")
-    await page.getByRole("switch", { name: common.demo.label }).press("Space")
-    const profile = page.getByRole("combobox", { name: search.profileLabel })
-    await expect(profile).toBeVisible()
+    await expect(page.getByRole("switch", { name: common.demo.label })).toHaveCount(0)
     await page.keyboard.press("Escape")
     await expect(demo).toBeFocused()
     await expect(page.getByRole("contentinfo")).toBeVisible()
@@ -67,57 +65,16 @@ test.describe("buyer demo shell", () => {
     expect((await typed).request().postDataJSON()).toMatchObject({ query: "rfcgthcrbq" })
   })
 
-  test("the demo layer compares both engines on the same results page", async ({ page }) => {
-    const query = "autocad"
-    await page.goto(`/search?q=${query}&profile=2&demo=1`)
-    await expect(page.locator("[data-result-row]").first()).toBeVisible()
-    const url = page.url()
-    const requests = ["baseline", "smart"].map((engine) =>
-      page.waitForResponse((response) => {
-        if (!response.url().endsWith("/evaluation/search")) return false
-        const body = response.request().postDataJSON()
-        return body.engine === engine && body.query === query
-      }),
-    )
-    const compare = page.getByRole("button", { name: search.lab.compareLink })
-    await compare.click()
-    for (const response of await Promise.all(requests)) {
-      expect(response.ok()).toBe(true)
-      expect(response.request().postDataJSON()).toMatchObject({ customer_id: 2, use_model: false })
-    }
-    const split = page.getByRole("region", { name: search.split.title })
-    await expect(split.getByRole("heading", { name: search.split.smart })).toBeVisible()
-    await expect(split.getByRole("heading", { name: search.split.baseline })).toBeVisible()
-    await expect(page).toHaveURL(url)
-    await compare.click()
-    await expect(page.locator("[data-result-row]").first()).toBeVisible()
-  })
-
-  test("turning the demo layer off keeps the same results without extra controls", async ({
-    page,
-  }) => {
-    await page.goto("/search?q=autocad")
-    const rows = page.locator("[data-result-row] h3")
-    await expect(rows.first()).toBeVisible()
-    const shopper = await rows.allTextContents()
+  test("legacy comparison links open a normal search", async ({ page }) => {
+    await page.goto("/search?compare=max+patrol&demo=1")
+    await expect(page.locator("[data-result-row]").first()).toBeVisible({ timeout: 90_000 })
     await expect(page.getByRole("button", { name: search.trace })).toHaveCount(0)
     await expect(page.getByRole("button", { name: search.lab.compareLink })).toHaveCount(0)
-    await page.getByRole("button", { name: common.shell.menu }).click()
-    await page.getByRole("switch", { name: common.demo.label }).press("Space")
-    await expect(page.getByRole("button", { name: search.trace })).toBeVisible()
-    await expect(rows).toHaveText(shopper)
   })
-})
 
-test("hash navigation focuses the staff heading without a pointer focus ring", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("app-locale", "en"))
-  await page.goto("/staff")
-  await page
-    .getByRole("navigation", { name: staff.sections })
-    .getByRole("link", { name: staff.analyst })
-    .click()
-  await expect(page).toHaveURL(/#staff-analyst$/)
-  const heading = page.getByRole("main").getByRole("heading", { level: 1 })
-  await expect(heading).toBeFocused()
-  await expect.poll(() => heading.evaluate((el) => el.matches(":focus-visible"))).toBe(false)
+  test("public staff view shows the synthetic sample", async ({ page }) => {
+    await page.goto("/staff#staff-analyst")
+    await expect(page.getByText(staff.samplePeriod)).toBeVisible()
+    await expect(page.getByRole("button", { name: staff.proposals.analyze })).toHaveCount(0)
+  })
 })

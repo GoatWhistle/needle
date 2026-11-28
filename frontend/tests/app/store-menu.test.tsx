@@ -33,19 +33,12 @@ function view(requested: string | null = null) {
   )
 }
 
-it("shows the buyer profile only in the demo layer", async () => {
-  view()
-  await userEvent.click(screen.getByRole("button", { name: common.shell.menu }))
-  expect(screen.queryByText(search.profileLabel)).toBeNull()
-  await userEvent.click(screen.getByRole("switch", { name: common.demo.label }))
-  expect(await screen.findByRole("combobox", { name: search.profileLabel })).toBeTruthy()
-  expect(localStorage.getItem("needle.demo-layer")).toBe("true")
-})
-
-it("turns the demo layer on from the address and remembers it", async () => {
-  view("1")
-  await userEvent.click(screen.getByRole("button", { name: common.shell.menu }))
-  expect(screen.getByRole<HTMLInputElement>("switch", { name: common.demo.label }).checked).toBe(
-    true,
-  )
-})
+it.each([null, "1"])(
+  "keeps the shopper menu free of diagnostics for demo request %s",
+  async (value) => {
+    view(value)
+    await userEvent.click(screen.getByRole("button", { name: common.shell.menu }))
+    expect(screen.queryByRole("combobox", { name: search.profileLabel })).toBeNull()
+    expect(screen.queryByRole("switch", { name: common.demo.label })).toBeNull()
+  },
+)

@@ -162,5 +162,9 @@
       "open": "Not reviewed",
       "unknown": "Unknown"
     }
-  }
+  },
+  "samplePeriod": "Synthetic sessions over the past 30 days",
+  "rephrases": "Reformulations",
+  "nextQuery": "Next query",
+  "failedCount": "Searches without a match or a click"
 }

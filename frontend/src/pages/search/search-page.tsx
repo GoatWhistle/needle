@@ -6,7 +6,6 @@ import { CatalogShortcuts } from "@/features/catalog-browse/catalog-shortcuts"
 import { buyerProfileId } from "@/features/catalog-search/buyer-profile"
 import { SearchForm } from "@/features/catalog-search/search-form"
 import { VoiceButton, type VoiceButtonHandle } from "@/features/voice-input"
-import { useDemoRequest } from "@/shared/demo-layer"
 import { useDocumentTitle, useTranslation } from "@/shared/i18n"
 import { prefersReducedMotion } from "@/shared/motion"
 import type { SearchComboboxHandle } from "@/shared/ui/forms/search-combobox/search-combobox"
@@ -32,7 +31,6 @@ export function SearchPage() {
   const [value, setValue] = useState(term)
   const [voicePreview, setVoicePreview] = useState<string | null>(null)
   useEffect(() => setValue(term), [term])
-  useDemoRequest(legacy ? "1" : null)
   const result = useAnswer(term, customerId, literal)
   function updateDraft(query: string) {
     voiceControl.current?.cancel()
@@ -83,9 +81,9 @@ export function SearchPage() {
       )}
       {!term && catalogue && (
         <CatalogLanding
+          customerId={customerId}
           heading={masthead}
           shortcuts={<CatalogShortcuts onSearch={submit} />}
-          customerId={customerId}
         />
       )}
       {term && (
@@ -93,13 +91,7 @@ export function SearchPage() {
           {t("search:title")}
         </h1>
       )}
-      <SearchAnswer
-        term={term}
-        customerId={customerId}
-        result={result}
-        literal={literal}
-        comparedInitially={legacy || null}
-      />
+      <SearchAnswer term={term} result={result} />
     </div>
   )
 }

@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test"
 import ru from "../src/shared/i18n/locales/ru/staff.json" with { type: "json" }
 
+test.skip(process.env.E2E_TEAM_WORKSPACE !== "1", "Exercises the local team workspace")
+
 test("staff links open the analyst and published runs and support browser history", async ({
   page,
 }) => {

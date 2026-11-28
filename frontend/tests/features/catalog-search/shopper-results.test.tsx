@@ -22,6 +22,7 @@ function product(id: number, name: string, extra: Partial<Product> = {}): Produc
     attributes: {},
     constraint_checks: [],
     price_kopecks: 10000,
+    renewal_only: false,
     old_price_kopecks: 0,
     available: true,
     url: "https://store.softline.ru/item",
@@ -63,7 +64,7 @@ const result: SearchResult = {
       capacity: [{ minimum: 50, unit: "device", source: "for 50" }],
     },
   },
-  trace: {},
+
   available_count: 1,
   groups: [
     { label: "results", category_id: 1, shortfall: 3, products: [product(1, "Sure Shield")] },

@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+test.skip(process.env.E2E_TEAM_WORKSPACE !== "1", "Exercises the local team workspace")
+
 for (const axis of ["inline"] as const) {
   test(`vertical wheel input reaches the page when the ${axis} analytics table reaches its edge`, async ({
     page,

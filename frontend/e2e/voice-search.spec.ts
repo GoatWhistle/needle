@@ -33,21 +33,13 @@ const START_VIEWS = [
 type SearchResult = components["schemas"]["SearchResponse"]
 
 async function searchMode(page: Page) {
-  const response = await page.request.get(MODEL_STATUS)
+  const response = await page.request.get(
+    new URL(MODEL_STATUS, process.env.E2E_TEAM_API ?? "http://127.0.0.1:18200").href,
+  )
   expect(response.ok()).toBe(true)
   const { mode }: components["schemas"]["ModelStatus"] = await response.json()
   test.skip(mode === "live" && process.env.E2E_VOICE_LIVE !== "1", "Live calls require an opt-in")
   return mode
-}
-
-function expectModelTrace(
-  result: SearchResult,
-  mode: components["schemas"]["ModelStatus"]["mode"],
-) {
-  expect(result.trace.model_mode).toBe(mode)
-  if (mode !== "rules") {
-    expect(result.trace.steps).toContainEqual(expect.objectContaining({ name: "model_read" }))
-  }
 }
 
 async function loadSearch(page: Page, route: string, theme = "light", locale = "en") {
@@ -123,7 +115,7 @@ test.describe("voice-enabled search", () => {
       test(`transcribes and searches from ${view} at ${width}px ${theme} ${locale}`, async ({
         page,
       }) => {
-        const mode = await searchMode(page)
+        await searchMode(page)
         const copy = COPY[locale]
         const route = `/search?${new URLSearchParams({ ...params, profile: String(PROFILE) })}`
         await page.setViewportSize({ width, height: 900 })
@@ -174,7 +166,7 @@ test.describe("voice-enabled search", () => {
         const voiceResult: SearchResult = await results.json()
         const voiceFamily = firstFamily(voiceResult)
         expect(voiceFamily).toBeDefined()
-        expectModelTrace(voiceResult, mode)
+        expect(voiceResult).not.toHaveProperty("trace")
         const voicePayload = results.request().postDataJSON()
         expect(voicePayload).toMatchObject({
           query: clip.text,
