@@ -21,7 +21,7 @@ PostgreSQL хранит каталог в именованном томе `catal
 В этой рабочей копии витрина занимает порт 8280, внутренний API — 18200. Запуск с подготовленными томами и существующей локальной авторизацией:
 
 ```bash
-NEEDLE_LOGIN_DIR="$HOME/.codex" LANGUAGE_MODEL=codex LANGUAGE_MODEL_CACHE_NAMESPACE=needle-shopper-system-v2 \
+NEEDLE_LOGIN_DIR="$HOME/.codex" LANGUAGE_MODEL=codex LANGUAGE_MODEL_CACHE_NAMESPACE=needle-shopper-fast-v2 \
   docker compose --env-file .local/stand.env -f docker-compose.yml -f .local/compose.verify.yml --profile voice up -d --build --wait
 ```
 
@@ -203,3 +203,5 @@ uv run pytest tests/integration
 ---
 
 <sub>[Оглавление документации](README.md) · [README проекта](../README.md)</sub>
+
+На ветке `feat/for-server` оба этапа обычного поиска используют `gpt-6.2-sol`, reasoning effort `medium` и уровень обслуживания Fast (`priority`). Повторное чтение ответа из кэша сохраняет ту же модель.

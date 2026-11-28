@@ -132,24 +132,33 @@ work/plan-for-server.md уйди в отдельное ворктри и там 
 
 ну вот. жду! давай брат , без лишнего
 
+мне нужно, чтобы все то, что спрашивали и просили находилось. типо прям идеально. и нужно скрыть, что там сидит codex, как это можно сделать?
+
+да , давай брат. очень хорошие идеи. сделай план для реализации. и модешь даже еще придумать как чутка переделать фронтенд. работай сразу в for-server
+
+Implement the plan.
+
+заебись, проверяй
+
+а давай мы просто кодексу промты хорошие дадим, а?
+
+типо сис промты
+
+не ты не понял просто сделаем сис промт в котором кодекс уже будет умные
+
+да. но это все в ветке как бы ты же делаешь for-server, да????
+
+жду отчет!
+
+туда нужно поставить как модель всегда отвечать gpt6.2 medium fast
+
+она будет просто быстрее
+
 ## Current state
 
-- 28.11: Voice dictation ported to `feat/for-server` at `cb16dad`. Finalized text uses the model-enabled search route.
-  Portability and voice defaults are at `a15bd7a`. G3 and jargon research stay on `feat/smart-search`.
-  Local GigaAM and live model are configured on port 8280. Frontend verify and 8 Chromium voice cases passed.
-
-- 28.11: Commercial search on `feat/for-server` in `../needle-for-server`. Search change `f270e12` reads every
-  hybrid query with the configured model and retrieves distinct rewrites. Stand healthy in live mode.
-  Earlier S5 completed with 7/7 brief queries and 2/2 controls after cached replay. Stand on port 8280.
-  [S5 results and limitations](../docs/evidence.md#коммерческий-поиск-ранжирует-товары-каталога).
-
-- 28.11: UX audit screenshots and work index committed at `52259c8` on `feat/smart-search`. The owner requested pushing the branch and fast-forwarding `main` to include it. No new product checks were run for the merge.
-
-- Voice input on `feat/voice-input` in `../needle-voice`, implementation and provisional measurements at `0fdc204` before the final verification note. V0–V5 complete with the owner waiving the human-recording run. V4 quality and latency describe Milena synthesis. V6 gate did not trigger for this run. [Evidence](../docs/evidence.md#что-показал-синтетический-прогон-голосового-поиска) · [V4 commands and raw results](../work/research/voice-v4/README.md). Canonical isolated Compose stand is live at `http://127.0.0.1:8180/search`, API 18100, speech 18101. Exact launch from this worktree: `SPEECH_RECOGNIZER=gigaam docker compose --env-file .local/stand.env -f docker-compose.yml -f .local/compose.verify.yml --profile voice up -d --build --wait`. Image rebuilt and unpacked, the fresh model volume was prepared, and the Docker health check passed. Browser acceptance passed with voice off and on, including six synthetic Chromium cases. Prior backend Ruff, strict mypy and 338 tests, speech Ruff, strict mypy, 50 tests and marked real-model test, frontend verify with 354 tests, and the 48 screenshot matrix passed. Overall backend Ruff formatting still flags seven pre-existing search files. Earlier memory and disk failures are recorded in the evidence. Temporary native verification processes were stopped after Compose passed. Both agent worktrees are already merged and removed.
-- G0 complete on `feat/smart-search`, plan `bd9ee64`, unchanged product `1bcd0f4`. Owner-approved discovery committed at `8e8347d`, blind at `9c95fb6` on the private worktree. Benchmark runner `5ff7015`, measurement protocol `79092e2`. Both first-result columns, hashes, per-row runs and pass order are in [G0 evidence](../docs/evidence.md#g0-диагностика-независимые-группы-и-браузер) and [manifest](../backend/data/evaluation/v4-before/manifest.json). Archives at `3f7ca2c`, evidence at `338125b`. All 20 prior artifacts match. P05 and P32 reproduce. Discovery family/strict 14/46 and 8/46, vendor 23/30 and 2/30, vendorless 3/20 and 1/20. Strict threshold stays 28/46. Browser: 138 timings, p95 394 ms. Live P01 unchanged, P05 corrected, P14 failed with two calls and 13.09 s. All three actual calls used gpt-6.1-terra without cache hits.
-- Private `chore/blind-review` at `e137e3d` has owner-approved B labels and 32+32 independent edge proposals, with pointers by hash in the manifest. Model worktree merged into the evaluator branch and removed. Private evaluator worktree stays separate. B runs were sealed, round-trip verified, plaintext removed, and key stays under ignored `.local/v4/`. Open the archive only at G6. A historical draft in main branch history contains the blind prompts, so hand a separate implementer a source snapshot without that draft or history.
-- Compose healthy at http://127.0.0.1:8080/search. Model off verified with the empty login directory, then restored with `LANGUAGE_MODEL=codex LANGUAGE_MODEL_CACHE_NAMESPACE=needle-v4-paired-20261128 docker compose up -d --wait --no-deps backend`. Ruff, mypy, 288 backend unit tests, 7 integration tests and frontend verify (36 rules, 343 tests, production build) passed. Stop before G1 per owner. G2 and G4 still require human approval of sourced claims, and the registered 8 s gate remains.
-- 28.11: all work consolidated in `main`: Mikhail's storefront redesign, Andrey's SKU licence verification with the Sol 6.2 run, and Saveliy's storefront prototype eval (`work/design/search-eval/`, prototype over 7 products, not the product). Mikhail's layout kept; the licence block sits in the specification column. Frontend verify (36 rules, 343 tests), backend ruff/mypy and 277 unit tests passed. Teammates should branch from `main`.
-- SKU V1: reference SKU first 8→9/12, false exact 1→0/6, p95 541→486 ms; legacy family-first 72→66/82, five losses from the renewal-only MaxPatrol SKU (open: show with a label instead of demoting). [Results](../docs/evidence.md#подбор-лицензии-на-уровне-sku). Sol 6.2 (Codex SDK, low effort): 18/18 parses matched, 0 fallbacks, same SKU order as rules, p95 11.11 s, so the model adds latency without changing results. macOS integration needs `OMP_NUM_THREADS=1`.
-- Open: OpenAI-compatible cache misses when the provider returns another model ID; unseen category queries fail («антивирус», «офисный пакет», «бухгалтерия», «впн», «почта»→«почва»); model gate uses rule confidence, not result quality; correction banner on alias normalisation; synthetic overview not recomputed; stale analyst proposal «astra linxu»; `relation` graph table empty; broken campaign images on the home page; `~/.codex` bind mount breaks startup when missing; `.env.example` lacks `LLM_*`; pitch speech check reports ten stale slide hashes.
-- Stand: http://127.0.0.1:8080 (`docker compose up -d --build --wait`). Earlier UI audits: [frontend-7](../work/audits/frontend-7.md), [frontend-8](../work/audits/frontend-8.md); run 6 in [comparison](../docs/search-run-6-comparison.md).
+- Shopper demo in `../needle-for-server` on `feat/for-server`. Search code and catalog data at `16b8c90`, storefront at `040b05d`, browser acceptance updates through `49daaa3`. Original branch snapshot `11df1df`, frozen acceptance queries and paraphrases at `91b696b`. The donor's dictionary and catalog grounding were ported without replacing the commercial query-reading path. Bare 1С is a broad ecosystem query. MaxPatrol distinguishes renewal-only from an explicitly requested renewal.
+- Shared shopper system prompt for both model tasks at `bb22cb5`. It is active on the stand. Branch commit `2ad057f` uses gpt-6.2-sol, medium reasoning and priority service. Both the query-reading and selection tasks reported the model in a live uncached search. Typed and voice searches use this branch.
+- Live storefront 8280, internal backend 18200, PostgreSQL 55434. Voice uses local GigaAM and the same model-enabled search as typed text. Only the synthetic 30-day report is exposed on public /staff. [Run and team workspace](../docs/running.md) · [demo](../docs/for-jury.md) · [paired search results](../docs/shopper-evaluation.md).
+- Final paired results: 19/19 families, 18/19 strictly buyable (renewal only for MaxPatrol), 17/19 with four buyable families. Median cold response 13.91 → 11.50 s on gpt-6.2-sol medium Fast. Prompt-only on gpt-6.1-terra: 18/19 paraphrases and 33/46 discovery family, 26/46 discovery strict vs 27/46 previously. Long MaxPatrol wording selects the right ID but post-license assembly loses the requested card. [Protocol](../docs/shopper-system-evaluation.md).
+- Full frontend verify passed (372 tests), backend Ruff, strict mypy, 426 unit and 10 integration tests passed; Chromium covered public routes, variants, dictation, both languages/themes at 375 and 1440, voice disabled and the internal staff view.
+- Historical expert-track work on `feat/smart-search` is independent of this shopper deployment. G0 baseline `1bcd0f4`, frozen discovery `8e8347d`, private blind `9c95fb6`; blind answers remain sealed until G6. Legacy reports and prior branch snapshots are in [evidence](../docs/evidence.md). The owner previously waived human voice recordings. Browser audio checks use synthesis.
