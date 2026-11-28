@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 
-export function frozenQuery(id: string): string {
-  const file = new URL("../../backend/benchmarks/eval-set-v1.json", import.meta.url)
+export function frozenQuery(id: string, suite = "eval-set-v1.json"): string {
+  const file = new URL(`../../backend/benchmarks/${suite}`, import.meta.url)
   const { cases }: { cases: { id: string; query: string }[] } = JSON.parse(
     readFileSync(file, "utf8"),
   )
