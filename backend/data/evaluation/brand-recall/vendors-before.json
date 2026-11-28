@@ -1,0 +1,176 @@
+{
+ "date": "2026-11-28T06:31:08.051736+00:00",
+ "summary": {
+  "vendors": 661,
+  "found": 628
+ },
+ "failures": [
+  {
+   "query": "AIC",
+   "slug": "aic",
+   "top": []
+  },
+  {
+   "query": "АвтоДилер",
+   "slug": "autodealer",
+   "top": []
+  },
+  {
+   "query": "Cetest",
+   "slug": "cetest",
+   "top": []
+  },
+  {
+   "query": "Cloudiway",
+   "slug": "cloudiway",
+   "top": []
+  },
+  {
+   "query": "CRMM",
+   "slug": "crmm",
+   "top": []
+  },
+  {
+   "query": "Devprom",
+   "slug": "devprom",
+   "top": []
+  },
+  {
+   "query": "ELMA",
+   "slug": "elma",
+   "top": []
+  },
+  {
+   "query": "Enterprise Distributed Technologies",
+   "slug": "enterprisedt",
+   "top": []
+  },
+  {
+   "query": "ФинГрад",
+   "slug": "fingrad",
+   "top": []
+  },
+  {
+   "query": "getLocus",
+   "slug": "getlocus",
+   "top": []
+  },
+  {
+   "query": "ИЛАДА",
+   "slug": "ilada",
+   "top": []
+  },
+  {
+   "query": "ИндорСофт",
+   "slug": "indorsoft",
+   "top": []
+  },
+  {
+   "query": "Фабрика Цифровых Моделей",
+   "slug": "ipdolgushev",
+   "top": []
+  },
+  {
+   "query": "IT Test",
+   "slug": "ittest",
+   "top": []
+  },
+  {
+   "query": "Клеверенс Софт",
+   "slug": "kleverens-soft",
+   "top": []
+  },
+  {
+   "query": "Liqvid",
+   "slug": "liquid",
+   "top": []
+  },
+  {
+   "query": "MobiSystems",
+   "slug": "mobilesystems",
+   "top": []
+  },
+  {
+   "query": "Точка Опоры",
+   "slug": "mpmanagement",
+   "top": []
+  },
+  {
+   "query": "Илья Образцов",
+   "slug": "obraztsov",
+   "top": []
+  },
+  {
+   "query": "Parental Control Kroha Sp. z o. o",
+   "slug": "parentalcontrol",
+   "top": []
+  },
+  {
+   "query": "ООО «Пёрфект Софт»",
+   "slug": "perfect-soft",
+   "top": []
+  },
+  {
+   "query": "PerfectSoft",
+   "slug": "perfectsoft",
+   "top": []
+  },
+  {
+   "query": "Pointdev",
+   "slug": "pointdev",
+   "top": []
+  },
+  {
+   "query": "ИТ-экосистема «Лукоморье»",
+   "slug": "rtkitplus",
+   "top": []
+  },
+  {
+   "query": "ИП Рябинов",
+   "slug": "ryabinov",
+   "top": []
+  },
+  {
+   "query": "SETERE",
+   "slug": "setere",
+   "top": []
+  },
+  {
+   "query": "ООО «Сигнал Формат»",
+   "slug": "signalformat",
+   "top": []
+  },
+  {
+   "query": "Смарт-Cофт",
+   "slug": "smartsoft",
+   "top": [
+    "Сайн.Смарт"
+   ]
+  },
+  {
+   "query": "South River Technologies",
+   "slug": "south-river-technologies",
+   "top": []
+  },
+  {
+   "query": "UnitBIM",
+   "slug": "unitbim",
+   "top": []
+  },
+  {
+   "query": "Varwin",
+   "slug": "varwin",
+   "top": []
+  },
+  {
+   "query": "ООО «Виртуальные технологии в образовании»",
+   "slug": "virtualtechnologies",
+   "top": []
+  },
+  {
+   "query": "VISIONERO",
+   "slug": "visionero",
+   "top": []
+  }
+ ]
+}
