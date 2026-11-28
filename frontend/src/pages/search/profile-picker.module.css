@@ -1,4 +1,10 @@
 .profile {
-  inline-size: min(100%, var(--panel-min));
+  display: grid;
+  grid-template-columns: auto minmax(0, var(--panel-min));
+  align-items: center;
+  gap: var(--space-8);
   min-inline-size: 0;
+}
+.caption {
+  composes: secondaryText from "../../shared/styles/compose.module.css";
 }

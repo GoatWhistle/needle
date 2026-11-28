@@ -80,11 +80,6 @@
   min-block-size: var(--target-min);
   color: var(--text-accent);
 }
-@media (max-width: 30rem) {
-  .filters {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 
 .identity {
   min-inline-size: 0;

@@ -9,9 +9,14 @@
   overflow-wrap: anywhere;
 }
 .summary {
-  display: grid;
-  gap: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-20);
   min-inline-size: 0;
+}
+.summary > header {
+  flex-basis: 100%;
 }
 .summary h2 {
   font-size: var(--font-size-heading-lg);
@@ -44,8 +49,8 @@
 .clarify {
   display: grid;
   gap: var(--space-8);
-  padding-block: var(--space-12);
-  border-block: var(--hairline) solid var(--border-subtle);
+  padding-block-end: var(--space-12);
+  border-block-end: var(--hairline) solid var(--border-subtle);
 }
 .list {
   display: grid;

@@ -36,15 +36,13 @@ it("opens a sheet, appends the next twenty and expands offer details from its ro
         <FamilyVariants
           familyId={1}
           familyName="Product"
-          count={23}
-          from={200}
           onClick={() => {}}
         />
       </LocaleProvider>
     </QueryClientProvider>,
   )
   expect(familyPositions).not.toHaveBeenCalled()
-  await userEvent.click(screen.getByRole("button", { name: /23/ }))
+  await userEvent.click(screen.getByRole("button", { name: /variants/i }))
   const sheet = within(await screen.findByRole("dialog"))
   expect(await sheet.findByText("Product Enterprise")).toBeTruthy()
   expect(sheet.getAllByRole("listitem")).toHaveLength(20)
