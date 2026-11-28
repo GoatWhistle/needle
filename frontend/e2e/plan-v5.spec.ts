@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 import search from "../src/shared/i18n/locales/ru/search.json" with { type: "json" }
 import staff from "../src/shared/i18n/locales/ru/staff.json" with { type: "json" }
+import { frozenQuery } from "./frozen-query"
 
 test.beforeEach(async ({ page }) => {
   test.skip(!process.env.E2E_BASE_URL, "Requires the seeded Compose stand")
@@ -13,15 +14,24 @@ test.beforeEach(async ({ page }) => {
 })
 
 test("failure rows have room for the query at 375px", async ({ page }) => {
+  const term = frozenQuery("variant-48")
+  await page.route("**/api/v1/analysis/attempts?**", (route) =>
+    route.fulfill({ json: [{ query: term }] }),
+  )
   await page.goto("/staff")
   await page.getByRole("combobox", { name: staff.filters.source }).click()
   await page.getByRole("option", { name: staff.filters.synthetic }).click()
-  const query = page
-    .locator("table[aria-labelledby=cluster-heading] bdi")
-    .filter({ hasText: "xspider" })
-    .first()
+  const row = page.locator("table[aria-labelledby=cluster-heading] tr").filter({ hasText: term })
+  await expect(row).toContainText(staff.failures.status.checked)
+  const query = row.getByText(term, { exact: true }).first()
   await expect(query).toBeVisible()
   expect((await query.boundingBox())?.height).toBeLessThan(65)
+  const width = await row.evaluate((element) => {
+    const full = element.getBoundingClientRect().width
+    const term = element.querySelector("th")?.getBoundingClientRect().width ?? 0
+    return Math.abs(full - term)
+  })
+  expect(width).toBeLessThan(1)
 })
 
 test("both synthetic comparison values fit at 375px", async ({ page }) => {
