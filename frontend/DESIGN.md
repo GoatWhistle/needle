@@ -54,7 +54,7 @@ The catalogue at `/design-system` renders the production components, computed to
 scroll regions, motion, and downloadable media. In Vite dev, the search chapter embeds the specimen
 from `work/design/` and inherits the catalogue language and theme. The specimen reads seven sourced software products. It parses the query locally, checks category, audience, platform and starting price, and explains unconfirmed requirements. Details and purchase actions point to the supplier’s product pages. The specimen has its own local interactions. The buyer search and staff workspace use the live catalogue API.
 
-The application opens the buyer search at `/search`. A buyer can type a query or compare the first result from BM25 and Needle on a keyboard-layout mistake, an ambiguous term or a licence edition. The evaluation endpoint uses the current buyer profile with the language model off and leaves the search log untouched. The catalogue shelf lives at `/search?view=catalog`. The store menu opens the staff workspace, with its query log, synonym review and published runs. The independent specimen is available at `/demo` in development and the explicit demo build. For the default office software query for businesses using Linux, R7 and AlterOffice match, while MyOffice Standard requires a platform check. Removing the platform criterion recomputes the groups. Favourites, filters, sorting and product details work in both languages and themes.
+The application opens the buyer search at `/search`. A buyer can type, dictate or open an example. The catalogue is available at `/search?view=catalog`. The store menu opens the public report based on the synthetic search journal. The independent specimen is available at `/demo` in development and the explicit demo build. For the default office software query for businesses using Linux, R7 and AlterOffice match, while MyOffice Standard requires a platform check. Removing the platform criterion recomputes the groups. Favourites, filters, sorting and product details work in both languages and themes.
 
 The header uses two quiet 44 px targets for the alternate language and theme. Display type reaches 42 px at most. The chapter index begins beside the material study on desktop. Starting at 75 rem, the gallery groups exact matches and substitutes on the same row.
 
@@ -62,9 +62,7 @@ The header uses two quiet 44 px targets for the alternate language and theme. Di
 
 The production catalogue gives the cover, publisher and family name priority. Each family links to its supplier. Search results are rows: cover, name with the selected catalogue position, the reason it is shown and up to three confirmed facts, then price and supplier action. Unconfirmed terms collapse into one muted mark; the unconfirmed group starts closed; complements form a horizontal strip. At phone widths the price and actions sit under the facts.
 
-With the demo layer on, "Compare with BM25" splits the current results page: Needle on the left, BM25 on the right from 64rem, a segmented switch below. Both columns come from the evaluation endpoint with the language model off.
-
-The buyer header keeps one search field in the first row at every width. The field expands between the brand and the store actions. Input focus marks the shared field perimeter. Categories, two photographic campaigns and the catalogue shelf share the page gutters. The campaigns open catalogue searches for an Office replacement and Astra Linux. A block of four example queries shows the typed text, how it was read and the first product; a click runs the real search. The header links to the store workspace. The menu holds language, theme and the demo switch; the model setting and buyer profile appear only while the switch is on.
+The buyer home places the full-width search field below the headline. The same field moves into the header on catalogue and results pages and retains its text and keyboard focus. Four example rows show the original query, how Needle reads it, and the first product and price from the public catalogue preview. Selecting a row submits a buyer search. Categories and the catalogue shelf follow. Store settings include language, theme and a link to the store report.
 
 Use additional desktop width for more product columns. Each tile stacks the upright supplier image, publisher, family and price. The home shelf draws up to sixteen distinct families from the current catalogue response, prioritising recommendations for personalised buyers. Phones show two columns. [Storefront reference](https://store.softline.ru/)
 
@@ -80,9 +78,9 @@ Pointer activation reveals the new theme from the switch. A language change cros
 The same controls work on the catalogue and on the local storefront. Keyboard and reduced-motion activation applies the preference immediately.
 Page navigation keeps the header fixed and follows the direction of browser history. Chapter links place the reader at the destination immediately. Product details connect the chosen photograph to the enlarged view.
 
-On the buyer home the photos open from the product edge on the first visit. The whole banner activates its search. The first catalogue response reveals upright covers with a capped stagger. Returning to a cached shelf keeps it settled. Suggestions and store settings open from their trigger in 160 ms and close in 110 ms. Closing immediately removes their controls from keyboard navigation. Clearing a query keeps the cursor in the field.
+On the buyer home the first catalogue response reveals upright covers with a capped stagger. Returning to a cached shelf keeps it settled. Suggestions and store settings open from their trigger in 160 ms and close in 110 ms. Closing immediately removes their controls from keyboard navigation. Clearing a query keeps the cursor in the field.
 
-Home, catalogue and results share the same route. Navigation between these views keeps the search field in position. A slow search shows the submitted words and an indeterminate bar. Result rows and comparison columns rise with a capped stagger.
+Home, catalogue and results share the same route. Leaving the home page morphs the search field into the header. A slow search shows the submitted words and an indeterminate bar. Result rows rise with a capped stagger.
 The guide cover demonstrates Needle’s identity printed on an optical installation disc. The local canvas renderer draws on input, resize and assembly changes. A still photograph occupies the same space if rendering is unavailable.
 The shape chapter lets the reader change the crop radius against a real field and card.
 
@@ -90,4 +88,4 @@ The shape chapter lets the reader change the crop radius against a real field an
 
 Browser/PWA icons and social cards are regenerated from frontend tokens and local Onest.
 Social formats cover landscape, square and story, both languages and themes.
-The original optical-disc illustration supplies the catalogue material study. The README, share cards and staff header use the approved artwork in docs/brand/mascot. Browser tabs use its optical 16 px version. The buyer shelf displays the supplier image from each catalogue record. The two local campaign photographs illustrate the corresponding software searches.
+The original optical-disc illustration supplies the catalogue material study. The README, share cards and staff header use the approved artwork in docs/brand/mascot. Browser tabs use its optical 16 px version. The buyer shelf displays the supplier image from each catalogue record.
