@@ -26,10 +26,12 @@ def select_suppliers(
     named_vendor: str | None = None,
     *,
     prefer_three: bool = False,
+    fill_same_supplier: bool = False,
 ) -> tuple[RankedFamily, ...]:
     chosen: list[RankedFamily] = []
     counts: Counter[str] = Counter()
-    for maximum in (1, 2) if prefer_three else (2,):
+    limits = (1, 2) if prefer_three else (2,)
+    for maximum in (*limits, 4) if fill_same_supplier else limits:
         for candidate in ordered:
             vendor = catalog.families[candidate.id].vendor
             if candidate in chosen or (vendor != named_vendor and counts[vendor] >= maximum):
@@ -54,8 +56,11 @@ def ranked_group(
     fallback: Sequence[RankedFamily] = (),
     vendor_fallback: VendorFallback | None = None,
     prefer_three: bool = False,
+    fill_same_supplier: bool = False,
 ) -> ResultGroup:
-    top = select_suppliers(ordered, catalog, vendor, prefer_three=prefer_three)
+    top = select_suppliers(
+        ordered, catalog, vendor, prefer_three=prefer_three, fill_same_supplier=fill_same_supplier
+    )
     return ResultGroup(
         label=label,
         category_id=category,
@@ -65,4 +70,5 @@ def ranked_group(
         candidates=tuple(ordered[:LICENSE_FAMILY_LIMIT]),
         named_vendor=vendor,
         prefer_three=prefer_three,
+        fill_same_supplier=fill_same_supplier,
     )

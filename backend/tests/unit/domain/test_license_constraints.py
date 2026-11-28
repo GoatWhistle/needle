@@ -96,3 +96,28 @@ def test_support_operator_purpose_stays_in_retrieval_query(query: str) -> None:
 )
 def test_support_purchase_requests_a_support_offer(query: str) -> None:
     assert [item.mode for item in parse_constraints(query).purchase] == ["support"]
+
+
+def test_windows_desktop_digital_key_is_evidence_of_a_new_license() -> None:
+    name = "Microsoft Windows 11 Pro FQC-10572, электронный ключ"
+    facts = {
+        "Тип лицензии": ["ESD"],
+        "Тип поставки": ["электронная"],
+        "Срок действия": ["бессрочная"],
+    }
+    constraints = parse_constraints("новая лицензия")
+    assert check_license(constraints, name, facts)[0].state == "verified"
+    assert (
+        check_license(constraints, "Microsoft Office, электронный ключ", facts)[0].state
+        == "unknown"
+    )
+    assert check_license(constraints, name + " для обновления", facts)[0].state == "mismatch"
+    assert check_license(constraints, name, {"Тип лицензии": ["ESD"]})[0].state == "unknown"
+
+
+def test_full_license_with_bundled_updates_is_not_an_upgrade() -> None:
+    title = "MDaemon Messaging Server (лицензия с подпиской на обновления на 1 год)"
+    attrs = {"Тип лицензии": ["Полная версия"]}
+    assert check_license(parse_constraints("новая лицензия"), title, attrs)[0].state == "verified"
+    renewal = "MDaemon Messaging Server (продление подписки на обновления на 1 год)"
+    assert check_license(parse_constraints("новая лицензия"), renewal, {})[0].state == "mismatch"

@@ -51,7 +51,7 @@ class Search(SearchRules):
         result = initial
         if delivery == "final":
             repair = SearchRepair(self.catalog, self.tasks.rewriter if self.tasks else None)
-            result = repair.prepare(initial, enabled=use_model)
+            result = repair.prepare(initial, enabled=use_model and initial.intent.dictionary_form is None)
 
             async def rerun(intent: Intent) -> SearchResult:
                 return await self._rules(

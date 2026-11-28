@@ -255,5 +255,25 @@
     "cancelled": "Recording canceled.",
     "retry": "Record again",
     "timer": "{{seconds, number}} s"
-  }
+  },
+  "scopeNames": {
+    "endpoint": "Endpoint protection",
+    "office": "Office suites",
+    "accounting": "Accounting",
+    "vpn": "VPN",
+    "mail": "Business email",
+    "cad": "CAD",
+    "meetings": "Video meetings",
+    "remote": "Remote support",
+    "signature": "Electronic signatures",
+    "backup": "Backup",
+    "laser_printer": "Laser printing",
+    "operating_systems": "Operating systems",
+    "linux_os": "Linux distributions",
+    "databases": "Database management systems",
+    "virtualization": "Virtualization platforms",
+    "vulnerability_scanning": "Vulnerability scanning"
+  },
+  "namedScopeAbsent": "The catalog has no confirmed {{name}} offering for this task",
+  "scopeUnavailable": "No offer with verified purchase conditions was found for this task"
 }

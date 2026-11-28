@@ -24,7 +24,7 @@ def _readings(raw: Phrase, corrected: dict[str, str]) -> Iterable[Phrase]:
             yield from phrase_forms(repaired)
 
 
-def _unmatched_version(words: Phrase) -> bool:
+def unmatched_version(words: Phrase) -> bool:
     if not words:
         return False
     if words[0] in _VERSION_WORDS:
@@ -78,7 +78,7 @@ def named_catalog_phrase(
             part = words[start:end]
             if not vendor_seen and len(part) > 1 and all(w.isascii() and w.isalpha() for w in part):
                 vendors.update(index.vendors.get(("".join(part),), ()))
-            has_version = _unmatched_version(words[end:])
+            has_version = unmatched_version(words[end:])
             for reading in _readings(part, corrected):
                 if not family_seen:
                     exact = index.families.get(reading, ())

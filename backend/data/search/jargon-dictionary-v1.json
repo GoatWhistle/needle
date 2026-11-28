@@ -1,0 +1,999 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "form": "винда",
+      "target": {
+        "kind": "line",
+        "id": "windows-desktop"
+      },
+      "kind": "slang",
+      "language": "ru",
+      "source": "repo:brief/TASK.md#возможные-направления-реализации",
+      "match": "standalone"
+    },
+    {
+      "form": "винды",
+      "target": {
+        "kind": "line",
+        "id": "windows-desktop"
+      },
+      "kind": "slang",
+      "language": "ru",
+      "source": "https://ru.wiktionary.org/wiki/Приложение:Компьютерный_сленг",
+      "match": "standalone"
+    },
+    {
+      "form": "ос",
+      "target": {
+        "kind": "scope",
+        "id": "operating_systems"
+      },
+      "kind": "abbreviation",
+      "language": "ru",
+      "source": "https://www.basealt.ru/knowledge_base/Alt_Workstation_functional_p11.html",
+      "match": "standalone"
+    },
+    {
+      "form": "os",
+      "target": {
+        "kind": "scope",
+        "id": "operating_systems"
+      },
+      "kind": "abbreviation",
+      "language": "en",
+      "source": "https://www.microsoft.com/en-us/windows/windows-11-specifications",
+      "match": "standalone"
+    },
+    {
+      "form": "линух",
+      "target": {
+        "kind": "scope",
+        "id": "linux_os"
+      },
+      "kind": "slang",
+      "language": "ru",
+      "source": "https://terminy.info/jargon/dictionaries-of-teen-slang/linuh",
+      "match": "standalone"
+    },
+    {
+      "form": "линукс",
+      "target": {
+        "kind": "scope",
+        "id": "linux_os"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://www.linux.org.ru/tag/astra%20linux",
+      "match": "standalone"
+    },
+    {
+      "form": "астра линукс",
+      "target": {
+        "kind": "line",
+        "id": "astra-linux"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "repo:brief/TASK.md#возможные-направления-реализации",
+      "match": "standalone"
+    },
+    {
+      "form": "astra linuks",
+      "target": {
+        "kind": "line",
+        "id": "astra-linux"
+      },
+      "kind": "typo",
+      "language": "en",
+      "source": "https://synapsenet.ru/zakupki/agregatoreat/100010726126100164--magadanskaya-obl-licenziya-na-operacionnuyu-sistemu",
+      "match": "standalone"
+    },
+    {
+      "form": "alse",
+      "target": {
+        "kind": "line",
+        "id": "astra-linux"
+      },
+      "kind": "abbreviation",
+      "language": "en",
+      "source": "https://store.softline.ru/astralinux/os2200x8618digsktsv02-so12ed-532185/",
+      "match": "standalone"
+    },
+    {
+      "form": "астралинух",
+      "target": {
+        "kind": "line",
+        "id": "astra-linux"
+      },
+      "kind": "slang",
+      "language": "ru",
+      "source": "https://www.ramec.ru/files/documents/files/ramec_rus/catalog_speztechnic.pdf",
+      "match": "standalone"
+    },
+    {
+      "form": "офис",
+      "target": {
+        "kind": "scope",
+        "id": "office"
+      },
+      "kind": "slang",
+      "language": "ru",
+      "source": "repo:brief/TASK.md#возможные-направления-реализации",
+      "match": "standalone"
+    },
+    {
+      "form": "оффис",
+      "target": {
+        "kind": "scope",
+        "id": "office"
+      },
+      "kind": "typo",
+      "language": "ru",
+      "source": "https://ru-board.club/computers/soft/19915-35.html",
+      "match": "standalone"
+    },
+    {
+      "form": "открыть docx",
+      "target": {
+        "kind": "scope",
+        "id": "office"
+      },
+      "kind": "task_phrase",
+      "language": "ru",
+      "source": "https://support.microsoft.com/ru-ru/word/file-formats-for-saving-documents",
+      "match": "phrase"
+    },
+    {
+      "form": "майкрософт офис",
+      "target": {
+        "kind": "line",
+        "id": "microsoft-office"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://forum.podolsk.ru/viewtopic.php?start=280&t=105106",
+      "match": "standalone"
+    },
+    {
+      "form": "microsoft офис",
+      "target": {
+        "kind": "line",
+        "id": "microsoft-office"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q02",
+      "match": "phrase"
+    },
+    {
+      "form": "майкроофт офис",
+      "target": {
+        "kind": "line",
+        "id": "microsoft-office"
+      },
+      "kind": "typo",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q11",
+      "match": "phrase"
+    },
+    {
+      "form": "мicosoft офис",
+      "target": {
+        "kind": "line",
+        "id": "microsoft-office"
+      },
+      "kind": "typo",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q18",
+      "match": "phrase"
+    },
+    {
+      "form": "антивирь",
+      "target": {
+        "kind": "scope",
+        "id": "endpoint"
+      },
+      "kind": "slang",
+      "language": "ru",
+      "source": "repo:brief/TASK.md#возможные-направления-реализации",
+      "match": "standalone"
+    },
+    {
+      "form": "epp",
+      "target": {
+        "kind": "scope",
+        "id": "endpoint"
+      },
+      "kind": "abbreviation",
+      "language": "en",
+      "source": "https://ptsecurity.com/products/epp/",
+      "match": "standalone"
+    },
+    {
+      "form": "епп",
+      "target": {
+        "kind": "scope",
+        "id": "endpoint"
+      },
+      "kind": "abbreviation",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q16",
+      "match": "standalone"
+    },
+    {
+      "form": "каспер",
+      "target": {
+        "kind": "vendor",
+        "id": "kaspersky"
+      },
+      "kind": "slang",
+      "language": "ru",
+      "source": "https://forum.mista.ru/topic/533183",
+      "match": "phrase"
+    },
+    {
+      "form": "касперский",
+      "target": {
+        "kind": "vendor",
+        "id": "kaspersky"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://www.kaspersky.ru/",
+      "match": "phrase"
+    },
+    {
+      "form": "касперский смолл офис секюрити",
+      "target": {
+        "kind": "line",
+        "id": "kaspersky-small-office-security"
+      },
+      "kind": "typo",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q03",
+      "match": "phrase"
+    },
+    {
+      "form": "программа для бухгалтерии",
+      "target": {
+        "kind": "scope",
+        "id": "accounting"
+      },
+      "kind": "task_phrase",
+      "language": "ru",
+      "source": "https://www.buhonline.ru/forum/index?g=posts&t=362773",
+      "match": "phrase"
+    },
+    {
+      "form": "бухучёт",
+      "target": {
+        "kind": "scope",
+        "id": "accounting"
+      },
+      "kind": "abbreviation",
+      "language": "ru",
+      "source": "https://v8.1c.ru/buhv8/vozmozhnosti-1s-buhgalterii-8/",
+      "match": "standalone"
+    },
+    {
+      "form": "1с",
+      "target": {
+        "kind": "line",
+        "id": "accounting-1c"
+      },
+      "kind": "abbreviation",
+      "language": "ru",
+      "source": "https://www.buhonline.ru/forum/index.php?g=posts&t=14815",
+      "match": "standalone"
+    },
+    {
+      "form": "1c",
+      "target": {
+        "kind": "line",
+        "id": "accounting-1c"
+      },
+      "kind": "abbreviation",
+      "language": "en",
+      "source": "https://v8.1c.ru/buhv8/",
+      "match": "standalone"
+    },
+    {
+      "form": "1c бухгалтерия",
+      "target": {
+        "kind": "line",
+        "id": "accounting-1c"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://v8.1c.ru/buhv8/",
+      "match": "phrase"
+    },
+    {
+      "form": "один с бухгалтерия",
+      "target": {
+        "kind": "line",
+        "id": "accounting-1c"
+      },
+      "kind": "typo",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q29",
+      "match": "phrase"
+    },
+    {
+      "form": "один эс бухгалтерия",
+      "target": {
+        "kind": "line",
+        "id": "accounting-1c"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q29",
+      "match": "phrase"
+    },
+    {
+      "form": "мдаемон",
+      "target": {
+        "kind": "line",
+        "id": "mdaemon"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "repo:brief/TASK.md#возможные-направления-реализации",
+      "match": "phrase"
+    },
+    {
+      "form": "мдемон",
+      "target": {
+        "kind": "line",
+        "id": "mdaemon"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://ru-board.club/computers/sysadmin/91119-132.html",
+      "match": "phrase"
+    },
+    {
+      "form": "батпост",
+      "target": {
+        "kind": "line",
+        "id": "batpost"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://www.ritlabs.com/ru/forums/forum14/topic5797/",
+      "match": "phrase"
+    },
+    {
+      "form": "свой почтовый сервер",
+      "target": {
+        "kind": "scope",
+        "id": "mail"
+      },
+      "kind": "task_phrase",
+      "language": "ru",
+      "source": "https://www.ritlabs.com/ru/forums/forum14/topic5797/",
+      "match": "phrase"
+    },
+    {
+      "form": "впн",
+      "target": {
+        "kind": "scope",
+        "id": "vpn"
+      },
+      "kind": "abbreviation",
+      "language": "ru",
+      "source": "https://www.kaspersky.ru/resource-center/definitions/what-is-a-vpn",
+      "match": "phrase"
+    },
+    {
+      "form": "vpn",
+      "target": {
+        "kind": "scope",
+        "id": "vpn"
+      },
+      "kind": "abbreviation",
+      "language": "en",
+      "source": "https://www.kaspersky.ru/resource-center/definitions/what-is-a-vpn",
+      "match": "phrase"
+    },
+    {
+      "form": "виртуальная частная сеть",
+      "target": {
+        "kind": "scope",
+        "id": "vpn"
+      },
+      "kind": "task_phrase",
+      "language": "ru",
+      "source": "https://www.kaspersky.ru/resource-center/definitions/what-is-a-vpn",
+      "match": "phrase"
+    },
+    {
+      "form": "сапр",
+      "target": {
+        "kind": "scope",
+        "id": "cad"
+      },
+      "kind": "abbreviation",
+      "language": "ru",
+      "source": "https://go.nanocad.ru/",
+      "match": "phrase"
+    },
+    {
+      "form": "cad",
+      "target": {
+        "kind": "scope",
+        "id": "cad"
+      },
+      "kind": "abbreviation",
+      "language": "en",
+      "source": "https://www.autodesk.com/solutions/cad-software",
+      "match": "phrase"
+    },
+    {
+      "form": "автокад",
+      "target": {
+        "kind": "line",
+        "id": "autocad"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://forums.autodesk.com/t5/installation-licensing-forum/oshibka-aktivatsii-produkta-autocad-lt/m-p/8795190/highlight/true",
+      "match": "standalone"
+    },
+    {
+      "form": "вкс",
+      "target": {
+        "kind": "scope",
+        "id": "meetings"
+      },
+      "kind": "abbreviation",
+      "language": "ru",
+      "source": "https://trueconf.ru/videokonferentssvyaz.html",
+      "match": "phrase"
+    },
+    {
+      "form": "видеозвонки",
+      "target": {
+        "kind": "scope",
+        "id": "meetings"
+      },
+      "kind": "task_phrase",
+      "language": "ru",
+      "source": "https://mts-link.ru/blog/programmy-dlya-videovstrech/",
+      "match": "phrase"
+    },
+    {
+      "form": "видеовстречи",
+      "target": {
+        "kind": "scope",
+        "id": "meetings"
+      },
+      "kind": "task_phrase",
+      "language": "ru",
+      "source": "https://kontur.ru/press/news/company/2022/11/8667",
+      "match": "phrase"
+    },
+    {
+      "form": "мтс",
+      "target": {
+        "kind": "vendor",
+        "id": "webinar"
+      },
+      "kind": "abbreviation",
+      "language": "ru",
+      "source": "repo:brief/sources/README.md",
+      "match": "standalone"
+    },
+    {
+      "form": "эм тэ эс",
+      "target": {
+        "kind": "vendor",
+        "id": "webinar"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q08",
+      "match": "phrase"
+    },
+    {
+      "form": "мтс линк",
+      "target": {
+        "kind": "vendor",
+        "id": "webinar"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://mts-link.ru/tariffs/",
+      "match": "standalone"
+    },
+    {
+      "form": "подключиться к рабочему столу",
+      "target": {
+        "kind": "scope",
+        "id": "remote"
+      },
+      "kind": "task_phrase",
+      "language": "ru",
+      "source": "https://rudesktop.ru/solutions/udalennyj-dostup-i-podderzhka/",
+      "match": "phrase"
+    },
+    {
+      "form": "энидеск",
+      "target": {
+        "kind": "line",
+        "id": "anydesk"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://qna.habr.com/q/1387058",
+      "match": "phrase"
+    },
+    {
+      "form": "анидеск",
+      "target": {
+        "kind": "line",
+        "id": "anydesk"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://forum.funtime.su/thread649855",
+      "match": "phrase"
+    },
+    {
+      "form": "any desk",
+      "target": {
+        "kind": "line",
+        "id": "anydesk"
+      },
+      "kind": "transliteration",
+      "language": "en",
+      "source": "repo:work/research/voice-v4/brands.json",
+      "match": "phrase"
+    },
+    {
+      "form": "ндиск",
+      "target": {
+        "kind": "line",
+        "id": "anydesk"
+      },
+      "kind": "typo",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q05",
+      "match": "phrase"
+    },
+    {
+      "form": "инидиск",
+      "target": {
+        "kind": "line",
+        "id": "anydesk"
+      },
+      "kind": "typo",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q20",
+      "match": "phrase"
+    },
+    {
+      "form": "эцп",
+      "target": {
+        "kind": "scope",
+        "id": "signature"
+      },
+      "kind": "abbreviation",
+      "language": "ru",
+      "source": "https://ca.kontur.ru/articles/39-kak_pravilno_ecp_ili_ep",
+      "match": "phrase"
+    },
+    {
+      "form": "крипто про csp",
+      "target": {
+        "kind": "line",
+        "id": "cryptopro-csp"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://cryptopro.ru/forum2/default.aspx?g=posts&t=22969",
+      "match": "standalone"
+    },
+    {
+      "form": "криптопроцсп",
+      "target": {
+        "kind": "line",
+        "id": "cryptopro-csp"
+      },
+      "kind": "typo",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q04",
+      "match": "phrase"
+    },
+    {
+      "form": "крипто про це эс пэ",
+      "target": {
+        "kind": "line",
+        "id": "cryptopro-csp"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q04",
+      "match": "phrase"
+    },
+    {
+      "form": "криптопро",
+      "target": {
+        "kind": "vendor",
+        "id": "kripto-pro"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://cryptopro.ru/products/csp",
+      "match": "standalone"
+    },
+    {
+      "form": "бэкап",
+      "target": {
+        "kind": "scope",
+        "id": "backup"
+      },
+      "kind": "slang",
+      "language": "ru",
+      "source": "https://ru.wiktionary.org/wiki/бэкап",
+      "match": "phrase"
+    },
+    {
+      "form": "бекап",
+      "target": {
+        "kind": "scope",
+        "id": "backup"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "repo:backend/data/search/category-intents-v1.json",
+      "match": "phrase"
+    },
+    {
+      "form": "backup",
+      "target": {
+        "kind": "scope",
+        "id": "backup"
+      },
+      "kind": "task_phrase",
+      "language": "en",
+      "source": "https://go.cyberprotect.ru/about/",
+      "match": "phrase"
+    },
+    {
+      "form": "кибербэкап",
+      "target": {
+        "kind": "line",
+        "id": "cyber-backup"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://kb.cyberprotect.ru/backup",
+      "match": "standalone"
+    },
+    {
+      "form": "кибер бекап",
+      "target": {
+        "kind": "line",
+        "id": "cyber-backup"
+      },
+      "kind": "typo",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q06",
+      "match": "standalone"
+    },
+    {
+      "form": "киберпродекта",
+      "target": {
+        "kind": "vendor",
+        "id": "cyberprotect"
+      },
+      "kind": "typo",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q14",
+      "match": "phrase"
+    },
+    {
+      "form": "субд",
+      "target": {
+        "kind": "scope",
+        "id": "databases"
+      },
+      "kind": "abbreviation",
+      "language": "ru",
+      "source": "https://rdb.red-soft.ru/",
+      "match": "standalone"
+    },
+    {
+      "form": "dbms",
+      "target": {
+        "kind": "scope",
+        "id": "databases"
+      },
+      "kind": "abbreviation",
+      "language": "en",
+      "source": "https://www.postgresql.org/docs/current/tutorial-concepts.html",
+      "match": "standalone"
+    },
+    {
+      "form": "система управления базами данных",
+      "target": {
+        "kind": "scope",
+        "id": "databases"
+      },
+      "kind": "task_phrase",
+      "language": "ru",
+      "source": "https://postgrespro.ru/about/license",
+      "match": "phrase"
+    },
+    {
+      "form": "постгрес",
+      "target": {
+        "kind": "scope",
+        "id": "databases"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://postgrespro.ru/blog/company/148860",
+      "match": "standalone"
+    },
+    {
+      "form": "постгрес про",
+      "target": {
+        "kind": "line",
+        "id": "postgres-pro"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://postgrespro.ru/windows",
+      "match": "standalone"
+    },
+    {
+      "form": "гипервизор",
+      "target": {
+        "kind": "scope",
+        "id": "virtualization"
+      },
+      "kind": "task_phrase",
+      "language": "ru",
+      "source": "https://wiki.orionsoft.ru/zvirt/3.2/product-guide/",
+      "match": "phrase"
+    },
+    {
+      "form": "hypervisor",
+      "target": {
+        "kind": "scope",
+        "id": "virtualization"
+      },
+      "kind": "task_phrase",
+      "language": "en",
+      "source": "https://wiki.orionsoft.ru/zvirt/3.2/product-guide/",
+      "match": "phrase"
+    },
+    {
+      "form": "платформа виртуализации",
+      "target": {
+        "kind": "scope",
+        "id": "virtualization"
+      },
+      "kind": "task_phrase",
+      "language": "ru",
+      "source": "https://wiki.orionsoft.ru/zvirt/3.2/product-guide/",
+      "match": "phrase"
+    },
+    {
+      "form": "вмваре",
+      "target": {
+        "kind": "vendor",
+        "id": "vmware"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://www.opennet.ru/openforum/vsluhforumID1/19506.html",
+      "match": "phrase"
+    },
+    {
+      "form": "вмвар",
+      "target": {
+        "kind": "vendor",
+        "id": "vmware"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "https://2ch.su/wrk/arch/2022-06-09/res/2543153.html",
+      "match": "phrase"
+    },
+    {
+      "form": "сканер вэ эс",
+      "target": {
+        "kind": "line",
+        "id": "scaner-vs"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q07",
+      "match": "phrase"
+    },
+    {
+      "form": "макс патрол епп",
+      "target": {
+        "kind": "line",
+        "id": "maxpatrol-epp"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q16",
+      "match": "phrase"
+    },
+    {
+      "form": "max patrol",
+      "target": {
+        "kind": "line",
+        "id": "maxpatrol-epp"
+      },
+      "kind": "transliteration",
+      "language": "en",
+      "source": "repo:brief/sources/README.md",
+      "match": "standalone"
+    },
+    {
+      "form": "макс патрол",
+      "target": {
+        "kind": "line",
+        "id": "maxpatrol-epp"
+      },
+      "kind": "transliteration",
+      "language": "ru",
+      "source": "repo:work/research/voice-v4/runs/2026-11-28-synthetic-native-api.json.gz#q09",
+      "match": "standalone"
+    }
+  ],
+  "lines": [
+    {
+      "id": "windows-desktop",
+      "name": "Windows",
+      "scope": "operating_systems",
+      "role": "desktop",
+      "family_ids": [
+        286676,
+        310176
+      ],
+      "source": "https://www.microsoft.com/en-us/windows/compare-windows-11-home-vs-pro-versions"
+    },
+    {
+      "id": "astra-linux",
+      "name": "Astra Linux",
+      "scope": "linux_os",
+      "role": null,
+      "family_ids": [
+        121231
+      ],
+      "source": "https://dev.astra.ru/products/astra-linux"
+    },
+    {
+      "id": "microsoft-office",
+      "name": "Microsoft Office",
+      "scope": "office",
+      "role": "suite",
+      "family_ids": [
+        391338,
+        391335
+      ],
+      "source": "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products"
+    },
+    {
+      "id": "accounting-1c",
+      "name": "1С:Бухгалтерия",
+      "scope": "accounting",
+      "role": null,
+      "family_ids": [],
+      "source": "https://v8.1c.ru/buhv8/"
+    },
+    {
+      "id": "mdaemon",
+      "name": "MDaemon",
+      "scope": "mail",
+      "role": "server",
+      "family_ids": [
+        394683,
+        16940
+      ],
+      "source": "https://mdaemon.com/pages/mdaemon-on-premise-email"
+    },
+    {
+      "id": "batpost",
+      "name": "BatPost",
+      "scope": "mail",
+      "role": "server",
+      "family_ids": [
+        65933
+      ],
+      "source": "https://www.ritlabs.com/ru/forums/forum14/topic5797/"
+    },
+    {
+      "id": "autocad",
+      "name": "AutoCAD",
+      "scope": "cad",
+      "role": null,
+      "family_ids": [
+        189942
+      ],
+      "source": "https://www.autodesk.com/products/autocad/overview.htm"
+    },
+    {
+      "id": "anydesk",
+      "name": "AnyDesk",
+      "scope": "remote",
+      "role": "support",
+      "family_ids": [
+        306539
+      ],
+      "source": "https://store.softline.ru/anydesk/anydesk/"
+    },
+    {
+      "id": "cryptopro-csp",
+      "name": "КриптоПро CSP",
+      "scope": "signature",
+      "role": "signature",
+      "family_ids": [
+        22268
+      ],
+      "source": "https://cryptopro.ru/products/csp"
+    },
+    {
+      "id": "cyber-backup",
+      "name": "Кибер Бэкап",
+      "scope": "backup",
+      "role": null,
+      "family_ids": [
+        173614,
+        173615,
+        442025,
+        444870
+      ],
+      "source": "https://kb.cyberprotect.ru/backup"
+    },
+    {
+      "id": "postgres-pro",
+      "name": "Postgres Pro",
+      "scope": "databases",
+      "role": "dbms",
+      "family_ids": [
+        69434,
+        69420
+      ],
+      "source": "https://postgrespro.ru/about/license"
+    },
+    {
+      "id": "scaner-vs",
+      "name": "СКАНЕР-ВС",
+      "scope": "vulnerability_scanning",
+      "role": "scanner",
+      "family_ids": [
+        46421
+      ],
+      "source": "https://store.softline.ru/npo-echelon/eshelon-skaner-vs/"
+    },
+    {
+      "id": "maxpatrol-epp",
+      "name": "MaxPatrol EPP",
+      "scope": "endpoint",
+      "role": "workstation",
+      "family_ids": [
+        437421
+      ],
+      "source": "https://ptsecurity.com/products/epp/"
+    },
+    {
+      "id": "kaspersky-small-office-security",
+      "name": "Kaspersky Small Office Security",
+      "scope": "endpoint",
+      "role": "workstation",
+      "family_ids": [
+        3761
+      ],
+      "source": "https://store.softline.ru/kaspersky/kaspersky-small-office-security/"
+    }
+  ]
+}

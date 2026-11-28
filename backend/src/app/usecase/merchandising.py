@@ -154,7 +154,8 @@ class Merchandising:
             if planned.explicit_replacement:
                 blocks.append(Block(kind="requested", reason="", products=[requested]))
             elif not primary.available and filled:
-                filled[0] = replace(filled[0], products=[requested, *filled[0].products])
+                alternatives = [p for p in filled[0].products if p.family_id != primary.family_id]
+                filled[0] = replace(filled[0], products=[requested, *alternatives])
         return filled, extra + blocks
 
     async def supplements(
