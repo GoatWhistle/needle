@@ -106,7 +106,7 @@
     "syntheticMethod": "The same scripted searches run against both engines. Some deliberately request products missing from the catalogue.",
     "visitorMethod": "The search journal records actual visits. Visitors choose their queries, so engine totals can cover different requests.",
     "volume": "{{count, number}} searches over {{days, number}} days with {{engine}}.",
-    "demandCount": "Absent-product demand: {{count, number}} searches.",
+    "demandCount": "Searches indicating possible or confirmed gaps: {{count, number}}.",
     "observed": "Measured searches: {{count, number}}",
     "unchanged": "Unchanged vs BM25",
     "lower": "{{points}} percentage points lower vs BM25",
@@ -148,7 +148,7 @@
     "why": "Reason",
     "state": "Status",
     "reason": {
-      "absent": "Not in the catalogue, demand recorded",
+      "absent": "Suspected absence or confirmed gap",
       "empty": "Nothing found",
       "abandoned": "No product opened",
       "unmatched": "No priced match",
@@ -161,6 +161,64 @@
       "checked": "Checked, no proposal",
       "open": "Not reviewed",
       "unknown": "Unknown"
+    }
+  },
+  "gaps": {
+    "title": "Assortment gaps",
+    "intro": "Confirmed feed gaps for the category manager.",
+    "confirmed": "Confirmed gaps",
+    "export": "Download CSV",
+    "empty": "No confirmed gaps yet",
+    "emptyHint": "Open a failed-query group in the overview and save a decision.",
+    "queries": "Customer queries",
+    "period": "Demand period",
+    "timeRange": "{{start}} to {{end}}",
+    "sessions": "Distinct sessions",
+    "searches": "Searches",
+    "decidedAt": "Decision date",
+    "detail": "Failed-query group review.",
+    "close": "Close group review",
+    "demand": "Distinct sessions: {{sessions, number}}. Searches: {{searches, number}}.",
+    "followups": "Follow-up searches ({{count, number}})",
+    "followupWindow": "The next different query in the same session within one minute.",
+    "followupFrom": "After “{{query}}”",
+    "clicked": "Clicked “{{family}}”",
+    "noClick": "No product click",
+    "noFollowups": "No follow-up searches within one minute.",
+    "suggestion": "Catalog check suggestion",
+    "outcomes": {
+      "present": "Product is in the feed",
+      "absent_in_feed": "Product is missing from the feed",
+      "insufficient_data": "Insufficient evidence"
+    },
+    "reasons": {
+      "named_product_outside_scope": "The check found no “{{name}}” in the requested category.",
+      "no_verified_offer_in_scope": "The check found no verified offers in the requested category.",
+      "matched_family": "The check identified the “{{name}}” family.",
+      "no_evidence": "The check could neither identify a product family nor establish that the product is missing.",
+      "named_product_not_offered": "The “{{name}}” product line has no family in the feed.",
+      "no_verified_offer_for_line": "The check found no verified offer for the “{{name}}” product line."
+    },
+    "current": "Current decision",
+    "record": "Record a decision",
+    "outcome": "Review outcome",
+    "chooseOutcome": "Choose an outcome",
+    "findFamily": "Search by name or vendor",
+    "family": "Product family",
+    "chooseFamily": "Choose a family",
+    "familyOption": "{{name}} ({{vendor}})",
+    "suggestedFamily": "{{name}} ({{vendor}}), suggested by the check",
+    "loadingFamilies": "Finding families…",
+    "noFamilies": "No families found. Try a different name.",
+    "basis": "Basis",
+    "save": "Save decision",
+    "saved": "Decision saved.",
+    "openProposals": "Open proposals",
+    "openGaps": "Open assortment gaps",
+    "status": {
+      "absent": "Gap confirmed",
+      "present": "Product found",
+      "open": "Open"
     }
   }
 }

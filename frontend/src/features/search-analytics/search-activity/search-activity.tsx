@@ -2,6 +2,7 @@ import { useState } from "react"
 import { type MetricsFilters, useSearchMetrics } from "@/entities/search-analytics"
 import { useTranslation } from "@/shared/i18n"
 import { SectionHeader, Select } from "@/shared/ui"
+import { AssortmentGaps } from "../assortment-gaps/assortment-gaps"
 import { EvaluationComparison } from "../evaluation-comparison/evaluation-comparison"
 import { FrozenLead } from "../frozen-lead/frozen-lead"
 import { ProposalQueue } from "../proposal-queue/proposal-queue"
@@ -15,9 +16,16 @@ const periods = [7, 30, 90] as const
 export function SearchActivity({ section = "" }: { readonly section?: string }) {
   const { t } = useTranslation()
   const [days, setDays] = useState<number>(7)
-  const [synthetic, setSynthetic] = useState(true)
+  const [synthetic, setSynthetic] = useState(false)
   const [engine, setEngine] = useState<MetricsFilters["engine"]>("smart")
-  const metrics = useSearchMetrics({ days, synthetic, engine })
+  const isOverview = section === ""
+  const isAnalyst = section === "#staff-analyst"
+  const isGaps = section === "#staff-gaps"
+  const metrics = useSearchMetrics(
+    { days, synthetic, engine },
+    isOverview,
+    isOverview && !synthetic,
+  )
 
   return (
     <div className={styles.section}>
@@ -25,7 +33,7 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
         <div className={styles.heading}>
           <SectionHeader
             id="activity-heading"
-            title={t(section === "#staff-analyst" ? "staff:analysisScope" : "staff:activity.title")}
+            title={t(isOverview ? "staff:activity.title" : "staff:analysisScope")}
           />
           <div className={styles.filters}>
             <Select
@@ -37,16 +45,18 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
               value={synthetic ? "synthetic" : "live"}
               onChange={(source) => setSynthetic(source === "synthetic")}
             />
-            <Select
-              label={t("staff:filters.period")}
-              options={periods.map((days) => ({
-                value: String(days),
-                label: t("staff:filters.days", { count: days }),
-              }))}
-              value={String(days)}
-              onChange={(value) => setDays(Number(value))}
-            />
-            {section !== "#staff-analyst" && (
+            {!isGaps && (
+              <Select
+                label={t("staff:filters.period")}
+                options={periods.map((days) => ({
+                  value: String(days),
+                  label: t("staff:filters.days", { count: days }),
+                }))}
+                value={String(days)}
+                onChange={(value) => setDays(Number(value))}
+              />
+            )}
+            {isOverview && (
               <Select
                 label={t("staff:filters.engine")}
                 options={[
@@ -60,7 +70,7 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
           </div>
         </div>
       </div>
-      {section === "" && (
+      {isOverview && (
         <ReportContent result={metrics}>
           {(data) => (
             <ActivityReport
@@ -72,7 +82,7 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
           )}
         </ReportContent>
       )}
-      {section === "" && (
+      {isOverview && (
         <div className={styles.cohorts}>
           <FrozenLead />
           <aside className={styles.sample} aria-labelledby="traffic-source">
@@ -89,20 +99,19 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
                     days,
                     engine: t(`staff:engines.${engine}`),
                   })}
-                  {synthetic && (
-                    <strong>
-                      {t("staff:quality.demandCount", { count: data.measurements.absent_searches })}
-                    </strong>
-                  )}
+                  <strong>
+                    {t("staff:quality.demandCount", { count: data.measurements.absent_searches })}
+                  </strong>
                 </p>
               )}
             </ReportContent>
           </aside>
         </div>
       )}
-      <div hidden={section !== "#staff-analyst"}>
+      {isAnalyst && (
         <ProposalQueue key={`${synthetic}/${days}`} synthetic={synthetic} days={days} />
-      </div>
+      )}
+      {isGaps && <AssortmentGaps key={String(synthetic)} synthetic={synthetic} />}
       {section === "#staff-benchmarks" && <EvaluationComparison />}
     </div>
   )

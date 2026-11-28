@@ -3,6 +3,7 @@ from copy import deepcopy
 from typing import Self
 
 from app.repository.memory.activity import MemoryJournal, MemoryModelCache, MemoryProposals
+from app.repository.memory.assortment import MemoryAssortment
 from app.repository.memory.enrichment import MemoryEnrichment
 from app.repository.memory.state import (
     MemoryCatalog,
@@ -31,6 +32,10 @@ class MemoryUnitOfWork:
         await self.store.lock.acquire()
         self.state = deepcopy(self.store.state)
         return self
+
+    @property
+    def assortment(self) -> MemoryAssortment:
+        return self.state.assortment
 
     @property
     def enrichment(self) -> MemoryEnrichment:

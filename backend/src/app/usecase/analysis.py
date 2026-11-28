@@ -6,13 +6,13 @@ from typing import Protocol
 
 from app.domain.catalog_identity import catalog_key
 from app.domain.inference import JsonSchema
-from app.domain.journal import failure
 from app.domain.model_cost import model_cost_rub
-from app.domain.query_clusters import QueryCluster, SearchObservation, cluster_queries
+from app.domain.query_clusters import QueryCluster, cluster_queries
 from app.domain.search import SearchCatalog, SearchFamily
 from app.domain.search_alias import SearchAlias
-from app.usecase.activity import search_outcome
-from app.usecase.dto import Recommendation, SearchRecord
+from app.usecase.activity_measurements import absent_search
+from app.usecase.dto import Recommendation
+from app.usecase.failure_observations import observation
 from app.usecase.interface.proposal_check import CandidateProbe, ProposalCheck
 from app.usecase.interface.storage import UnitOfWorkFactory
 from app.usecase.interface.tasks import Diagnosis, FailureAnalyst
@@ -32,25 +32,6 @@ class AnalysisSummary:
     steps: tuple[JsonSchema, ...] = ()
 
 
-def observation(row: SearchRecord) -> SearchObservation:
-    priced = frozenset(
-        p["family_id"]
-        for group in row.trace.get("top_four") or []
-        for p in group["products"]
-        if p.get("role") in ("exact", "replacement")
-    )
-    clicked = row.clicked_family_id
-    return SearchObservation(
-        row.id,
-        row.session_id,
-        row.query,
-        row.created_at,
-        failure(search_outcome(row)) is True,
-        clicked if clicked in priced and row.available_count > 0 else None,
-        priced,
-    )
-
-
 class RunAnalysis:
     def __init__(
         self,
@@ -59,14 +40,12 @@ class RunAnalysis:
         gate: ProposalCheck,
         analyst: FailureAnalyst | None = None,
         probe: Callable[[], CandidateProbe] | None = None,
-        absent_cases: dict[str, str] | None = None,
     ) -> None:
         self.uow = uow
         self.search = search
         self.gate = gate
         self.analyst = analyst
         self.probe = probe
-        self.absent_cases = absent_cases or {}
 
     async def execute(
         self,
@@ -81,6 +60,7 @@ class RunAnalysis:
             raise ValueError("Expected a lookback of 1 to 365 days")
         async with self.uow() as tx:
             pending = await tx.proposals.pending(synthetic) if recheck_pending else []
+            decisions = await tx.assortment.latest(synthetic)
             rows = await tx.journal.since(datetime.now(UTC) - timedelta(days=days))
         clusters = cluster_queries(
             [observation(r) for r in rows if r.engine == "smart" and r.synthetic == synthetic]
@@ -88,17 +68,16 @@ class RunAnalysis:
         if cluster_key is not None:
             clusters = {k: v for k, v in clusters.items() if k == catalog_key(cluster_key)}
         existing = {catalog_key(p.synonym_text): p.family_id for p in pending if p.synonym_text}
-        absent = {
-            catalog_key(r.query)
-            for r in rows
-            if r.synthetic
-            and synthetic
-            and self.absent_cases.get(r.trace.get("traffic_case", "")) == r.query
+        absent_ids = {
+            r.id for r in rows if r.synthetic == synthetic and absent_search(r, decisions)
         }
         probe = self.probe() if self.probe else None
         checked = created = 0
         steps: list[JsonSchema] = []
         for key, cluster in clusters.items():
+            decision = decisions.get(key)
+            if decision is not None and decision.outcome != "insufficient_data":
+                continue
             fid = cluster.target
             async with self.uow() as tx:
                 if key not in existing and await tx.proposals.analyzed(synthetic, key):
@@ -107,7 +86,9 @@ class RunAnalysis:
             candidates: tuple[int, ...]
             if fid is not None:
                 candidates = (fid,)
-            elif probe is not None and not cluster.followups and key not in absent:
+            elif probe is not None and not cluster.followups and not all(
+                row.id in absent_ids for row in cluster.failures
+            ):
                 candidates = await probe.candidates(queries[0])
             else:
                 continue
@@ -158,7 +139,10 @@ class RunAnalysis:
             async with self.uow() as tx:
                 for attempt in attempts:
                     await tx.proposals.record_attempt(synthetic, key, attempt)
-                if winner and key not in existing:
+                await tx.assortment.lock(synthetic, key)
+                current = (await tx.assortment.latest(synthetic, key)).get(key)
+                open_group = current is None or current.outcome == "insufficient_data"
+                if winner and key not in existing and open_group:
                     created += await tx.proposals.add_analysis(winner, key)
                 await tx.commit()
         return AnalysisSummary(len(clusters), checked, created, tuple(steps))

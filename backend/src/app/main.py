@@ -177,6 +177,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 app.state.activity = runtime.activity if runtime else None
                 app.state.analysis = runtime.analysis if runtime else None
                 app.state.review = runtime.review if runtime else None
+                app.state.assortment = runtime.assortment if runtime else None
                 app.state.browse_catalog = (
                     await BrowseCatalog.load(runtime.engine.catalog, runtime.engine.uow)
                     if runtime

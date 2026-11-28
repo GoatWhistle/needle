@@ -22,6 +22,13 @@ const sections = [
     icon: "frame",
   },
   {
+    id: "#staff-gaps",
+    key: "staff:gaps.title",
+    title: "staff:gaps.title",
+    description: "staff:gaps.intro",
+    icon: "documents",
+  },
+  {
     id: "#staff-benchmarks",
     key: "staff:runsNav",
     title: "staff:evaluation.title",

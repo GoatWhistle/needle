@@ -1,7 +1,7 @@
 import { Link } from "react-router"
 import type { Proposal, SearchMetrics } from "@/entities/search-analytics"
 import { useFormatters, useTranslation } from "@/shared/i18n"
-import { Checkbox, StatusBadge, type StatusTone } from "@/shared/ui"
+import { Button, Checkbox, StatusBadge, type StatusTone } from "@/shared/ui"
 import styles from "./failure-clusters.module.css"
 import { failureReason, failureStatus } from "./failure-state"
 
@@ -11,6 +11,12 @@ const reasons = {
   abandoned: "staff:failures.reason.abandoned",
   unmatched: "staff:failures.reason.unmatched",
   unrecorded: "staff:failures.reason.unrecorded",
+} as const
+
+const decisions = {
+  absent_in_feed: ["staff:gaps.status.absent", "warning"],
+  present: ["staff:gaps.status.present", "success"],
+  insufficient_data: ["staff:gaps.status.open", "neutral"],
 } as const
 
 const statuses = {
@@ -27,6 +33,7 @@ interface FailureTableProps {
   readonly proposals: readonly Proposal[] | undefined
   readonly attempts: readonly Record<string, unknown>[] | undefined
   readonly selected: ReadonlySet<string> | null
+  readonly onOpen: (cluster: SearchMetrics["measurements"]["clusters"][number]) => void
   readonly onSelect: (selected: ReadonlySet<string>) => void
 }
 
@@ -36,6 +43,7 @@ export function FailureTable({
   attempts,
   selected,
   onSelect,
+  onOpen,
 }: FailureTableProps) {
   const { t } = useTranslation()
   const { integer } = useFormatters()
@@ -67,9 +75,11 @@ export function FailureTable({
       </thead>
       <tbody>
         {clusters.map((cluster) => {
-          const [label, tone] = statuses[failureStatus(cluster.query, proposals, attempts)]
+          const [label, tone] = cluster.outcome
+            ? decisions[cluster.outcome]
+            : statuses[failureStatus(cluster.query, proposals, attempts)]
           return (
-            <tr key={JSON.stringify([cluster.key, cluster.absent])}>
+            <tr key={cluster.key}>
               {selected && (
                 <td className={styles.pick}>
                   <Checkbox
@@ -84,12 +94,24 @@ export function FailureTable({
                 </td>
               )}
               <th scope="row" className={styles.term}>
-                <Link
-                  className={styles.query}
-                  to={`/search?${new URLSearchParams({ q: cluster.query })}`}
-                >
-                  <bdi>{cluster.query}</bdi>
-                </Link>
+                {selected ? (
+                  <Button
+                    variant="ghost"
+                    size="compact"
+                    icon="search"
+                    className={styles.review}
+                    onClick={() => onOpen(cluster)}
+                  >
+                    <bdi>{cluster.query}</bdi>
+                  </Button>
+                ) : (
+                  <Link
+                    className={styles.query}
+                    to={`/search?${new URLSearchParams({ q: cluster.query })}`}
+                  >
+                    <bdi>{cluster.query}</bdi>
+                  </Link>
+                )}
               </th>
               <td className={styles.count}>{integer(cluster.count)}</td>
               <td className={styles.reason} data-demand={cluster.absent}>

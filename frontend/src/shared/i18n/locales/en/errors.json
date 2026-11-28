@@ -19,7 +19,9 @@
     "no_speech": "No speech was recognized. Move closer to the microphone and try again.",
     "speech_timeout": "Recognition took too long. Try again or type your query.",
     "microphone_permission_denied": "Microphone access is blocked. Allow it in your browser settings and try again.",
-    "microphone_unavailable": "The microphone is unavailable. Check its connection or type your query."
+    "microphone_unavailable": "The microphone is unavailable. Check its connection or type your query.",
+    "failure_group_not_found": "The group is outside the selected period.",
+    "invalid_gap_decision": "Enter a basis. For a product in the feed, choose its family."
   },
   "boundary": {
     "title": "The page failed to open",

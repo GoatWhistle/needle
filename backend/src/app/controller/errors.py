@@ -8,6 +8,7 @@ from starlette.exceptions import HTTPException
 
 from app.domain.errors import DomainError, InvalidQuestion, ModelFailure, ProfileNotFound
 from app.usecase.activity import SearchNotFound
+from app.usecase.assortment import GroupNotFound, InvalidGapDecision
 from app.usecase.interface import Logger
 from app.usecase.interface.speech import (
     AudioTooLarge,
@@ -25,6 +26,8 @@ STATUS_BY_ERROR: dict[type[DomainError], HTTPStatus] = {
     ProfileNotFound: HTTPStatus.NOT_FOUND,
     ProposalNotFound: HTTPStatus.NOT_FOUND,
     ProposalConflict: HTTPStatus.CONFLICT,
+    GroupNotFound: HTTPStatus.NOT_FOUND,
+    InvalidGapDecision: HTTPStatus.UNPROCESSABLE_ENTITY,
     ModelFailure: HTTPStatus.SERVICE_UNAVAILABLE,
     SpeechUnavailable: HTTPStatus.SERVICE_UNAVAILABLE,
     AudioTooLarge: HTTPStatus.REQUEST_ENTITY_TOO_LARGE,

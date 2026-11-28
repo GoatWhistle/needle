@@ -4,6 +4,7 @@ from typing import Protocol, Self
 from uuid import UUID
 
 from app.domain.inference import JsonSchema
+from app.usecase.assortment_record import GapDecision
 from app.usecase.dto import (
     Catalog,
     Customer,
@@ -97,7 +98,15 @@ class ModelCache(Protocol):
     async def save(self, answer: ModelAnswer) -> None: ...
 
 
+class AssortmentRepository(Protocol):
+    async def latest(self, synthetic: bool, key: str | None = None) -> dict[str, GapDecision]: ...
+    async def lock(self, synthetic: bool, key: str) -> None: ...
+    async def append(self, decision: GapDecision) -> None: ...
+
+
 class UnitOfWork(Protocol):
+    @property
+    def assortment(self) -> AssortmentRepository: ...
     @property
     def enrichment(self) -> EnrichmentRepository: ...
     @property

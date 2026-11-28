@@ -45,6 +45,7 @@ export function search(
         literal,
         session_id: buyerSession(customerId),
         engine: "smart",
+        delivery: "final",
         customer_id: customerId,
       },
     }),
@@ -68,7 +69,14 @@ export function previewSearch(
 ) {
   return unwrap(
     api.POST("/api/v1/evaluation/search", {
-      body: { query, customer_id: customerId, engine, use_model: false, literal: false },
+      body: {
+        query,
+        customer_id: customerId,
+        engine,
+        delivery: "final",
+        use_model: false,
+        literal: false,
+      },
       signal,
     }),
   )

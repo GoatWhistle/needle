@@ -276,6 +276,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/failure-groups/detail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Group Detail */
+        get: operations["group_detail_api_v1_failure_groups_detail_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/failure-groups/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record Decision */
+        post: operations["record_decision_api_v1_failure_groups_decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assortment-gaps/families": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catalog Families */
+        get: operations["catalog_families_api_v1_assortment_gaps_families_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assortment-gaps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Confirmed Gaps */
+        get: operations["confirmed_gaps_api_v1_assortment_gaps_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assortment-gaps/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Gaps */
+        get: operations["export_gaps_api_v1_assortment_gaps_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/speech/status": {
         parameters: {
             query?: never;
@@ -429,6 +514,17 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** CatalogSuggestionSchema */
+        CatalogSuggestionSchema: {
+            outcome: components["schemas"]["GapOutcome"];
+            reason: components["schemas"]["SuggestionReason"];
+            /** Scope */
+            scope: string | null;
+            /** Name */
+            name: string | null;
+            /** Family Id */
+            family_id: number | null;
+        };
         /** @enum {string} */
         CheckState: "verified" | "unknown" | "mismatch";
         /** CompatibilitySchema */
@@ -471,6 +567,14 @@ export interface components {
              * @enum {string}
              */
             kind: "layout" | "transliteration" | "spelling";
+        };
+        /** DecisionInput */
+        DecisionInput: {
+            outcome: components["schemas"]["GapOutcome"];
+            /** Basis */
+            basis: string;
+            /** Family Id */
+            family_id?: number | null;
         };
         /** EngineMeasurement */
         EngineMeasurement: {
@@ -525,6 +629,35 @@ export interface components {
             count: number;
             /** Absent */
             absent: boolean;
+            /** Outcome */
+            outcome?: ("present" | "absent_in_feed" | "insufficient_data") | null;
+        };
+        /** FailureGroupSchema */
+        FailureGroupSchema: {
+            /** Group Key */
+            group_key: string;
+            /** Queries */
+            queries: {
+                [key: string]: number;
+            };
+            /**
+             * First Search At
+             * Format: date-time
+             */
+            first_search_at: string;
+            /**
+             * Last Search At
+             * Format: date-time
+             */
+            last_search_at: string;
+            /** Sessions */
+            sessions: number;
+            /** Searches */
+            searches: number;
+            /** Followups */
+            followups: components["schemas"]["FollowUpSchema"][];
+            suggestion: components["schemas"]["CatalogSuggestionSchema"];
+            decision: components["schemas"]["GapDecisionSchema"] | null;
         };
         /** FailureSchema */
         FailureSchema: {
@@ -545,6 +678,66 @@ export interface components {
              */
             created_at: string;
         };
+        /** FamilyChoiceSchema */
+        FamilyChoiceSchema: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Vendor */
+            vendor: string;
+        };
+        /** FollowUpSchema */
+        FollowUpSchema: {
+            /** From Query */
+            from_query: string;
+            /** Query */
+            query: string;
+            /** Clicked Family Id */
+            clicked_family_id: number | null;
+            /** Clicked Family Name */
+            clicked_family_name: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** GapDecisionSchema */
+        GapDecisionSchema: {
+            /** Group Key */
+            group_key: string;
+            /** Synthetic */
+            synthetic: boolean;
+            outcome: components["schemas"]["GapOutcome"];
+            /** Basis */
+            basis: string;
+            /** Family Id */
+            family_id: number | null;
+            /**
+             * Decided At
+             * Format: date-time
+             */
+            decided_at: string;
+            /** Queries */
+            queries: string[];
+            /**
+             * First Search At
+             * Format: date-time
+             */
+            first_search_at: string;
+            /**
+             * Last Search At
+             * Format: date-time
+             */
+            last_search_at: string;
+            /** Sessions */
+            sessions: number;
+            /** Searches */
+            searches: number;
+        };
+        /** @enum {string} */
+        GapOutcome: "present" | "absent_in_feed" | "insufficient_data";
         /** GroupSchema */
         GroupSchema: {
             vendor_fallback?: components["schemas"]["VendorFallbackSchema"] | null;
@@ -588,6 +781,8 @@ export interface components {
         };
         /** InteractionInput */
         InteractionInput: {
+            /** Revision */
+            revision?: (1 | 2) | null;
             /** Family Id */
             family_id: number;
             /**
@@ -790,6 +985,12 @@ export interface components {
         };
         /** SearchInput */
         SearchInput: {
+            /**
+             * Delivery
+             * @default final
+             * @enum {string}
+             */
+            delivery: "initial" | "final";
             /** Query */
             query: string;
             /**
@@ -815,6 +1016,17 @@ export interface components {
         };
         /** SearchResponse */
         SearchResponse: {
+            /**
+             * Revision
+             * @default 1
+             */
+            revision: number;
+            /**
+             * Refinement State
+             * @default unavailable
+             * @enum {string}
+             */
+            refinement_state: "unavailable" | "eligible" | "pending" | "retained" | "accepted";
             absence?: components["schemas"]["AbsenceSchema"] | null;
             corrected_query: components["schemas"]["CorrectedQuerySchema"] | null;
             /**
@@ -855,6 +1067,8 @@ export interface components {
             /** Max Seconds */
             max_seconds: number;
         };
+        /** @enum {string} */
+        SuggestionReason: "named_product_outside_scope" | "named_product_not_offered" | "no_verified_offer_in_scope" | "no_verified_offer_for_line" | "matched_family" | "no_evidence";
         /** TranscribedQueryResponse */
         TranscribedQueryResponse: {
             /** Text */
@@ -1568,6 +1782,232 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    group_detail_api_v1_failure_groups_detail_get: {
+        parameters: {
+            query: {
+                group_key: string;
+                synthetic?: boolean;
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FailureGroupSchema"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    record_decision_api_v1_failure_groups_decision_post: {
+        parameters: {
+            query: {
+                group_key: string;
+                synthetic?: boolean;
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecisionInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GapDecisionSchema"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    catalog_families_api_v1_assortment_gaps_families_get: {
+        parameters: {
+            query?: {
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FamilyChoiceSchema"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    confirmed_gaps_api_v1_assortment_gaps_get: {
+        parameters: {
+            query?: {
+                synthetic?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GapDecisionSchema"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    export_gaps_api_v1_assortment_gaps_export_get: {
+        parameters: {
+            query?: {
+                synthetic?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
                 };
             };
             /** @description Validation Error */

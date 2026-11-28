@@ -128,6 +128,12 @@ Use the existing shared search box (Recommended)
 
 мне нужно, чтобы все то, что спрашивали и просили находилось. типо прям идеально. и нужно скрыть, что там сидит codex, как это можно сделать?
 
+Work in /Users/kaifarikman/hackathons/needle-assortment-gaps on branch feat/assortment-gaps.
+Read AGENTS.md, backend/AGENTS.md, frontend/AGENTS.md, then work/plan-assortment-gaps.md and
+implement it exactly. Use the separate stand on 8081/8001/55433 described there; never touch the
+main stand on 8080/8000/55432. Keep tests to the two listed in the plan and run checks once at the
+end. No push.
+
 ## Current state
 
 - Operating cost workbook complete on `chore/cost-sheet` after J4 was fast-forwarded into `feat/smart-search` (`bb6ca2f`). Evidence and workbook `d9f5366`, measured backend `3cdea23`. At 0/30/60% cache hits, 15,000 searches cost ₽3,010.92/2,382.82/1,754.73 monthly before VAT. Discovery P16 timed out and called the model again on repeat with unreported tokens. Ruff, mypy, 437 backend unit tests and 79 recalculated workbook formulas passed. Local stand restored to rules with GigaAM ready. [Evidence](../docs/evidence.md#сколько-стоит-эксплуатация-поиска).
@@ -150,3 +156,6 @@ Use the existing shared search box (Recommended)
 - G0 complete, manifest `backend/data/evaluation/v4-before/manifest.json`; strict threshold 28/46 on first_role_and_license_correct.
 - Private `chore/blind-review` at `e137e3d`: owner-approved B labels and edge proposals, sealed until G6, key under ignored `.local/v4/`. A historical draft in main branch history contains the blind prompts; hand implementers a snapshot without it.
 - Open: `relation` graph table empty; broken campaign images on the home page; `.env.example` lacks `LLM_*`; pitch speech check reports stale slide hashes.
+
+- Assortment review on `feat/assortment-gaps`: feature `c49601b`, merged `feat/smart-search` at `bb6ca2f` in `5234b27`. Ruff, mypy, 433 backend unit tests, the new PostgreSQL integration test, 36 frontend rules, typecheck, lint, 374 frontend tests and build passed. Corrected Ruff imports and mypy typing, then resumed the stopped gates. Schema regeneration exposed stale search request defaults and fixture fields. Fixed the callers and fixtures, then resumed frontend verification at typecheck.
+- The isolated stand verified the three outcomes, the synonym queue, and identical CSV before and after a backend restart. The [walk and screenshots](../work/audits/assortment-gaps/README.md) show the two viewport widths, languages and themes. Local public assets needed readable modes for nginx in this worktree. The isolated stand is stopped with volumes retained. No required next actions.
