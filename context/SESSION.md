@@ -170,6 +170,8 @@ Implement the plan.
 
 ## Current state
 
+- `feat/for-server` (base `817a086`) now mirrors the complete frontend tree from `feat/smart-search` at `aa27e22`. Only the frontend service on 8280 was rebuilt. No tests requested.
+
 - `feat/for-server` (base `8b9c154`): analyst review now scopes pending status to a single proposal and checks for occupied dictionary keys before revalidation. Deployed locally; no test runs or review decisions during rollout.
 
 - `feat/for-server` (base `f8f4467`) serves the smart-search frontend on 8280, including the latest working-tree analyst cards from the 8080 checkout. Synthetic search logs are seeded on startup. The staff queue is populated separately by POST /api/v1/analysis for synthetic sessions and decisions stay pending for human review. Separate shopper API on 18200 and database on 55434. Future syncs copy the complete donor frontend.

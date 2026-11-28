@@ -1,17 +1,17 @@
 import { type ReactNode, useState } from "react"
 import { Link, useLocation } from "react-router"
 import {
+  type Proposal,
   useAnalysis,
   useClusterAnalysis,
   useProposals,
-  type Proposal,
 } from "@/entities/search-analytics"
 import { useAnalysisAttempts } from "@/entities/search-analytics/analysis-attempts"
 import { useErrorText, useTranslation } from "@/shared/i18n"
 import { Button, Disclosure } from "@/shared/ui"
 import { ReportContent } from "../report-content/report-content"
 import { SectionToolbar } from "../section-toolbar/section-toolbar"
-import { AnalysisSteps } from "./diagnosis"
+import { AnalysisSteps } from "./analysis-steps"
 import { ProposalCard } from "./proposal-card"
 import styles from "./proposal-queue.module.css"
 
@@ -56,7 +56,7 @@ export function ProposalQueue({ synthetic, days, filters }: ProposalQueueProps) 
           {t(analysis.isPending ? "staff:proposals.analyzing" : "staff:proposals.analyze")}
         </Button>
       </SectionToolbar>
-      <p className={styles.source}>
+      <p className={styles.note}>
         {t(synthetic ? "staff:proposals.syntheticSource" : "staff:proposals.liveSource")}
       </p>
       {selected.length > 0 && (

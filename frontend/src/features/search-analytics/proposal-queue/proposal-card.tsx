@@ -30,7 +30,7 @@ export function ProposalCard({ proposal, open, onReviewed, onToggle }: ProposalC
   const target = proposal.evidence.target_name ?? String(proposal.family_id ?? "")
   const verdict = verdictOf(proposal.evidence)
   useEffect(() => {
-    if (open) anchor.current?.scrollIntoView({ block: "nearest" })
+    if (open) anchor.current?.closest("article")?.scrollIntoView({ block: "start" })
   }, [open])
   return (
     <Card
@@ -64,7 +64,9 @@ export function ProposalCard({ proposal, open, onReviewed, onToggle }: ProposalC
             ? t("staff:proposals.occupied")
             : t(verdictLabels[verdict.kind], { count: verdict.count })}
         </StatusBadge>
-        <span>{t("staff:proposals.observations", { count: proposal.search_count })}</span>
+        <span className={styles.count}>
+          {t("staff:proposals.observations", { count: proposal.search_count })}
+        </span>
       </div>
       <div className={styles.actions}>
         <Button

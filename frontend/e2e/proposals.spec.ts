@@ -41,6 +41,7 @@ test("review applies a proven synonym immediately to the same search", async ({
     proposal.family_id,
   )
   const card = page.getByRole("article").filter({ has: page.getByRole("heading", { name: query }) })
+  await card.getByRole("button", { expanded: false }).click()
   await expect(card).toContainText(ru.proposals.first)
   const decision = page.waitForResponse((r) => r.url().endsWith(`/proposals/${proposal.id}/review`))
   await card.getByRole("button", { name: ru.proposals.accept }).click()

@@ -10,6 +10,7 @@ const titles = {
   requested: "search:sought",
   complements: "search:complements",
   unverified: "search:unverifiedOffers",
+  vendor_verified: "search:vendorVerified",
 } as const
 
 const complementReasons = {
@@ -38,8 +39,9 @@ export function ResultBlocks({
     .filter((p) => p.role === "exact").length
   return result.blocks.map((block) => {
     const key = block.kind + block.reason + block.products[0]?.family_id
-    const reason =
+    const reasonKey =
       block.reason_code && complementReasons[block.reason_code as keyof typeof complementReasons]
+    const catalogReason = block.kind === "complements" ? block.reason : ""
     const title = t(titles[block.kind as keyof typeof titles] ?? "search:complements")
     if (block.kind === "unverified")
       return (
@@ -61,9 +63,15 @@ export function ResultBlocks({
     return (
       <section className={styles.section} key={key}>
         <SectionHeader id={`block-${block.kind}-${block.products[0]?.family_id}`} title={title} />
-        {reason && <p>{t(reason)}</p>}
-        {block.kind === "complements" ? (
-          <ComplementStrip label={title} products={block.products} onClick={onClick} />
+        {reasonKey ? <p>{t(reasonKey)}</p> : catalogReason && <p lang="ru">{catalogReason}</p>}
+        {block.kind === "vendor_verified" && <p>{t("search:vendorVerifiedNote")}</p>}
+        {block.kind === "complements" || block.kind === "vendor_verified" ? (
+          <ComplementStrip
+            label={title}
+            products={block.products}
+            onClick={onClick}
+            evidence={block.evidence}
+          />
         ) : (
           <OfferList products={block.products} onClick={onClick} />
         )}

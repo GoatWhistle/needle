@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
-import { AnalysisSteps, Diagnosis } from "@/features/search-analytics/proposal-queue/diagnosis"
+import { AnalysisSteps } from "@/features/search-analytics/proposal-queue/analysis-steps"
+import { Diagnosis } from "@/features/search-analytics/proposal-queue/diagnosis"
 import ru from "@/shared/i18n/locales/ru/staff.json"
 
 describe("analyst diagnosis", () => {
