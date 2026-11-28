@@ -44,6 +44,8 @@ async def open_search(
     timeout_s: float = 8.0,
     cache_only: bool = False,
     cache_namespace: str = "",
+    *,
+    refinement_deadline_s: float = 8.0,
 ) -> AsyncIterator[SearchRuntime | None]:
     if database_url is None:
         yield None
@@ -89,6 +91,7 @@ async def open_search(
                 assemble,
                 tasks=tasks,
                 cache_only=cache_only,
+                refinement_deadline_s=refinement_deadline_s,
             )
             cases = load_evaluation_cases(
                 Path(__file__).resolve().parents[2] / "benchmarks" / "eval-set-v1.json"

@@ -107,7 +107,7 @@ def test_configured_search_reuses_postgres_task_cache(
     monkeypatch.setattr("app.main.build_language_model", lambda _: CatalogOnlyModel())
     settings = Settings(database_url=search_database_url)
     with TestClient(create_app(settings)) as client:
-        query = {"query": "незнакомый прибор для кабинета"}
+        query = {"query": "незнакомый прибор для кабинета", "delivery": "initial"}
         first = client.post("/api/v1/evaluation/search", json=query)
         assert first.status_code == 200
         first_trace = first.json()["trace"]

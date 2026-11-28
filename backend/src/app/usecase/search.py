@@ -1,66 +1,17 @@
-import asyncio
-from collections.abc import Callable
-from dataclasses import asdict, replace
+from dataclasses import replace
 from datetime import UTC, datetime
-from time import perf_counter
 from typing import Literal
-from uuid import UUID, uuid4
+from uuid import UUID
 
-from app.domain.catalog_identity import catalog_key
-from app.domain.errors import ProfileNotFound
-from app.domain.inference import JsonSchema
-from app.domain.license_constraints import LicenseConstraints, parse_constraints
-from app.domain.normalization import normalize
-from app.domain.retrieval import baseline_results, reciprocal_rank
-from app.domain.search import Hit, Intent, PlannedResults, SearchCatalog
-from app.domain.search_alias import SearchAlias, alias_intent
-from app.usecase.buyer_context import BuyerContext
-from app.usecase.category_evidence import scope_absence, suggestion_ids, trace_scope
-from app.usecase.dto import Customer
-from app.usecase.fill_trace import fill_trace
-from app.usecase.interface import Embeddings
-from app.usecase.interface.index import SuggestionIndex, TextIndex, VectorIndex
-from app.usecase.interface.storage import UnitOfWorkFactory
-from app.usecase.interface.tasks import TaskProviders
-from app.usecase.license_selection import license_groups
-from app.usecase.merchandising import Merchandising
-from app.usecase.online_search import Trace, rank_online
-from app.usecase.search_results import Product, SearchResult
+from app.domain.license_constraints import LicenseConstraints
+from app.domain.search import Intent
+from app.domain.search_alias import SearchAlias
+from app.usecase.search_repair import SearchRepair
+from app.usecase.search_results import SearchResult
+from app.usecase.search_rules import SearchRules
 
 
-class Search:
-    def __init__(
-        self,
-        catalog: SearchCatalog,
-        lexical: TextIndex,
-        baseline: TextIndex,
-        vectors: VectorIndex,
-        suggestions: SuggestionIndex,
-        encoder: Embeddings,
-        uow: UnitOfWorkFactory,
-        infer: Callable[[str, SearchCatalog], Intent],
-        assemble: Callable[[Intent, list[Hit], SearchCatalog], PlannedResults],
-        *,
-        tasks: TaskProviders | None = None,
-        cache_only: bool = False,
-    ) -> None:
-        self.tasks = tasks
-        self.cache_only = cache_only
-        self.catalog = catalog
-        self.lexical = lexical
-        self.baseline = baseline
-        self.vectors = vectors
-        self.suggestions = suggestions
-        self.encoder = encoder
-        self.uow = uow
-        self.infer = infer
-        self.assemble = assemble
-        self.display = Merchandising(catalog)
-
-    async def profiles(self) -> list[Customer]:
-        async with self.uow() as tx:
-            return await tx.customers.demo_profiles()
-
+class Search(SearchRules):
     async def execute(
         self,
         query: str,
@@ -74,174 +25,38 @@ class Search:
         literal: bool = False,
         preview_alias: SearchAlias | None = None,
         benchmark_constraints: LicenseConstraints | None = None,
+        delivery: Literal["initial", "final"] = "final",
     ) -> SearchResult:
         if preview_alias is not None and log:
             raise ValueError("A synonym preview must be evaluated without journal writes")
-        steps: list[JsonSchema] = []
-        started = previous = perf_counter()
+        initial = await self._rules(
+            query,
+            session_id,
+            engine=engine,
+            customer_id=customer_id,
+            diagnostic=not log,
+            use_model=use_model,
+            literal=literal,
+            preview_alias=preview_alias,
+            benchmark_constraints=benchmark_constraints,
+            legacy_model=delivery == "initial",
+        )
+        result = initial
+        if delivery == "final":
+            repair = SearchRepair(self.catalog, self.tasks.rewriter if self.tasks else None)
+            result = repair.prepare(initial, enabled=use_model)
 
-        def trace(name: str, **detail: object) -> None:
-            nonlocal previous
-            now = perf_counter()
-            steps.append(
-                {
-                    "name": name,
-                    "source": "rules",
-                    "duration_ms": round((now - previous) * 1000, 2),
-                    **detail,
-                }
-            )
-            previous = now
+            async def rerun(intent: Intent) -> SearchResult:
+                return await self._rules(
+                    query, session_id, customer_id=customer_id, diagnostic=not log, rewrite=intent
+                )
 
-        customer = None
-        if customer_id is not None:
-            async with self.uow() as tx:
-                customer = await tx.customers.demo_profile(customer_id)
-            if customer is None:
-                raise ProfileNotFound()
-        smart = engine == "smart" and not literal
-        model_enabled = use_model and self.tasks is not None and smart
-        correction = None
-        constraints = LicenseConstraints()
-        if not smart:
-            intent = Intent(normalized=query)
-            hits = await asyncio.to_thread(self.baseline.search, query, 24)
-            planned = baseline_results(hits, self.catalog)
-            trace("literal_bm25" if literal else "baseline_bm25", candidates=len(hits))
-        else:
-            constraints = (
-                benchmark_constraints
-                if benchmark_constraints is not None
-                else parse_constraints(query)
-            )
-            model_enabled = model_enabled and not constraints.explicit
-            retrieval_query = constraints.retrieval_query(query) if constraints.explicit else query
-            intent = await asyncio.to_thread(self.infer, retrieval_query or query, self.catalog)
-            correction = intent.corrected_query
-            if correction is not None and constraints.explicit:
-                correction = (
-                    None
-                    if normalize(retrieval_query) == normalize(correction.text)
-                    else (await asyncio.to_thread(self.infer, query, self.catalog)).corrected_query
-                )
-            key = catalog_key(query)
-            async with self.uow() as tx:
-                alias_id = await tx.lexicon.accepted_family(key)
-            if preview_alias and preview_alias.key == key:
-                alias_id = preview_alias.family_id
-            intent = alias_intent(intent, alias_id, self.catalog)
-            trace(
-                "intent",
-                normalized=intent.normalized,
-                confidence=intent.confidence,
-                alias_family=alias_id,
-                corrections=[asdict(edit) for edit in intent.correction_decisions],
-            )
-            hits = await self._retrieve(intent, query, trace)
-            trace_scope(intent, hits, self.catalog, trace)
-            if model_enabled and self.tasks is not None and not intent.scopes:
-                intent, planned = await rank_online(
-                    self.tasks,
-                    query,
-                    intent,
-                    hits,
-                    self.catalog,
-                    self.assemble,
-                    self._retrieve,
-                    trace,
-                )
+            if result.refinement_state == "eligible":
+                result = await repair.run(result, rerun, deadline_s=self.refinement_deadline_s)
             else:
-                planned = await asyncio.to_thread(self.assemble, intent, hits, self.catalog)
-            trace("ranking", ambiguous=planned.ambiguous, groups=len(planned.groups))
-        buyer = BuyerContext(customer, self.catalog)
-        search_id = uuid4()
-        async with self.uow() as tx:
-            if smart:
-                needs_license_check = any(
-                    self.catalog.families[family.id].product_type == "software"
-                    for group in planned.groups
-                    for family in (group.candidates or group.families)
-                ) or bool(constraints.purchase)
-                prepared = None
-                if needs_license_check:
-                    constraints = constraints.for_software()
-                    prepared = await license_groups(
-                        self.display,
-                        tx.view,
-                        planned.groups,
-                        constraints,
-                        intent.attributes,
-                        buyer,
-                        intent.family_id,
-                        trace,
-                        not log,
-                        intent.scopes,
-                    )
-                intent = replace(intent, constraints=constraints, corrected_query=correction)
-                groups, blocks = await self.display.fill(
-                    tx.view, planned, intent.attributes, intent.family_id, buyer, prepared=prepared
-                )
-            else:
-                groups = await self.display.groups(tx.view, planned, intent.attributes)
-                blocks = []
-            trace(
-                "buyer_context",
-                customer_id=customer_id,
-                segment=buyer.buyer.segment,
-                applied=smart,
-                offers=buyer.offers,
-                order=buyer.order,
-            )
-            products = {p.family_id: p for g in groups for p in g.products}
-            count = sum(p.available for p in products.values())
-            trace("assembly", available=count, blocks=len(blocks))
-            history = {
-                "customer_id": customer_id,
-                "segment": customer.segment if customer else "smb",
-                "steps": steps,
-                "literal": literal,
-                "duration_ms": round((perf_counter() - started) * 1000, 2),
-                "model_mode": ("cache_only" if self.cache_only else "live")
-                if model_enabled
-                else "rules",
-                "model_calls": sum(step.get("model_calls", 0) for step in steps),
-                **fill_trace(groups, baseline=not smart),
-            }
-            result = SearchResult(
-                search_id=search_id,
-                session_id=session_id,
-                query=query,
-                engine=engine,
-                intent=intent,
-                corrected_query=correction,
-                absence=scope_absence(intent, count),
-                ambiguous=planned.ambiguous,
-                first_category=planned.first_category,
-                category_vendor=planned.category_vendor,
-                groups=groups,
-                blocks=blocks,
-                available_count=count,
-                trace=history,
-            )
-            if log:
+                result = replace(result, trace={**result.trace, "refinement_ms": 0.0})
+        if log:
+            async with self.uow() as tx:
                 await tx.journal.append(result.record(datetime.now(UTC), synthetic=synthetic))
                 await tx.commit()
         return result
-
-    async def _retrieve(self, intent: Intent, query: str, trace: Trace) -> list[Hit]:
-        lexical, encoded = await asyncio.gather(
-            asyncio.to_thread(self.lexical.search, intent.normalized, 60),
-            self.encoder.embed_queries([intent.normalized or query]),
-        )
-        semantic = self.vectors.search(encoded[0], 60)
-        hits = reciprocal_rank(lexical, semantic)
-        trace("hybrid_retrieval", lexical=len(lexical), semantic=len(semantic), fused=len(hits))
-        return hits
-
-    async def suggest(self, prefix: str, limit: int) -> list[Product]:
-        ids = await asyncio.to_thread(self.suggestions.families, prefix, limit)
-        if len(prefix.strip()) >= 3:
-            intent = await asyncio.to_thread(self.infer, prefix, self.catalog)
-            ids = suggestion_ids(prefix, intent, self.catalog, ids)
-        async with self.uow() as tx:
-            return list((await self.display.products(tx.view, ids[:limit], ())).values())

@@ -39,6 +39,7 @@ class Settings:
     decision_api_key: str | None = None
     decision_timeout_s: float = 10.0
     language_provider: LanguageProvider = LanguageProvider.NONE
+    refinement_deadline_s: float = 8.0
     language_timeout_s: float = 8.0
     language_cache_only: bool = False
     language_cache_namespace: str = ""
@@ -72,6 +73,7 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         decision_timeout_s=_positive(env, "DECISION_MODEL_TIMEOUT_S", 10.0),
         language_cache_namespace=env.get("LANGUAGE_MODEL_CACHE_NAMESPACE", ""),
         language_cache_only=cache_policy == "true",
+        refinement_deadline_s=_positive(env, "REFINEMENT_DEADLINE_S", 8.0),
         language_timeout_s=_positive(env, "LANGUAGE_MODEL_TIMEOUT_S", 8.0),
         language_provider=_choice(env, "LANGUAGE_MODEL", LanguageProvider, LanguageProvider.NONE),
         llm_base_url=env.get("LLM_BASE_URL") or None,

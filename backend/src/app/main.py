@@ -171,6 +171,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 config.language_timeout_s,
                 config.language_cache_only,
                 config.language_cache_namespace,
+                refinement_deadline_s=config.refinement_deadline_s,
             ) as runtime:
                 app.state.search = runtime.engine if runtime else None
                 app.state.activity = runtime.activity if runtime else None

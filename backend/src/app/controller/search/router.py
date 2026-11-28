@@ -46,6 +46,7 @@ async def search(body: SearchInput, request: Request) -> SearchResponse:
         engine=body.engine,
         use_model=body.use_model,
         literal=body.literal,
+        delivery=body.delivery,
     )
     return SearchResponse.model_validate(result)
 
@@ -60,6 +61,7 @@ async def evaluate(body: SearchInput, request: Request) -> SearchResponse:
         log=False,
         use_model=body.use_model,
         literal=body.literal,
+        delivery=body.delivery,
     )
     return SearchResponse.model_validate(result)
 
