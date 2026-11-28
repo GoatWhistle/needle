@@ -170,6 +170,6 @@ Implement the plan.
 
 ## Current state
 
-- `feat/for-server` (parent `417e598`) deploys the full smart-search frontend at `ba7aed2` on 8280, including staff, profiles, BM25 comparison and trace. Separate shopper API on 18200 and database on 55434. Future syncs copy the complete donor frontend.
+- `feat/for-server` (base `f8f4467`) serves the smart-search frontend on 8280, including the latest working-tree analyst cards from the 8080 checkout. Synthetic search logs are seeded on startup. The staff queue is populated separately by POST /api/v1/analysis for synthetic sessions and decisions stay pending for human review. Separate shopper API on 18200 and database on 55434. Future syncs copy the complete donor frontend.
 - Backend uses the donor smart pipeline, then a grounded final offer review through the configured SDK before logging ordinary buyer searches. CODEX_MODEL defaults to gpt-6.2-sol, Medium/Fast. BM25 and homepage previews are unlogged and rules-only. No tests or live search probes in this rollout per explicit instruction. Model submissions have not been exercised on this version.
 - See docs/running.md for deployment. Historical shopper benchmark results predate this final review path.

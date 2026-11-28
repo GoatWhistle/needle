@@ -5,20 +5,11 @@
   min-inline-size: 0;
 }
 
-.actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: var(--space-12);
-}
-
 .feedback {
   color: var(--text-secondary);
 }
 
-.current,
-.diagnosisPanel {
+.current {
   display: grid;
   gap: var(--space-8);
   overflow-wrap: anywhere;
@@ -71,18 +62,7 @@
   border: 0;
 }
 .cards {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-}
-.cards article {
-  grid-template-rows: auto;
-  align-content: start;
-}
-.observations {
-  color: var(--text-secondary);
-  font-size: var(--font-size-label);
-}
-.diagnosisPanel {
-  composes: evidencePanel from "../../../shared/styles/compose.module.css";
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }
 .scores {
   composes: table from "../report-content/report-content.module.css";
@@ -117,12 +97,11 @@
 .scores thead th:first-child {
   inline-size: 43%;
 }
-.cards h2 svg,
 .current strong svg {
   display: inline-block;
   vertical-align: middle;
 }
-.cards.cards h2 {
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-heading);
+.cards {
+  grid-auto-flow: row dense;
+  align-items: stretch;
 }

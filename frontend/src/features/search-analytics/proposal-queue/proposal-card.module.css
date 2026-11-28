@@ -1,0 +1,109 @@
+.card,
+.open {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-12);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.card.card,
+.open.open {
+  grid-template-rows: auto;
+  padding: var(--space-16);
+}
+.open.open {
+  grid-column: 1 / -1;
+  border-color: var(--text-accent);
+}
+.card .toggle,
+.open .toggle {
+  justify-content: start;
+  min-block-size: var(--target-min);
+  padding-inline: 0;
+  text-align: start;
+  white-space: normal;
+  color: var(--text-primary);
+}
+.toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+.pair {
+  display: grid;
+  gap: var(--space-4);
+}
+.typed {
+  composes: subheadingText from "../../../shared/styles/compose.module.css";
+}
+.target {
+  display: flex;
+  align-items: start;
+  gap: var(--space-8);
+  color: var(--text-secondary);
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--weight-regular);
+}
+.target svg {
+  flex: none;
+  color: var(--text-accent);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+  color: var(--text-secondary);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+.actions button {
+  position: relative;
+  z-index: var(--layer-raised);
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-inline-start: auto;
+  color: var(--text-accent);
+  font-size: var(--font-size-label);
+}
+.details {
+  position: relative;
+  z-index: var(--layer-raised);
+  display: grid;
+  gap: var(--space-16);
+  padding-block-start: var(--space-16);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+.proof,
+.origin {
+  display: grid;
+  align-content: start;
+  gap: var(--space-12);
+  min-inline-size: 0;
+}
+.origin {
+  composes: evidencePanel from "../../../shared/styles/compose.module.css";
+}
+.origin ul {
+  list-style: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .details {
+    animation: var(--motion-response-in);
+  }
+}
+@media (min-width: 64rem) {
+  .details {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
