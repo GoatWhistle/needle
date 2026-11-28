@@ -12,7 +12,7 @@
 </p>
 <p align="center">
   <!-- readme:status -->
-  <a href="#результаты"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-status-1.dark.png"><img src="docs/readme/badge-status-1.light.png" alt="Эталон на первом месте: 53/58" width="230" height="26"></picture></a>
+  <a href="#результаты"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-status-1.dark.png"><img src="docs/readme/badge-status-1.light.png" alt="Нужное семейство первым: 19/19" width="247" height="26"></picture></a>
   <a href="#запуск"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-status-2.dark.png"><img src="docs/readme/badge-status-2.light.png" alt="Правила: без ключей" width="161" height="26"></picture></a>
   <a href="docs/design-system.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-status-3.dark.png"><img src="docs/readme/badge-status-3.light.png" alt="Интерфейс: RU / EN" width="154" height="26"></picture></a>
   <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-status-4.dark.png"><img src="docs/readme/badge-status-4.light.png" alt="Код: MIT" width="80" height="26"></picture></a>
@@ -41,8 +41,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/images/README.md#сравнение-с-bm25"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/compare-mobile.dark.png"><source media="(max-width: 600px)" srcset="docs/images/compare-mobile.light.png"><source media="(prefers-color-scheme: dark)" srcset="docs/images/compare.dark.png"><img src="docs/images/compare.light.png" width="880" alt="Один запрос rfcgthcrbq в двух поисковиках. У BM25 пусто, Needle исправил раскладку и нашёл Kaspersky Standard."></picture></a><br>
-  <sub>«Разбор запроса» на локальном стенде, 28 ноября 2026 года. Оба движка получили один текст и один каталог.</sub>
+  <a href="docs/images/README.md#витрина"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/storefront.dark.png"><img src="docs/images/storefront.light.png" width="880" alt="Витрина Needle с поиском, примерами запросов, категориями и товарами из каталога Softline."></picture></a><br>
+  <sub>Витрина серверной ветки. Над каталогом видны примеры запросов и быстрые переходы по категориям.</sub>
 </p>
 
 > **В каждой группе выдачи одно семейство занимает одно место.** Лицензии одного продукта собраны внутри карточки. Если точных совпадений и замен с ценой меньше четырёх, покупатель видит, сколько не хватает.
@@ -69,17 +69,28 @@ flowchart LR
 
 | Что делает Needle | По каким данным | Как проверить |
 |---|---|---|
-| Распознаёт формулировку покупателя | Раскладка, синонимы, совпадения по словам и близость по смыслу | Откройте пример «Раскладка» и сверьте исправленную формулировку с первой карточкой. |
+| Распознаёт формулировку покупателя | Раскладка, синонимы, совпадения по словам и близость по смыслу | На главной нажмите строку «Не та раскладка» и откройте «Сравнение с BM25». |
 | Выбирает предложение внутри семейства | Версия, доступность, цена и профиль покупателя | Введите «астра линукс воронеж», откройте варианты и раскройте характеристики одной позиции. |
-| Предлагает правку словаря | Неудачные запросы и переходы после переформулировки | В локальном кабинете команды откройте группу и посмотрите, как предполагаемый синоним меняет выдачу. Сервер проверяет контрольную выборку перед принятием правки сотрудником. |
+| Предлагает правку словаря | Неудачные запросы и переходы после переформулировки | В кабинете откройте группу и посмотрите, как предполагаемый синоним меняет выдачу. Сервер проверяет контрольную выборку перед принятием правки сотрудником. |
 
 ## Попробовать за две минуты
 
-После [запуска](docs/running.md) откройте витрину. Найдите «max patrol», затем «max patrol продление» и сравните условия первой карточки. По запросу «астра линукс воронеж» откройте варианты и проверьте версию. В меню доступна сводка по синтетическим поисковым сессиям.
+После [запуска](#запуск) откройте витрину. Учётная запись для локальной демонстрации не нужна. На странице результатов есть вкладки «Сравнение с BM25» и «Разбор запроса». Режим языковой модели задаётся настройкой бэкенда.
 
-[Демостенд по шагам](docs/for-jury.md) · [Проверка текущей ветки на запросах организатора и брифа](docs/shopper-system-evaluation.md)
+| Шаг | Что сделать | Что увидите |
+|---|---|---|
+| 1 | На главной нажмите строку «Не та раскладка» и откройте вкладку «Сравнение с BM25» | Для `rfcgthcrbq` BM25 ничего не найдёт. Needle распознает «касперский» и покажет Kaspersky Standard. |
+| 2 | В верхней строке найдите «астра линукс воронеж». Откройте варианты Astra Linux Special Edition и выберите «Версия» → «Воронеж» | Список сузится до версии «Воронеж». Раскройте позицию, чтобы увидеть характеристики лицензии и ссылку поставщика. |
+| 3 | Откройте «Кабинет магазина» и выберите «Синтетические сессии» в «Обзоре» | В журнале видны повторяющиеся неудачные запросы и спрос на отсутствующие товары. Во вкладке «Аналитик» можно раскрыть предложение и посмотреть историю проверок. |
+
+[Подробный маршрут и запись демонстрации](docs/for-jury.md) · [Требования Softline](docs/requirements-map.md) · [Скриншоты обеих тем и телефона](docs/images/README.md)
 
 ## Результаты
+
+На серверном стенде 28.11.2026 модельный прогон поставил нужное семейство первым в 19 из 19 исходных запросов. В 18 из 19 совпали также роль результата и условия лицензии. В 17 из 19 ответов было не меньше четырёх предложений к покупке в каждой основной группе. Медиана полного ответа составила 11,50 с при первом запросе и 0,29 с при повторе. Замер относится к архивной конфигурации, до добавления финальной проверки предложений. [Протокол серверного прогона](docs/shopper-system-evaluation.md#текущая-модель-на-стенде-8280)
+
+<details>
+<summary>Архивное сравнение с BM25 на 64 запросах</summary>
 
 Прогон № 6 от 26.11.2026. Десять запросов дал заказчик, команда добавила 48 вариантов и шесть пограничных случаев. У 58 запросов размечен эталон первого результата. Это даёт 232 места для оценки первой четвёрки. Для пустых ответов и наличия четырёх семейств учитываются все 64 запроса.
 
@@ -94,8 +105,7 @@ flowchart LR
 
 **Где проигрываем.** Для «мтс линк для видеовстреч» правила поставили эталон первым, а режим с моделью потерял его на первом месте. На исходной выборке модель сделала 23 внешних вызова, серверный p95 вырос с 392 мс до 12,45 с. На дополнительных 24 запросах по задачам пользователя оба режима дали 19 первых попаданий и только 15 полных выдач. Эти формулировки команда использовала при настройке. [Протокол по каждому запросу](docs/search-run-6-comparison.md) · [Методика и границы выборки](docs/validation-plan.md)
 
-<details>
-<summary>Повторить проверку правил на 64 запросах</summary>
+### Повторить проверку правил на 64 запросах
 
 Из корня репозитория при работающем стенде выполните команды ниже. Отчёт сохранится в контейнере. Для повторного запуска выберите новое имя выходного файла. Сравнение обращается к оценочному API и отключает модель для каждого запроса.
 
@@ -115,10 +125,10 @@ docker compose exec -T backend python -c "import json; print(json.load(open('/tm
 
 ```bash
 mkdir -p .local/empty-login
-NEEDLE_LOGIN_DIR=./.local/empty-login LANGUAGE_MODEL=none docker compose up -d --build --wait
+NEEDLE_LOGIN_DIR=./.local/empty-login LANGUAGE_MODEL=none LLM=false docker compose up -d --build --wait
 ```
 
-**Витрина** — [localhost:8080/search](http://localhost:8080/search). **Кабинет магазина** — [localhost:8080/staff](http://localhost:8080/staff). Compose загружает каталог и создаёт синтетический журнал для третьего шага.
+**Витрина** — [localhost:8080/search](http://localhost:8080/search). **Кабинет магазина** — [localhost:8080/staff](http://localhost:8080/staff). Compose загружает каталог и создаёт синтетический журнал. У отдельного демостенда витрина на порту [8280](http://127.0.0.1:8280/search). Команда для этого стенда и настройки модельного режима описаны в [инструкции запуска](docs/running.md).
 
 <details>
 <summary>PowerShell, переменные и проверки</summary>
@@ -127,32 +137,35 @@ NEEDLE_LOGIN_DIR=./.local/empty-login LANGUAGE_MODEL=none docker compose up -d -
 New-Item -ItemType Directory -Force .local/empty-login | Out-Null
 $env:NEEDLE_LOGIN_DIR = './.local/empty-login'
 $env:LANGUAGE_MODEL = 'none'
+$env:LLM = 'false'
 docker compose up -d --build --wait
 ```
 
-`FRONTEND_PORT` и `BACKEND_PORT` меняют порты хоста. `BGE_CACHE` позволяет подключить каталог с заранее загруженными весами. API по умолчанию доступен на [localhost:8000/docs](http://localhost:8000/docs). Для проверки фронтенда выполните `npm ci` и `npm run verify` из `frontend/`. Для бэкенда — `uv run pytest tests/unit` из `backend/`. [Разработка и устранение ошибок запуска](docs/running.md)
+`FRONTEND_PORT` и `BACKEND_PORT` меняют порты хоста. `BGE_CACHE` позволяет подключить каталог с заранее загруженными весами. API по умолчанию доступен на [localhost:8000/docs](http://localhost:8000/docs). Для проверки фронтенда выполните `npm ci` и `npm run verify` из `frontend/`. Для бэкенда — `uv run pytest tests/unit` из `backend/`.
 
 </details>
 
 ### Голосовой поиск
 
 В поисковой строке появляется микрофон, когда локальная GigaAM готова. Нажмите
-его и произнесите запрос. Во время записи в строке появляются распознанные слова.
-Повторное нажатие отправляет итоговый текст в обычный поиск с настроенной моделью. Откройте витрину на `localhost` или через HTTPS.
+его и начните диктовать. Слова появляются в строке по ходу речи. Нажмите кнопку
+остановки, и витрина запустит поиск по полной фразе. Откройте витрину на
+`localhost` или через HTTPS.
 
-В `.env.example` голос включён через `COMPOSE_PROFILES=voice` и
-`SPEECH_RECOGNIZER=gigaam`. Для нового окружения скопируйте файл настроек, затем запустите Compose.
+Для локального запуска с голосом включите профиль `voice` и задайте `SPEECH_RECOGNIZER=gigaam`.
 
 ```bash
-cp .env.example .env
-docker compose up -d --build --wait
+mkdir -p .local/empty-login
+NEEDLE_LOGIN_DIR=./.local/empty-login LANGUAGE_MODEL=none LLM=false SPEECH_RECOGNIZER=gigaam docker compose --profile voice up -d --build --wait
 ```
 
-При первом запуске `speech-prepare` скачивает веса в том `speech-models`.
-Если у вас уже есть `v4_ctc.ckpt`, укажите путь к папке в `.env` через `SPEECH_MODEL_CACHE`.
-Сервис проверит размер и SHA-256 файла и переиспользует его. Для запуска без микрофона
-задайте `SPEECH_RECOGNIZER=none` и уберите `COMPOSE_PROFILES` из `.env`.
-[Ограничения голосового ввода](docs/limitations.md#ограничения-голосового-ввода) · [Синтетический замер](docs/evidence.md#что-показал-синтетический-прогон-голосового-поиска)
+При первом запуске `speech-prepare` скачивает закреплённые веса в том `speech-models`.
+Если GigaAM уже скачана, укажите в `.env` папку с `v4_ctc.ckpt`, например
+`SPEECH_MODEL_CACHE=/Users/имя/.cache/gigaam`. Тогда `speech-prepare` сверит размер и
+SHA-256 файла и не будет качать его заново. Дальше `speech` распознаёт речь локально на CPU. Чтобы выключить голос, поставьте
+`SPEECH_RECOGNIZER=none` и удалите строку `COMPOSE_PROFILES`. Без `.env` Compose тоже
+использует `none`. В этом режиме витрина скрывает микрофон, а API сообщает
+`available: false`. [Ограничения голосового ввода](docs/limitations.md#ограничения-голосового-ввода) · [Синтетический замер](docs/evidence.md#что-показал-синтетический-прогон-голосового-поиска)
 
 ## Устройство
 

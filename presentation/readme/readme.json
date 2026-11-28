@@ -4,7 +4,7 @@
     { "name": "jury", "label": "Маршрут жюри", "icon": "book-open", "href": "docs/for-jury.md" }
   ],
   "status": [
-    { "label": "Эталон на первом месте", "value": "53/58", "href": "#результаты", "tone": "accent" },
+    { "label": "Нужное семейство первым", "value": "19/19", "href": "#результаты", "tone": "accent" },
     { "label": "Правила", "value": "без ключей", "href": "#запуск" },
     { "label": "Интерфейс", "value": "RU / EN", "href": "docs/design-system.md" },
     { "label": "Код", "value": "MIT", "href": "LICENSE" }
