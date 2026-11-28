@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { expect, it } from "vitest"
 import type { Product } from "@/entities/catalog"
-import { ProductRow } from "@/features/catalog-search/product-row"
+import { ProductRow } from "@/features/catalog-search/product-row/product-row"
 import { createI18n, LocaleProvider } from "@/shared/i18n"
 
 const offer = {

@@ -8,6 +8,8 @@ import { CatalogShortcuts } from "@/features/catalog-browse/catalog-shortcuts"
 import { buyerProfileId } from "@/features/catalog-search/buyer-profile"
 import { Results } from "@/features/catalog-search/results"
 import { SearchForm } from "@/features/catalog-search/search-form"
+import { SearchTrace } from "@/features/catalog-search/search-trace"
+import { useDemoLayer } from "@/shared/demo-layer"
 import { useDocumentTitle, useErrorText, useTranslation } from "@/shared/i18n"
 import { useModelPreference } from "@/shared/model-preference"
 import { prefersReducedMotion, useLoadingIndicator } from "@/shared/motion"
@@ -37,6 +39,7 @@ export function SearchPage() {
   const client = useQueryClient()
   const errors = useErrorText()
   const useModel = useModelPreference()
+  const demo = useDemoLayer()
   const result = useQuery({
     queryKey: ["buyer-search", location.key, term, customerId, useModel, literal],
     queryFn: async () => {
@@ -132,7 +135,12 @@ export function SearchPage() {
         />
       )}
       {result.data && (
-        <Results key={result.data.search_id} result={result.data} reveal={loading === "skeleton"} />
+        <Results
+          key={result.data.search_id}
+          result={result.data}
+          reveal={loading === "skeleton"}
+          tools={demo && <SearchTrace trace={result.data.trace} />}
+        />
       )}
       <span role="status" className="visually-hidden">
         {result.data &&

@@ -1,5 +1,5 @@
 import type { Product } from "@/entities/catalog"
-import { FamilyVariants } from "./family-variants/family-variants"
+import { FamilyVariants } from "../family-variants/family-variants"
 import styles from "./product-row.module.css"
 
 export function ProductVariants({

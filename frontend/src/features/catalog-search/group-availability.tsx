@@ -25,7 +25,5 @@ export function GroupAvailability({ group }: { group: ResultGroup }) {
       </p>
     )
   }
-  return group.shortfall > 0 ? (
-    <p className={styles.shortfall}>{t("search:shortfall", { count: group.shortfall })}</p>
-  ) : null
+  return null
 }

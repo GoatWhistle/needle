@@ -49,9 +49,6 @@
   "suggestError": "Не удалось загрузить подсказки",
   "searchError": "Не удалось выполнить поиск",
   "clickError": "Не удалось записать переход",
-  "exact": "Точное совпадение",
-  "substitute": "Аналог",
-  "alternative": "Альтернатива",
   "inStock": "В наличии",
   "outStock": "Нет в наличии",
   "store": "Открыть в Softline",
@@ -63,7 +60,6 @@
   "synthetic": "Популярность и маржа в ранжировании синтетические. Цены и наличие взяты из каталога.",
   "clarify": "Уточните, что вы ищете",
   "all": "Все группы",
-  "shortfall": "До четырёх точных совпадений и замен с ценой не хватает: {{count, number}}.",
   "empty": "Товары не найдены",
   "emptyHint": "Попробуйте название вендора или уберите часть условий.",
   "promotion": "Акционные предложения",
@@ -85,7 +81,6 @@
   "available": "В наличии: {{count, number}}",
   "blocks": "Блоков рекомендаций: {{count, number}}",
   "candidates": "Кандидатов: {{count, number}}",
-  "complementRole": "Совместимое дополнение",
   "compatOs": "Операционная система",
   "compatPlatform": "Платформа",
   "compatVersion": "Версия",
@@ -137,10 +132,6 @@
   "personalOrder": "Сначала товары из категорий и от производителей, которые встречались в покупках профиля.",
   "personalPrice": "Цены отсортированы по всему каталогу. При одинаковой цене выше товары, связанные с покупками профиля.",
   "backToCatalog": "В каталог",
-  "correctedHeading": "Показаны результаты по запросу «{{query}}»",
-  "correctLayout": "Исправлена раскладка",
-  "correctTransliteration": "Распознана транслитерация",
-  "correctSpelling": "Исправлена опечатка",
   "searchLiteral": "Искать «{{query}}»",
   "unavailableReplacements": "{{name}} сейчас нет в наличии. Его могут заменить {{alternatives}}.",
   "unavailableSought": "{{name}} сейчас нет в наличии.",
@@ -166,7 +157,6 @@
   "alternateMatches_few": "{{count, number}} аналога",
   "alternateMatches_many": "{{count, number}} аналогов",
   "alternateMatches_other": "{{count, number}} аналога",
-  "resultsSummary": "{{total}}, из них {{matches}}",
   "offerFactKeys": {
     "edition": "Редакция,Версия,Уровень защиты,Уровень поддержки",
     "term": "Срок действия",
@@ -201,11 +191,6 @@
   "moreVariants": "Показать ещё",
   "variantNumber": "Предложение {{id, number}}",
   "lowestPriceFirst": "Сначала дешевле",
-  "offerColumns": {
-    "product": "Продукт",
-    "offer": "Позиция каталога",
-    "price": "Цена"
-  },
   "familyStart": "Варианты от {{price}}",
   "campaign": {
     "office": {
@@ -219,8 +204,6 @@
       "query": "астра линукс воронеж"
     }
   },
-  "licenseConditions": "Условия подбора лицензии",
-  "defaultPurchase": "Самостоятельная лицензия по умолчанию",
   "purchaseModes": {
     "new": "Новая лицензия",
     "renewal": "Продление",
@@ -230,23 +213,44 @@
     "support": "Техническая поддержка"
   },
   "capacity": {
-    "device_one": "От {{count}} устройства",
-    "device_few": "От {{count}} устройств",
-    "device_many": "От {{count}} устройств",
-    "device_other": "От {{count}} устройств",
-    "user_one": "От {{count}} пользователя",
-    "user_few": "От {{count}} пользователей",
-    "user_many": "От {{count}} пользователей",
-    "user_other": "От {{count}} пользователей"
+    "device_one": "от {{count}} устройства",
+    "device_few": "от {{count}} устройств",
+    "device_many": "от {{count}} устройств",
+    "device_other": "от {{count}} устройств",
+    "user_one": "от {{count}} пользователя",
+    "user_few": "от {{count}} пользователей",
+    "user_many": "от {{count}} пользователей",
+    "user_other": "от {{count}} пользователей"
   },
   "licenseFields": {
     "purchase": "Тип лицензии",
     "device": "Число устройств",
     "user": "Число пользователей"
   },
-  "licenseUnknown": "Требует подтверждения",
   "noVerifiedOffers": "Лицензии с подтверждёнными условиями не найдены",
-  "unverifiedOffers": "Варианты, которые нужно уточнить",
+  "unverifiedOffers": "Нужно уточнить",
   "suggestEmpty": "Подсказок нет. Нажмите Enter, чтобы искать по всему каталогу.",
-  "suggestLoading": "Ищем подсказки"
+  "suggestLoading": "Ищем подсказки",
+  "reason": {
+    "exact": "Подходит под запрос",
+    "replacement": "Аналог",
+    "replacementFor": "Аналог для {{name}}",
+    "alternative": "Похожий вариант",
+    "complement": "Дополняет решение"
+  },
+  "understood": {
+    "label": "Поняли как",
+    "layout": "исправили раскладку",
+    "transliteration": "распознали транслитерацию",
+    "spelling": "исправили опечатку",
+    "ambiguous": "два значения, выберите группу ниже"
+  },
+  "found": {
+    "one": "Нашли {{matches}}.",
+    "both": "Нашли {{exact}} и {{alternatives}}.",
+    "similarBelow": "Похожие варианты ниже."
+  },
+  "conditionsUnknown": "условия уточняются",
+  "conditionsMismatch": "Не совпадает: {{fields}}",
+  "unverifiedCount": "Нужно уточнить ({{count, number}})"
 }

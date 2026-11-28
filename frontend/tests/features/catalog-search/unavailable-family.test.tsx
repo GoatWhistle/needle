@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { render, screen } from "@testing-library/react"
+import { MemoryRouter } from "react-router"
 import { expect, it } from "vitest"
 import type { Product, SearchResult } from "@/entities/catalog"
 import { Results } from "@/features/catalog-search/results"
@@ -60,12 +61,14 @@ it("identifies the unavailable product and lists its available replacements", ()
     ],
   } satisfies SearchResult
   render(
-    <QueryClientProvider client={new QueryClient()}>
-      <LocaleProvider instance={createI18n("en")}>
-        <Results result={result} />
-      </LocaleProvider>
-    </QueryClientProvider>,
+    <MemoryRouter>
+      <QueryClientProvider client={new QueryClient()}>
+        <LocaleProvider instance={createI18n("en")}>
+          <Results result={result} />
+        </LocaleProvider>
+      </QueryClientProvider>
+    </MemoryRouter>,
   )
-  expect(screen.getByText("Found 1 product, including 1 alternative")).toBeTruthy()
+  expect(screen.getByText("Found 1 alternative.")).toBeTruthy()
   expect(screen.getByText(/AutoCAD is currently unavailable.*nanoCAD/)).toBeTruthy()
 })
