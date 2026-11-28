@@ -49,9 +49,13 @@
   color: var(--text-primary);
 }
 @media (min-width: 48rem) {
-  .lists,
   .cohorts {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+@media (min-width: 90rem) {
+  .lists {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
 }
 @media (min-width: 64rem) {

@@ -2,6 +2,7 @@ import { useTranslation } from "@/shared/i18n"
 import { Disclosure, Icon, StatusBadge } from "@/shared/ui"
 import { ProposalEvidence } from "./proposal-evidence"
 import styles from "./proposal-queue.module.css"
+import { Telemetry } from "./telemetry"
 
 const modes = {
   live: "staff:diagnosis.live",
@@ -46,39 +47,12 @@ export function Diagnosis({ value }: { value: unknown }) {
     <div className={styles.diagnosis}>
       <div className={styles.source}>
         <StatusBadge>{t(modes[mode])}</StatusBadge>
-        {typeof step.model === "string" && <bdi>{step.model}</bdi>}
         {mode === "rules" && step.cached === true && (
           <span>{t("staff:diagnosis.cachedAttempt")}</span>
         )}
       </div>
       {reason && <p>{t(reason)}</p>}
-      <div className={styles.usage}>
-        {typeof step.model_calls === "number" && (
-          <span>{t("staff:diagnosis.calls", { count: step.model_calls })}</span>
-        )}
-        {typeof step.input_tokens === "number" && (
-          <span>{t("staff:diagnosis.input", { count: step.input_tokens })}</span>
-        )}
-        {typeof step.output_tokens === "number" && (
-          <span>{t("staff:diagnosis.output", { count: step.output_tokens })}</span>
-        )}
-        {typeof step.cost_rub === "number" && (
-          <span>
-            {t("staff:proof.cost", {
-              value: step.cost_rub,
-              formatParams: { value: { maximumFractionDigits: 4 } },
-            })}
-          </span>
-        )}
-        {typeof step.task_ms === "number" && (
-          <span>
-            {t("staff:diagnosis.seconds", {
-              seconds: step.task_ms / 1000,
-              formatParams: { seconds: { maximumFractionDigits: 2 } },
-            })}
-          </span>
-        )}
-      </div>
+      <Telemetry step={step} />
     </div>
   )
 }

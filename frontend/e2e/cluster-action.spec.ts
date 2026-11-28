@@ -24,16 +24,16 @@ test("the overview sends only the selected failure cluster with the current scop
   )
   const request = page.waitForRequest((r) => new URL(r.url()).pathname.endsWith("/analysis"))
   const row = page
-    .getByRole("listitem")
+    .getByRole("row")
     .filter({ has: page.getByRole("link", { name: cluster.query, exact: true }) })
-  await row.getByRole("button", { name: ru.quality.send }).click()
+  await row.getByRole("checkbox").check()
+  await page.getByRole("button", { name: ru.failures.review }).click()
   expect((await request).postDataJSON()).toMatchObject({
     cluster_key: cluster.key,
     synthetic: true,
     days: 7,
     use_model: false,
   })
-  await expect(row.getByRole("status")).toContainText("0")
-  await row.getByRole("link", { name: ru.quality.openAnalyst }).click()
+  await page.getByRole("link", { name: ru.quality.openAnalyst }).click()
   await expect(page).toHaveURL(/#staff-analyst$/)
 })

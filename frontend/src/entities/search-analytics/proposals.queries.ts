@@ -34,6 +34,27 @@ export function useAnalysis(synthetic: boolean, days: number) {
   return { ...mutation, mutate: (clusterKey?: string) => mutation.mutate(clusterKey) }
 }
 
+export function useClusterAnalysis(synthetic: boolean, days: number) {
+  const useModel = useModelPreference()
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: async (keys: readonly string[]) => {
+      const total = { checked: 0, created: 0 }
+      for (const key of keys) {
+        const outcome = await unwrap(
+          api.POST("/api/v1/analysis", {
+            body: { synthetic, days, use_model: useModel, cluster_key: key },
+          }),
+        )
+        total.checked += outcome.checked
+        total.created += outcome.created
+      }
+      return total
+    },
+    onSettled: () => client.invalidateQueries({ queryKey: ["proposals", synthetic] }),
+  })
+}
+
 export function useReviewProposal() {
   const client = useQueryClient()
   return useMutation({

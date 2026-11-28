@@ -1,28 +1,40 @@
+.measures {
+  display: grid;
+  gap: var(--space-8);
+}
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0 var(--space-24);
-  border-block-end: var(--hairline) solid var(--border-subtle);
 }
 .metric {
   min-inline-size: 0;
-  border-block-start: var(--hairline) solid var(--border-subtle);
-  padding-block: var(--space-16);
+  border-block-start: var(--hairline) solid var(--border-control);
+  padding-block: var(--space-12);
 }
 .metric dt,
-.metric small {
-  color: var(--text-secondary);
+.metric span {
   font-size: var(--font-size-label);
+}
+.metric span,
+.metric small,
+.secondary dt,
+.secondary small {
+  color: var(--text-secondary);
+}
+.metric small,
+.secondary {
+  font-size: var(--font-size-caption);
 }
 .metric dd {
   display: grid;
   gap: var(--space-4);
-  margin: var(--space-8) 0 0;
+  margin: var(--space-4) 0 0;
   font-variant-numeric: var(--font-numeric);
 }
 .metric strong {
-  font-size: var(--font-size-heading-lg);
-  line-height: var(--line-height-display);
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-heading-lg);
   overflow-wrap: anywhere;
 }
 .metric b {
@@ -35,7 +47,20 @@
 .metric [data-direction="worse"] {
   color: var(--text-danger);
 }
-@media (max-width: 48rem) {
+.secondary,
+.secondary > div,
+.secondary dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-8);
+}
+.secondary {
+  column-gap: var(--space-24);
+  padding-block-end: var(--space-8);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+@media (max-width: 63.99rem) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -64,9 +64,16 @@
   font-variant-numeric: var(--font-numeric);
 }
 
-.usage:empty,
 .feedback:empty {
   display: none;
+}
+.diagnosis .ledger {
+  gap: var(--space-4);
+  font-variant-numeric: var(--font-numeric);
+}
+.ledger li {
+  padding: 0;
+  border: 0;
 }
 .cards {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
