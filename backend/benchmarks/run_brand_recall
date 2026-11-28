@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import os
+from datetime import UTC, datetime
+from pathlib import Path
+
+import httpx
+import psycopg
+
+STOCKED_VENDORS = """
+select distinct v.name, v.slug from vendor v
+join family f on f.vendor_id = v.id
+join position p on p.family_id = f.id
+where p.available and p.price > 0
+order by v.slug
+"""
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Query every stocked vendor by its feed name.")
+    parser.add_argument("--api", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    with psycopg.connect(os.environ["DATABASE_URL"]) as connection:
+        vendors = connection.execute(STOCKED_VENDORS).fetchall()
+    failures = []
+    with httpx.Client(base_url=args.api, timeout=120) as client:
+        for name, slug in vendors:
+            response = client.post("evaluation/search", json={"query": name})
+            response.raise_for_status()
+            body = response.json()
+            top = [p for group in body["groups"] for p in group["products"] if p["available"]][:4]
+            if not any(p["vendor_slug"] == slug for p in top):
+                failures.append({"query": name, "slug": slug, "top": [p["name"] for p in top]})
+    summary = {"vendors": len(vendors), "found": len(vendors) - len(failures)}
+    document = {"date": datetime.now(UTC).isoformat(), "summary": summary, "failures": failures}
+    args.output.write_text(json.dumps(document, ensure_ascii=False, indent=1))
+    print(summary)
+
+
+if __name__ == "__main__":
+    main()

@@ -104,4 +104,4 @@ def named_catalog_phrase(
     if family_id is None:
         return None, supplier
     owner = catalog.families[family_id].vendor
-    return (family_id, owner) if supplier is None or supplier == owner else (None, None)
+    return (family_id, owner) if supplier is None or supplier == owner else (None, supplier)

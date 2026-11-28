@@ -52,8 +52,15 @@ async def license_groups(
                 roles[cap.family_id].add(cap.role)
             for fid, family_roles in roles.items():
                 scope_offers[fid].append((match, family_roles))
+    named = {
+        candidate.id
+        for group, pool in zip(planned, pools, strict=True)
+        for candidate in pool
+        if candidate.id == primary_id
+        or (group.named_vendor and catalog.families[candidate.id].vendor == group.named_vendor)
+    }
     verified, unknown, counts = await _check_positions(
-        view, software, constraints, scope_offers, platform
+        view, software, constraints, scope_offers, platform, named
     )
     selected = []
     for group, pool in zip(planned, pools, strict=True):
@@ -164,9 +171,12 @@ async def _check_positions(
     constraints: LicenseConstraints,
     scopes: dict[int, list[tuple[ScopeMatch, set[str]]]],
     platform: str | None,
+    named: set[int],
 ) -> tuple[dict[int, Checks], dict[int, Checks], Counter[str]]:
     verified: dict[int, Checks] = defaultdict(dict)
     unknown: dict[int, Checks] = defaultdict(dict)
+    other_purchase: dict[int, Checks] = defaultdict(dict)
+    implicit = not constraints.explicit
     counts: Counter[str] = Counter()
     requirements = constraints.for_software()
     attributes = (
@@ -202,6 +212,14 @@ async def _check_positions(
             verified[offer.family_id][offer.id] = (offer, checks)
         elif state == "unknown":
             unknown[offer.family_id][offer.id] = (offer, checks)
+        elif implicit and offer.family_id in named:
+            rest = tuple(check for check in checks if check.field != "purchase")
+            if all(check.state == "verified" for check in rest):
+                other_purchase[offer.family_id][offer.id] = (offer, rest)
+    for family_id, offers in other_purchase.items():
+        if family_id not in verified and family_id not in unknown:
+            verified[family_id] = offers
+            counts["named_other_purchase"] += len(offers)
     return verified, unknown, counts
 
 
