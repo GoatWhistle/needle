@@ -1,6 +1,7 @@
 from app.adapter.analyst.llm import LlmFailureAnalyst
 from app.adapter.enrichment.llm import LlmFamilyEnricher
 from app.adapter.intent.llm import LlmIntentParser
+from app.adapter.intent.rewrite import LlmQueryRewriter
 from app.adapter.judge.llm import LlmCandidateJudge
 from app.usecase.interface.model import ConfiguredLanguageModel
 from app.usecase.interface.storage import UnitOfWorkFactory
@@ -23,4 +24,5 @@ def build_tasks(
         LlmCandidateJudge(executor),
         LlmFamilyEnricher(executor),
         LlmFailureAnalyst(executor),
+        LlmQueryRewriter(executor),
     )

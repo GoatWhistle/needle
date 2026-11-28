@@ -1,8 +1,10 @@
 import asyncio
 import hashlib
 import json
-from collections.abc import Callable, Mapping
-from dataclasses import asdict
+from collections.abc import Callable, Iterator, Mapping
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import asdict, dataclass
 
 from app.domain.errors import ModelFailure
 from app.domain.inference import JsonSchema, StructuredRequest, Tier, Usage
@@ -10,6 +12,26 @@ from app.usecase.dto import ModelAnswer
 from app.usecase.interface.model import LanguageModel
 from app.usecase.interface.storage import UnitOfWorkFactory
 from app.usecase.interface.tasks import TaskAnswer
+
+
+@dataclass(slots=True)
+class TaskAttempt:
+    model: str | None = None
+    calls: int = 0
+    usage: Usage | None = None
+
+
+_attempt: ContextVar[TaskAttempt | None] = ContextVar("task_attempt", default=None)
+
+
+@contextmanager
+def track_attempt() -> Iterator[TaskAttempt]:
+    attempt = TaskAttempt()
+    token = _attempt.set(attempt)
+    try:
+        yield attempt
+    finally:
+        _attempt.reset(token)
 
 
 class TaskFailure(ModelFailure):
@@ -55,6 +77,9 @@ class TaskExecutor:
         decode: Callable[[JsonSchema], T],
     ) -> TaskAnswer[T]:
         model = self.models[request.tier]
+        attempt = _attempt.get()
+        if attempt is not None:
+            attempt.model = model
         payload = json.dumps(asdict(request), sort_keys=True, separators=(",", ":"))
         if self.cache_namespace:
             payload = self.cache_namespace + "\0" + payload
@@ -63,16 +88,22 @@ class TaskExecutor:
             cached = await tx.cache.get(task, key, model)
         if cached is not None:
             try:
-                value = decode(cached.output)
+                output = dict(cached.output)
+                actual = output.pop("_provider_model", model)
+                value = decode(output)
             except (KeyError, TypeError, ValueError) as exc:
                 raise TaskFailure("Cached task output failed validation", 0, model) from exc
             else:
-                return TaskAnswer(value, Usage(model, input_tokens=0, output_tokens=0), True)
+                return TaskAnswer(value, Usage(actual, input_tokens=0, output_tokens=0), True)
         if self.cache_only:
             raise CacheMiss(model)
         try:
             async with asyncio.timeout(self.timeout_s):
+                if attempt is not None:
+                    attempt.calls += 1
                 answer = await self.language.complete(request)
+                if attempt is not None:
+                    attempt.usage = answer.usage
         except TimeoutError as exc:
             raise TaskTimeout("Language model timed out", 1, model) from exc
         except ModelFailure as exc:
@@ -87,8 +118,8 @@ class TaskExecutor:
                 ModelAnswer(
                     task=task,
                     input_key=key,
-                    model=usage.model,
-                    output=answer.output,
+                    model=model,
+                    output={**answer.output, "_provider_model": usage.model},
                     input_tokens=usage.input_tokens,
                     output_tokens=usage.output_tokens,
                 )

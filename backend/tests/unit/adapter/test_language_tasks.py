@@ -2,15 +2,19 @@ import asyncio
 from dataclasses import replace
 
 import pytest
+from tests.unit.usecase.test_search_repair import setup
 
 from app.adapter.analyst.llm import LlmFailureAnalyst
 from app.adapter.enrichment.llm import LlmFamilyEnricher
 from app.adapter.intent.llm import LlmIntentParser
+from app.adapter.intent.rewrite import LlmQueryRewriter
 from app.adapter.judge.llm import LlmCandidateJudge
 from app.domain.inference import Completion, JsonSchema, StructuredRequest, Tier, Usage
 from app.domain.search import Intent, SearchFamily
 from app.repository.memory.uow import MemoryStore
 from app.usecase.interface.tasks import Diagnosis, FamilyFacts, Verdict
+from app.usecase.search_repair import SearchRepair
+from app.usecase.search_results import SearchResult
 from app.usecase.task_execution import CacheMiss, TaskExecutor, TaskFailure
 
 FAMILY = SearchFamily(
@@ -175,3 +179,31 @@ def test_cache_only_search_reads_valid_results_and_never_calls_transport() -> No
     with pytest.raises(CacheMiss) as missed:
         asyncio.run(parser.parse("Beta", previous, FAMILIES))
     assert len(fixture.requests) == 1 and missed.value.model_calls == 0
+
+
+def test_configured_model_alias_replays_actual_provider_model() -> None:
+    fixture = Fixture(INTENT)
+    fixture.executor.models[Tier.FAST] = "alias"
+    parser = LlmIntentParser(fixture.executor)
+    first = asyncio.run(parser.parse("Alpha", Intent(normalized="alpha"), FAMILIES))
+    replay = asyncio.run(parser.parse("Alpha", Intent(normalized="alpha"), FAMILIES))
+    assert first.usage.model == replay.usage.model == "model"
+    assert replay.cached and len(fixture.requests) == 1
+
+
+def test_deadline_while_reading_cache_records_zero_provider_attempts() -> None:
+
+    catalog, initial, _ = setup()
+    fixture = Fixture({})
+    repair = SearchRepair(catalog, LlmQueryRewriter(fixture.executor))
+
+    async def run() -> None:
+        async def rerun(intent: Intent) -> SearchResult:
+            raise AssertionError
+
+        async with fixture.store.lock:
+            result = await repair.run(repair.prepare(initial, enabled=True), rerun, deadline_s=0.01)
+        assert result.trace["repair_steps"][-1]["reason"] == "timeout"
+        assert result.trace["model_calls"] == 0 and not fixture.requests
+
+    asyncio.run(run())
