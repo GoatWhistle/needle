@@ -52,3 +52,13 @@ NODE_PATH="$PWD/frontend/node_modules" node work/research/voice-v4/browser.cjs \
   --base-url "$voice_origin" --stand "$voice_stand" --sample synthetic \
   --output "$voice_results/synthetic-browser.json"
 ```
+
+## Archived synthetic runs
+
+The archives contain observations and transcripts from Milena. They contain no audio.
+
+| Run on 28 November 2026 | Raw JSON SHA-256 |
+| --- | --- |
+| [Native API and search with PostgreSQL 16.15](runs/2026-11-28-synthetic-native-api.json.gz) | `2c209dfcc75dcd3098f7828af56b1f9749b01211265f454aad3b771d9ba40653` |
+| [Native browser ASR while PostgreSQL was unavailable](runs/2026-11-28-synthetic-native-browser-asr-only.json.gz) | `b504583853693f0f462cfeb40517cfa22bef6eb48b47c73a8937b69e9babe3f3` |
+| [Native browser ASR after PostgreSQL recovery](runs/2026-11-28-synthetic-native-browser-repaired.json.gz) | `c92ffa8418f67e1407fe7f328898b98f895d0fbe190111323845764127d9d12e` |
