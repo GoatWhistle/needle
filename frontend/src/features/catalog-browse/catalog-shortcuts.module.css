@@ -96,3 +96,10 @@
     align-items: center;
   }
 }
+.categories[data-inline="true"] .category {
+  border: var(--hairline) solid var(--border-control);
+  border-radius: var(--radius-pill);
+}
+.categories[data-inline="true"] .categoryList {
+  gap: var(--space-8);
+}

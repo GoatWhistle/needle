@@ -37,7 +37,7 @@ export function FailureClusters({ metrics, filters }: Props) {
           title={t("staff:activity.failed", { count: metrics.failed })}
           description={t("staff:activity.failedDefinition")}
         />
-        {actionable && metrics.measurements.clusters.length > 0 && (
+        {actionable && selected.size > 0 && (
           <div className={styles.action}>
             <span className={styles.selected}>
               {t("staff:failures.selected", { count: selected.size })}
@@ -45,7 +45,6 @@ export function FailureClusters({ metrics, filters }: Props) {
             <Button
               icon="frame"
               pending={action.isPending}
-              disabled={selected.size === 0}
               onClick={() => action.mutate([...selected])}
             >
               {t("staff:failures.review")}

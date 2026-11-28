@@ -18,7 +18,7 @@
       "capacity": "Seat count"
     },
     "queries": {
-      "layout": "rfcgthcrbq",
+      "layout": "фыекф дштгч",
       "name": "kaspersky small office",
       "task": "video call software",
       "capacity": "antivirus for 50 computers"
@@ -127,8 +127,6 @@
   "vendorFallback": "No exact match. Available products from {{name}}.",
   "ecosystemFallback": "No exact match. Available products in the {{name}} ecosystem.",
   "matchedFact": "Matched: {{value}}",
-  "variants_one": "{{count, number}} variant",
-  "variants_other": "{{count, number}} variants",
   "foundProducts_one": "Found {{count, number}} product",
   "foundProducts_other": "Found {{count, number}} products",
   "exactMatches_one": "{{count, number}} exact match",
@@ -208,7 +206,6 @@
     "layout": "keyboard layout fixed",
     "transliteration": "transliteration read",
     "spelling": "typo fixed",
-    "ambiguous": "two meanings, pick a group below",
     "platform": "{{platform}} compatibility"
   },
   "found": {
@@ -287,7 +284,6 @@
     "listedPrice": "Price is for the listed offer.",
     "estimate": "Estimated total for {{count}}: {{price}}."
   },
-  "variantsFrom": "{{variants}} from {{price}}",
   "variantsAction": "Variants",
   "complementReasons": {
     "1145_650": "Protect workstations that run office apps.",
@@ -337,5 +333,6 @@
     "technical": "Technical details",
     "hide": "Hide details",
     "instant": "under 1 ms"
-  }
+  },
+  "searchFor": "Search as typed"
 }

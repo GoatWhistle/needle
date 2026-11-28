@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { type MetricsFilters, useSearchMetrics } from "@/entities/search-analytics"
 import { useTranslation } from "@/shared/i18n"
-import { SectionHeader, Segmented } from "@/shared/ui"
+import { Segmented } from "@/shared/ui"
 import { EvaluationComparison } from "../evaluation-comparison/evaluation-comparison"
 import { FrozenLead } from "../frozen-lead/frozen-lead"
 import { ProposalQueue } from "../proposal-queue/proposal-queue"
@@ -49,6 +49,7 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
           />
         </SectionToolbar>
       )}
+      {isOverview && <FrozenLead />}
       {isOverview && (
         <ReportContent result={metrics}>
           {(data) => (
@@ -60,29 +61,6 @@ export function SearchActivity({ section = "" }: { readonly section?: string }) 
             />
           )}
         </ReportContent>
-      )}
-      {isOverview && (
-        <div className={styles.cohorts}>
-          <FrozenLead />
-          <aside className={styles.sample} aria-labelledby="traffic-source">
-            <SectionHeader id="traffic-source" title={t("staff:quality.syntheticSample")} />
-            <p>{t("staff:quality.syntheticMethod")}</p>
-            <ReportContent result={metrics}>
-              {(data) => (
-                <p>
-                  {t("staff:quality.volume", {
-                    count: data.searches,
-                    days,
-                    engine: t(`staff:engines.${engine}`),
-                  })}
-                  <strong>
-                    {t("staff:quality.demandCount", { count: data.measurements.absent_searches })}
-                  </strong>
-                </p>
-              )}
-            </ReportContent>
-          </aside>
-        </div>
       )}
       {isAnalyst && <ProposalQueue key={days} synthetic={synthetic} days={days} filters={period} />}
       {section === "#staff-benchmarks" && <EvaluationComparison />}

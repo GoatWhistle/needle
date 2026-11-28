@@ -18,7 +18,7 @@
       "capacity": "Количество мест"
     },
     "queries": {
-      "layout": "rfcgthcrbq",
+      "layout": "фыекф дштгч",
       "name": "касперский смолл офис",
       "task": "программа для видеозвонков",
       "capacity": "антивирус для 50 компьютеров"
@@ -127,10 +127,6 @@
   "vendorFallback": "Точного совпадения нет. Вот что есть у {{name}}.",
   "ecosystemFallback": "Точного совпадения нет. Доступные продукты экосистемы {{name}}.",
   "matchedFact": "Совпало: {{value}}",
-  "variants_one": "{{count, number}} вариант",
-  "variants_few": "{{count, number}} варианта",
-  "variants_many": "{{count, number}} вариантов",
-  "variants_other": "{{count, number}} варианта",
   "foundProducts_one": "Найден {{count, number}} продукт",
   "foundProducts_few": "Найдено {{count, number}} продукта",
   "foundProducts_many": "Найдено {{count, number}} продуктов",
@@ -220,7 +216,6 @@
     "layout": "исправили раскладку",
     "transliteration": "распознали транслитерацию",
     "spelling": "исправили опечатку",
-    "ambiguous": "два значения, выберите группу ниже",
     "platform": "совместимость с {{platform}}"
   },
   "found": {
@@ -307,7 +302,6 @@
     "listedPrice": "Цена за указанный вариант.",
     "estimate": "Оценка за {{count}}: {{price}}."
   },
-  "variantsFrom": "{{variants}} от {{price}}",
   "variantsAction": "Варианты",
   "complementReasons": {
     "1145_650": "Для защиты рабочих мест с офисными приложениями.",
@@ -365,5 +359,6 @@
     "technical": "Технические подробности",
     "hide": "Скрыть подробности",
     "instant": "меньше 1 мс"
-  }
+  },
+  "searchFor": "Искать как написано"
 }

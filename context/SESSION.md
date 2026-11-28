@@ -170,7 +170,7 @@ Implement the plan.
 
 ## Current state
 
-- `feat/for-server` (base `817a086`) now mirrors the complete frontend tree from `feat/smart-search` at `aa27e22`. Only the frontend service on 8280 was rebuilt. No tests requested.
+- `feat/for-server` (base `cf01b8b`) now mirrors the complete frontend tree from `feat/smart-search` at `b0d5fbf`. Only the frontend service on 8280 was rebuilt. No tests requested.
 
 - `feat/for-server` (base `8b9c154`): analyst review now scopes pending status to a single proposal and checks for occupied dictionary keys before revalidation. Deployed locally; no test runs or review decisions during rollout.
 

@@ -1,22 +1,47 @@
-.viewport {
-  padding-block-end: var(--space-8);
-}
 .strip {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(var(--panel-min), 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--panel-min)), 1fr));
   gap: var(--space-12);
   list-style: none;
 }
 .strip li {
+  position: relative;
   display: grid;
+  grid-template-columns: var(--space-48) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-12);
+  min-inline-size: 0;
+  padding: var(--space-8) var(--space-12);
+  border: var(--hairline) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
 }
-.evidence {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-4);
+.cover {
+  composes: photoMount from "../../shared/styles/compose.module.css";
+  aspect-ratio: 1;
+}
+.identity {
+  display: grid;
+  min-inline-size: 0;
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--weight-semibold);
+}
+.position {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--text-secondary);
   font-size: var(--font-size-caption);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  font-weight: var(--weight-regular);
+}
+.evidence {
+  position: relative;
+  z-index: var(--layer-raised);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-block-size: var(--target-min);
+  color: var(--text-accent);
+  font-size: var(--font-size-caption);
+  font-weight: var(--weight-regular);
 }

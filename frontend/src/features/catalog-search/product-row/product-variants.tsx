@@ -9,13 +9,5 @@ export function ProductVariants({
   readonly onClick: (id: number) => void
 }) {
   if (product.variant_count < 2) return null
-  return (
-    <FamilyVariants
-      familyId={product.family_id}
-      familyName={product.name}
-      count={product.variant_count}
-      from={product.min_price_kopecks ?? null}
-      onClick={onClick}
-    />
-  )
+  return <FamilyVariants familyId={product.family_id} familyName={product.name} onClick={onClick} />
 }

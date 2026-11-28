@@ -23,7 +23,6 @@ export function Understanding({ result }: { readonly result: SearchResult }) {
     !category &&
     !constraints?.capacity?.length &&
     !constraints?.purchase?.some((purchase) => purchase.source) &&
-    !result.ambiguous &&
     !result.intent.platform
   )
     return null
@@ -56,7 +55,6 @@ export function Understanding({ result }: { readonly result: SearchResult }) {
             {t("search:understood.platform", { platform: platformName(result.intent.platform) })}
           </li>
         )}
-        {result.ambiguous && <li>{t("search:understood.ambiguous")}</li>}
         {correction && <li>{t(corrections[correction.kind])}</li>}
       </ul>
       {correction && (

@@ -38,8 +38,8 @@ export function RowReason({
   return (
     <>
       {!inStock && <StatusBadge>{t("search:outStock")}</StatusBadge>}
-      {inStock && showVerdict && key && (
-        <StatusBadge className={styles.reason} tone={kind === "exact" ? "success" : "neutral"}>
+      {inStock && showVerdict && key && kind !== "exact" && (
+        <StatusBadge className={styles.reason}>
           {named ? t("search:reason.replacementFor", { name: analogOf }) : t(key)}
         </StatusBadge>
       )}

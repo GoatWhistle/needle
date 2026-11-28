@@ -5,7 +5,7 @@ import { CatalogCover } from "@/entities/catalog/catalog-cover"
 import { useStorefrontPrice } from "@/entities/catalog/storefront-price"
 import { useDebouncedValue } from "@/shared/hooks"
 import { useErrorText, useTranslation } from "@/shared/i18n"
-import { ErrorState } from "@/shared/ui"
+import { ErrorState, Icon } from "@/shared/ui"
 import {
   SearchCombobox,
   type SearchComboboxHandle,
@@ -55,6 +55,13 @@ export function SearchForm(props: Props) {
     if (found.length) return null
     return <p role="status">{t(answered ? "search:suggestEmpty" : "search:suggestLoading")}</p>
   }
+  const literalOption = {
+    id: 0,
+    name: term,
+    vendor: t("search:searchFor"),
+    media: <Icon name="search" size="sm" />,
+    detail: "",
+  }
   return (
     <search>
       <SearchCombobox
@@ -74,19 +81,22 @@ export function SearchForm(props: Props) {
         onChange={onChange}
         onSearch={onSearch}
         notice={notice()}
-        options={found.map((p) => ({
-          id: p.family_id,
-          name: p.name,
-          vendor: p.vendor,
-          media: <CatalogCover url={p.picture_url} vendor={p.vendor} />,
-          detail: price(
-            p.storefront ?? {
-              available: p.available ?? p.price_kopecks > 0,
-              price_kopecks: p.price_kopecks,
-              price_varies: false,
-            },
-          ),
-        }))}
+        options={[
+          ...found.map((p) => ({
+            id: p.family_id,
+            name: p.name,
+            vendor: p.vendor,
+            media: <CatalogCover url={p.picture_url} vendor={p.vendor} />,
+            detail: price(
+              p.storefront ?? {
+                available: p.available ?? p.price_kopecks > 0,
+                price_kopecks: p.price_kopecks,
+                price_varies: false,
+              },
+            ),
+          })),
+          ...(found.length ? [literalOption] : []),
+        ]}
       />
     </search>
   )

@@ -1,7 +1,8 @@
 import type { Product } from "@/entities/catalog"
-import { ProductTile } from "@/entities/catalog/product-tile"
-import { StoreLink } from "@/entities/catalog/store-link"
-import { Icon, ScrollArea } from "@/shared/ui"
+import { CatalogCover } from "@/entities/catalog/catalog-cover"
+import { OfferPrice } from "@/entities/catalog/offer-price"
+import { ProductLink } from "@/entities/catalog/product-link"
+import { Icon } from "@/shared/ui"
 import styles from "./complement-strip.module.css"
 
 export interface StripEvidence {
@@ -22,41 +23,41 @@ export function ComplementStrip({
   readonly evidence?: readonly StripEvidence[]
 }) {
   return (
-    <ScrollArea axis="inline" label={label} className={styles.viewport}>
-      <ul className={styles.strip}>
-        {products.map((product) => (
-          <li key={product.family_id}>
-            <ProductTile
-              onOpen={() => onClick(product.family_id)}
-              product={product}
-              facts={
-                <>
-                  {product.position_name !== product.name && (
-                    <span lang="ru">{product.position_name}</span>
-                  )}
-                  {evidence
-                    .filter((item) => item.family_id === product.family_id)
-                    .map((item) => (
-                      <a
-                        key={item.source_url}
-                        className={styles.evidence}
-                        href={item.source_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        lang="ru"
-                      >
-                        {item.source_title}
-                        <Icon name="external-link" size="sm" />
-                      </a>
-                    ))}
-                </>
-              }
+    <ul className={styles.strip} aria-label={label}>
+      {products.map((product) => (
+        <li key={product.family_id}>
+          <span className={styles.cover}>
+            <CatalogCover url={product.picture_url} vendor={product.vendor} />
+          </span>
+          <span className={styles.identity} lang="ru">
+            <ProductLink
+              destination={{ to: product.url, onOpen: () => onClick(product.family_id) }}
             >
-              <StoreLink url={product.url} onClick={() => onClick(product.family_id)} />
-            </ProductTile>
-          </li>
-        ))}
-      </ul>
-    </ScrollArea>
+              {product.name}
+            </ProductLink>
+            {product.position_name !== product.name && (
+              <span className={styles.position} title={product.position_name ?? undefined}>
+                {product.position_name}
+              </span>
+            )}
+            {evidence
+              .filter((item) => item.family_id === product.family_id)
+              .map((item) => (
+                <a
+                  key={item.source_url}
+                  className={styles.evidence}
+                  href={item.source_url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {item.source_title}
+                  <Icon name="external-link" size="sm" />
+                </a>
+              ))}
+          </span>
+          <OfferPrice product={product} size="compact" showFamilyStart={false} />
+        </li>
+      ))}
+    </ul>
   )
 }

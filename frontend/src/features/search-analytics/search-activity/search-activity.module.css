@@ -31,33 +31,7 @@
   gap: var(--space-16);
 }
 
-.cohorts {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-16);
-}
-.sample {
-  display: grid;
-  align-content: start;
-  padding: var(--space-16) var(--space-card);
-  border-block-start: var(--hairline) solid var(--border-subtle);
-  font-size: var(--font-size-body-sm);
-  gap: var(--space-8);
-}
-.sample h2 {
-  font-size: var(--font-size-subheading);
-}
-.sample p {
-  color: var(--text-secondary);
-}
-.sample strong {
-  display: block;
-  color: var(--text-primary);
-}
 @media (min-width: 48rem) {
-  .cohorts {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  }
 }
 @media (min-width: 90rem) {
   .lists {

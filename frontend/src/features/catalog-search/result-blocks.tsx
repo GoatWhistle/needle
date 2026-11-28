@@ -37,7 +37,8 @@ export function ResultBlocks({
   const exact = result.groups
     .flatMap((group) => group.products)
     .filter((p) => p.role === "exact").length
-  return result.blocks.map((block) => {
+  const firstComplement = result.blocks.findIndex((block) => block.kind === "complements")
+  return result.blocks.map((block, index) => {
     const key = block.kind + block.reason + block.products[0]?.family_id
     const reasonKey =
       block.reason_code && complementReasons[block.reason_code as keyof typeof complementReasons]
@@ -62,7 +63,9 @@ export function ResultBlocks({
       )
     return (
       <section className={styles.section} key={key}>
-        <SectionHeader id={`block-${block.kind}-${block.products[0]?.family_id}`} title={title} />
+        {(block.kind !== "complements" || index === firstComplement) && (
+          <SectionHeader id={`block-${block.kind}-${block.products[0]?.family_id}`} title={title} />
+        )}
         {reasonKey ? <p>{t(reasonKey)}</p> : catalogReason && <p lang="ru">{catalogReason}</p>}
         {block.kind === "vendor_verified" && <p>{t("search:vendorVerifiedNote")}</p>}
         {block.kind === "complements" || block.kind === "vendor_verified" ? (

@@ -14,6 +14,8 @@ interface ChoiceRowProps {
   readonly to: (query: string) => string
 }
 
+const examples = ["layout", "name", "task", "capacity"] as const
+
 function ChoiceRow({ id, title, queries, to }: ChoiceRowProps) {
   if (queries.length === 0) return null
   return (
@@ -52,8 +54,8 @@ export function SearchRecovery({
     queryKey: ["search-alternatives", result.query, profile],
     queryFn: ({ signal }) => searchAlternatives(result.query, profile, signal),
   })
-  const pick = (kind: "category" | "example") =>
-    actions.data?.filter((item) => item.kind === kind).map((item) => item.query) ?? []
+  const categories =
+    actions.data?.filter((item) => item.kind === "category").map((item) => item.query) ?? []
   const relaxed = actions.data?.find((item) => item.count !== null)
   function to(query: string) {
     const queryParams = new URLSearchParams({ q: query })
@@ -83,6 +85,15 @@ export function SearchRecovery({
           onRetry={() => void actions.refetch()}
         />
       )}
+      {result.corrected_query && result.available_count === 0 && (
+        <Link
+          className={styles.relax}
+          to={`/search?${new URLSearchParams({ q: result.query, literal: "1" })}`}
+        >
+          <Icon name="search" size="sm" />
+          {t("search:searchLiteral", { query: result.query })}
+        </Link>
+      )}
       {relaxed && relaxed.count !== null && (
         <Link className={styles.relax} to={to(relaxed.query)}>
           <Icon name="search" size="sm" />
@@ -92,13 +103,13 @@ export function SearchRecovery({
       <ChoiceRow
         id="recovery-categories"
         title={t("search:recovery.categories")}
-        queries={pick("category")}
+        queries={categories}
         to={to}
       />
       <ChoiceRow
         id="recovery-examples"
         title={t("search:recovery.examples")}
-        queries={pick("example")}
+        queries={examples.map((key) => t(`search:lab.queries.${key}`, { lng: "ru" }))}
         to={to}
       />
     </section>

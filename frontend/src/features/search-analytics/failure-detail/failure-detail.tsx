@@ -3,7 +3,7 @@ import { useTranslation } from "@/shared/i18n"
 import { Dialog } from "@/shared/ui"
 import { ReportContent } from "../report-content/report-content"
 import { DecisionForm } from "./decision-form"
-import { GroupEvidence } from "./group-evidence"
+import { GroupEvidence, GroupSuggestion } from "./group-evidence"
 
 interface FailureDetailProps {
   readonly group: { readonly key: string; readonly query: string }
@@ -30,8 +30,9 @@ export function FailureDetail({ group, synthetic, days, open, onClose }: Failure
       <ReportContent result={result}>
         {(detail) => (
           <>
-            <GroupEvidence detail={detail} />
+            <GroupSuggestion detail={detail} />
             <DecisionForm scope={scope} suggestedFamily={detail.suggestion.family_id} />
+            <GroupEvidence detail={detail} />
           </>
         )}
       </ReportContent>

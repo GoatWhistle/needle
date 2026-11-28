@@ -1,7 +1,6 @@
 import type { Product, RequestedConditions } from "@/entities/catalog"
 import { OfferPrice } from "@/entities/catalog/offer-price"
 import { ProductCard } from "@/entities/catalog/product-card"
-import { StoreLink } from "@/entities/catalog/store-link"
 import styles from "./product-row.module.css"
 import { ProductVariants } from "./product-variants"
 import { RowFacts } from "./row-facts"
@@ -53,12 +52,7 @@ export function ProductRow({
         </div>
       }
       price={<OfferPrice product={product} size="compact" showFamilyStart={false} />}
-      actions={
-        <>
-          <StoreLink url={product.url} onClick={() => onClick(product.family_id)} iconOnly />
-          <ProductVariants product={product} onClick={onClick} />
-        </>
-      }
+      actions={<ProductVariants product={product} onClick={onClick} />}
     />
   )
 }

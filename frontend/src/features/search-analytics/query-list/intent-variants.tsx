@@ -30,7 +30,11 @@ export function IntentVariants({ variants }: { readonly variants: readonly Varia
   const { integer } = useFormatters()
   if (variants.length < 2) return null
   return (
-    <Disclosure lazy label={t("staff:intents.variants", { count: variants.length })}>
+    <Disclosure
+      lazy
+      appearance="row"
+      label={t("staff:intents.variants", { count: variants.length })}
+    >
       <ul className={styles.variants}>
         {variants.map((variant) => (
           <li key={variant.query}>
