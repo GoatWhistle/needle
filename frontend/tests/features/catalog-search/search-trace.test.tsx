@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { expect, it } from "vitest"
-import { SearchTrace } from "@/features/catalog-search/search-trace"
+import type { SearchResult } from "@/entities/catalog"
+import { SearchTrace } from "@/features/catalog-search/search-trace/search-trace"
 import { createI18n, LocaleProvider } from "@/shared/i18n"
 import en from "@/shared/i18n/locales/en/search.json"
 
@@ -17,7 +18,17 @@ it("separates the applied decision from live attempts, cached answers and timeou
   ]
   render(
     <LocaleProvider instance={createI18n("en")}>
-      <SearchTrace trace={{ model_mode: "live", steps }} />
+      <SearchTrace
+        result={
+          {
+            query: "editor",
+            groups: [],
+            intent: {},
+            available_count: 0,
+            trace: { model_mode: "live", steps },
+          } as unknown as SearchResult
+        }
+      />
     </LocaleProvider>,
   )
   expect(screen.getByRole("region", { name: en.trace })).toBeTruthy()

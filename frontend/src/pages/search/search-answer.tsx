@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useLocation, useSearchParams } from "react-router"
 import { search } from "@/entities/catalog"
 import { Results } from "@/features/catalog-search/results"
-import { SearchTrace } from "@/features/catalog-search/search-trace"
+import { SearchTrace } from "@/features/catalog-search/search-trace/search-trace"
 import { ComparisonSplit } from "@/features/search-comparison/comparison-split"
 import { useErrorText, useTranslation } from "@/shared/i18n"
 import { useLoadingIndicator } from "@/shared/motion"
@@ -73,7 +73,7 @@ export function SearchAnswer({ term, customerId, result }: SearchAnswerProps) {
             view === "compare" ? (
               <ComparisonSplit result={result.data} customerId={customerId} />
             ) : view === "trace" ? (
-              <SearchTrace trace={result.data.trace} />
+              <SearchTrace result={result.data} />
             ) : undefined
           }
         />

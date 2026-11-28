@@ -1,7 +1,7 @@
 import type { SearchResult } from "@/entities/catalog"
 import { useFormatters, useTranslation } from "@/shared/i18n"
-import { SectionHeader } from "@/shared/ui"
-import styles from "./search-trace.module.css"
+import styles from "./trace-details.module.css"
+import { recordedSteps } from "./trace-steps"
 
 const titles = {
   intent: "search:traceIntent",
@@ -55,36 +55,17 @@ function StepSource({ step }: { step: Record<string, unknown> }) {
   )
 }
 
-const traceModes = {
-  live: "search:modeLive",
-  rules: "search:modeRules",
-  cache_only: "search:modeCache",
-} as const
-
-function isStep(value: unknown): value is Record<string, unknown> & { name: string } {
-  return (
-    value !== null && typeof value === "object" && "name" in value && typeof value.name === "string"
-  )
-}
-
-export function SearchTrace({ trace }: { trace: SearchResult["trace"] }) {
+export function TraceDetails({ trace }: { readonly trace: SearchResult["trace"] }) {
   const { t } = useTranslation()
   const format = useFormatters()
-  const steps: unknown[] = Array.isArray(trace.steps) ? trace.steps : []
-  const recorded = steps.filter(isStep)
+  const recorded = recordedSteps(trace)
   const occurrences = new Map<string, number>()
-  const mode = traceModes[trace.model_mode as keyof typeof traceModes]
   const noTasks =
     (trace.model_mode === "live" || trace.model_mode === "cache_only") &&
     recorded.length > 0 &&
     recorded.every((step) => typeof step.model_calls !== "number")
   return (
-    <section className={styles.trace} aria-labelledby="search-trace">
-      <SectionHeader id="search-trace" as="h3" title={t("search:trace")} />
-      {typeof trace.duration_ms === "number" && (
-        <p>{t("search:traceTotal", { value: format.number(trace.duration_ms, 0) })}</p>
-      )}
-      {mode && <p className={styles.mode}>{t(mode)}</p>}
+    <div>
       {noTasks && <p>{t("search:tasksSkipped")}</p>}
       <ol className={styles.steps}>
         {recorded.map((step) => {
@@ -113,6 +94,6 @@ export function SearchTrace({ trace }: { trace: SearchResult["trace"] }) {
         })}
       </ol>
       <p>{t("search:synthetic")}</p>
-    </section>
+    </div>
   )
 }
