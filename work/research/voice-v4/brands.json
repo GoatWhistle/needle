@@ -1,0 +1,18 @@
+[
+  {"name":"Astra Linux","ids":["q01"],"spellings":["astra linux","астра линукс"]},
+  {"name":"Microsoft Office","ids":["q02","q11","q18"],"spellings":["microsoft office","майкрософт офис","микрософт офис"]},
+  {"name":"Kaspersky Small Office Security","ids":["q03"],"spellings":["kaspersky small office security","касперский смолл офис секьюрити","касперский смол офис секьюрити"]},
+  {"name":"КриптоПро","ids":["q04","q13"],"spellings":["криптопро","крипто про","cryptopro","crypto pro"]},
+  {"name":"AnyDesk","ids":["q05","q20"],"spellings":["anydesk","any desk","энидеск","эни деск","анидеск","ани деск"]},
+  {"name":"Кибер Бэкап","ids":["q06"],"spellings":["кибербэкап","кибер бэкап","кибер бекап","кибербекап"]},
+  {"name":"Сканер-ВС","ids":["q07"],"spellings":["сканер вс","сканер вэ эс","сканер ве эс","skaner vs"]},
+  {"name":"МТС","ids":["q08"],"spellings":["мтс","эм тэ эс","эм те эс","эмтээс","mts"]},
+  {"name":"MaxPatrol","ids":["q09","q16"],"spellings":["maxpatrol","max patrol","макспатрол","макс патрол"]},
+  {"name":"Microsoft","ids":["q12"],"spellings":["microsoft","майкрософт","микрософт"]},
+  {"name":"Киберпротект","ids":["q14"],"spellings":["киберпротект","киберпротекта","кибер протект","кибер протекта","cyberprotect"]},
+  {"name":"МТС Линк","ids":["q15"],"spellings":["мтс линк","эм тэ эс линк","эм те эс линк","эмтээс линк","mts link"]},
+  {"name":"AutoCAD","ids":["q17"],"spellings":["autocad","auto cad","автокад","авто кад"]},
+  {"name":"Photoshop","ids":["q19"],"spellings":["photoshop","фотошоп","фото шоп"]},
+  {"name":"Касперский","ids":["q28"],"spellings":["касперский","kaspersky"]},
+  {"name":"1С","ids":["q29"],"spellings":["1с","1 с","1c","1 c","один эс","один с"]}
+]

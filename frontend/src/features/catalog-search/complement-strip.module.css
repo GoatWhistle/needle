@@ -1,0 +1,13 @@
+.viewport {
+  padding-block-end: var(--space-8);
+}
+.strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--panel-min), 1fr);
+  gap: var(--space-12);
+  list-style: none;
+}
+.strip li {
+  display: grid;
+}

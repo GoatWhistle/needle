@@ -18,3 +18,8 @@
   font-size: var(--font-size-label);
   font-variant-numeric: var(--font-numeric);
 }
+.ruled :is(th, td) {
+  border-block-end: var(--hairline) solid var(--border-subtle);
+  text-align: start;
+  overflow-wrap: anywhere;
+}

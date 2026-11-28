@@ -1,0 +1,550 @@
+{
+  "version": 1,
+  "scopes": [
+    {
+      "id": "endpoint",
+      "aliases": {
+        "ru": [
+          "антивирус",
+          "антивирусы",
+          "защита рабочих станций",
+          "защита конечных точек",
+          "антивирус для дома"
+        ],
+        "en": [
+          "antivirus",
+          "endpoint security",
+          "endpoint protection",
+          "home antivirus"
+        ]
+      },
+      "category_ids": [
+        650,
+        3775
+      ],
+      "include_descendants": false,
+      "capabilities": [
+        {
+          "family_id": 4069,
+          "role": "workstation",
+          "source_url": "https://products.drweb.ru/workstations/",
+          "excerpt": "Dr.Web Desktop Security Suite — защита рабочих станций",
+          "domestic": true
+        },
+        {
+          "family_id": 3761,
+          "role": "workstation",
+          "source_url": "https://www.kaspersky.ru/small-business-security/downloads?ignoreredirects=true",
+          "excerpt": "защищает ваши компьютеры и ноутбуки на базе Windows и Mac и файловые серверы Windows",
+          "domestic": false
+        },
+        {
+          "family_id": 4052,
+          "role": "workstation",
+          "source_url": "https://store.softline.ru/kaspersky/kl4742ramfs-222172/",
+          "excerpt": "по количеству рабочих станций/файловых серверов",
+          "domestic": false
+        },
+        {
+          "family_id": 325675,
+          "role": "workstation",
+          "source_url": "https://pro32.com/ru/business/pro32-antivirus/endpoint-security/",
+          "excerpt": "Антивирус PRO32 Endpoint Security Standard и Advanced для защиты рабочих станций и файловых серверов",
+          "domestic": false
+        },
+        {
+          "family_id": 329406,
+          "role": "workstation",
+          "source_url": "https://pro32.com/ru/business/pro32-antivirus/endpoint-security/",
+          "excerpt": "Антивирус PRO32 Endpoint Security Standard и Advanced для защиты рабочих станций и файловых серверов",
+          "domestic": false
+        },
+        {
+          "family_id": 193420,
+          "role": "home",
+          "source_url": "https://store.softline.ru/drweb/lhw-bk-12m-1-a3-231538/",
+          "excerpt": "Dr.Web Security Space (лицензия Комплексная защита на 1 год), 1 ПК",
+          "domestic": false
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "aliases": {
+        "ru": [
+          "офисный пакет",
+          "офисные пакеты",
+          "пакет офисных программ",
+          "офисный софт",
+          "офисное ПО"
+        ],
+        "en": [
+          "office suite",
+          "productivity suite",
+          "office software"
+        ]
+      },
+      "category_ids": [
+        1145,
+        222323
+      ],
+      "include_descendants": false,
+      "capabilities": [
+        {
+          "family_id": 391338,
+          "role": "suite",
+          "source_url": "https://www.microsoft.com/en-us/microsoft-365/p/office-home-business-2024/cfq7ttc0pbm7",
+          "excerpt": "Classic 2024 desktop versions of Word, Excel, PowerPoint, Outlook, and OneNote",
+          "domestic": false
+        },
+        {
+          "family_id": 391335,
+          "role": "suite",
+          "source_url": "https://www.microsoft.com/en-us/microsoft-365/p/office-home-2024/cfq7ttc0pqvj",
+          "excerpt": "Classic 2024 desktop versions of Word, Excel, PowerPoint, and OneNote",
+          "domestic": false
+        },
+        {
+          "family_id": 165034,
+          "role": "suite",
+          "source_url": "https://www.microsoft.com/en-us/microsoft-365/p/office-home-2024/cfq7ttc0pqvj",
+          "excerpt": "desktop versions of popular Microsoft 365 apps like Word, PowerPoint, Excel, and Outlook",
+          "domestic": false
+        },
+        {
+          "family_id": 283494,
+          "role": "suite",
+          "source_url": "https://www.microsoft.com/en-us/microsoft-365/p/office-home-2024/cfq7ttc0pqvj",
+          "excerpt": "desktop versions of popular Microsoft 365 apps like Word, PowerPoint, Excel, and Outlook",
+          "domestic": false
+        },
+        {
+          "family_id": 222227,
+          "role": "suite",
+          "source_url": "https://support.r7-office.ru/download/desktop-editors/",
+          "excerpt": "Российский офисный пакет для работы с документами, таблицами и презентациями.",
+          "domestic": true
+        },
+        {
+          "family_id": 222293,
+          "role": "suite",
+          "source_url": "https://support.r7-office.ru/download/desktop-editors/",
+          "excerpt": "Российский офисный пакет для работы с документами, таблицами и презентациями.",
+          "domestic": true
+        },
+        {
+          "family_id": 344604,
+          "role": "suite",
+          "source_url": "https://myoffice.ru/products/standard/",
+          "excerpt": "Подходит для работы с текстами, таблицами, презентациями",
+          "domestic": true
+        },
+        {
+          "family_id": 316177,
+          "role": "suite",
+          "source_url": "https://360.yandex.ru/blog/news/v-yandeks-360-dlya-biznesa-poyavilsya-tarif-dlya-obrazovatelnyh-organizacij/",
+          "excerpt": "В Документах удобно создавать и редактировать тексты, таблицы и презентации.",
+          "domestic": true
+        },
+        {
+          "family_id": 422088,
+          "role": "suite",
+          "source_url": "https://360.yandex.ru/business/",
+          "excerpt": "Редактор документов, таблиц и презентаций",
+          "domestic": true
+        },
+        {
+          "family_id": 422091,
+          "role": "suite",
+          "source_url": "https://360.yandex.ru/business/",
+          "excerpt": "Редактор документов, таблиц и презентаций",
+          "domestic": true
+        }
+      ]
+    },
+    {
+      "id": "accounting",
+      "aliases": {
+        "ru": [
+          "бухгалтерия",
+          "бухгалтерский учет",
+          "бухгалтерская программа",
+          "бухгалтерский софт"
+        ],
+        "en": [
+          "accounting software",
+          "bookkeeping software",
+          "bookkeeping"
+        ]
+      },
+      "category_ids": [
+        12792
+      ],
+      "include_descendants": false,
+      "capabilities": [
+        {
+          "family_id": 52263,
+          "role": "housing",
+          "source_url": "https://infocraft.ru/solutions/gkh/",
+          "excerpt": "вести бухгалтерский и паспортный учет",
+          "domestic": true
+        }
+      ]
+    },
+    {
+      "id": "vpn",
+      "aliases": {
+        "ru": [
+          "впн",
+          "впн клиент",
+          "впн шлюз",
+          "виртуальная частная сеть"
+        ],
+        "en": [
+          "vpn",
+          "vpn client",
+          "vpn gateway",
+          "virtual private network"
+        ]
+      },
+      "category_ids": [
+        3656
+      ],
+      "include_descendants": false,
+      "capabilities": [
+        {
+          "family_id": 61018,
+          "role": "client",
+          "source_url": "https://store.softline.ru/lissisoft/-116020/",
+          "excerpt": "для клиентских решений",
+          "domestic": false
+        },
+        {
+          "family_id": 61018,
+          "role": "server",
+          "source_url": "https://store.softline.ru/lissisoft/-116022/",
+          "excerpt": "для серверных решений",
+          "domestic": false
+        },
+        {
+          "family_id": 52577,
+          "role": "gateway",
+          "source_url": "https://store.softline.ru/cryptocom/-446452/",
+          "excerpt": "лицензия для центрального шлюза",
+          "domestic": false
+        }
+      ]
+    },
+    {
+      "id": "mail",
+      "aliases": {
+        "ru": [
+          "почта",
+          "корпоративная почта",
+          "бизнес почта",
+          "почтовые ящики",
+          "почтовый сервер",
+          "почтовый клиент",
+          "электронная почта"
+        ],
+        "en": [
+          "business email",
+          "business mail",
+          "corporate email",
+          "mail server",
+          "email server",
+          "mail client",
+          "email client",
+          "email hosting"
+        ]
+      },
+      "category_ids": [
+        1267,
+        7413,
+        222323
+      ],
+      "include_descendants": false,
+      "capabilities": [
+        {
+          "family_id": 354934,
+          "role": "server",
+          "source_url": "https://support.mbk-lab.ru/projects/tegu_support/wiki/Tegu_concept",
+          "excerpt": "полностью российское серверное программное обеспечение, представляющее собой современный почтовый сервер, работающий на оборудовании заказчика (on-premise)",
+          "domestic": true
+        },
+        {
+          "family_id": 65933,
+          "role": "server",
+          "source_url": "https://www.ritlabs.com/ru/",
+          "excerpt": "Почтовый сервер для организаций и домашнего использования",
+          "domestic": false
+        },
+        {
+          "family_id": 16940,
+          "role": "server",
+          "source_url": "https://mdaemon.com/pages/mdaemon-on-premise-email",
+          "excerpt": "deploy an on-premise mail server",
+          "domestic": false
+        },
+        {
+          "family_id": 394683,
+          "role": "server",
+          "source_url": "https://mdaemon.com/pages/mdaemon-on-premise-email",
+          "excerpt": "deploy an on-premise mail server",
+          "domestic": false
+        },
+        {
+          "family_id": 65916,
+          "role": "client",
+          "source_url": "https://www.ritlabs.com/ru/",
+          "excerpt": "Самый эффективный и надёжный клиент электронной почты для Windows",
+          "domestic": false
+        },
+        {
+          "family_id": 316177,
+          "role": "hosted",
+          "source_url": "https://360.yandex.ru/blog/news/v-yandeks-360-dlya-biznesa-poyavilsya-tarif-dlya-obrazovatelnyh-organizacij/",
+          "excerpt": "В домене организации можно завести неограниченное количество почтовых ящиков.",
+          "domestic": true
+        },
+        {
+          "family_id": 422088,
+          "role": "hosted",
+          "source_url": "https://360.yandex.ru/business/tariff/",
+          "excerpt": "Корпоративная почта на домене",
+          "domestic": true
+        },
+        {
+          "family_id": 422091,
+          "role": "hosted",
+          "source_url": "https://360.yandex.ru/business/tariff/",
+          "excerpt": "Корпоративная почта на домене",
+          "domestic": true
+        },
+        {
+          "family_id": 445420,
+          "role": "hosted",
+          "source_url": "https://biz.mail.ru/docs/saas/ru/tariffs/info",
+          "excerpt": "Неограниченный размер почтового ящика",
+          "domestic": false
+        },
+        {
+          "family_id": 445421,
+          "role": "hosted",
+          "source_url": "https://biz.mail.ru/docs/saas/ru/tariffs/info",
+          "excerpt": "Неограниченный размер почтового ящика",
+          "domestic": false
+        }
+      ]
+    },
+    {
+      "id": "cad",
+      "aliases": {
+        "ru": [
+          "САПР",
+          "двухмерное проектирование",
+          "трехмерное проектирование",
+          "инженерное проектирование",
+          "чертежи"
+        ],
+        "en": [
+          "CAD",
+          "computer aided design",
+          "2d drafting",
+          "3d modeling"
+        ]
+      },
+      "category_ids": [
+        5768,
+        8842
+      ],
+      "include_descendants": false,
+      "capabilities": [
+        {
+          "family_id": 268540,
+          "role": "drafting",
+          "source_url": "https://go.nanocad.ru/",
+          "excerpt": "Платформа nanoCAD — универсальное решение для проектирования 2D-чертежей",
+          "domestic": true
+        },
+        {
+          "family_id": 404984,
+          "role": "modeling",
+          "source_url": "https://ascon.ru/products/kompas-3d/",
+          "excerpt": "КОМПАС-3D — это российская импортонезависимая система трехмерного проектирования",
+          "domestic": true
+        },
+        {
+          "family_id": 405000,
+          "role": "modeling",
+          "source_url": "https://ascon.ru/products/kompas-3d/",
+          "excerpt": "КОМПАС-3D — это российская импортонезависимая система трехмерного проектирования",
+          "domestic": true
+        },
+        {
+          "family_id": 404996,
+          "role": "modeling",
+          "source_url": "https://ascon.ru/products/kompas-3d/",
+          "excerpt": "КОМПАС-3D — это российская импортонезависимая система трехмерного проектирования",
+          "domestic": true
+        }
+      ]
+    },
+    {
+      "id": "meetings",
+      "aliases": {
+        "ru": [
+          "видеоконференции",
+          "видеосвязь",
+          "видеовстречи",
+          "онлайн встречи",
+          "вкс",
+          "видеозвонки"
+        ],
+        "en": [
+          "video conferencing",
+          "video meetings",
+          "online meetings",
+          "video calls"
+        ]
+      },
+      "category_ids": [
+        7437,
+        7388
+      ],
+      "include_descendants": false,
+      "capabilities": [
+        {
+          "family_id": 337262,
+          "role": "meetings",
+          "source_url": "https://kontur.ru/press/news/company/2022/11/8667",
+          "excerpt": "Российский сервис видеоконференций Контур.Толк",
+          "domestic": true
+        },
+        {
+          "family_id": 447242,
+          "role": "meetings",
+          "source_url": "https://mts-link.ru/tariffs/",
+          "excerpt": "200 участников на встрече без ограничения по времени",
+          "domestic": false
+        },
+        {
+          "family_id": 447243,
+          "role": "meetings",
+          "source_url": "https://mts-link.ru/tariffs/",
+          "excerpt": "200 участников на встрече без ограничения по времени",
+          "domestic": false
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "aliases": {
+        "ru": [
+          "удаленный доступ",
+          "удаленная поддержка",
+          "удаленное управление",
+          "удаленный рабочий стол"
+        ],
+        "en": [
+          "remote desktop",
+          "remote access",
+          "remote support"
+        ]
+      },
+      "category_ids": [
+        327028
+      ],
+      "include_descendants": true,
+      "capabilities": [
+        {
+          "family_id": 306539,
+          "role": "support",
+          "source_url": "https://www.anydesk.com/en/solutions/remote-support",
+          "excerpt": "You can easily provide remote help with AnyDesk",
+          "domestic": false
+        },
+        {
+          "family_id": 360667,
+          "role": "support",
+          "source_url": "https://rudesktop.ru/solutions/udalennyj-dostup-i-podderzhka/",
+          "excerpt": "российский разработчик программного обеспечения RuDesktop для удаленного доступа и управления устройствами",
+          "domestic": true
+        },
+        {
+          "family_id": 120894,
+          "role": "support",
+          "source_url": "https://store.softline.ru/safib/-535437/",
+          "excerpt": "Система удаленного мониторинга и управления версия 7",
+          "domestic": false
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "aliases": {
+        "ru": [
+          "электронная подпись",
+          "электронные подписи",
+          "эцп",
+          "кэп",
+          "криптопровайдер"
+        ],
+        "en": [
+          "electronic signature",
+          "digital signature",
+          "cryptographic provider"
+        ]
+      },
+      "category_ids": [
+        687
+      ],
+      "include_descendants": false,
+      "capabilities": [
+        {
+          "family_id": 22268,
+          "role": "signature",
+          "source_url": "https://cryptopro.ru/products/csp",
+          "excerpt": "Формирование и проверка электронной подписи.",
+          "domestic": true
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "aliases": {
+        "ru": [
+          "резервное копирование",
+          "резервные копии",
+          "бэкап",
+          "бекап"
+        ],
+        "en": [
+          "backup",
+          "data backup",
+          "backup software"
+        ]
+      },
+      "category_ids": [
+        1033
+      ],
+      "include_descendants": false,
+      "capabilities": [
+        {
+          "family_id": 173614,
+          "role": "backup",
+          "source_url": "https://docs.cyberprotect.ru/ru-RU/CyberBackup/17.3/CyberBackup_userguide_ru-RU.pdf",
+          "excerpt": "Кибер Бэкап Стандартная редакция",
+          "domestic": false
+        },
+        {
+          "family_id": 444870,
+          "role": "backup",
+          "source_url": "https://kb.cyberprotect.ru/articles/133",
+          "excerpt": "Для восстановления файлов через Проводник Windows на компьютере должна быть установлена программа Кибер Бэкап Старт.",
+          "domestic": false
+        }
+      ]
+    }
+  ]
+}

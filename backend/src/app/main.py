@@ -12,19 +12,29 @@ from app.adapter.decision.lexical import LexicalDecisionModel
 from app.adapter.decision.system_one import SystemOneModel
 from app.adapter.llm.openai_compatible import OpenAICompatibleModel
 from app.adapter.log.stdlib import StdlibLogger
+from app.adapter.speech.gigaam_http import GigaAMHttpRecognizer
+from app.adapter.speech.unavailable import UnavailableSpeechRecognizer
 from app.controller.errors import ErrorHandlers
 from app.controller.router import api_router_v1
 from app.domain.inference import Tier
 from app.repository.evaluation_reports import PublishedReports
 from app.search_runtime import open_search
-from app.settings import ConfigError, DecisionProvider, LanguageProvider, Settings, load_settings
+from app.settings import (
+    ConfigError,
+    DecisionProvider,
+    LanguageProvider,
+    Settings,
+    SpeechProvider,
+    load_settings,
+)
 from app.simulate_traffic import scenarios
 from app.usecase.browse_catalog import BrowseCatalog
 from app.usecase.evaluation_reports import ListEvaluationRuns
 from app.usecase.family_variants import FamilyVariants
-from app.usecase.interface import DecisionModel, LanguageModel, Logger
+from app.usecase.interface import DecisionModel, LanguageModel, Logger, SpeechRecognizer
 from app.usecase.interface.model import ConfiguredLanguageModel
 from app.usecase.synthetic_traffic import SimulateTraffic
+from app.usecase.transcribe_query import TranscribeQuery
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,9 +42,13 @@ class Providers:
     decision: DecisionModel
     language: LanguageModel | None
     logger: Logger
+    speech: SpeechRecognizer
 
     async def aclose(self) -> None:
-        await self.decision.aclose()
+        try:
+            await self.decision.aclose()
+        finally:
+            await self.speech.aclose()
 
 
 def build_decision_model(settings: Settings) -> DecisionModel:
@@ -47,6 +61,14 @@ def build_decision_model(settings: Settings) -> DecisionModel:
                 api_key=settings.decision_api_key,
                 timeout_s=settings.decision_timeout_s,
             )
+
+
+def build_speech_recognizer(settings: Settings) -> SpeechRecognizer:
+    match settings.speech_provider:
+        case SpeechProvider.NONE:
+            return UnavailableSpeechRecognizer()
+        case SpeechProvider.GIGAAM:
+            return GigaAMHttpRecognizer(settings.speech_url, settings.speech_timeout_s)
 
 
 def has_login(path: Path) -> bool:
@@ -122,9 +144,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         providers = Providers(
-            decision=build_decision_model(config), language=language, logger=logger
+            decision=build_decision_model(config),
+            language=language,
+            logger=logger,
+            speech=build_speech_recognizer(config),
         )
         app.state.providers = providers
+        app.state.transcribe_query = TranscribeQuery(providers.speech)
         mode = (
             "rules" if language is None else "cache_only" if config.language_cache_only else "live"
         )

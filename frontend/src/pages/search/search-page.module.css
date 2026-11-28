@@ -34,29 +34,11 @@
   color: var(--text-secondary);
   font-size: var(--font-size-body-sm);
 }
-.searchBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-block-end: var(--hairline) solid var(--border-subtle);
-}
-.back,
-.compare {
-  composes: sectionLink from "../../shared/styles/compose.module.css";
-  padding-inline: var(--space-4);
-}
-.back {
-  color: var(--text-secondary);
-}
-.compare {
-  color: var(--text-accent);
-}
 @media (max-width: 47.99rem) {
   .title {
     font-size: var(--font-size-heading-lg);
   }
-  .scope,
-  .searchBar a {
+  .scope {
     font-size: var(--font-size-caption);
   }
 }

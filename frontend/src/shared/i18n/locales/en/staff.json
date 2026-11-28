@@ -21,7 +21,7 @@
     "title": "Search activity",
     "searches": "Searches",
     "empty": "Empty results",
-    "shortfalls": "Fewer than four priced matches or substitutes",
+    "shortfalls": "Little choice: fewer than 4 priced",
     "failed": "Failed searches ({{count, number}})",
     "failedDefinition": "A search counts as failed if there was no priced match or substitute, or the buyer opened no product.",
     "popular": "Popular queries",
@@ -40,7 +40,7 @@
     "measure": "Metric",
     "observed": "Responses: {{value}}",
     "referenceFirst": "Reference product ranked first",
-    "fourAvailable": "At least four available",
+    "fourAvailable": "Real choice: 4 or more in stock",
     "precision": "Relevant results in the first four slots",
     "noRuns": "No evaluation runs have been published"
   },
@@ -88,7 +88,8 @@
     "calls": "External calls: {{count, number}}",
     "input": "Input tokens: {{count, number}}",
     "output": "Output tokens: {{count, number}}",
-    "seconds": "{{seconds, number}} s"
+    "seconds": "{{seconds, number}} s",
+    "ledger": "Model usage"
   },
   "overview": "Overview",
   "analyst": "Analyst",
@@ -110,15 +111,9 @@
     "unchanged": "Unchanged vs BM25",
     "lower": "{{points}} percentage points lower vs BM25",
     "higher": "{{points}} percentage points higher vs BM25",
-    "latency": "Latency, p50 / p95",
-    "milliseconds": "{{p50}} / {{p95}} ms",
-    "latencySample": "Searches with timing: {{count, number}}",
-    "modelShare": "Queries invoking the model",
-    "cost": "Model cost per 1,000 searches",
+    "modelShare": "Searches using the language model",
+    "cost": "Model spend per 1,000 searches",
     "costSample": "Searches with known cost: {{count, number}}",
-    "clusterCount": "Searches in cluster: {{count, number}}",
-    "absentLabel": "Demand for a product absent from the catalogue",
-    "send": "Send to analyst",
     "openAnalyst": "Open analyst"
   },
   "proof": {
@@ -136,5 +131,36 @@
     "cost": "Estimated ₽{{value, number}}",
     "selected": "Selected for proposal",
     "passed": "Passed the check"
+  },
+  "kpi": {
+    "enough": "4 or more products to choose from",
+    "speed": "Response time, p95",
+    "milliseconds": "{{value}} ms",
+    "speedNote": "Half answer within {{value}} ms",
+    "sample": "Searches: {{count, number}}. Days: {{days, number}}. Taken: {{date}}"
+  },
+  "failures": {
+    "review": "Send to the analyst",
+    "selected": "Selected: {{count, number}}",
+    "selectAll": "Select every query",
+    "select": "Select the query “{{query}}”",
+    "count": "Times",
+    "why": "Reason",
+    "state": "Status",
+    "reason": {
+      "absent": "Not in the catalogue, demand recorded",
+      "empty": "Nothing found",
+      "abandoned": "No product opened",
+      "unmatched": "No priced match",
+      "unrecorded": "Not recorded"
+    },
+    "status": {
+      "pending": "Awaiting decision",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "checked": "Checked, no proposal",
+      "open": "Not reviewed",
+      "unknown": "Unknown"
+    }
   }
 }

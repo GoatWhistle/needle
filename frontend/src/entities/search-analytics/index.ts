@@ -8,4 +8,10 @@ export {
   useSearchMetrics,
 } from "./analytics.queries"
 
-export { type Proposal, useAnalysis, useProposals, useReviewProposal } from "./proposals.queries"
+export {
+  type Proposal,
+  useAnalysis,
+  useClusterAnalysis,
+  useProposals,
+  useReviewProposal,
+} from "./proposals.queries"

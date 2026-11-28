@@ -157,6 +157,11 @@ def _morph() -> MorphAnalyzer:
     return MorphAnalyzer()
 
 
+@lru_cache(maxsize=16384)
+def is_known_cyrillic_word(word: str) -> bool:
+    return bool(re.fullmatch("[а-яё]+", word) and _morph().word_is_known(word))
+
+
 @lru_cache(maxsize=50000)
 def _word(word: str) -> str:
     if word in _ALIASES:

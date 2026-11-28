@@ -81,6 +81,10 @@ def _product_task(name: str, product_type: str) -> ProductTask | None:
     return next((task for task, rule in _PRODUCT_RULES.items() if rule.search(name)), None)
 
 
+def named_line_task(word: str) -> ProductTask | None:
+    return _product_task(word, "software")
+
+
 def product_task(family: SearchFamily) -> ProductTask | None:
     return _product_task(family.name, family.product_type)
 

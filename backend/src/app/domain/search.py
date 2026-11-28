@@ -2,6 +2,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Literal
 
+from app.domain.category_scope import CategoryScope, ScopeMatch
 from app.domain.license_constraints import LicenseConstraints
 
 type ProductTask = Literal[
@@ -68,7 +69,18 @@ class CorrectedQuery:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class CorrectionDecision:
+    original: str
+    proposed: str
+    kind: Literal["layout", "transliteration", "spelling"]
+    accepted: bool
+    reason: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Intent:
+    scopes: tuple[ScopeMatch, ...] = ()
+    correction_decisions: tuple[CorrectionDecision, ...] = ()
     normalized: str
     task: ProductTask | None = None
     explicit_replacement: bool = False
@@ -122,3 +134,4 @@ class SearchCatalog:
     families: dict[int, SearchFamily]
     categories: dict[int, SearchCategory]
     terms: dict[str, Term] = field(default_factory=dict)
+    scopes: tuple[CategoryScope, ...] = ()

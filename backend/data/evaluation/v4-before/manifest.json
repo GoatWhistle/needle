@@ -1,0 +1,133 @@
+{
+  "phase": "G0",
+  "date_msk": "2026-11-28",
+  "plan_commit": "bd9ee64ec1b8a81814bc1a7a634ada0182251dfe",
+  "measurement_protocol_commit": "79092e226c403aecc8649f0864709117344c44ef",
+  "benchmark_commit": "5ff701545926ed134533142e1c6c816bda82747d",
+  "unchanged_product": {
+    "commit": "1bcd0f487308e42bdc1fadcd808a011ec0b47b9d",
+    "feed_sha256": "8c51712d109c7fa09777bd343eca00a85fccaf01ec6eaff695eb2275d336bef0",
+    "embeddings_sha256": "8a39515aaa007268e36c6fd9cecb11951e1519b7d60445a1af3c7195344f5eb9",
+    "schema_sha256": "c7e87bb2951368750bd2264e67a3cfcc63f016b616640e1f2ea3b49ae4485452",
+    "image": "fcd466a04d678689bc1b74052484571ce584bc2c01daaf31edebcdad5d6fa987",
+    "frontend_image": "62ba1cc4c4bc35277f8953cc879b44e358d02194ed3330ccf3966a3d189ff952",
+    "threads": 2,
+    "profile": "anonymous_smb"
+  },
+  "label_sha256": {
+    "discovery": "af0ebfa56f22fba14777cd348028cae9cbada5fc8aad999289e50524ba101ebb",
+    "blind": "97ea9ec83c358113d909f48d8ae4c9ef5328b5712aa7d8a8e4674b46e4c2d137",
+    "supplement": "7eb7ea1bb50238ecfe5fcfe2c89bac20aa872a92d8d8282480c4b937da6224a5"
+  },
+  "strict_discovery_minimum": 28,
+  "discovery_family_regression_cases": [
+    "P15",
+    "P19",
+    "P24",
+    "P27",
+    "P29",
+    "P31",
+    "P33",
+    "P37",
+    "P39",
+    "P41",
+    "P43",
+    "P44",
+    "P45",
+    "P46"
+  ],
+  "live_controls": {
+    "ids": [
+      "P01",
+      "P05",
+      "P14"
+    ],
+    "registered_deadline_ms": 8000,
+    "experimental_budget_ms": 15000,
+    "cache_namespace": "needle-v4-paired-20261128"
+  },
+  "passes_seed": 1729,
+  "prior_artifacts_verified": 20,
+  "artifacts": {
+    "original.json.gz": {
+      "sha256": "22f5fcaf04fa39b56b183c2880c900168948fd5c8c35025b56b8990d199ce4c6",
+      "rows": 64,
+      "passes": 3,
+      "mode": "rules"
+    },
+    "tasks.json.gz": {
+      "sha256": "8a8bd49d5dc890d52c42bedebf6be9e9b6e8f47843f4f99bbce9f9014baadb33",
+      "rows": 24,
+      "passes": 3,
+      "mode": "rules"
+    },
+    "sku.json.gz": {
+      "sha256": "4cddf8b51f90c5450e4bbe584127f595a369254bfd45bd208066f380ac670e5d",
+      "rows": 18,
+      "passes": 3,
+      "mode": "rules"
+    },
+    "discovery.json.gz": {
+      "sha256": "79fe54fc896d59061cf4657da82074b802a6f6447aa39961a3038f1ecb562989",
+      "rows": 46,
+      "passes": 3,
+      "mode": "rules",
+      "cohort_sha256": "143ec69b827ec4b734029da76d0b9d26c82c50b39483ac87fdc43c40cd40b52a"
+    },
+    "vendor.json.gz": {
+      "sha256": "44b759292d5896afd3c9e1fa7b904e1cd9eeb0673834e12c39ea91a5f5ff38fd",
+      "rows": 30,
+      "passes": 3,
+      "mode": "rules",
+      "cohort_sha256": "f2543bd9cce2121adcff3eec144804d1958bca1fcb6131ad63933822c9199786"
+    },
+    "vendorless.json.gz": {
+      "sha256": "155bed7d3d20f0f92b58389005aecf049d6dd67146228ea4a39e850e716b1982",
+      "rows": 20,
+      "passes": 3,
+      "mode": "rules",
+      "cohort_sha256": "3f4899599bc39a5a29a995d25afc7e471dc8f08790649b49a0dee42b7029c390"
+    },
+    "live-controls.json.gz": {
+      "sha256": "8a80baca4f3dfedfe948b55880fc6b4846e205016a60c9c93753443c50f5544e",
+      "rows": 3,
+      "passes": 1,
+      "mode": "live"
+    },
+    "browser-discovery.json": {
+      "sha256": "b48685962f640114412fb21b084e6483e5f8aee639967aaac2b9653d85b56a76",
+      "rows": 46,
+      "passes": 3,
+      "mode": "rules"
+    },
+    "blind.json.gz.enc": {
+      "sha256": "4e7483ed66eb580225681bc4c69688eb09de91d7c56e5fab81beb880e9ae7376",
+      "rows": 40,
+      "passes": 3,
+      "mode": "rules",
+      "plaintext_sha256": "03fc1b6c900274b3f1e3200223159ec968e80e8a7605bbc8bd0ea2e0aa0f7f79",
+      "encoding": "openssl aes-256-cbc -pbkdf2 -iter 200000; gzip JSON",
+      "unseal_at": "G6"
+    }
+  },
+  "private_edge_challenge": {
+    "model": {
+      "sha256": "01123ff86cb533808a332a3b479fcc273fe2939bb8190b2e8b5dafd045b9a222",
+      "proposals_by_kind": {
+        "analog": 8,
+        "complements": 8,
+        "compatible": 8,
+        "richer_edition": 8
+      }
+    },
+    "catalog": {
+      "sha256": "a4253b79bd23de00a94d0d6d30541b71964c3f892ebe336b49136a252aac72a9",
+      "proposals_by_kind": {
+        "analog": 8,
+        "complements": 8,
+        "compatible": 8,
+        "richer_edition": 8
+      }
+    }
+  }
+}

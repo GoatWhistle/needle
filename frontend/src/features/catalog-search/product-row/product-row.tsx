@@ -1,0 +1,79 @@
+import { useId } from "react"
+import type { Product } from "@/entities/catalog"
+import { CatalogCover } from "@/entities/catalog/catalog-cover"
+import { OfferPrice } from "@/entities/catalog/offer-price"
+import { StoreLink } from "@/entities/catalog/store-link"
+import { useTranslation } from "@/shared/i18n"
+import { Card, SectionHeader } from "@/shared/ui"
+import styles from "./product-row.module.css"
+import { ProductVariants } from "./product-variants"
+import { RowFacts } from "./row-facts"
+import { RowReason } from "./row-reason"
+import { useRowFacts } from "./use-row-facts"
+
+interface ProductRowProps {
+  readonly product: Product
+  readonly onClick: (id: number) => void
+  readonly matched?: readonly string[]
+  readonly analogOf?: string | undefined
+  readonly showVerdict: boolean
+  readonly compact?: boolean
+}
+
+export function ProductRow({
+  product: p,
+  onClick,
+  matched = [],
+  analogOf,
+  showVerdict,
+  compact = false,
+}: ProductRowProps) {
+  const { t } = useTranslation()
+  const heading = useId()
+  const facts = useRowFacts(p, matched)
+  const position = p.position_name?.trim()
+  const inStock = p.in_stock ?? p.available
+  return (
+    <Card
+      as="article"
+      className={styles.row}
+      aria-labelledby={heading}
+      data-result-row
+      data-compact={compact}
+    >
+      <div className={styles.thumb}>
+        <CatalogCover url={p.picture_url} vendor={p.vendor} />
+      </div>
+      <div className={styles.identity}>
+        <div className={styles.title}>
+          <SectionHeader id={heading} as="h3" title={<span lang="ru">{p.name}</span>} />
+          <span className={styles.vendor} lang="ru">
+            {p.vendor}
+          </span>
+        </div>
+        {position && position !== p.name && (
+          <p className={styles.position} title={position} lang="ru">
+            {position}
+          </p>
+        )}
+        <div className={styles.line}>
+          <RowReason
+            product={p}
+            analogOf={analogOf}
+            matched={facts.matched}
+            showVerdict={showVerdict}
+          />
+          <RowFacts facts={facts} />
+        </div>
+      </div>
+      <div className={styles.price}>
+        <OfferPrice product={p} size={compact ? "compact" : "row"} />
+        {inStock && <span className={styles.stock}>{t("search:inStock")}</span>}
+      </div>
+      <div className={styles.actions}>
+        <StoreLink url={p.url} onClick={() => onClick(p.family_id)} />
+        <ProductVariants product={p} onClick={onClick} />
+      </div>
+    </Card>
+  )
+}

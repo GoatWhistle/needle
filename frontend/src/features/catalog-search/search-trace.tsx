@@ -13,6 +13,7 @@ const titles = {
   hybrid_retrieval: "search:traceRetrieval",
   ranking: "search:traceRanking",
   assembly: "search:traceAssembly",
+  license_verification: "search:traceLicence",
 } as const
 const counts = {
   model_calls: "search:modelCalls",
@@ -23,6 +24,9 @@ const counts = {
   available: "search:available",
   blocks: "search:blocks",
   candidates: "search:candidates",
+  verified: "search:verifiedChecks",
+  unknown: "search:unknownChecks",
+  mismatch: "search:mismatchChecks",
   input_tokens: "search:inputTokens",
   output_tokens: "search:outputTokens",
 } as const
@@ -105,7 +109,7 @@ export function SearchTrace({ trace }: { trace: SearchResult["trace"] }) {
             const elapsed = step.task_ms ?? step.duration_ms
             return (
               <li className={styles.step} key={`${step.name}-${occurrence}`}>
-                <strong>{key ? t(key) : step.name}</strong>
+                <strong>{t(key ?? "search:traceOther")}</strong>
                 <div>
                   {typeof elapsed === "number" && (
                     <span>{t("search:duration", { value: format.number(elapsed, 2) })}</span>

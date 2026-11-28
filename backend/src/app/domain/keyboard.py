@@ -7,8 +7,8 @@ from rapidfuzz.distance import DamerauLevenshtein
 
 from app.domain.catalog_identity import catalog_key
 from app.domain.lexicon import Lexicon, correct
-from app.domain.normalization import layout, normalize, transliterate
-from app.domain.search import CorrectedQuery
+from app.domain.normalization import is_known_cyrillic_word, layout, normalize, transliterate
+from app.domain.search import CorrectedQuery, CorrectionDecision
 
 
 def _known(text: str, lexicon: Lexicon) -> bool:
@@ -85,8 +85,19 @@ def _phrase_words(phrase: str, surface: list[str], lexicon: Lexicon) -> tuple[st
     return fixed
 
 
-def interpret_words(text: str, lexicon: Lexicon) -> tuple[tuple[str, ...], CorrectedQuery | None]:
-    words = re.split(r"[\s-]+", text.strip().casefold())
+def _exact(phrase: str, lexicon: Lexicon) -> bool:
+    words = tuple(phrase.split())
+    if not words:
+        return False
+    if phrase in lexicon.terms:
+        return True
+    matches = [i for i in lexicon.words.get(words[0], ()) if lexicon.names[i] == words]
+    return len(matches) == 1
+
+
+def _layout_reading(
+    words: list[str], lexicon: Lexicon, decisions: list[CorrectionDecision]
+) -> tuple[str, list[str]]:
     literal_first = []
     decoded_first = []
     for word in words:
@@ -98,9 +109,76 @@ def interpret_words(text: str, lexicon: Lexicon) -> tuple[tuple[str, ...], Corre
     candidates: dict[str, list[str]] = {}
     for sequence in (words, literal_first, decoded_first):
         candidates.setdefault(normalize(" ".join(sequence)), sequence)
-    chosen = max(candidates, key=lambda phrase: _support(phrase, lexicon))
-    source = candidates[chosen]
-    result = _phrase_words(chosen, catalog_key(" ".join(source)).split(), lexicon)
+    for chosen in sorted(candidates, key=lambda p: _support(p, lexicon), reverse=True):
+        edits = [
+            (raw, proposal)
+            for raw, proposal in zip(words, candidates[chosen], strict=True)
+            if raw != proposal
+        ]
+        guarded = [
+            (a, b)
+            for a, b in edits
+            if any(is_known_cyrillic_word(w) for w in catalog_key(a).split())
+        ]
+        if not guarded or _exact(chosen, lexicon):
+            decisions.extend(
+                CorrectionDecision(
+                    original=a, proposed=b, kind="layout", accepted=True, reason="catalog_evidence"
+                )
+                for a, b in edits
+            )
+            return chosen, candidates[chosen]
+        decisions.extend(
+            CorrectionDecision(
+                original=a, proposed=b, kind="layout", accepted=False, reason="known_word"
+            )
+            for a, b in guarded
+        )
+    return normalize(" ".join(words)), words
+
+
+def interpret_words(
+    text: str, lexicon: Lexicon, decisions: list[CorrectionDecision]
+) -> tuple[tuple[str, ...], CorrectedQuery | None]:
+    words = re.split(r"[\s-]+", text.strip().casefold())
+    chosen, source = _layout_reading(words, lexicon, decisions)
+    surface_words = catalog_key(" ".join(source)).split()
+    result = _phrase_words(chosen, surface_words, lexicon)
+    original = chosen.split()
+    protected = {
+        i
+        for i, (raw, proposed) in enumerate(zip(original, result, strict=True))
+        if raw != proposed and is_known_cyrillic_word(raw)
+    }
+    allow_protected = (
+        len(result) > 1
+        and bool(protected)
+        and len(surface_words) == len(result)
+        and all(
+            _cross_script(surface_words[i], result[i])
+            and transliterate(surface_words[i]) == result[i]
+            for i in protected
+        )
+        and _exact(" ".join(result), lexicon)
+    )
+    kept = list(result)
+    for i, proposed in enumerate(result):
+        raw = original[i]
+        if raw == proposed:
+            continue
+        accepted = i not in protected or allow_protected
+        decisions.append(
+            CorrectionDecision(
+                original=raw,
+                proposed=proposed,
+                kind="transliteration" if _cross_script(raw, proposed) else "spelling",
+                accepted=accepted,
+                reason="catalog_evidence" if accepted else "known_word",
+            )
+        )
+        if not accepted:
+            kept[i] = raw
+    result = tuple(kept)
     if source != words:
         return result, CorrectedQuery(text=" ".join(source), kind="layout")
     surface = catalog_key(text).split()

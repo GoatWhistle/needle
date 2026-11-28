@@ -39,8 +39,9 @@ it("shows the corrected words and a literal search link retaining the buyer prof
       </QueryClientProvider>
     </MemoryRouter>,
   )
-  expect(screen.getByText(ru.correctedHeading.replace("{{query}}", "Kaspersky"))).toBeTruthy()
-  expect(screen.getByText(ru.correctLayout)).toBeTruthy()
+  expect(screen.getByRole("heading", { name: "rfcgthcrbq" })).toBeTruthy()
+  expect(screen.getByText("Kaspersky")).toBeTruthy()
+  expect(screen.getByText(ru.understood.layout)).toBeTruthy()
   const url = new URL(
     screen
       .getByRole("link", { name: ru.searchLiteral.replace("{{query}}", result.query) })

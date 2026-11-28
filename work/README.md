@@ -9,6 +9,11 @@ that owns each one. Scrubbed at submission.
 | `plan-v1.md` | design session | Implementation plan E0–E4 for the implementing agent; start here |
 | `plan-v2.md` | design session | Hypothesis: support-chat phrasing as evaluation set v2 and synonym source |
 | `plan-v3.md` | review session | Fixes from the jury-style review of the stand: search, suggestions, UI, analytics, analyst |
+| `research-v4.md` | design session | Brief for the planning agent: research unseen queries and the recommendation graph, then write plan-v4 with an implementation prompt |
+| [research/search-v4.md](research/search-v4.md) | search research | Vendor and vendorless baselines, hybrid ranks, live-call ledger and separate catalog/model edge audits |
+| [plan-v4.md](plan-v4.md) | design session | G0–G6 implementation plan, acceptance gates and implementing-agent prompt |
+| [plan-ux.md](plan-ux.md) | review session | UX overhaul H0–H7: storefront, demo layer and cabinet split; frontend-only worktree on port 8081 with a review loop |
+| `plan-voice.md` | design session | Voice input on local GigaAM as a separate module: contracts, steps V0–V6, prompts for two streams |
 | `solution.md`, `domain-model.md`, `schema.md` | design session | Solution, rules R1–R8, entities, tables |
 | `naming.md` | `naming` | Name candidates, scores, finalists, taglines, name origin |
 | `brand/` | `brand-identity` | Logo gallery and the chosen mark's rationale |

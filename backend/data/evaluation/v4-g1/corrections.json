@@ -1,0 +1,2233 @@
+{
+  "date": "2026-11-28",
+  "product_commit": "ee59c30f2471acb3548798e3cf2cabe1b339dd33",
+  "runtime": "needle-g1 Compose, Linux CPU, OMP=2, rules only",
+  "method": "smart evaluation route, one pass, rules only, entire intent and correction versus first G0 pass",
+  "before_sha256": "22f5fcaf04fa39b56b183c2880c900168948fd5c8c35025b56b8990d199ce4c6",
+  "feed_sha256": "8c51712d109c7fa09777bd343eca00a85fccaf01ec6eaff695eb2275d336bef0",
+  "legacy": [
+    {
+      "id": "organizer-01",
+      "intent": {
+        "normalized": "astra linux",
+        "vendor": "astralinux",
+        "family_id": 121231,
+        "category_id": 222320,
+        "attributes": [
+          "astra",
+          "linux"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "organizer-02",
+      "intent": {
+        "normalized": "microsoft office дом бизнес",
+        "vendor": "microsoft",
+        "family_id": 391338,
+        "category_id": 1145,
+        "attributes": [
+          "microsoft",
+          "office",
+          "для",
+          "дома",
+          "и",
+          "бизнеса",
+          "дом",
+          "бизнес"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "organizer-03",
+      "intent": {
+        "normalized": "kaspersky small office security",
+        "vendor": "kaspersky",
+        "family_id": 3761,
+        "category_id": 650,
+        "attributes": [
+          "kaspersky",
+          "small",
+          "office",
+          "security"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "organizer-04",
+      "intent": {
+        "normalized": "криптопро csp 5 0",
+        "vendor": "kripto-pro",
+        "family_id": 22268,
+        "category_id": 687,
+        "attributes": [
+          "крипто",
+          "про",
+          "csp",
+          "5",
+          "0",
+          "криптопро"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "organizer-05",
+      "intent": {
+        "normalized": "anydesk",
+        "vendor": "anydesk",
+        "family_id": 306539,
+        "category_id": 327030,
+        "attributes": [
+          "anydesk"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "organizer-06",
+      "intent": {
+        "normalized": "кибер бэкап",
+        "vendor": "cyberprotect",
+        "family_id": null,
+        "category_id": 1033,
+        "attributes": [
+          "кибер",
+          "бэкап"
+        ],
+        "confidence": 0.85,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "organizer-07",
+      "intent": {
+        "normalized": "сканер вс",
+        "vendor": "npo-echelon",
+        "family_id": 46421,
+        "category_id": 3656,
+        "attributes": [
+          "сканер",
+          "вс"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "organizer-08",
+      "intent": {
+        "normalized": "мтс",
+        "vendor": "webinar",
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "мтс"
+        ],
+        "confidence": 0.85,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "organizer-09",
+      "intent": {
+        "normalized": "maxpatrol",
+        "vendor": "positive-technologies",
+        "family_id": 437421,
+        "category_id": 650,
+        "attributes": [
+          "max",
+          "patrol",
+          "maxpatrol"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "organizer-10",
+      "intent": {
+        "normalized": "365",
+        "vendor": "microsoft",
+        "family_id": 165034,
+        "category_id": 1145,
+        "attributes": [
+          "365"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-01",
+      "intent": {
+        "normalized": "astra linux",
+        "vendor": "astralinux",
+        "family_id": 121231,
+        "category_id": 222320,
+        "attributes": [
+          "астра",
+          "линукс",
+          "astra",
+          "linux"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "astra linux",
+        "kind": "transliteration"
+      },
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-02",
+      "intent": {
+        "normalized": "astra linux специальный редакция",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "для",
+          "астры",
+          "линукс",
+          "специальная",
+          "редакция",
+          "astra",
+          "linux",
+          "специальный"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "для astra linux специальная редакция",
+        "kind": "transliteration"
+      },
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-03",
+      "intent": {
+        "normalized": "astra linux",
+        "vendor": "astralinux",
+        "family_id": 121231,
+        "category_id": 222320,
+        "attributes": [
+          "astra",
+          "linxu",
+          "linux"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "astra linux",
+        "kind": "spelling"
+      },
+      "decisions": [
+        {
+          "original": "linxu",
+          "proposed": "linux",
+          "kind": "spelling",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-04",
+      "intent": {
+        "normalized": "astra linux",
+        "vendor": "astralinux",
+        "family_id": 121231,
+        "category_id": 222320,
+        "attributes": [
+          "фыекф",
+          "дштгч",
+          "astra",
+          "linux"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "astra linux",
+        "kind": "layout"
+      },
+      "decisions": [
+        {
+          "original": "фыекф",
+          "proposed": "astra",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "дштгч",
+          "proposed": "linux",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-05",
+      "intent": {
+        "normalized": "astra linux special edition",
+        "vendor": "astralinux",
+        "family_id": 121231,
+        "category_id": 222320,
+        "attributes": [
+          "astra",
+          "linux",
+          "special",
+          "edition"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-06",
+      "intent": {
+        "normalized": "ald pro",
+        "vendor": "astralinux",
+        "family_id": 287015,
+        "category_id": 222320,
+        "attributes": [
+          "альд",
+          "про",
+          "альда",
+          "ald",
+          "pro"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "ald pro",
+        "kind": "transliteration"
+      },
+      "decisions": [
+        {
+          "original": "альда",
+          "proposed": "ald",
+          "kind": "transliteration",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "про",
+          "proposed": "pro",
+          "kind": "transliteration",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-07",
+      "intent": {
+        "normalized": "microsoft office 2024 дом бизнес",
+        "vendor": "microsoft",
+        "family_id": 391338,
+        "category_id": 1145,
+        "attributes": [
+          "майкрософт",
+          "офис",
+          "2024",
+          "дом",
+          "бизнес",
+          "microsoft",
+          "office"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "microsoft office 2024 дом бизнес",
+        "kind": "transliteration"
+      },
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-08",
+      "intent": {
+        "normalized": "microsoft office home business 2024",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "microsoft",
+          "office",
+          "home",
+          "and",
+          "business",
+          "2024"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-09",
+      "intent": {
+        "normalized": "microsoft office домашний бизнес 2024",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "микрософт",
+          "оффис",
+          "для",
+          "домашнего",
+          "бизнеса",
+          "2024",
+          "microsoft",
+          "office",
+          "домашний",
+          "бизнес"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "microsoft office для домашнего бизнеса 2024",
+        "kind": "transliteration"
+      },
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-10",
+      "intent": {
+        "normalized": "office 2024 дом учёба",
+        "vendor": "microsoft",
+        "family_id": 391335,
+        "category_id": 1145,
+        "attributes": [
+          "офис",
+          "2024",
+          "для",
+          "дома",
+          "и",
+          "учебы",
+          "office",
+          "дом",
+          "учёба"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "office 2024 для дома и учебы",
+        "kind": "transliteration"
+      },
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-11",
+      "intent": {
+        "normalized": "microsoft 365 семейный",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "майкрософт",
+          "365",
+          "семейный",
+          "microsoft"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "microsoft 365 семейный",
+        "kind": "transliteration"
+      },
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-12",
+      "intent": {
+        "normalized": "microsoft 365 personal",
+        "vendor": "microsoft",
+        "family_id": 283494,
+        "category_id": 1145,
+        "attributes": [
+          "microsoft",
+          "365",
+          "personal"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-13",
+      "intent": {
+        "normalized": "microsoft 365 семья",
+        "vendor": "microsoft",
+        "family_id": 165034,
+        "category_id": 1145,
+        "attributes": [
+          "vbrhjcjan",
+          "365",
+          "lkz",
+          "ctvmb",
+          "microsoft",
+          "семья"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "микрософт 365 для семьи",
+        "kind": "layout"
+      },
+      "decisions": [
+        {
+          "original": "vbrhjcjan",
+          "proposed": "микрософт",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "lkz",
+          "proposed": "для",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "ctvmb",
+          "proposed": "семьи",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-14",
+      "intent": {
+        "normalized": "small office security kaspersky",
+        "vendor": "kaspersky",
+        "family_id": 3761,
+        "category_id": 650,
+        "attributes": [
+          "ксос",
+          "касперского",
+          "small",
+          "office",
+          "security",
+          "kaspersky"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "small office security kaspersky",
+        "kind": "transliteration"
+      },
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-15",
+      "intent": {
+        "normalized": "kaspersky small office security",
+        "vendor": "kaspersky",
+        "family_id": 3761,
+        "category_id": 650,
+        "attributes": [
+          "kasperski",
+          "smal",
+          "office",
+          "securty",
+          "kaspersky",
+          "small",
+          "security"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "kaspersky small office security",
+        "kind": "spelling"
+      },
+      "decisions": [
+        {
+          "original": "kasperski",
+          "proposed": "kaspersky",
+          "kind": "spelling",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "smal",
+          "proposed": "small",
+          "kind": "spelling",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "securty",
+          "proposed": "security",
+          "kind": "spelling",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-16",
+      "intent": {
+        "normalized": "kaspersky small office security",
+        "vendor": "kaspersky",
+        "family_id": 3761,
+        "category_id": 650,
+        "attributes": [
+          "касперский",
+          "смолл",
+          "офис",
+          "секьюрити",
+          "kaspersky",
+          "small",
+          "office",
+          "security"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "kaspersky small office security",
+        "kind": "transliteration"
+      },
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-17",
+      "intent": {
+        "normalized": "kaspersky small office security",
+        "vendor": "kaspersky",
+        "family_id": 3761,
+        "category_id": 650,
+        "attributes": [
+          "rfcgthcrbq",
+          "cvjkk",
+          "jabc",
+          "ctrm",
+          "hbnb",
+          "kaspersky",
+          "small",
+          "office",
+          "security"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "касперский смолл офис секьюрити",
+        "kind": "layout"
+      },
+      "decisions": [
+        {
+          "original": "rfcgthcrbq",
+          "proposed": "касперский",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "cvjkk",
+          "proposed": "смолл",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "jabc",
+          "proposed": "офис",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "ctrm.hbnb",
+          "proposed": "секьюрити",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-18",
+      "intent": {
+        "normalized": "kaspersky endpoint security cloud",
+        "vendor": "kaspersky",
+        "family_id": 4052,
+        "category_id": 650,
+        "attributes": [
+          "kaspersky",
+          "endpoint",
+          "security",
+          "cloud"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-19",
+      "intent": {
+        "normalized": "криптопро csp 5",
+        "vendor": "kripto-pro",
+        "family_id": 22268,
+        "category_id": 687,
+        "attributes": [
+          "криптопро",
+          "цсп",
+          "5",
+          "csp"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "криптопро csp 5",
+        "kind": "transliteration"
+      },
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-20",
+      "intent": {
+        "normalized": "криптопро сп 5 0",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "крипто",
+          "про",
+          "сп",
+          "5",
+          "0",
+          "криптопро"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-21",
+      "intent": {
+        "normalized": "криптопро csp 5 0",
+        "vendor": "kripto-pro",
+        "family_id": 22268,
+        "category_id": 687,
+        "attributes": [
+          "rhbgnj",
+          "ghj",
+          "csp",
+          "5",
+          "0",
+          "криптопро"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "крипто про csp 5.0",
+        "kind": "layout"
+      },
+      "decisions": [
+        {
+          "original": "rhbgnj",
+          "proposed": "крипто",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "ghj",
+          "proposed": "про",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-22",
+      "intent": {
+        "normalized": "криптопро csp 5 0",
+        "vendor": "kripto-pro",
+        "family_id": 22268,
+        "category_id": 687,
+        "attributes": [
+          "cryptopro",
+          "csp",
+          "5",
+          "0",
+          "криптопро"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "криптопро csp 5 0",
+        "kind": "transliteration"
+      },
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-23",
+      "intent": {
+        "normalized": "криптопро jcp 2 0",
+        "vendor": "kripto-pro",
+        "family_id": 22211,
+        "category_id": 687,
+        "attributes": [
+          "криптопро",
+          "jcp",
+          "2",
+          "0"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-24",
+      "intent": {
+        "normalized": "криптопро csp tls",
+        "vendor": "kripto-pro",
+        "family_id": 385280,
+        "category_id": 687,
+        "attributes": [
+          "криптопро",
+          "csp",
+          "tls"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-25",
+      "intent": {
+        "normalized": "anydesk",
+        "vendor": "anydesk",
+        "family_id": 306539,
+        "category_id": 327030,
+        "attributes": [
+          "энидеск",
+          "anydesk"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "anydesk",
+        "kind": "transliteration"
+      },
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-26",
+      "intent": {
+        "normalized": "anydesk",
+        "vendor": "anydesk",
+        "family_id": 306539,
+        "category_id": 327030,
+        "attributes": [
+          "anydsek",
+          "anydesk"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "anydesk",
+        "kind": "spelling"
+      },
+      "decisions": [
+        {
+          "original": "anydsek",
+          "proposed": "anydesk",
+          "kind": "spelling",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-27",
+      "intent": {
+        "normalized": "anydesk",
+        "vendor": "anydesk",
+        "family_id": 306539,
+        "category_id": 327030,
+        "attributes": [
+          "any",
+          "desk",
+          "anydesk"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-28",
+      "intent": {
+        "normalized": "anydesk",
+        "vendor": "anydesk",
+        "family_id": 306539,
+        "category_id": 327030,
+        "attributes": [
+          "фтнвуыл",
+          "фтнвуыть",
+          "anydesk"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "anydesk",
+        "kind": "layout"
+      },
+      "decisions": [
+        {
+          "original": "фтнвуыл",
+          "proposed": "anydesk",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-29",
+      "intent": {
+        "normalized": "кибер бэкап",
+        "vendor": "cyberprotect",
+        "family_id": null,
+        "category_id": 1033,
+        "attributes": [
+          "кибербэкап",
+          "кибер",
+          "бэкап"
+        ],
+        "confidence": 0.85,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-30",
+      "intent": {
+        "normalized": "кибер бэкап",
+        "vendor": "cyberprotect",
+        "family_id": null,
+        "category_id": 1033,
+        "attributes": [
+          "кибер",
+          "бекап",
+          "бэкап"
+        ],
+        "confidence": 0.85,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-31",
+      "intent": {
+        "normalized": "резервный копирование киберпротект",
+        "vendor": "cyberprotect",
+        "family_id": null,
+        "category_id": 1033,
+        "attributes": [
+          "резервное",
+          "копирование",
+          "от",
+          "киберпротекта",
+          "резервный",
+          "киберпротект"
+        ],
+        "confidence": 0.85,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-32",
+      "intent": {
+        "normalized": "кибер бэкап облачный",
+        "vendor": "cyberprotect",
+        "family_id": 442025,
+        "category_id": 1033,
+        "attributes": [
+          "кибер",
+          "бэкап",
+          "облачный"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-33",
+      "intent": {
+        "normalized": "кибер бэкап расширёнок",
+        "vendor": null,
+        "family_id": null,
+        "category_id": 1033,
+        "attributes": [
+          "кибер",
+          "бэкап",
+          "расширенка",
+          "расширёнок"
+        ],
+        "confidence": 0.85,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-34",
+      "intent": {
+        "normalized": "сканер вс эшелон",
+        "vendor": "npo-echelon",
+        "family_id": 46421,
+        "category_id": 3656,
+        "attributes": [
+          "сканера",
+          "вс",
+          "от",
+          "эшелона",
+          "сканер",
+          "эшелон"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-35",
+      "intent": {
+        "normalized": "сканер vs",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "skaner",
+          "vs",
+          "сканер"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "сканер vs",
+        "kind": "transliteration"
+      },
+      "decisions": [
+        {
+          "original": "skaner",
+          "proposed": "сканер",
+          "kind": "transliteration",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-36",
+      "intent": {
+        "normalized": "сканер вc",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "сканер",
+          "вc"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-37",
+      "intent": {
+        "normalized": "сканер вс",
+        "vendor": "npo-echelon",
+        "family_id": 46421,
+        "category_id": 3656,
+        "attributes": [
+          "crfyth",
+          "dc",
+          "сканер",
+          "вс"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "сканер вс",
+        "kind": "layout"
+      },
+      "decisions": [
+        {
+          "original": "crfyth",
+          "proposed": "сканер",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "dc",
+          "proposed": "вс",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-38",
+      "intent": {
+        "normalized": "эшелон рубикон",
+        "vendor": "npo-echelon",
+        "family_id": 46451,
+        "category_id": 687,
+        "attributes": [
+          "эшелон",
+          "рубикон"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-39",
+      "intent": {
+        "normalized": "мтс линк видеовстреча",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "мтс",
+          "линк",
+          "для",
+          "видеовстреч",
+          "видеовстреча"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-40",
+      "intent": {
+        "normalized": "мтс линк",
+        "vendor": "webinar",
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "vnc",
+          "kbyr",
+          "мтс",
+          "линк"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "мтс линк",
+        "kind": "layout"
+      },
+      "decisions": [
+        {
+          "original": "vnc",
+          "proposed": "мтс",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "kbyr",
+          "proposed": "линк",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-41",
+      "intent": {
+        "normalized": "эмтээс линк",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "эмтээс",
+          "линк"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-42",
+      "intent": {
+        "normalized": "мтс линк optimum 30",
+        "vendor": "webinar",
+        "family_id": 414326,
+        "category_id": 7388,
+        "attributes": [
+          "мтс",
+          "линк",
+          "оптимум",
+          "30",
+          "optimum"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "мтс линк optimum 30",
+        "kind": "transliteration"
+      },
+      "decisions": [
+        {
+          "original": "оптимум",
+          "proposed": "optimum",
+          "kind": "transliteration",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-43",
+      "intent": {
+        "normalized": "мтс линк про",
+        "vendor": "webinar",
+        "family_id": 447243,
+        "category_id": 7388,
+        "attributes": [
+          "мтс",
+          "линк",
+          "про"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-44",
+      "intent": {
+        "normalized": "maxpatrol епп",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "макс",
+          "патрол",
+          "епп",
+          "maxpatrol"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-45",
+      "intent": {
+        "normalized": "maxpatrol endpoint protection",
+        "vendor": "positive-technologies",
+        "family_id": 437421,
+        "category_id": 650,
+        "attributes": [
+          "maxpatroll",
+          "endpoint",
+          "protection",
+          "maxpatrol"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "maxpatrol endpoint protection",
+        "kind": "spelling"
+      },
+      "decisions": [
+        {
+          "original": "maxpatroll",
+          "proposed": "maxpatrol",
+          "kind": "spelling",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-46",
+      "intent": {
+        "normalized": "maxpatrol endpoint protection platform",
+        "vendor": "positive-technologies",
+        "family_id": 437421,
+        "category_id": 650,
+        "attributes": [
+          "ьфчзфекщд",
+          "узз",
+          "maxpatrol",
+          "endpoint",
+          "protection",
+          "platform"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "maxpatrol epp",
+        "kind": "layout"
+      },
+      "decisions": [
+        {
+          "original": "ьфчзфекщд",
+          "proposed": "maxpatrol",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        },
+        {
+          "original": "узз",
+          "proposed": "epp",
+          "kind": "layout",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ],
+      "equal": true
+    },
+    {
+      "id": "variant-47",
+      "intent": {
+        "normalized": "maxpatrol endpoint protection platform",
+        "vendor": "positive-technologies",
+        "family_id": 437421,
+        "category_id": 650,
+        "attributes": [
+          "maxpatrol",
+          "endpoint",
+          "protection",
+          "platform"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "variant-48",
+      "intent": {
+        "normalized": "позитив xspider про",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "позитив",
+          "xspider",
+          "про"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "edge-01",
+      "intent": {
+        "normalized": "adobe photoshop лунный серия 2099",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "adobe",
+          "photoshop",
+          "лунная",
+          "серия",
+          "2099",
+          "лунный"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "edge-02",
+      "intent": {
+        "normalized": "astra linux special edition 99 99",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "astra",
+          "linux",
+          "special",
+          "edition",
+          "99"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "edge-03",
+      "intent": {
+        "normalized": "kaspersky hyperoffice lunar 729q",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "kaspersky",
+          "hyperoffice",
+          "lunar",
+          "729q"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "edge-04",
+      "intent": {
+        "normalized": "мтс линк платиновый квантовый 741",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "мтс",
+          "линк",
+          "платиновый",
+          "квантовый",
+          "741"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "edge-05",
+      "intent": {
+        "normalized": "сервер",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "сервер"
+        ],
+        "confidence": 0.65,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    },
+    {
+      "id": "edge-06",
+      "intent": {
+        "normalized": "облако",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "облако"
+        ],
+        "confidence": 0.65,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [],
+      "equal": true
+    }
+  ],
+  "diagnostics": {
+    "P03": {
+      "intent": {
+        "normalized": "бухгалтерия микропредприятие",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "бухгалтерия",
+          "микропредприятия",
+          "микропредприятие"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [
+        {
+          "original": "бухгалтерия",
+          "proposed": ",e[ufknthbz",
+          "kind": "layout",
+          "accepted": false,
+          "reason": "known_word"
+        },
+        {
+          "original": "бухгалтерия",
+          "proposed": "бухгалтер",
+          "kind": "spelling",
+          "accepted": false,
+          "reason": "known_word"
+        }
+      ]
+    },
+    "P05": {
+      "intent": {
+        "normalized": "почта небольшой фирма",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "почта",
+          "для",
+          "небольшой",
+          "фирмы",
+          "фирма"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [
+        {
+          "original": "почта",
+          "proposed": "почва",
+          "kind": "spelling",
+          "accepted": false,
+          "reason": "known_word"
+        }
+      ]
+    },
+    "P25": {
+      "intent": {
+        "normalized": "стоечный сервер филиал",
+        "vendor": null,
+        "family_id": null,
+        "category_id": null,
+        "attributes": [
+          "стоечный",
+          "сервер",
+          "в",
+          "филиал"
+        ],
+        "confidence": 0.35,
+        "constraints": {
+          "purchase": [],
+          "capacity": []
+        }
+      },
+      "corrected_query": null,
+      "decisions": [
+        {
+          "original": "в",
+          "proposed": "d",
+          "kind": "layout",
+          "accepted": false,
+          "reason": "known_word"
+        },
+        {
+          "original": "филиал",
+          "proposed": "abkbfk",
+          "kind": "layout",
+          "accepted": false,
+          "reason": "known_word"
+        }
+      ]
+    },
+    "P29": {
+      "intent": {
+        "normalized": "kaspersky endpoint",
+        "vendor": "kaspersky",
+        "family_id": 4052,
+        "category_id": 650,
+        "attributes": [
+          "касперсикй",
+          "endpoint",
+          "касперсикть",
+          "kaspersky"
+        ],
+        "confidence": 0.98,
+        "constraints": {
+          "purchase": [
+            {
+              "mode": "new",
+              "source": null
+            }
+          ],
+          "capacity": []
+        }
+      },
+      "corrected_query": {
+        "text": "kaspersky endpoint",
+        "kind": "transliteration"
+      },
+      "decisions": [
+        {
+          "original": "касперсикть",
+          "proposed": "kaspersky",
+          "kind": "transliteration",
+          "accepted": true,
+          "reason": "catalog_evidence"
+        }
+      ]
+    }
+  }
+}

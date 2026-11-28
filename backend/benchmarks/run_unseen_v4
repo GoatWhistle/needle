@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+import argparse
+import asyncio
+import json
+import os
+from collections import Counter
+from datetime import UTC, datetime
+from hashlib import sha256
+from pathlib import Path
+from random import Random
+from typing import cast
+from uuid import uuid4
+
+import httpx
+from sku_pair import load_suite, observe
+from v4_http import legacy_score, request_search, summarize
+from v4_scoring import score_search, validate_labels, write_run
+
+from app.domain.inference import JsonSchema
+from app.search_runtime import open_search
+
+BENCHMARKS = Path(__file__).resolve().parent
+SUITES = {
+    "discovery": "eval-set-unseen-v4.json",
+    "vendor": "eval-set-supplement-v4.json",
+    "vendorless": "eval-set-supplement-v4.json",
+    "original": "eval-set-v1.json",
+    "tasks": "eval-set-tasks-v1.json",
+    "sku": "sku-contract-v1.json",
+}
+CONTROLS = {"P01", "P05", "P14"}
+BLIND_STRATA = {
+    name: 8 for name in ("category", "task", "brand_typo", "replacement", "purchase_availability")
+}
+EXPECTED = {
+    "discovery": 46,
+    "blind": 40,
+    "vendor": 30,
+    "vendorless": 20,
+    "original": 64,
+    "tasks": 24,
+    "sku": 18,
+}
+LEGACY = ("original", "tasks", "sku")
+SUPPLEMENT = ("vendor", "vendorless")
+WARM_UP = "подобрать оборудование для переговорной зоны"
+
+
+def source(path: Path) -> JsonSchema:
+    return cast(JsonSchema, json.loads(path.read_text()))
+
+
+def digest(path: Path) -> str:
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def prototype_queries(node: object) -> list[str]:
+    if isinstance(node, dict):
+        own = [value for key, value in node.items() if key == "q" and isinstance(value, str)]
+        return own + [query for value in node.values() for query in prototype_queries(value)]
+    if isinstance(node, list):
+        return [query for value in node for query in prototype_queries(value)]
+    return []
+
+
+def label_path(suite: str, blind_path: Path | None) -> Path:
+    if suite != "blind":
+        return BENCHMARKS / SUITES[suite]
+    if blind_path is None:
+        raise ValueError("The blind suite requires an explicit private label file.")
+    return blind_path
+
+
+def load_labels(
+    suite: str, prototype_path: Path, blind_path: Path | None = None
+) -> list[JsonSchema]:
+    document = source(label_path(suite, blind_path))
+    if suite in LEGACY:
+        labels = cast(list[JsonSchema], document["cases"])
+    else:
+        previous = [
+            row["query"]
+            for existing in LEGACY
+            for row in source(BENCHMARKS / SUITES[existing])["cases"]
+        ]
+        previous.extend(prototype_queries(source(prototype_path)))
+        if suite != "discovery":
+            previous.extend(row["query"] for row in load_labels("discovery", prototype_path))
+        if suite == "blind":
+            for cohort in SUPPLEMENT:
+                previous.extend(row["query"] for row in load_labels(cohort, prototype_path))
+        labels = validate_labels(document, previous)
+        if suite == "blind" and Counter(row["stratum"] for row in labels) != BLIND_STRATA:
+            raise ValueError("Blind set must have eight cases in each of its five strata")
+        if suite in SUPPLEMENT:
+            if Counter(row["stratum"] for row in labels) != {
+                cohort: EXPECTED[cohort] for cohort in SUPPLEMENT
+            }:
+                raise ValueError("Invalid supplement cohort counts")
+            labels = [row for row in labels if row["stratum"] == suite]
+    if len(labels) != EXPECTED[suite]:
+        raise ValueError(f"Unexpected case count for {suite}: {len(labels)}")
+    return labels
+
+
+def shuffled(labels: list[JsonSchema]) -> list[JsonSchema]:
+    return Random(1729).sample(labels, k=len(labels))
+
+
+def collect_http(args: argparse.Namespace, labels: list[JsonSchema]) -> list[JsonSchema]:
+    rows: dict[str, JsonSchema] = {
+        row["id"]: {"id": row["id"], "stratum": row["stratum"], "passes": []} for row in labels
+    }
+    scorer = legacy_score if args.suite in LEGACY else score_search
+    order = shuffled(labels)
+    with httpx.Client(base_url=args.api.rstrip("/") + "/", timeout=90) as client:
+        if (
+            args.mode == "live"
+            and client.get("model-status").raise_for_status().json()["mode"] != "live"
+        ):
+            raise ValueError("The stand has no live model")
+        request_search(
+            client, {"id": "warm-up", "query": WARM_UP}, pass_index=0, suite=args.suite, live=False
+        )
+        for pass_index in range(1 if args.mode == "live" else 3):
+            for label in order:
+                sample = request_search(
+                    client, label, pass_index=pass_index, suite=args.suite, live=args.mode == "live"
+                )
+                row = rows[label["id"]]
+                row["passes"].append(sample)
+                if pass_index == 0:
+                    row["score"] = scorer(label, sample["response"])
+    return list(rows.values())
+
+
+async def collect_sku(labels: list[JsonSchema]) -> list[JsonSchema]:
+    rows: dict[str, JsonSchema] = {row["id"]: {"id": row["id"], "passes": []} for row in labels}
+    order = shuffled(load_suite("contract"))
+    async with open_search(os.environ["DATABASE_URL"]) as runtime:
+        if runtime is None:
+            raise RuntimeError("Seed the database before running the SKU contract")
+        await runtime.engine.execute(WARM_UP, uuid4(), log=False, use_model=False)
+        for _ in range(3):
+            for label in order:
+                response = await observe(runtime.engine, label, None, 0)
+                rows[label["id"]]["passes"].append(
+                    {
+                        "client_ms": response["elapsed_ms"],
+                        "response": response,
+                    }
+                )
+    for row in rows.values():
+        response = row["passes"][0]["response"]
+        row["score"] = {"first_correct": response["target_at_1"], "priced_matches": 0}
+    return list(rows.values())
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Capture the frozen v4 search observations.")
+    parser.add_argument("--suite", choices=EXPECTED, required=True)
+    parser.add_argument("--mode", choices=("rules", "live"), default="rules")
+    parser.add_argument("--api", default="http://127.0.0.1:8080/api/v1/")
+    parser.add_argument("--metadata", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--prototype", type=Path, required=True)
+    parser.add_argument("--blind-labels", type=Path)
+    args = parser.parse_args()
+    if args.output.exists():
+        parser.error("Output already exists. Choose a new run path.")
+    if args.mode == "live" and args.suite != "discovery":
+        parser.error("Live mode is bounded to discovery controls P01, P05 and P14.")
+    if (args.suite == "blind") != (args.blind_labels is not None):
+        parser.error("Only the blind suite requires --blind-labels.")
+    metadata = source(args.metadata)
+    for key in (
+        "commit",
+        "image",
+        "feed_sha256",
+        "embeddings_sha256",
+        "schema_sha256",
+        "configured_model",
+        "cache_namespace",
+        "threads",
+        "profile",
+    ):
+        if key not in metadata:
+            parser.error(f"Run metadata is missing {key}")
+    labels = load_labels(args.suite, args.prototype, args.blind_labels)
+    if args.mode == "live":
+        labels = [row for row in labels if row["id"] in CONTROLS]
+        if len(labels) != len(CONTROLS):
+            parser.error("Missing a frozen live control.")
+    start = datetime.now(UTC)
+    cases = asyncio.run(collect_sku(labels)) if args.suite == "sku" else collect_http(args, labels)
+    write_run(
+        args.output,
+        {
+            "suite": args.suite,
+            "mode": args.mode,
+            "date": start.date().isoformat(),
+            "started_at": start.isoformat(),
+            "finished_at": datetime.now(UTC).isoformat(),
+            "sample_sha256": digest(label_path(args.suite, args.blind_labels)),
+            "cohort_sha256": sha256(
+                json.dumps(labels, ensure_ascii=False, sort_keys=True).encode()
+            ).hexdigest(),
+            "warm_up": WARM_UP,
+            "pass_order": [row["id"] for row in shuffled(labels)],
+            "metadata": metadata,
+            "summary": summarize(cases),
+            "cases": cases,
+        },
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

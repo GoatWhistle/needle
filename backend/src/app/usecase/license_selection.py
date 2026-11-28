@@ -2,6 +2,8 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 
 from app.domain.catalog import available
+from app.domain.category_offer import offer_serves_scope
+from app.domain.category_scope import ScopeMatch
 from app.domain.license_constraints import (
     CheckState,
     ConstraintCheck,
@@ -31,12 +33,22 @@ async def license_groups(
     primary_id: int | None,
     trace: Trace,
     diagnostics: bool,
+    scopes: tuple[ScopeMatch, ...] = (),
 ) -> tuple[list[Group], list[Block]]:
     catalog = display.catalog
     pools = [group.candidates or group.families for group in planned]
     ids = dict.fromkeys(candidate.id for pool in pools for candidate in pool)
     software = [id_ for id_ in ids if catalog.families[id_].product_type == "software"]
-    verified, unknown, counts = await _check_positions(view, software, constraints)
+    scope_offers: dict[int, list[tuple[ScopeMatch, set[str]]]] = defaultdict(list)
+    for match in scopes:
+        scope = next((s for s in catalog.scopes if s.id == match.id), None)
+        if scope:
+            roles: dict[int, set[str]] = defaultdict(set)
+            for cap in scope.capabilities:
+                roles[cap.family_id].add(cap.role)
+            for fid, family_roles in roles.items():
+                scope_offers[fid].append((match, family_roles))
+    verified, unknown, counts = await _check_positions(view, software, constraints, scope_offers)
     selected = []
     for group, pool in zip(planned, pools, strict=True):
         checked = any(candidate.id in software for candidate in pool) or constraints.explicit
@@ -116,12 +128,19 @@ async def _check_positions(
     view: CatalogView,
     ids: list[int],
     constraints: LicenseConstraints,
+    scopes: dict[int, list[tuple[ScopeMatch, set[str]]]],
 ) -> tuple[dict[int, Checks], dict[int, Checks], Counter[str]]:
     verified: dict[int, Checks] = defaultdict(dict)
     unknown: dict[int, Checks] = defaultdict(dict)
     counts: Counter[str] = Counter()
     requirements = constraints.for_software()
     for offer in await view.license_offers(ids) if ids else ():
+        scoped = scopes.get(offer.family_id, [])
+        if scoped and not any(
+            offer_serves_scope(match, offer.name, roles) for match, roles in scoped
+        ):
+            counts["scope_mismatch"] += 1
+            continue
         checks = check_license(requirements, offer.name, offer.attributes)
         states = {check.state for check in checks}
         state: CheckState = (

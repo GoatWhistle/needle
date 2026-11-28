@@ -60,16 +60,25 @@ export function recordClick(searchId: string, familyId: number) {
   )
 }
 
+export function previewSearch(
+  query: string,
+  customerId: number | null,
+  signal: AbortSignal,
+  engine: "smart" | "baseline" = "smart",
+) {
+  return unwrap(
+    api.POST("/api/v1/evaluation/search", {
+      body: { query, customer_id: customerId, engine, use_model: false, literal: false },
+      signal,
+    }),
+  )
+}
+
 export async function compareSearch(query: string, customerId: number | null, signal: AbortSignal) {
-  function evaluate(engine: "smart" | "baseline") {
-    return unwrap(
-      api.POST("/api/v1/evaluation/search", {
-        body: { query, customer_id: customerId, engine, use_model: false, literal: false },
-        signal,
-      }),
-    )
-  }
-  const [baseline, smart] = await Promise.all([evaluate("baseline"), evaluate("smart")])
+  const [baseline, smart] = await Promise.all([
+    previewSearch(query, customerId, signal, "baseline"),
+    previewSearch(query, customerId, signal),
+  ])
   return { baseline, smart }
 }
 

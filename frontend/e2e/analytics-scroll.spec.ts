@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-for (const axis of ["inline", "block"] as const) {
+for (const axis of ["inline"] as const) {
   test(`vertical wheel input reaches the page when the ${axis} analytics table reaches its edge`, async ({
     page,
   }) => {

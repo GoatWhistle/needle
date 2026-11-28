@@ -1,0 +1,372 @@
+{
+  "sample_sha256": "af0ebfa56f22fba14777cd348028cae9cbada5fc8aad999289e50524ba101ebb",
+  "cases": [
+    {
+      "id": "P01",
+      "query": "антивирус сотрудникам филиала",
+      "model_calls": 0,
+      "scopes": [
+        {
+          "id": "endpoint",
+          "role": null,
+          "source_family_id": null,
+          "origin_filter": null,
+          "evidence": "антивирус",
+          "vendor": null,
+          "missing_name": null,
+          "eligible_count": 5,
+          "retrieved_count": 4,
+          "injected_count": 1,
+          "scope_excluded": 86
+        }
+      ],
+      "absence": null,
+      "first": "Dr.Web Desktop Security Suite",
+      "products": [
+        [
+          4069,
+          5317,
+          "exact"
+        ],
+        [
+          3761,
+          503607,
+          "exact"
+        ],
+        [
+          325675,
+          398852,
+          "exact"
+        ],
+        [
+          329406,
+          536301,
+          "exact"
+        ]
+      ]
+    },
+    {
+      "id": "P02",
+      "query": "офисный пакет в отдел снабжения",
+      "model_calls": 0,
+      "scopes": [
+        {
+          "id": "office",
+          "role": null,
+          "source_family_id": null,
+          "origin_filter": null,
+          "evidence": "офисный пакет",
+          "vendor": null,
+          "missing_name": null,
+          "eligible_count": 10,
+          "retrieved_count": 5,
+          "injected_count": 5,
+          "scope_excluded": 67
+        }
+      ],
+      "absence": null,
+      "first": "Microsoft Office 2024 для дома и учёбы",
+      "products": [
+        [
+          391335,
+          473568,
+          "exact"
+        ],
+        [
+          316177,
+          500739,
+          "exact"
+        ],
+        [
+          422091,
+          500704,
+          "exact"
+        ],
+        [
+          391338,
+          473582,
+          "exact"
+        ]
+      ]
+    },
+    {
+      "id": "P03",
+      "query": "бухгалтерия микропредприятия",
+      "model_calls": 0,
+      "scopes": [
+        {
+          "id": "accounting",
+          "role": null,
+          "source_family_id": null,
+          "origin_filter": null,
+          "evidence": "бухгалтерия",
+          "vendor": null,
+          "missing_name": null,
+          "eligible_count": 0,
+          "retrieved_count": 0,
+          "injected_count": 0,
+          "scope_excluded": 44
+        }
+      ],
+      "absence": {
+        "kind": "unavailable",
+        "reason": "no_verified_offer_in_scope",
+        "scope": "accounting",
+        "name": null
+      },
+      "first": null,
+      "products": []
+    },
+    {
+      "id": "P04",
+      "query": "впн между филиалами",
+      "model_calls": 0,
+      "scopes": [
+        {
+          "id": "vpn",
+          "role": null,
+          "source_family_id": null,
+          "origin_filter": null,
+          "evidence": "впн",
+          "vendor": null,
+          "missing_name": null,
+          "eligible_count": 2,
+          "retrieved_count": 0,
+          "injected_count": 2,
+          "scope_excluded": 68
+        }
+      ],
+      "absence": null,
+      "first": "Программный комплекс «LirVPN»",
+      "products": [
+        [
+          61018,
+          116020,
+          "exact"
+        ],
+        [
+          52577,
+          446453,
+          "exact"
+        ]
+      ]
+    },
+    {
+      "id": "P05",
+      "query": "почта для небольшой фирмы",
+      "model_calls": 0,
+      "scopes": [
+        {
+          "id": "mail",
+          "role": null,
+          "source_family_id": null,
+          "origin_filter": null,
+          "evidence": "почта",
+          "vendor": null,
+          "missing_name": null,
+          "eligible_count": 9,
+          "retrieved_count": 4,
+          "injected_count": 5,
+          "scope_excluded": 54
+        }
+      ],
+      "absence": null,
+      "first": "Яндекс 360 для бизнеса. Тариф Минимальный",
+      "products": [
+        [
+          422088,
+          500702,
+          "exact"
+        ],
+        [
+          394683,
+          477660,
+          "exact"
+        ],
+        [
+          65933,
+          541215,
+          "exact"
+        ],
+        [
+          354934,
+          527086,
+          "exact"
+        ]
+      ]
+    },
+    {
+      "id": "P06",
+      "query": "корпоративные почтовые ящики",
+      "model_calls": 0,
+      "scopes": [
+        {
+          "id": "mail",
+          "role": null,
+          "source_family_id": null,
+          "origin_filter": null,
+          "evidence": "почтовый ящик",
+          "vendor": null,
+          "missing_name": null,
+          "eligible_count": 9,
+          "retrieved_count": 5,
+          "injected_count": 4,
+          "scope_excluded": 88
+        }
+      ],
+      "absence": null,
+      "first": "Почтовый сервер Tegu",
+      "products": [
+        [
+          354934,
+          527086,
+          "exact"
+        ],
+        [
+          316177,
+          500699,
+          "exact"
+        ],
+        [
+          422088,
+          500702,
+          "exact"
+        ],
+        [
+          445421,
+          538576,
+          "exact"
+        ]
+      ]
+    },
+    {
+      "id": "P17",
+      "query": "программа для бухучета предпринимателя",
+      "model_calls": 0,
+      "scopes": [
+        {
+          "id": "accounting",
+          "role": null,
+          "source_family_id": null,
+          "origin_filter": null,
+          "evidence": "бухгалтерский учёт",
+          "vendor": null,
+          "missing_name": null,
+          "eligible_count": 0,
+          "retrieved_count": 0,
+          "injected_count": 0,
+          "scope_excluded": 54
+        }
+      ],
+      "absence": {
+        "kind": "unavailable",
+        "reason": "no_verified_offer_in_scope",
+        "scope": "accounting",
+        "name": null
+      },
+      "first": null,
+      "products": []
+    },
+    {
+      "id": "P28",
+      "query": "принтер лазерный в канцелярию",
+      "model_calls": 0,
+      "scopes": [
+        {
+          "id": "laser_printer",
+          "role": null,
+          "source_family_id": null,
+          "origin_filter": null,
+          "evidence": "laser",
+          "vendor": null,
+          "missing_name": null,
+          "eligible_count": 127,
+          "retrieved_count": 15,
+          "injected_count": 112,
+          "scope_excluded": 68
+        }
+      ],
+      "absence": null,
+      "first": "Принтер лазерный Canon i-Sensys LBP122dw (5620C001AA) A4 Duplex WiFi черный",
+      "products": [
+        [
+          -493292,
+          493292,
+          "exact"
+        ],
+        [
+          -513980,
+          513980,
+          "exact"
+        ],
+        [
+          -527846,
+          527846,
+          "exact"
+        ],
+        [
+          -526412,
+          526412,
+          "exact"
+        ]
+      ]
+    },
+    {
+      "id": "P30",
+      "query": "dr web для рабочих компьютеров",
+      "model_calls": 0,
+      "scopes": [
+        {
+          "id": "endpoint",
+          "role": "workstation",
+          "source_family_id": null,
+          "origin_filter": null,
+          "evidence": "workstation",
+          "vendor": "drweb",
+          "missing_name": null,
+          "eligible_count": 1,
+          "retrieved_count": 1,
+          "injected_count": 0,
+          "scope_excluded": 86
+        }
+      ],
+      "absence": null,
+      "first": "Dr.Web Desktop Security Suite",
+      "products": [
+        [
+          4069,
+          5317,
+          "exact"
+        ]
+      ]
+    },
+    {
+      "id": "P38",
+      "query": "zoom видеовстречи коллегам",
+      "model_calls": 0,
+      "scopes": [
+        {
+          "id": "meetings",
+          "role": null,
+          "source_family_id": null,
+          "origin_filter": null,
+          "evidence": "видеовстреча",
+          "vendor": null,
+          "missing_name": "zoom",
+          "eligible_count": 0,
+          "retrieved_count": 0,
+          "injected_count": 0,
+          "scope_excluded": 52
+        }
+      ],
+      "absence": {
+        "kind": "absent",
+        "reason": "named_product_outside_scope",
+        "scope": "meetings",
+        "name": "zoom"
+      },
+      "first": null,
+      "products": []
+    }
+  ]
+}

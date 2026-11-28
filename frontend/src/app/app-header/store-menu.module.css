@@ -1,0 +1,72 @@
+.menu {
+  position: relative;
+  justify-self: end;
+}
+.panel {
+  composes: anchoredPopup from "../../shared/styles/compose.module.css";
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-4));
+  inset-inline-end: 0;
+  z-index: var(--layer-popover);
+  inline-size: min(var(--panel-min), calc(100vw - 2 * var(--space-12)));
+  box-shadow: var(--shadow-float);
+  border-radius: var(--radius-md);
+  transform-origin: top right;
+}
+.menu[data-instant="true"] .trigger:active {
+  scale: 1;
+}
+.menu .trigger[aria-expanded="true"] {
+  background-color: var(--surface-sunken);
+}
+.body {
+  max-block-size: calc(100dvh - var(--header-height) - var(--space-16));
+}
+.narrowLinks {
+  display: none;
+}
+.link {
+  composes: sectionLink from "../../shared/styles/compose.module.css";
+  padding-inline: 0;
+  color: var(--text-primary);
+}
+.preferences {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.preferences button {
+  min-inline-size: var(--target-min);
+  min-block-size: var(--target-min);
+  font-size: var(--font-size-caption);
+}
+.demo {
+  display: grid;
+  gap: var(--space-12);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+  padding-block-start: var(--space-12);
+}
+.demoControls {
+  display: grid;
+  gap: var(--space-12);
+  justify-items: start;
+}
+@media (max-width: 47.99rem) {
+  .narrowLinks {
+    display: grid;
+    border-block-end: var(--hairline) solid var(--border-subtle);
+  }
+  .menu .trigger {
+    min-inline-size: var(--target-min);
+    min-block-size: var(--target-min);
+    padding: 0;
+  }
+  .trigger > span > span {
+    display: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--text-accent);
+  }
+}

@@ -1,37 +1,41 @@
 .results {
   display: grid;
-  gap: var(--space-20);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .results[data-reveal="true"] {
-    animation: var(--motion-response-in);
-  }
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
 }
 .heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-16);
+  display: flex;
+  flex-wrap: wrap;
   align-items: start;
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-16);
   overflow-wrap: anywhere;
 }
-.heading > :last-child {
-  justify-self: end;
-  max-inline-size: 100%;
+.summary {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
 }
-.heading h2 {
-  font-size: var(--font-size-heading);
+.summary h2 {
+  font-size: var(--font-size-heading-lg);
   letter-spacing: var(--tracking-heading);
 }
-.heading p,
+.summary > p,
 .shortfall {
   color: var(--text-secondary);
   font-size: var(--font-size-label);
 }
-
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
 .section {
   display: grid;
-  gap: var(--space-12);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .section h2,
 .clarify h3 {
@@ -48,40 +52,19 @@
   padding-block: var(--space-12);
   border-block: var(--hairline) solid var(--border-subtle);
 }
-@media (max-width: 48rem) {
-  .heading {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .heading > :last-child {
-    justify-self: start;
-  }
-}
-
 .list {
   display: grid;
   min-inline-size: 0;
   border-block-start: var(--hairline) solid var(--border-control);
+  list-style: none;
 }
-.columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(10rem, 0.55fr);
-  column-gap: var(--space-24);
-  padding-inline: var(--space-12);
+.unverified {
+  min-inline-size: 0;
+  border-block-end: var(--hairline) solid var(--border-subtle);
 }
-.legend {
-  composes: columns;
-  padding-block: var(--space-8);
-  color: var(--text-secondary);
-  font-size: var(--font-size-caption);
-  background-color: var(--surface-sunken);
-}
-@media (max-width: 47.99rem) {
-  .legend {
-    display: none;
+@media (prefers-reduced-motion: no-preference) {
+  .results[data-reveal="true"] .list > li {
+    animation: var(--motion-response-in);
+    animation-delay: calc(var(--i) * var(--stagger));
   }
-}
-.correction {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-12);
 }

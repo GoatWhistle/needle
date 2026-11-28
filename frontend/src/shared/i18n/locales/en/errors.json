@@ -11,7 +11,15 @@
   },
   "api": {
     "server_unavailable": "The server is unavailable right now. Try again in a minute.",
-    "network_unavailable": "No connection to the server. Check the network and try again."
+    "network_unavailable": "No connection to the server. Check the network and try again.",
+    "speech_unavailable": "Voice search is temporarily unavailable. Type your query or try again later.",
+    "audio_too_large": "The audio file is too large. Record a shorter query.",
+    "audio_too_long": "The recording exceeds 15 seconds. Try a shorter query.",
+    "audio_unsupported": "The recording could not be read. Try again or type your query.",
+    "no_speech": "No speech was recognized. Move closer to the microphone and try again.",
+    "speech_timeout": "Recognition took too long. Try again or type your query.",
+    "microphone_permission_denied": "Microphone access is blocked. Allow it in your browser settings and try again.",
+    "microphone_unavailable": "The microphone is unavailable. Check its connection or type your query."
   },
   "boundary": {
     "title": "The page failed to open",

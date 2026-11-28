@@ -1,0 +1,26 @@
+.understanding,
+.understanding ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  font-size: var(--font-size-label);
+}
+.understanding > span {
+  color: var(--text-secondary);
+}
+.understanding ul {
+  list-style: none;
+}
+.understanding li {
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  overflow-wrap: anywhere;
+}
+.literal {
+  composes: sectionLink from "../../shared/styles/compose.module.css";
+  padding-inline: var(--space-4);
+  color: var(--text-accent);
+  overflow-wrap: anywhere;
+}
