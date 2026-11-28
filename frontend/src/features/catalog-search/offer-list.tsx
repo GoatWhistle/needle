@@ -10,6 +10,7 @@ export function OfferList({
   onClick,
   showVerdict = false,
   compact = false,
+  fillIds = [],
 }: {
   readonly products: readonly Product[]
   readonly matched?: readonly string[]
@@ -17,6 +18,7 @@ export function OfferList({
   readonly onClick: (id: number) => void
   readonly showVerdict?: boolean
   readonly compact?: boolean
+  readonly fillIds?: readonly unknown[]
 }) {
   if (!products.length) return null
   return (
@@ -30,6 +32,7 @@ export function OfferList({
             analogOf={analogOf}
             showVerdict={showVerdict}
             compact={compact}
+            ruleFill={fillIds.includes(product.family_id)}
           />
         </li>
       ))}

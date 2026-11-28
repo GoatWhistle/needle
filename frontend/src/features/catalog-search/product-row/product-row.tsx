@@ -4,7 +4,7 @@ import { CatalogCover } from "@/entities/catalog/catalog-cover"
 import { OfferPrice } from "@/entities/catalog/offer-price"
 import { StoreLink } from "@/entities/catalog/store-link"
 import { useTranslation } from "@/shared/i18n"
-import { Card, SectionHeader } from "@/shared/ui"
+import { Card, SectionHeader, StatusBadge } from "@/shared/ui"
 import styles from "./product-row.module.css"
 import { ProductVariants } from "./product-variants"
 import { RowFacts } from "./row-facts"
@@ -18,6 +18,7 @@ interface ProductRowProps {
   readonly analogOf?: string | undefined
   readonly showVerdict: boolean
   readonly compact?: boolean
+  readonly ruleFill?: boolean
 }
 
 export function ProductRow({
@@ -27,6 +28,7 @@ export function ProductRow({
   analogOf,
   showVerdict,
   compact = false,
+  ruleFill = false,
 }: ProductRowProps) {
   const { t } = useTranslation()
   const heading = useId()
@@ -63,6 +65,7 @@ export function ProductRow({
             matched={facts.matched}
             showVerdict={showVerdict}
           />
+          {ruleFill && <StatusBadge>{t("search:modelRuleFill")}</StatusBadge>}
           <RowFacts facts={facts} />
         </div>
       </div>

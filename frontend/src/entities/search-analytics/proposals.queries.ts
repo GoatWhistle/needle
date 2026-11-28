@@ -1,8 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { api, type components, unwrap } from "@/shared/api"
 
-import { useModelPreference } from "@/shared/model-preference"
-
 export type Proposal = components["schemas"]["ProposalResponse"]
 type Decision = components["schemas"]["ReviewInput"]["decision"]
 
@@ -15,7 +13,6 @@ export function useProposals(synthetic: boolean) {
 }
 
 export function useAnalysis(synthetic: boolean, days: number) {
-  const useModel = useModelPreference()
   const client = useQueryClient()
   const mutation = useMutation({
     mutationFn: (clusterKey: string | undefined) =>
@@ -24,7 +21,7 @@ export function useAnalysis(synthetic: boolean, days: number) {
           body: {
             synthetic,
             days,
-            use_model: useModel,
+            use_model: true,
             ...(clusterKey ? { cluster_key: clusterKey } : {}),
           },
         }),
@@ -35,7 +32,6 @@ export function useAnalysis(synthetic: boolean, days: number) {
 }
 
 export function useClusterAnalysis(synthetic: boolean, days: number) {
-  const useModel = useModelPreference()
   const client = useQueryClient()
   return useMutation({
     mutationFn: async (keys: readonly string[]) => {
@@ -43,7 +39,7 @@ export function useClusterAnalysis(synthetic: boolean, days: number) {
       for (const key of keys) {
         const outcome = await unwrap(
           api.POST("/api/v1/analysis", {
-            body: { synthetic, days, use_model: useModel, cluster_key: key },
+            body: { synthetic, days, use_model: true, cluster_key: key },
           }),
         )
         total.checked += outcome.checked

@@ -8,32 +8,24 @@ test.describe("buyer demo shell", () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem("app-locale", "en")
-      localStorage.setItem("needle.use-model", "false")
     })
   })
 
   test("demo keeps optional controls out of the storefront until opened", async ({ page }) => {
     await page.goto("/search?profile=2")
-    const model = page.getByRole("switch", { name: common.model.label })
-    await expect(model).toBeHidden()
     const demo = page.getByRole("button", { name: common.shell.menu })
     await demo.focus()
     await demo.press("Enter")
-    await expect(model).toBeHidden()
     await page.getByRole("switch", { name: common.demo.label }).press("Space")
-    await expect(model).toBeVisible()
-    await expect(page.getByRole("combobox", { name: search.profileLabel })).toBeVisible()
-    await model.press("Escape")
-    await expect(model).toBeHidden()
+    const profile = page.getByRole("combobox", { name: search.profileLabel })
+    await expect(profile).toBeVisible()
+    await page.keyboard.press("Escape")
     await expect(demo).toBeFocused()
     await expect(page.getByRole("contentinfo")).toBeVisible()
     await expect(
       page.getByRole("banner").getByRole("combobox", { name: search.label }),
     ).toBeVisible()
     await page.getByRole("link", { name: common.shell.staff }).click()
-    await expect(
-      page.getByRole("main").getByRole("switch", { name: common.model.label }),
-    ).toBeVisible()
   })
 
   test("landing category chips and query examples submit real searches with the buyer profile", async ({

@@ -6,6 +6,7 @@ import { EmptyState, ErrorState, SectionHeader } from "@/shared/ui"
 import { ResultBlocks } from "./result-blocks"
 import { ResultGroups } from "./result-groups"
 import styles from "./results.module.css"
+import { SearchModelNotice } from "./search-model-notice"
 import { Understanding } from "./understanding"
 import { useFoundSummary } from "./use-found-summary"
 
@@ -41,6 +42,7 @@ export function Results({ result, reveal = false, tools, replacement }: ResultsP
         </div>
         {tools && <div className={styles.tools}>{tools}</div>}
       </header>
+      {!replacement && <SearchModelNotice trace={result.trace} />}
       {click.isError && (
         <ErrorState
           title={t("search:clickError")}

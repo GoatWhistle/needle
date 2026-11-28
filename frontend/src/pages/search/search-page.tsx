@@ -85,6 +85,7 @@ export function SearchPage() {
         term={term}
         customerId={customerId}
         result={result}
+        literal={literal}
         comparedInitially={legacy || null}
       />
     </div>

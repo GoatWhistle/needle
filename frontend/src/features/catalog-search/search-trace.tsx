@@ -14,6 +14,11 @@ const titles = {
   ranking: "search:traceRanking",
   assembly: "search:traceAssembly",
   license_verification: "search:traceLicence",
+  model_read: "search:traceModelRead",
+  model_select: "search:traceModelSelect",
+  model_candidates: "search:traceModelCandidates",
+  ground: "search:traceGround",
+  model_grounded_results: "search:traceGroundedResults",
 } as const
 const counts = {
   model_calls: "search:modelCalls",
@@ -36,6 +41,8 @@ const reasons = {
   provider_failure: "search:modelUnavailable",
   timeout: "search:modelTimeout",
   ungrounded: "search:modelUngrounded",
+  invalid_output: "search:modelInvalid",
+  abstain: "search:modelAbstain",
 } as const
 
 function StepSource({ step }: { step: Record<string, unknown> }) {
@@ -51,6 +58,7 @@ function StepSource({ step }: { step: Record<string, unknown> }) {
       {step.cached === false && step.source === "model" && <span>{t("search:modelLive")}</span>}
       {step.cached === undefined && step.source === "model" && <span>{t("search:model")}</span>}
       {typeof step.model === "string" && <span>{step.model}</span>}
+      {step.skipped === "confident" && <span>{t("search:modelReadSkipped")}</span>}
       {reason && <span>{t(reason)}</span>}
     </>
   )
@@ -117,6 +125,9 @@ export function SearchTrace({ trace }: { trace: SearchResult["trace"] }) {
                   <StepSource step={step} />
                 </div>
                 {typeof step.normalized === "string" && <p lang="ru">{step.normalized}</p>}
+                {Array.isArray(step.dropped) && step.dropped.length > 0 && (
+                  <p>{t("search:modelDropped", { count: step.dropped.length })}</p>
+                )}
                 {Object.entries(counts).map(
                   ([field, label]) =>
                     typeof step[field] === "number" && (

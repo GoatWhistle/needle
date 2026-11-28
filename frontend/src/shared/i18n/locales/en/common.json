@@ -48,15 +48,6 @@
     "description": "The address may contain a typo, or the page has moved.",
     "back": "Back to interface states"
   },
-  "model": {
-    "label": "Language model",
-    "live": "Connected",
-    "rules": "Off",
-    "cached": "Cache only",
-    "unavailable": "Rules only on this server",
-    "checking": "Checking connection",
-    "statusError": "Status unavailable"
-  },
   "demo": {
     "label": "How search works",
     "hint": "Show the trace, comparison and controls"

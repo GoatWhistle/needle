@@ -31,17 +31,12 @@ export function profiles(signal: AbortSignal) {
   return unwrap(api.GET("/api/v1/profiles", { signal }))
 }
 
-export function search(
-  query: string,
-  customerId: number | null = null,
-  useModel = true,
-  literal = false,
-) {
+export function search(query: string, customerId: number | null = null, literal = false) {
   return unwrap(
     api.POST("/api/v1/search", {
       body: {
         query,
-        use_model: useModel,
+        use_model: true,
         literal,
         session_id: buyerSession(customerId),
         engine: "smart",
@@ -124,4 +119,8 @@ export function browseCatalog(
       signal,
     }),
   )
+}
+
+export function modelStatus(signal: AbortSignal) {
+  return unwrap(api.GET("/api/v1/model-status", { signal }))
 }

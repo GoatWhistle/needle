@@ -21,6 +21,9 @@ export function ResultGroups({
 }) {
   const { t } = useTranslation()
   const [selected, setSelected] = useState<number | null>(null)
+  const fillIds: unknown[] = Array.isArray(result.trace.model_fill_ids)
+    ? result.trace.model_fill_ids
+    : []
   const analogOf = result.blocks.find((block) => block.kind === "requested")?.products.at(0)?.name
   function groupName(group: ResultGroup) {
     if (
@@ -77,6 +80,7 @@ export function ResultGroups({
               matched={result.intent.attributes}
               analogOf={analogOf}
               onClick={onClick}
+              fillIds={fillIds}
               showVerdict
             />
           </section>
