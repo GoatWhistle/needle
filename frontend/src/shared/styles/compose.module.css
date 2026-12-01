@@ -51,15 +51,6 @@
   letter-spacing: var(--tracking-display);
 }
 
-.definitionRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-8);
-  padding-block: var(--space-8);
-  border-block-end: var(--hairline) solid var(--border-subtle);
-  overflow-wrap: anywhere;
-}
-
 .brandPanel {
   background: var(--surface-sunken);
   color: var(--text-primary);

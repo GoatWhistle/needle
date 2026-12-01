@@ -1,5 +1,4 @@
 import { createBrowserRouter, redirect } from "react-router"
-import { hasDemoStorefront } from "@/features/commerce-preview"
 import { lazyPage } from "./lazy-page"
 import { RootError } from "./root-error/root-error"
 import { RootLayout } from "./root-layout/root-layout"
@@ -14,21 +13,6 @@ export const router = createBrowserRouter([
       { index: true, loader: ({ request }) => redirect(`/search${new URL(request.url).search}`) },
       { path: "search", lazy: lazyPage(() => import("@/pages/search/search-page"), "SearchPage") },
       { path: "staff", lazy: lazyPage(() => import("@/pages/staff/staff-page"), "StaffPage") },
-      ...(hasDemoStorefront
-        ? [
-            {
-              path: "demo",
-              lazy: lazyPage(() => import("@/pages/storefront/storefront-page"), "StorefrontPage"),
-            },
-          ]
-        : []),
-      {
-        path: "design-system",
-        lazy: lazyPage(
-          () => import("@/pages/design-system/design-system-page"),
-          "DesignSystemPage",
-        ),
-      },
       {
         path: "*",
         lazy: lazyPage(() => import("@/pages/not-found/not-found-page"), "NotFoundPage"),

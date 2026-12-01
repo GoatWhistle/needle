@@ -1,6 +1,8 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner.dark.png"><img src="docs/readme/banner.light.png" alt="Needle — поиск программ и лицензий в каталоге Softline" width="880" height="152"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/mascot/lockup-dark.svg"><img src="docs/brand/mascot/lockup-light.svg" width="560" alt="Needle"></picture>
 </p>
+
+<h1 align="center">Поиск программ и лицензий в каталоге Softline</h1>
 
 <p align="center">Покупатель находит нужную редакцию программы. Сотрудник магазина видит запросы без перехода к товару и проверяет, поможет ли новый синоним.</p>
 
@@ -14,7 +16,7 @@
   <!-- readme:status -->
   <a href="#результаты"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-status-1.dark.png"><img src="docs/readme/badge-status-1.light.png" alt="Эталон на первом месте: 53/58" width="230" height="26"></picture></a>
   <a href="#запуск"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-status-2.dark.png"><img src="docs/readme/badge-status-2.light.png" alt="Правила: без ключей" width="161" height="26"></picture></a>
-  <a href="docs/design-system.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-status-3.dark.png"><img src="docs/readme/badge-status-3.light.png" alt="Интерфейс: RU / EN" width="154" height="26"></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-status-3.dark.png"><img src="docs/readme/badge-status-3.light.png" alt="Интерфейс: RU / EN" width="154" height="26"></picture>
   <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-status-4.dark.png"><img src="docs/readme/badge-status-4.light.png" alt="Код: MIT" width="80" height="26"></picture></a>
   <!-- /readme:status -->
 </p>
@@ -166,7 +168,7 @@ NEEDLE_LOGIN_DIR=./.local/empty-login LANGUAGE_MODEL=none SPEECH_RECOGNIZER=giga
 | Путь запроса, выбор семейства, словарь | [Архитектура](docs/architecture.md) и [контракты API](docs/api.md) |
 | Происхождение данных и лицензии компонентов | [Модели и зависимости](docs/dependencies.md) |
 | Как оценить расходы модели на поиск | [Расчёт с формулами](cost-template.xlsx) |
-| Компоненты интерфейса и фирменные материалы | [Дизайн-система](docs/design-system.md) и [графика Needle](docs/brand/README.md) |
+| Фирменные материалы | [Графика Needle](docs/brand/README.md) |
 
 ## Ограничения
 

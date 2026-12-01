@@ -45,8 +45,7 @@
   },
   "notFound": {
     "title": "Page not found",
-    "description": "The address may contain a typo, or the page has moved.",
-    "back": "Back to interface states"
+    "description": "The address may contain a typo, or the page has moved."
   },
   "model": {
     "label": "Language model",

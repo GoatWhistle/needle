@@ -14,9 +14,7 @@
       "!test-results",
       "!playwright-report",
       "!screenshots",
-      "!public",
-      "!.claude",
-      "!**/.impeccable"
+      "!public"
     ]
   },
   "formatter": {

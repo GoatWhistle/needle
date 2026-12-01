@@ -9,7 +9,6 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "build:demo": "tsc --noEmit && vite build --mode demo",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
@@ -19,7 +18,6 @@
     "e2e": "playwright test",
     "verify": "npm run rules && npm run typecheck && npm run lint && npm run test && npm run build",
     "api:types": "node scripts/apiTypes.ts",
-    "tokens:export": "node scripts/exportTokens.ts",
     "brand:assets": "node scripts/brandAssets.ts",
     "shots": "node scripts/shots.ts",
     "i18n:sync": "node scripts/syncResources.ts && biome check --write src/shared/i18n/resources.ts"

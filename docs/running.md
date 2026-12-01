@@ -15,7 +15,7 @@ PostgreSQL хранит каталог в именованном томе `catal
 
 Откройте витрину по адресу `http://localhost:8080/search`. Верхняя строка ищет по каталогу. Категории, баннеры и карточки ведут в выдачу и сохраняют профиль покупателя. Для сравнения BM25 и Needle выберите пример под баннерами. Можно проверить опечатку в раскладке, неоднозначный запрос или версию лицензии, а затем открыть полную выдачу. Сравнение использует правила и не попадает в журнал поисковых запросов. Обычный поиск учитывает выбранный режим модели. Ссылкой на выдачу можно поделиться через параметр `q`.
 
-Полный каталог с сортировкой доступен по адресу `/search?view=catalog`. Пункт «Кабинет магазина» в верхнем меню открывает журнал запросов на `/staff`, `/staff#staff-analyst` — предложения аналитика, `/staff#staff-benchmarks` — результаты контрольных прогонов. В `/design-system` собраны компоненты Needle.
+Полный каталог с сортировкой доступен по адресу `/search?view=catalog`. Пункт «Кабинет магазина» в верхнем меню открывает журнал запросов на `/staff`, `/staff#staff-analyst` — предложения аналитика, `/staff#staff-benchmarks` — результаты контрольных прогонов.
 
 Чтобы сопоставить движки на своём примере, введите запрос и нажмите «Сравнить с BM25» над результатами. Адрес сравнения содержит параметр `compare` и выбранный профиль. В выдаче рядом с продуктом указаны конкретная позиция каталога и её цена. Нажмите на число вариантов, чтобы открыть другие лицензии семейства.
 
@@ -58,22 +58,6 @@ LANGUAGE_MODEL=auto docker compose up -d --wait backend
 ```
 
 Текущий режим сервера возвращает `GET /api/v1/model-status`. В журнале `docker compose logs backend` при старте появляется событие `language_tasks`. Источник решения для конкретного запроса показывает трассировка.
-
-## Как открыть стенд по HTTPS на этом компьютере?
-
-Из корня репозитория создайте сертификат для `localhost` и запустите дополнительный сервис. Комплект включает таблицу стоимости и файл демонстрации. Порт привязан к петлевому интерфейсу.
-
-```bash
-mkdir -p .local/tls
-(umask 077
-openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 30 \
-  -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' \
-  -keyout .local/tls/localhost.key -out .local/tls/localhost.crt)
-docker compose -f docker-compose.yml -f compose.https.yml up --build -d
-curl --cacert .local/tls/localhost.crt https://localhost:18443/api/v1/health
-```
-
-Откройте [поиск](https://localhost:18443/search) или [аналитику](https://localhost:18443/staff). Браузер попросит подтвердить доверие локальному сертификату. На том же адресе доступны [таблица стоимости](https://localhost:18443/materials/cost-template.xlsx) и [демонстрация](https://localhost:18443/materials/demo.mp4). Для другого порта задайте `HTTPS_PORT`.
 
 ## Как воспроизвести обогащение каталога?
 
@@ -132,17 +116,16 @@ uv run uvicorn app.main:create_app --factory --reload
 | `LANGUAGE_MODEL_TIMEOUT_S` | `40` в Compose | Время ожидания одной языковой задачи в секундах. При истечении поиск возвращается к правилам |
 | `BACKEND_PORT` | `8000` | Порт бэкенда на хосте в Compose |
 | `LLM` | `true` в Compose | Включает SDK языковых провайдеров при сборке образа |
-| `TAG` | `latest` | Тег образов Compose и bake |
+| `TAG` | `latest` | Тег образов Compose |
 
 Неизвестное значение останавливает запуск с ошибкой, где названа переменная и допустимые значения.
 
-## Как проверить фронтенд и презентацию?
+## Как проверить фронтенд?
 
-Из корня, каждую команду отдельно:
+Из корня репозитория:
 
 ```bash
 (cd frontend && npm run verify)
-(cd presentation && npm ci && npm run build)
 ```
 
 ## Как проверить бэкенд?
@@ -175,7 +158,7 @@ uv run pytest tests/integration
 | Ошибка состояния API | `docker compose ps backend` и `docker compose logs backend`; затем `API_UPSTREAM` |
 | `ConfigError` при старте бэкенда | Значение переменной из сообщения; допустимые перечислены там же |
 | `LANGUAGE_MODEL=claude needs package` | Образ собран без SDK: пересоберите с `LLM=true` |
-| `No such image` при `docker compose up` | Образы не собраны: `docker buildx bake` с теми же `COMPOSE_PROJECT_NAME` и `TAG` |
+| `No such image` при `docker compose up` | Соберите образы командой `docker compose build` с теми же `COMPOSE_PROJECT_NAME` и `TAG` |
 | Зависимости не скачиваются | Доступ к реестрам npm и Docker во время сборки |
 
 ---

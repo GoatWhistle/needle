@@ -1,6 +1,5 @@
 import { useState } from "react"
 import { Outlet, ScrollRestoration, useMatch, useSearchParams } from "react-router"
-import { hasDemoStorefront } from "@/features/commerce-preview"
 import { useDemoRequest } from "@/shared/demo-layer"
 import { useTranslation } from "@/shared/i18n"
 import { AppHeader } from "../app-header/app-header"
@@ -11,7 +10,6 @@ import { useRouteMotion } from "./use-route-motion"
 
 export function RootLayout() {
   const { t } = useTranslation()
-  const storefront = useMatch("/demo")
   const buyer = useMatch("/search")
   const [searchHost, setSearchHost] = useState<HTMLDivElement | null>(null)
   const [params] = useSearchParams()
@@ -19,7 +17,7 @@ export function RootLayout() {
   useRouteFocus()
   useRouteMotion()
   return (
-    <div className={styles.shell} data-storefront={Boolean(storefront) && hasDemoStorefront}>
+    <div className={styles.shell}>
       <a className={styles.skip} href="#main">
         {t("common:shell.skip")}
       </a>

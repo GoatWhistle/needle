@@ -4,11 +4,6 @@
   min-block-size: 100dvh;
 }
 
-.shell[data-storefront="true"] {
-  grid-template-rows: auto minmax(0, 1fr);
-  block-size: 100dvh;
-}
-
 .skip {
   composes: controlText from "../../shared/styles/compose.module.css";
   position: fixed;
@@ -39,11 +34,6 @@
   .main {
     padding: var(--space-16) var(--space-page-wide);
   }
-}
-
-.shell[data-storefront="true"] .main {
-  padding: 0;
-  min-block-size: 0;
 }
 
 @media (max-width: 47.99rem) {

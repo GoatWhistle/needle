@@ -23,11 +23,6 @@ export function NotFoundPage() {
           <ButtonLink to="/" icon="home">
             {t("common:action.home")}
           </ButtonLink>
-          {pathname === "/design-system/example/404" ? (
-            <ButtonLink to="/design-system#feedback" variant="secondary">
-              {t("common:notFound.back")}
-            </ButtonLink>
-          ) : null}
         </div>
       </div>
     </div>
